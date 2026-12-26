@@ -169,25 +169,27 @@
     },
     {
       "id": "atlas-check",
-      "repository": "unpublished SISO tooling (untracked files)",
-      "commit": null,
+      "repository": "sisodias/siso-omarchy",
+      "commit": "4873bf8c0305ae08c36575438fe52f9f059c36da",
       "origin_visibility": "private",
       "licence": "MIT",
       "mode": "copied",
       "into": [
         "engines/atlas-check"
       ],
-      "sha256": "80bee7fcc3649515bb9f8a7414ae2ef92155b24308069cad786cca4f7cf12e7f",
       "changed": [
-        "many.py takes the test command as an argument"
+        "many.py takes the test command as an argument",
+        "rescued atoms.py, identity.py, doctor.py, rebuild.py and four read-only collectors (books, graph_import, people_v2, repo_cards) with environment and CLI path flags",
+        "scrubbed local host paths and replaced real person or channel examples with synthetic stand-ins",
+        "added offline regression and privacy-fence tests"
       ],
       "held_out": [
-        "11 Atlas collector files: byte for byte the same as files in a private repository of personal records"
+        "two superseded collect_v1 files (replaced by incremental front-to-back collectors and direct tests)"
       ],
       "pii_audit": {
         "status": "pass-with-held-items",
         "on": "2026-12-26",
-        "note": "One of twelve files released. It names no person, path or host."
+        "note": "MIT engine code and synthetic test fixtures only. No real private person, host path, private network address or client name."
       }
     },
     {

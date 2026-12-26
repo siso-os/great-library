@@ -1,12 +1,12 @@
 {
   "schema": "great-library.bench-receipt/1",
   "command": "python3 engines/library/library.py bench",
-  "measured_at": "2026-12-26T15:58:49Z",
-  "measured_on_commit": "d8cea2b18cc4b73c94efbb4ed7c54d3fea3b290e",
-  "inputs_sha256": "c42ac7637a88b00ac8a4c1f69ffd53f2ba42701f4fe5555ecb2986284f1315ad",
+  "measured_at": "2026-12-26T16:39:13Z",
+  "measured_on_commit": "c7a53a6832cc4533aaa04213f274b70890a6ec52",
+  "inputs_sha256": "17d0e26523067b0b84280751d02b113bd8123cec1d2c6868fe4a738164a696a8",
   "python_version": "3.12.16",
   "records_indexed": 998,
-  "elapsed_ms": 3120.3,
+  "elapsed_ms": 7760.0,
   "token_budget": 15000,
   "score": {
     "passed": 19,
@@ -16,10 +16,10 @@
   },
   "tokens": {
     "min": 514,
-    "median": 719,
+    "median": 750,
     "max": 3864,
-    "mean": 1071.0,
-    "passed_median": 688,
+    "mean": 1082.6,
+    "passed_median": 749,
     "passed_max": 3864
   },
   "what_it_measures": "Whether a reader who knows nothing can reach the answer: AGENTS.md, one `find` with the question as asked, then the pages it lists, in order, until the answer appears. It measures the path. It does not run a model.",
@@ -62,7 +62,7 @@
     {
       "id": "held",
       "ok": true,
-      "tokens": 2387,
+      "tokens": 2471,
       "answer_in": "catalogs/god-questions/README.md",
       "reason": ""
     },
@@ -97,7 +97,7 @@
     {
       "id": "books-get",
       "ok": true,
-      "tokens": 686,
+      "tokens": 749,
       "answer_in": "catalogs/books/README.md",
       "reason": ""
     },
@@ -160,7 +160,7 @@
     {
       "id": "sources",
       "ok": true,
-      "tokens": 1992,
+      "tokens": 2076,
       "answer_in": "SOURCES.json",
       "reason": ""
     }
