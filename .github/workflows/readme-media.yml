@@ -65,11 +65,11 @@ jobs:
 
             # Tier 1: Auto-playing animated WebP under 1.5 MB budget
             local encoded=0
-            for preset in "20:960:82" "16:900:76" "12:840:70"; do
+            for preset in "18:960:78" "14:900:72" "10:800:65" "8:720:58"; do
               IFS=':' read -r fps width q <<< "${preset}"
               ffmpeg -y -i "${src}" \
                 -vf "fps=${fps},scale=${width}:-1:flags=lanczos" \
-                -c:v libwebp -lossless 0 -compression_level 6 -q:v "${q}" -loop 0 -an \
+                -c:v libwebp_anim -lossless 0 -preset drawing -compression_level 6 -q:v "${q}" -loop 0 -an \
                 "${webp}"
               size=$(wc -c < "${webp}")
               echo "${name}.webp (${fps}fps ${width}w q=${q}): ${size} bytes"
