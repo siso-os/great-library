@@ -15,6 +15,7 @@
       ],
       "changed": [
         "looks.json moved to the catalogue shelf",
+        "added a sources and licences heading to the catalogue NOTICE",
         "one test reads the committed looks file and no longer calls the internet",
         "README replaced",
         "added MIT-only shadcn registry compiler promote.py and planted-bug tests"
