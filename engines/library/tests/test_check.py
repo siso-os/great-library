@@ -115,12 +115,41 @@ class Planted(unittest.TestCase):
         self.caught("licences", "more than a pointer")
 
     def test_an_entry_outside_the_licence_fence(self):
-        (self.root / "catalogs/ui-hub/part.json").write_text('{"license": "AGPL-3.0"}')
-        self.caught("licences", "AGPL-3.0")
+        for bad_spdx in ("MPL-2.0", "AGPL-3.0", "BUSL-1.1", "FSL-1.1-Apache-2.0"):
+            with self.subTest(spdx=bad_spdx):
+                (self.root / "catalogs/ui-hub/part.json").write_text(json.dumps({"license": bad_spdx}))
+                self.caught("licences", bad_spdx)
+        (self.root / "catalogs/ui-hub/part.json").unlink()
+
+    def test_planted_client_promotion_licences_rejected_in_manifests_and_sources(self):
+        for bad_spdx in ("MPL-2.0", "AGPL-3.0", "BUSL-1.1", "FSL-1.1-Apache-2.0"):
+            with self.subTest(spdx=bad_spdx):
+                self.edit("catalogs/books/manifest.json", lambda d, s=bad_spdx: d.update(licence=s))
+                self.caught("licences", bad_spdx)
+                self.edit("SOURCES.json", lambda d, s=bad_spdx: d["sources"][0].update(licence=s))
+                self.caught("sources", bad_spdx)
 
     def test_widening_the_licence_fence(self):
         self.edit("schemas/licence-allowlist.json", lambda d: d["allowed"].append("CC-BY-4.0"))
         self.caught("licences", "fence")
+
+    def test_reintroducing_mpl_into_allowed_is_caught(self):
+        self.edit("schemas/licence-allowlist.json", lambda d: d["allowed"].append("MPL-2.0"))
+        self.caught("licences", "MPL-2.0")
+
+    def test_client_promotion_helper_strict_permissive_only(self):
+        for ok_spdx in ("MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "CC0-1.0"):
+            with self.subTest(allowed=ok_spdx):
+                self.assertTrue(check.is_client_promotable(ok_spdx, self.root))
+        for bad_spdx in ("MPL-2.0", "AGPL-3.0", "BUSL-1.1", "FSL-1.1-Apache-2.0", "GPL-3.0", "CC-BY-4.0", ""):
+            with self.subTest(rejected=bad_spdx):
+                self.assertFalse(check.is_client_promotable(bad_spdx, self.root))
+                ok, reason = check.check_client_promotion_licence(
+                    bad_spdx,
+                    json.loads((self.root / "schemas/licence-allowlist.json").read_text()),
+                )
+                self.assertFalse(ok)
+                self.assertTrue(reason)
 
     def test_a_short_commit(self):
         self.edit("SOURCES.json", lambda d: d["sources"][0].update(commit="abc123"))

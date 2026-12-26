@@ -26,6 +26,8 @@ jobs:
         run: python3 -m unittest discover -s engines/library/tests
       - name: Twenty questions a newcomer would ask
         run: python3 engines/library/library.py bench
+      - name: Site facts match catalogs and benchmark receipt
+        run: python3 engines/library/emit_site_facts.py --check
       - name: The web page matches the shelves
         run: python3 web/build.py --check
       - name: Declassified shelf

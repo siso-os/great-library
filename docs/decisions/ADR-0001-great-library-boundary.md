@@ -15,8 +15,9 @@ does not.
 1. **No runtime calls.** A product may copy a cleared entry in while it is being built. It may not load anything from here when it runs. Every
    shelf says `ships_to_clients: false`.
 2. **The UI Hub is not the UI kit.** Looks collected from the outside world live here. Components that ship belong to Agency OS.
-3. **The licence fence.** Files here are MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, MPL-2.0 or CC0-1.0, the same list Bedrock uses.
-   Everything else is a pointer.
+3. **The licence fence.** Ship-ready files here are strict permissive SPDX only: MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, ISC, 0BSD or
+   CC0-1.0. Weak-copyleft licences such as MPL-2.0 live under `reference_only_spdx` and are hard-rejected for client promotion. Everything else is
+   a pointer.
 4. **The privacy fence.** This repository is public and git remembers. Records about real private people, tenants or clients never enter it. When
    a file is in doubt it is held out, and `SOURCES.json` says so.
 5. **Pointers over copies.** Bedrock owns the live registry of Tier 2 questions, so this repository links to a fixed commit of it.

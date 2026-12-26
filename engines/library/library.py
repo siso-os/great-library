@@ -2,13 +2,19 @@
 
     python3 engines/library/library.py shelves
     python3 engines/library/library.py find how do agents avoid merge conflicts
-    python3 engines/library/library.py bench
+    python3 engines/library/library.py bench [--json | --write-receipt <path>]
 """
 import collections
+import datetime
+import hashlib
 import json
 import math
+import platform
 import re
+import statistics
+import subprocess
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -24,37 +30,37 @@ def words(text):
     return out
 
 
-def rel(path):
-    return path.relative_to(ROOT).as_posix()
+def rel(path, root=ROOT):
+    return path.relative_to(root).as_posix()
 
 
-def records():
+def records(root=ROOT):
     """(where, title, text). Pages first, then single entries inside the big lists."""
-    pages = [ROOT / "README.md", ROOT / "SOURCES.json", ROOT / "_archive/README.md", ROOT / "catalogs/ui-hub/NOTICE"]
-    pages += sorted((ROOT / "docs").rglob("*.md")) + sorted((ROOT / "catalogs").glob("*/README.md"))
-    pages += sorted((ROOT / "catalogs").glob("*/manifest.json")) + sorted((ROOT / "catalogs/books/manifests/schemas").glob("*.json"))
-    pages += [ROOT / "schemas/licence-allowlist.json", ROOT / "catalogs/god-questions/tier-2-pointers.json"]
+    pages = [root / "README.md", root / "SOURCES.json", root / "_archive/README.md", root / "catalogs/ui-hub/NOTICE"]
+    pages += sorted((root / "docs").rglob("*.md")) + sorted((root / "catalogs").glob("*/README.md"))
+    pages += sorted((root / "catalogs").glob("*/manifest.json")) + sorted((root / "catalogs/books/manifests/schemas").glob("*.json"))
+    pages += [root / "schemas/licence-allowlist.json", root / "catalogs/god-questions/tier-2-pointers.json"]
     for p in pages:
         text = p.read_text()
         head = re.search(r"^# (.+)$", text, re.M) if p.suffix == ".md" else None
-        yield rel(p), head[1] if head else rel(p), text
-    crown = ROOT / "catalogs/god-questions/tier-0-crown-12.json"
+        yield rel(p, root), head[1] if head else rel(p, root), text
+    crown = root / "catalogs/god-questions/tier-0-crown-12.json"
     for q in json.loads(crown.read_text())["questions"]:
-        yield rel(crown), q["question"], f"crown question {q['domain']} {q['question']}"
-    for p in sorted((ROOT / "catalogs/god-questions/tier-1").glob("*.jsonl")):
+        yield rel(crown, root), q["question"], f"crown question {q['domain']} {q['question']}"
+    for p in sorted((root / "catalogs/god-questions/tier-1").glob("*.jsonl")):
         for line in p.read_text().splitlines():
             q = json.loads(line)
-            yield f"{rel(p)}#{q['id']}", q["question"], " ".join((q["question"], q["sub_domain"], q["current_cliff"]))
-    path = ROOT / "catalogs/declassified/collections.json"
+            yield f"{rel(p, root)}#{q['id']}", q["question"], " ".join((q["question"], q["sub_domain"], q["current_cliff"]))
+    path = root / "catalogs/declassified/collections.json"
     for c in json.loads(path.read_text())["collections"]:
-        yield f"{rel(path)}#{c['id']}", c["title"], f"declassified collection {c['title']} {c['scope']}"
-    path = ROOT / "catalogs/ui-hub/looks.json"
+        yield f"{rel(path, root)}#{c['id']}", c["title"], f"declassified collection {c['title']} {c['scope']}"
+    path = root / "catalogs/ui-hub/looks.json"
     for look in json.loads(path.read_text())["looks"]:
-        yield f"{rel(path)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
+        yield f"{rel(path, root)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
 
 
-def find(ask, limit=5):
-    rows = list(records())
+def find(ask, limit=5, root=ROOT):
+    rows = list(records(root))
     counts = [collections.Counter(words(text) + 3 * words(title) + 2 * words(where)) for where, title, text in rows]
     size = [sum(c.values()) for c in counts]
     mean, wanted, scored = sum(size) / len(size), set(words(ask)), []
@@ -75,10 +81,10 @@ def tokens(text):
     return math.ceil(len(text) / 4)
 
 
-def opened(where):
+def opened(where, root=ROOT):
     """What a reader sees: the whole page, or one entry of a list."""
     path, _, item = where.partition("#")
-    text = (ROOT / path).read_text()
+    text = (root / path).read_text()
     if not item:
         return text
     if path.endswith(".jsonl"):
@@ -88,22 +94,87 @@ def opened(where):
     return json.dumps(next(r for r in rows if r.get("id", r.get("i")) == item))
 
 
-def bench():
-    spec, rows = json.loads((ROOT / "schemas/discovery-benchmark.json").read_text()), []
+def inputs_sha256(root=ROOT):
+    """Deterministic SHA-256 over the benchmark spec, AGENTS.md, this engine, and every indexed record."""
+    h = hashlib.sha256()
+    for rel_path in ("AGENTS.md", "schemas/discovery-benchmark.json", "engines/library/library.py"):
+        h.update(rel_path.encode("utf-8") + b"\0")
+        h.update((root / rel_path).read_bytes() + b"\0")
+    for where, title, text in records(root):
+        h.update(where.encode("utf-8") + b"\0" + title.encode("utf-8") + b"\0" + text.encode("utf-8") + b"\0")
+    return h.hexdigest()
+
+
+def git_head(root=ROOT):
+    proc = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
+    sha = proc.stdout.strip()
+    return sha if proc.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", sha) else None
+
+
+def bench(root=ROOT):
+    spec, rows = json.loads((root / "schemas/discovery-benchmark.json").read_text()), []
     for q in spec["questions"]:
-        if not re.search(q["answer"], (ROOT / q["answer_in"]).read_text()):
+        if not re.search(q["answer"], (root / q["answer_in"]).read_text()):
             rows.append((q["id"], False, 0, "the answer is not in its own page"))
             continue
-        hits = find(q["ask"])
-        used, ok = tokens((ROOT / "AGENTS.md").read_text()) + tokens(show(hits)), False
+        hits = find(q["ask"], root=root)
+        used, ok = tokens((root / "AGENTS.md").read_text()) + tokens(show(hits)), False
         for where, _ in hits:
-            text = opened(where)
+            text = opened(where, root=root)
             used += tokens(text)
             if where.partition("#")[0] == q["answer_in"] and re.search(q["answer"], where + text):
                 ok = True
                 break
         rows.append((q["id"], ok and used <= spec["token_budget"], used, "" if ok else "not among the pages find lists"))
     return spec, rows
+
+
+def run_bench_receipt(root=ROOT):
+    """Run the real benchmark on root and return a structured, timestamped receipt dictionary."""
+    t0 = time.perf_counter()
+    spec, rows = bench(root)
+    elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
+    spec_by_id = {q["id"]: q for q in spec["questions"]}
+    good = sum(ok for _, ok, _, _ in rows)
+    all_tokens = [used for _, _, used, _ in rows]
+    passed_tokens = [used for _, ok, used, _ in rows if ok]
+    receipt = {
+        "schema": "great-library.bench-receipt/1",
+        "command": "python3 engines/library/library.py bench",
+        "measured_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        "measured_on_commit": git_head(root),
+        "inputs_sha256": inputs_sha256(root),
+        "python_version": platform.python_version(),
+        "records_indexed": sum(1 for _ in records(root)),
+        "elapsed_ms": elapsed_ms,
+        "token_budget": spec["token_budget"],
+        "score": {
+            "passed": good,
+            "total": len(rows),
+            "pass_at": spec["pass_at"],
+            "passed_gate": good >= spec["pass_at"],
+        },
+        "tokens": {
+            "min": min(all_tokens) if all_tokens else 0,
+            "median": int(round(statistics.median(all_tokens))) if all_tokens else 0,
+            "max": max(all_tokens) if all_tokens else 0,
+            "mean": round(statistics.mean(all_tokens), 1) if all_tokens else 0.0,
+            "passed_median": int(round(statistics.median(passed_tokens))) if passed_tokens else 0,
+            "passed_max": max(passed_tokens) if passed_tokens else 0,
+        },
+        "what_it_measures": spec["what_it_measures"],
+        "questions": [
+            {
+                "id": qid,
+                "ok": ok,
+                "tokens": used,
+                "answer_in": spec_by_id[qid]["answer_in"],
+                "reason": why,
+            }
+            for qid, ok, used, why in rows
+        ],
+    }
+    return spec, rows, receipt
 
 
 def main(argv):
@@ -116,13 +187,29 @@ def main(argv):
         hits = find(" ".join(argv[1:]))
         print(show(hits) or "nothing found")
         return 0 if hits else 1
-    if argv == ["bench"]:
-        spec, rows = bench()
-        for name, ok, used, why in rows:
-            print(f"{'ok  ' if ok else 'MISS'} {name:20} {used:6} tokens {why}")
-        good = sum(ok for _, ok, _, _ in rows)
-        print(f"{good}/{len(rows)} reached within {spec['token_budget']} tokens (needs {spec['pass_at']}). This measures the path, not a model.")
-        return 0 if good >= spec["pass_at"] else 1
+    if argv[:1] == ["bench"]:
+        if argv == ["bench"]:
+            spec, rows = bench()
+            for name, ok, used, why in rows:
+                print(f"{'ok  ' if ok else 'MISS'} {name:20} {used:6} tokens {why}")
+            good = sum(ok for _, ok, _, _ in rows)
+            print(f"{good}/{len(rows)} reached within {spec['token_budget']} tokens (needs {spec['pass_at']}). This measures the path, not a model.")
+            return 0 if good >= spec["pass_at"] else 1
+        if argv == ["bench", "--json"]:
+            _, _, receipt = run_bench_receipt()
+            print(json.dumps(receipt, indent=2))
+            return 0 if receipt["score"]["passed_gate"] else 1
+        if len(argv) == 3 and argv[1] == "--write-receipt":
+            _, _, receipt = run_bench_receipt()
+            out = Path(argv[2])
+            if not out.is_absolute():
+                out = ROOT / out
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+            s = receipt["score"]
+            print(f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}: "
+                  f"{s['passed']}/{s['total']} within {receipt['token_budget']} tokens in {receipt['elapsed_ms']} ms")
+            return 0 if s["passed_gate"] else 1
     print(__doc__)
     return 2
 

@@ -8,7 +8,7 @@
       "id": "licences",
       "ask": "Which licences are allowed in this repository?",
       "answer_in": "schemas/licence-allowlist.json",
-      "answer": "MPL-2.0"
+      "answer": "0BSD"
     },
     {
       "id": "runtime",

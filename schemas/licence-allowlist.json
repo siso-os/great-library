@@ -1,11 +1,12 @@
 {
   "schema": "great-library.licence-allowlist/1",
-  "rule": "Only these licences may have files in this repository. Anything else is a pointer: a link and a commit, never a copy.",
+  "rule": "Only strict permissive SPDX licences in allowed may live as ship-ready or client-promotable files in this repository. Weak-copyleft licences in reference_only_spdx (such as MPL-2.0) and copyleft or source-available licences are hard-rejected for client promotion and remain pointer-only here.",
   "synced_from": {
     "repository": "siso-os/siso-ecosystem",
     "commit": "1774cb05b5bcc9dafd30535ed05f4018a01bf9c0",
     "path": "corpus/ui/planet-libraries.json",
-    "field": "licenceFence.allowedSpdx"
+    "field": "licenceFence.allowedSpdx",
+    "note": "Tightened to strict permissive SPDX only for MIT-safe client promotion (removed MPL-2.0 from allowed; added 0BSD)."
   },
   "allowed": [
     "MIT",
@@ -13,7 +14,21 @@
     "BSD-2-Clause",
     "BSD-3-Clause",
     "ISC",
-    "MPL-2.0",
+    "0BSD",
     "CC0-1.0"
+  ],
+  "reference_only_spdx": [
+    "MPL-2.0"
+  ],
+  "reference_only_rule": "Reference-only SPDX identifiers (such as MPL-2.0) may never enter allowed and are hard-rejected for client promotion.",
+  "client_promotion_denied_examples": [
+    "MPL-2.0",
+    "AGPL-3.0",
+    "GPL-3.0",
+    "LGPL-3.0",
+    "BUSL-1.1",
+    "FSL-1.1-Apache-2.0",
+    "SSPL-1.0",
+    "CC-BY-4.0"
   ]
 }
