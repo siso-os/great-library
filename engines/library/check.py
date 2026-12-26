@@ -17,7 +17,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import schema  # noqa: E402
 
-ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json"}
+ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json", "ECOSYSTEM.json"}
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {"god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas"}
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}

@@ -1,13 +1,18 @@
-"""Emit and verify site-facts.json directly from repo catalogs and the sealed benchmark receipt.
+"""Generate the boot page, inspection and public facts from tracked inputs, offline.
 
+    python3 engines/library/emit_site_facts.py --boot
+    python3 engines/library/library.py bench --write-receipt docs/receipts/library-bench.json
     python3 engines/library/emit_site_facts.py
     python3 engines/library/emit_site_facts.py --check
-
-Standard library only, offline, deterministic, <2s.
+    python3 engines/library/emit_site_facts.py --native
 """
+import datetime
+from hashlib import sha256
 import json
+import math
+import statistics
+import subprocess
 import sys
-import time
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -17,14 +22,51 @@ import library  # noqa: E402
 
 RECEIPT_REL = "docs/receipts/library-bench.json"
 OUT_REL = "site-facts.json"
+BOOT = "AGENTS.md"
+TEMPLATE = "docs/agents.in.md"
+ECOSYSTEM = "ECOSYSTEM.json"
+OUTPUTS = [BOOT, ECOSYSTEM, OUT_REL, "web/index.html"]
+KINDS = ("cli", "hook", "mcp", "part", "shelf", "skill", "unit")
+BENCH = "library-bench"
+ID = "great-library"
+
+
+def _unique(pairs):
+    data = dict(pairs)
+    if len(data) != len(pairs):
+        raise ValueError("duplicate JSON key")
+    return data
 
 
 def _load_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_bytes().decode(), object_pairs_hook=_unique)
 
 
-def compute_facts(root=ROOT):
-    """Compute schema 'siso.site-facts/1' purely from files on disk (zero hardcoded counts)."""
+def shelf_manifests(root, files):
+    if TEMPLATE not in files:
+        raise ValueError(f"missing tracked input {TEMPLATE}")
+    return {p.parent.name: _load_json(p) for p in library.matching(root, files, "catalogs/*/manifest.json")}
+
+
+def boot_page(root, manifests):
+    template = (root / TEMPLATE).read_bytes().decode()
+    if template.count("<!-- inventory -->") != 1:
+        raise ValueError(f"{TEMPLATE} needs one inventory marker")
+    lines = [f"## {len(manifests)} shelves", ""]
+    for name, shelf in manifests.items():
+        if name != shelf["id"]:
+            raise ValueError(f"wrong shelf id in catalogs/{name}/manifest.json")
+        lines.append(f"- {name} ({shelf['state']}, {shelf['licence']})")
+    page = template.replace("<!-- inventory -->", "\n".join(lines)).encode()
+    if len(page) > 4096 or not page.endswith(b"\n") or b"\r" in page or page.startswith(b"\xef\xbb\xbf"):
+        raise ValueError(f"{BOOT} must fit in 4096 UTF-8 bytes with LF endings and no BOM")
+    return page
+
+
+def compute_facts(root=ROOT, *, files=None, manifests=None):
+    """Keep the native site-facts/1 detail available to existing consumers."""
+    if files is None:
+        files = library.tracked(root)
     layers = _load_json(root / "layers.json")
     allowlist = _load_json(root / "schemas/licence-allowlist.json")
     sources = _load_json(root / "SOURCES.json")
@@ -35,14 +77,12 @@ def compute_facts(root=ROOT):
         )
     receipt = _load_json(receipt_path)
 
-    manifests = {
-        p.parent.name: _load_json(p)
-        for p in sorted((root / "catalogs").glob("*/manifest.json"))
-    }
+    if manifests is None:
+        manifests = shelf_manifests(root, files)
 
     # God Questions: directly count Tier 0, Tier 1 JSONL records, and Tier 2 pointers
     crown_questions = _load_json(root / "catalogs/god-questions/tier-0-crown-12.json")["questions"]
-    tier1_files = sorted((root / "catalogs/god-questions/tier-1").glob("*.jsonl"))
+    tier1_files = library.matching(root, files, "catalogs/god-questions/tier-1/*.jsonl")
     tier1_count = sum(
         sum(1 for line in p.read_text(encoding="utf-8").splitlines() if line.strip())
         for p in tier1_files
@@ -53,7 +93,7 @@ def compute_facts(root=ROOT):
     looks = _load_json(root / "catalogs/ui-hub/looks.json")["looks"]
 
     # Books: manifest schemas + published index count from manifest
-    book_schemas = sorted((root / "catalogs/books/manifests/schemas").glob("*.json"))
+    book_schemas = library.matching(root, files, "catalogs/books/manifests/schemas/*.json")
 
     # Declassified Records: directly count collections and verified archive sources
     declassified_collections = _load_json(root / "catalogs/declassified/collections.json")["collections"]
@@ -61,8 +101,8 @@ def compute_facts(root=ROOT):
     declassified_official = sum(1 for s in declassified_sources if s.get("official") is True)
 
     # People Graph: directly count v3 DDL and synthetic sample SQL files; 0 real people held here
-    pg_v3_ddl = sorted((root / "catalogs/people-graph/schema/v3/ddl").glob("*.sql"))
-    pg_v3_samples = sorted((root / "catalogs/people-graph/schema/v3/sample").glob("*.sql"))
+    pg_v3_ddl = library.matching(root, files, "catalogs/people-graph/schema/v3/ddl/*.sql")
+    pg_v3_samples = library.matching(root, files, "catalogs/people-graph/schema/v3/sample/*.sql")
 
     license_first_line = (root / "LICENSE").read_text(encoding="utf-8").splitlines()[0].strip()
     repo_licence = "MIT" if license_first_line.startswith("MIT License") else license_first_line
@@ -172,62 +212,218 @@ def compute_facts(root=ROOT):
     }
 
 
-def render_facts(root=ROOT):
-    return json.dumps(compute_facts(root), indent=2) + "\n"
+def ref(path, pointer=None):
+    return {"path": path, "line": 1, "pointer": pointer}
 
 
-def check_facts(root=ROOT):
-    """Verify site-facts.json matches live catalogs AND the benchmark receipt matches current inputs."""
-    errors = []
-    receipt_path = root / RECEIPT_REL
-    if not receipt_path.exists():
-        return [f"missing {RECEIPT_REL}"]
-    receipt = _load_json(receipt_path)
-    if not receipt.get("score", {}).get("passed_gate"):
-        errors.append(f"{RECEIPT_REL}: benchmark receipt did not pass its gate")
-    live_hash = library.inputs_sha256(root)
-    if receipt.get("inputs_sha256") != live_hash:
-        errors.append(
-            f"{RECEIPT_REL}: inputs_sha256 drift (receipt={receipt.get('inputs_sha256')}, live={live_hash}); "
-            f"re-run python3 engines/library/library.py bench --write-receipt {RECEIPT_REL}"
+def inventory_hash(root, files):
+    """Hash tracked definitions separately from generated pages and timed evidence."""
+    digest = sha256()
+    for name, mode in sorted(files.items()):
+        if name in OUTPUTS or name == RECEIPT_REL:
+            continue
+        blob = sha256((root / name).read_bytes()).hexdigest().encode()
+        digest.update(name.encode() + b"\0" + mode + b"\0" + blob + b"\n")
+    return digest.hexdigest()
+
+
+def origins(root):
+    rows = []
+    for i, source in enumerate(_load_json(root / "SOURCES.json")["sources"]):
+        kind = {"copied": "copied", "pointer": "external", "held": "held"}[source["mode"]]
+        if source["commit"]:
+            pin = "git:" + source["commit"]
+        elif "sha256" in source:
+            pin = "sha256:" + source["sha256"]
+        elif source["id"] == ID:
+            kind, pin = "local", None
+        else:
+            raise ValueError("missing source pin")
+        rows.append({
+            "id": source["id"], "kind": kind, "pin": pin,
+            "repo": source["repository"] if source.get("origin_visibility") == "public" else None,
+            "license": source["licence"], "into": source["into"], "evidence": ref("SOURCES.json", f"/sources/{i}"),
+        })
+    return sorted(rows, key=lambda row: row["id"])
+
+
+def graph(root):
+    layers = _load_json(root / "layers.json")
+    components, edges = [], []
+    for group in ("order", "outside_the_order"):
+        for i, folder in enumerate(layers[group]):
+            evidence = ref("layers.json", f"/{group}/{i}")
+            ordered = group == "order"
+            components.append({
+                "id": folder.lstrip("_"), "path": folder, "layer": folder if ordered else None,
+                "bucket": None, "ships": layers["ships_to_clients"], "evidence": evidence,
+            })
+            if ordered:
+                for earlier in layers[group][:i]:
+                    edges.append({"from": f"{ID}/{folder}", "to": f"{ID}/{earlier}",
+                                  "kind": "allows", "evidence": evidence})
+    return (sorted(components, key=lambda row: row["id"]),
+            sorted(edges, key=lambda row: (row["from"], row["to"])))
+
+
+def inspection(root, files, manifests, boot, native):
+    components, edges = graph(root)
+    capabilities = [
+        {"kind": "shelf", "id": name, "owner": "catalogs", "mode": "read",
+         "evidence": ref(f"catalogs/{name}/manifest.json")}
+        for name in manifests
+    ]
+    checks = [
+        {"id": name, "argv": ["python3", "-B", path, *args], "evidence": ref(path)}
+        for name, path, *args in (
+            ("inventory", "engines/library/emit_site_facts.py", "--check"),
+            ("repo", "engines/library/check.py"),
+            ("web", "web/build.py", "--check"),
         )
-    out_path = root / OUT_REL
-    expected = render_facts(root)
-    if not out_path.exists():
-        errors.append(f"missing {OUT_REL}: run python3 engines/library/emit_site_facts.py")
-    elif out_path.read_text(encoding="utf-8") != expected:
-        errors.append(f"{OUT_REL} is out of date: run python3 engines/library/emit_site_facts.py")
+    ]
+    benchmarks = [{
+        "id": BENCH, "argv": ["python3", "-B", "engines/library/library.py", "bench"],
+        "unit": "questions", "direction": "higher", "receipt": RECEIPT_REL, "maxAgeDays": 14,
+        "evidence": ref("schemas/discovery-benchmark.json", "/pass_at"),
+    }]
+    bench = native["benchmark"]
+    result = {
+        "id": BENCH, "status": "measured" if bench["passed_gate"] else "failed",
+        "value": bench["passed"] if bench["passed_gate"] else None, "unit": "questions",
+        "receipt": RECEIPT_REL, "sha256": sha256((root / RECEIPT_REL).read_bytes()).hexdigest(),
+        "measuredInputsSha256": bench["inputs_sha256"], "measuredAt": bench["measured_at"],
+        "evidence": ref(RECEIPT_REL, "/score/passed"),
+    }
+    record = {
+        "schema": "siso.inspection/1", "id": ID, "domain": ID,
+        "repository": native["repository"], "source": native["repository"], "root": None,
+        "visibility": "public", "inputsSha256": inventory_hash(root, files), "status": "verified",
+        "boot_bytes": len(boot), "components": components, "edges": edges, "sources": origins(root),
+        "capabilities": capabilities, "checks": checks, "benchmarks": benchmarks,
+        "outputs": OUTPUTS, "receipts": {BENCH: result},
+    }
+    counts = {name: len(record[name]) for name in ("components", "edges", "sources", "capabilities", "checks", "benchmarks")}
+    for kind in KINDS:
+        counts["capabilities." + kind] = sum(row["kind"] == kind for row in capabilities)
+    for shelf, detail in native["catalogs"].items():
+        counts.update({f"catalogs.{shelf}.{key}": value for key, value in detail.items() if type(value) is int})
+    record["counts"] = counts
+    return record
+
+
+def render(root=ROOT):
+    files = library.tracked(root)
+    for path in (RECEIPT_REL, "layers.json", "SOURCES.json", "LICENSE", "schemas/discovery-benchmark.json",
+                 "schemas/licence-allowlist.json", "catalogs/god-questions/tier-0-crown-12.json",
+                 "catalogs/god-questions/tier-2-pointers.json", "catalogs/declassified/collections.json",
+                 "catalogs/declassified/source-index.json", "catalogs/ui-hub/looks.json"):
+        if path not in files:
+            raise ValueError(f"missing tracked input {path}")
+    manifests = shelf_manifests(root, files)
+    boot = boot_page(root, manifests)
+    native = compute_facts(root, files=files, manifests=manifests)
+    record = inspection(root, files, manifests, boot, native)
+    facts = {
+        "schema": "siso.site-facts/2", "id": ID, "domain": ID,
+        "inputsSha256": record["inputsSha256"], "inventorySha256": sha256(library.canonical(record)).hexdigest(),
+        "version": None, "license": native["licence"], "siteUrl": native["urls"]["site"],
+        "docsUrl": native["urls"]["repository"] + "#readme", "demoUrl": None,
+        "counts": [{"id": key, "value": value, "rule": key, "evidence": ref(ECOSYSTEM, f"/inspection/counts/{key}")}
+                   for key, value in sorted(record["counts"].items())],
+        "results": list(record["receipts"].values()),
+    }
+    return {
+        BOOT: boot,
+        ECOSYSTEM: library.canonical({"schema": "siso.ecosystem/1", "inspection": record}),
+        OUT_REL: library.canonical(facts),
+    }
+
+
+def render_facts(root=ROOT):
+    return render(root)[OUT_REL].decode()
+
+
+def verify_receipt(root):
+    """Replay search without a timer and independently score the recorded question rows."""
+    receipt = _load_json(root / RECEIPT_REL)
+    errors = []
+    if (root / RECEIPT_REL).read_bytes() != library.canonical(receipt):
+        errors.append(f"{RECEIPT_REL} is not canonical JSON")
+    if receipt["inputs_sha256"] != library.inputs_sha256(root):
+        errors.append(f"{RECEIPT_REL}: inputs_sha256 drift, refresh the benchmark receipt")
+    elapsed = receipt["elapsed_ms"]
+    if type(elapsed) not in (float, int) or not math.isfinite(elapsed) or elapsed <= 0:
+        errors.append("invalid recorded elapsed_ms")
+    datetime.datetime.strptime(receipt["measured_at"], "%Y-%m-%dT%H:%M:%SZ")
+    spec, replay = library.bench(root)
+    questions = receipt["questions"]
+    expected = [
+        {"id": qid, "answer_in": question["answer_in"], "ok": ok, "tokens": used, "reason": reason}
+        for question, (qid, ok, used, reason) in zip(spec["questions"], replay, strict=True)
+    ]
+    if library.canonical(questions) != library.canonical(expected):
+        errors.append("benchmark question rows differ from untimed replay")
+        return errors
+    used = [q["tokens"] for q in questions]
+    passed = [q["tokens"] for q in questions if q["ok"] and q["tokens"] <= spec["token_budget"]]
+    gate = len(passed) >= spec["pass_at"]
+    if not gate or receipt["score"]["passed_gate"] is not True:
+        errors.append("benchmark receipt did not pass its gate")
+    fields = {
+        "schema": "great-library.bench-receipt/1", "command": "python3 engines/library/library.py bench",
+        "what_it_measures": spec["what_it_measures"], "records_indexed": sum(1 for _ in library.records(root)),
+        "token_budget": spec["token_budget"],
+        "score": {"passed": len(passed), "total": len(used), "pass_at": spec["pass_at"], "passed_gate": gate},
+        "tokens": {"min": min(used), "max": max(used), "median": round(statistics.median(used)),
+                   "mean": round(statistics.mean(used), 1), "passed_max": max(passed, default=0),
+                   "passed_median": round(statistics.median(passed)) if passed else 0},
+    }
+    for name, value in fields.items():
+        if library.canonical(receipt[name]) != library.canonical(value):
+            errors.append(f"{RECEIPT_REL}: {name} disagrees with benchmark rows or specification")
     return errors
 
 
+def check_facts(root=ROOT):
+    try:
+        outputs = render(root)
+        files = library.tracked(root)
+        errors = []
+        for path, expected in outputs.items():
+            actual = root / path
+            if path not in files or not actual.is_file():
+                errors.append(f"missing tracked {path}")
+            elif actual.read_bytes() != expected:
+                errors.append(f"{path} is out of date: run python3 engines/library/emit_site_facts.py")
+        if (root / BOOT).is_file():
+            errors.extend(verify_receipt(root))
+        return errors
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        return [f"invalid inspection input: {exc}"]
+
+
 def main(argv):
-    t0 = time.perf_counter()
     if argv == ["--check"]:
-        errors = check_facts(ROOT)
-        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-        if errors:
-            for err in errors:
-                print(f"FAIL site-facts: {err}", file=sys.stderr)
-            return 1
-        facts = compute_facts(ROOT)
-        b = facts["benchmark"]
-        c = facts["catalogs"]
-        print(
-            f"ok   site-facts ({elapsed_ms} ms): "
-            f"{c['god_questions']['total_held_here']} god-questions, "
-            f"{c['ui_hub']['looks_held_here']} ui-looks, "
-            f"{c['declassified']['total_entries']} declassified, "
-            f"bench {b['passed']}/{b['total']} (<= {b['token_budget']} tok)"
-        )
+        errors = check_facts()
+        for error in errors:
+            print(f"FAIL {error}", file=sys.stderr)
+        if not errors:
+            print("ok   AGENTS.md, ECOSYSTEM.json, site-facts.json and benchmark receipt")
+        return int(bool(errors))
+    if argv == ["--native"]:
+        print(json.dumps(compute_facts(), indent=2))
         return 0
-    if not argv:
-        rendered = render_facts(ROOT)
-        (ROOT / OUT_REL).write_text(rendered, encoding="utf-8")
-        elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 1)
-        print(f"wrote {OUT_REL} ({elapsed_ms} ms)")
-        return 0
-    print(__doc__)
-    return 2
+    if argv == ["--boot"]:
+        outputs = {BOOT: boot_page(ROOT, shelf_manifests(ROOT, library.tracked(ROOT)))}
+    elif not argv:
+        outputs = render()
+    else:
+        print(__doc__)
+        return 2
+    for path, data in outputs.items():
+        (ROOT / path).write_bytes(data)
+        print(f"wrote {path} ({len(data)} bytes)")
+    return 0
 
 
 if __name__ == "__main__":
