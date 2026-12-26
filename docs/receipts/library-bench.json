@@ -1,12 +1,12 @@
 {
   "schema": "great-library.bench-receipt/1",
   "command": "python3 engines/library/library.py bench",
-  "measured_at": "2026-12-26T14:31:22Z",
-  "measured_on_commit": "432d45d79c6a0b42a01f93fc7a3f593270911ee1",
+  "measured_at": "2026-12-26T14:33:31Z",
+  "measured_on_commit": "15e5e6b731fbe9a86946e40b6727a0f0b0ba916d",
   "inputs_sha256": "ccf398548579363be4fc75e4261efd3aea7e0671f40913bdefd51e7c561c7bb0",
   "python_version": "3.12.16",
   "records_indexed": 998,
-  "elapsed_ms": 7770.5,
+  "elapsed_ms": 19402.6,
   "token_budget": 15000,
   "score": {
     "passed": 19,
