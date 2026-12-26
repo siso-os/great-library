@@ -17,12 +17,13 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import schema  # noqa: E402
 
-ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore"}
+ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json"}
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {"god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas"}
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
-FENCE = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "CC0-1.0"]
+FENCE = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "CC0-1.0"]
+REFERENCE_ONLY_SPDX = ["MPL-2.0"]
 
 HOME = re.compile(r"(?:/" + r"Users/|/" + r"home/|/" + r"Volumes/|[A-Z]:\\" + r"Users\\)([\w.-]+)")
 STAND_IN = {"user", "example", "x", "me"}
@@ -123,9 +124,36 @@ def check_layers(root, files):
     return found
 
 
+def check_client_promotion_licence(spdx, allowlist=None):
+    """Fail closed for client promotion: only strict permissive SPDX in allowed may pass."""
+    data = allowlist if allowlist is not None else json.loads((schema.ROOT / "schemas/licence-allowlist.json").read_text())
+    allow = set(data.get("allowed", []))
+    ref_only = set(data.get("reference_only_spdx", []))
+    if not isinstance(spdx, str) or not spdx.strip():
+        return False, "missing SPDX licence identifier"
+    if spdx in ref_only:
+        return False, f"{spdx} is reference-only and hard-rejected for client promotion"
+    if spdx not in allow:
+        return False, f"{spdx} is outside the strict permissive client-promotion fence"
+    return True, f"{spdx} is permitted for client promotion"
+
+
+def is_client_promotable(spdx, root=schema.ROOT):
+    data = json.loads((Path(root) / "schemas/licence-allowlist.json").read_text())
+    ok, _ = check_client_promotion_licence(spdx, data)
+    return ok
+
+
 def check_licences(root, files):
-    allow = json.loads((root / "schemas/licence-allowlist.json").read_text())["allowed"]
-    found = [] if allow == FENCE else ["schemas/licence-allowlist.json no longer matches the fence in check.py"]
+    allowlist = json.loads((root / "schemas/licence-allowlist.json").read_text())
+    allow = allowlist["allowed"]
+    ref_only = allowlist.get("reference_only_spdx", [])
+    found = [] if allow == FENCE else ["schemas/licence-allowlist.json no longer matches the strict permissive fence in check.py"]
+    if ref_only != REFERENCE_ONLY_SPDX:
+        found.append("schemas/licence-allowlist.json reference_only_spdx no longer matches check.py")
+    overlap = sorted(set(allow) & set(ref_only))
+    if overlap:
+        found.append(f"schemas/licence-allowlist.json places reference-only licences in allowed: {overlap}")
     if not (root / "LICENSE").read_text().startswith("MIT License"):
         found.append("LICENSE is not MIT")
     for name in sorted(SHELVES):
@@ -142,7 +170,7 @@ def check_licences(root, files):
             found.append(f"catalogs/{name} is {m.get('licence')}, which is outside the fence, but holds more than a pointer")
         if m.get("state") == "pointer" and "pointer" not in m:
             found.append(f"catalogs/{name} is a pointer with nothing to point at")
-    said = re.compile(r'"(?:licen[cs]e|spdx(?:License|_license)?)"\s*:\s*"([A-Za-z][\w.+-]*)"', re.I)
+    said = re.compile(r'"(?:licen[cs]e|spdx(?:License|_license)?)"\s*:\s*"([A-Za-z0-9][\w.+-]*)"', re.I)
     for p in files:
         if p.startswith("catalogs/") and p.endswith((".json", ".jsonl")) and not p.endswith("manifest.json"):
             bad = {x for x in said.findall((root / p).read_text()) if x not in allow}

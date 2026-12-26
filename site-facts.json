@@ -1,0 +1,113 @@
+{
+  "schema": "siso.site-facts/1",
+  "repository": "siso-os/great-library",
+  "domain": "great-library",
+  "ships_to_clients": false,
+  "licence": "MIT",
+  "generated_from": "engines/library/emit_site_facts.py",
+  "verified_at": "2026-12-26T14:31:22Z",
+  "sources_pinned_on": "2026-12-26",
+  "sources_count": 9,
+  "shelves_total": 8,
+  "urls": {
+    "site": "https://library.sisolabs.space",
+    "ui": "https://ui.sisolabs.space",
+    "labs": "https://www.sisolabs.space",
+    "repository": "https://github.com/siso-os/great-library"
+  },
+  "licence_fence": {
+    "allowed_spdx": [
+      "MIT",
+      "Apache-2.0",
+      "BSD-2-Clause",
+      "BSD-3-Clause",
+      "ISC",
+      "0BSD",
+      "CC0-1.0"
+    ],
+    "reference_only_spdx": [
+      "MPL-2.0"
+    ],
+    "client_promotion_strict_permissive_only": true
+  },
+  "catalogs": {
+    "god_questions": {
+      "state": "held-here",
+      "licence": "MIT",
+      "crown_tier_0": 12,
+      "tier_1_bundles": 11,
+      "tier_1_questions": 797,
+      "total_held_here": 809,
+      "tier_2_experiment_pointers": 5
+    },
+    "ui_hub": {
+      "state": "held-here",
+      "licence": "MIT",
+      "looks_held_here": 133,
+      "engine": "engines/ui-hub",
+      "ships_to_clients": false,
+      "live_catalog_url": "https://ui.sisolabs.space"
+    },
+    "books": {
+      "state": "held-here",
+      "licence": "MIT",
+      "published_index_books": 79071,
+      "manifest_schemas": 3,
+      "engine": "engines/books",
+      "releases_url": "https://github.com/siso-os/siso-book-library/releases"
+    },
+    "declassified": {
+      "state": "held-here",
+      "licence": "MIT",
+      "collections": 30,
+      "sources": 37,
+      "official_sources": 32,
+      "total_entries": 67,
+      "engine": "engines/declassified"
+    },
+    "people_graph": {
+      "state": "held-here",
+      "licence": "MIT",
+      "status": "schema_and_engine_only_zero_real_people",
+      "people_held_here": 0,
+      "v3_ddl_files": 9,
+      "v3_sample_files": 4,
+      "pii_audit": "pass-with-held-items",
+      "engine": "engines/people-graph"
+    },
+    "software_hub": {
+      "state": "pointer",
+      "licence": "CC-BY-4.0",
+      "entries_copied_here": 0,
+      "pointer_url": "https://github.com/sisodias/software-killers"
+    },
+    "world_graph": {
+      "state": "pointer",
+      "licence": "MIT",
+      "entries_copied_here": 0,
+      "pointer_url": "https://library.sisolabs.space/?s=world"
+    },
+    "ideas": {
+      "state": "template",
+      "licence": "MIT",
+      "status": "schema_template_only",
+      "entries_held_here": 0
+    }
+  },
+  "benchmark": {
+    "receipt_path": "docs/receipts/library-bench.json",
+    "command": "python3 engines/library/library.py bench",
+    "measured_at": "2026-12-26T14:31:22Z",
+    "measured_on_commit": "432d45d79c6a0b42a01f93fc7a3f593270911ee1",
+    "inputs_sha256": "ccf398548579363be4fc75e4261efd3aea7e0671f40913bdefd51e7c561c7bb0",
+    "records_indexed": 998,
+    "passed": 19,
+    "total": 20,
+    "pass_at": 19,
+    "passed_gate": true,
+    "token_budget": 15000,
+    "median_tokens": 719,
+    "max_tokens": 3864,
+    "elapsed_ms": 7770.5
+  }
+}

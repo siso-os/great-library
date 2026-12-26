@@ -1,0 +1,124 @@
+name: readme-media
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/tapes/**'
+      - '.github/workflows/readme-media.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: readme-media-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: UTC
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+
+      - name: Ensure FFmpeg is available
+        run: |
+          if ! command -v ffmpeg >/dev/null 2>&1; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
+          ffmpeg -version | head -n 2
+
+      - name: Render dark hero via VHS v2
+        uses: charmbracelet/vhs-action@v3
+        with:
+          path: .github/tapes/hero-dark.tape
+
+      - name: Render light hero via VHS v2
+        uses: charmbracelet/vhs-action@v3
+        with:
+          path: .github/tapes/hero-light.tape
+
+      - name: Encode Tier 1 animated WebP (<1.5 MB) and Tier 2 H.264 MP4
+        run: |
+          set -euo pipefail
+          mkdir -p media-out
+          MAX_BYTES=1500000
+
+          encode_pair() {
+            local name="$1"
+            local src="${name}.mp4"
+            local webp="media-out/${name}.webp"
+            local mp4="media-out/${name}-1080p.mp4"
+
+            # Tier 2: Scrubbable universal H.264 MP4 artifact
+            ffmpeg -y -i "${src}" \
+              -c:v libx264 -profile:v high -level 4.1 -pix_fmt yuv420p -crf 21 -movflags +faststart \
+              "${mp4}"
+
+            # Tier 1: Auto-playing animated WebP under 1.5 MB budget
+            local encoded=0
+            for preset in "20:960:82" "16:900:76" "12:840:70"; do
+              IFS=':' read -r fps width q <<< "${preset}"
+              ffmpeg -y -i "${src}" \
+                -vf "fps=${fps},scale=${width}:-1:flags=lanczos" \
+                -c:v libwebp -lossless 0 -compression_level 6 -q:v "${q}" -loop 0 -an \
+                "${webp}"
+              size=$(wc -c < "${webp}")
+              echo "${name}.webp (${fps}fps ${width}w q=${q}): ${size} bytes"
+              if [ "${size}" -lt "${MAX_BYTES}" ]; then
+                encoded=1
+                break
+              fi
+            done
+            if [ "${encoded}" -ne 1 ]; then
+              echo "ERROR: ${webp} exceeded ${MAX_BYTES} bytes budget" >&2
+              exit 1
+            fi
+          }
+
+          encode_pair hero-dark
+          encode_pair hero-light
+          ls -lh media-out/
+
+      - name: Upload H.264 MP4 and WebP artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: readme-media
+          path: |
+            media-out/hero-dark-1080p.mp4
+            media-out/hero-light-1080p.mp4
+            media-out/hero-dark.webp
+            media-out/hero-light.webp
+          retention-days: 30
+
+      - name: Publish animated WebP heroes to orphan media branch
+        if: github.ref == 'refs/heads/main'
+        run: |
+          set -euo pipefail
+          SOURCE_SHA="${GITHUB_SHA}"
+          WORK_DIR="$(mktemp -d)"
+          cp media-out/hero-dark.webp media-out/hero-light.webp "${WORK_DIR}/"
+          cat > "${WORK_DIR}/README.md" <<EOF
+          # README Media Branch
+
+          Auto-generated from \`${SOURCE_SHA}\` by \`.github/workflows/readme-media.yml\`.
+          Single-commit orphan branch keeping \`main\` free of binary media bloat.
+          EOF
+          cd "${WORK_DIR}"
+          git init -q -b media
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add hero-dark.webp hero-light.webp README.md
+          git commit -q -m "media: render hero WebPs from ${SOURCE_SHA:0:12}"
+          git remote add origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin media:media
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
