@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/shelf.schema.json",
+  "title": "One shelf's manifest: catalogs/<shelf>/manifest.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "title",
+    "what",
+    "state",
+    "licence",
+    "ships_to_clients",
+    "entries",
+    "sources",
+    "pii_audit"
+  ],
+  "properties": {
+    "schema": {
+      "const": "great-library.shelf/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "what": {
+      "type": "string",
+      "minLength": 1
+    },
+    "state": {
+      "enum": [
+        "held-here",
+        "pointer",
+        "template"
+      ]
+    },
+    "licence": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ships_to_clients": {
+      "const": false
+    },
+    "entries": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "unit": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "engine": {
+      "type": "string",
+      "minLength": 1
+    },
+    "warning": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pii_audit": {
+      "enum": [
+        "pass",
+        "pass-with-held-items",
+        "not-applicable"
+      ]
+    },
+    "pointer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "licence",
+        "why"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "licence": {
+          "type": "string",
+          "minLength": 1
+        },
+        "why": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  }
+}

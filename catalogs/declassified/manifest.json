@@ -1,0 +1,16 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "declassified",
+  "title": "Declassified Records",
+  "what": "Where declassified government records live and how to read them without mistaking a claim for a fact.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 67,
+  "unit": "collections and sources",
+  "sources": [
+    "siso-declassified-records"
+  ],
+  "pii_audit": "pass",
+  "engine": "engines/declassified"
+}

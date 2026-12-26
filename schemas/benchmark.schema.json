@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/benchmark.schema.json",
+  "title": "The cold-agent discovery benchmark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "what_it_measures",
+    "pass_at",
+    "token_budget",
+    "questions"
+  ],
+  "properties": {
+    "schema": {
+      "const": "great-library.benchmark/1"
+    },
+    "what_it_measures": {
+      "type": "string",
+      "minLength": 1
+    },
+    "pass_at": {
+      "const": 19
+    },
+    "token_budget": {
+      "const": 15000
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 20,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "ask",
+          "answer_in",
+          "answer"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ask": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answer_in": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answer": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  }
+}

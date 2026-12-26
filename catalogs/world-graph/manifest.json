@@ -1,0 +1,20 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "world-graph",
+  "title": "World Graph",
+  "what": "The shape of a dataset manifest, and a link to the live catalogue of public data.",
+  "state": "pointer",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 0,
+  "unit": "datasets copied here",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "not-applicable",
+  "pointer": {
+    "url": "https://library.sisolabs.space/?s=world",
+    "licence": "MIT",
+    "why": "The live catalogue is a website. This repository keeps only the manifest format."
+  }
+}

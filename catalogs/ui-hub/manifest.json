@@ -1,0 +1,17 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "ui-hub",
+  "title": "UI Hub",
+  "what": "Colours, corners and type settings in the style of well-known products, for looking through while you design.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 133,
+  "unit": "looks",
+  "sources": [
+    "siso-ui-bank"
+  ],
+  "pii_audit": "pass",
+  "engine": "engines/ui-hub",
+  "warning": "Catalogue only. This is not the UI kit that ships in Agency OS, and no client screen may load it."
+}

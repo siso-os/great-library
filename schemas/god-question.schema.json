@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/god-question.schema.json",
+  "title": "One Tier 1 God Question",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "bundle",
+    "sub_domain",
+    "question",
+    "infinite_metric",
+    "game_dev_ideal",
+    "current_cliff",
+    "compute_regime",
+    "linked_spell_school",
+    "first_falsifier"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^GQ-B\\d{2}-\\d{3}$"
+    },
+    "bundle": {
+      "type": "string",
+      "pattern": "^B\\d{2}-[a-z-]+$"
+    },
+    "sub_domain": {
+      "type": "string",
+      "minLength": 1
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1
+    },
+    "infinite_metric": {
+      "type": "string",
+      "minLength": 1
+    },
+    "game_dev_ideal": {
+      "type": "string",
+      "minLength": 1
+    },
+    "current_cliff": {
+      "type": "string",
+      "minLength": 1
+    },
+    "compute_regime": {
+      "enum": [
+        "1x",
+        "10x",
+        "100x",
+        "1000x",
+        "god-compute"
+      ]
+    },
+    "linked_spell_school": {
+      "type": "string",
+      "minLength": 1
+    },
+    "first_falsifier": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

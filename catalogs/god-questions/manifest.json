@@ -1,0 +1,16 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "god-questions",
+  "title": "God Questions",
+  "what": "The hardest open questions about building software with AI. They are never closed, only answered better.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 809,
+  "unit": "questions",
+  "sources": [
+    "siso-monorepo",
+    "siso-ecosystem"
+  ],
+  "pii_audit": "pass-with-held-items"
+}

@@ -1,0 +1,175 @@
+{
+ "schema": "great-library.crown-questions/1",
+ "tier": 0,
+ "source": "sisodias/siso",
+ "questions": [
+  {
+   "id": "CROWN-B01",
+   "bundle": "B01",
+   "domain": "Architecture",
+   "question": "What software architecture maximizes verified change velocity and zero-lockin adaptability as AI approaches superintelligence?",
+   "north_star": [
+    "accepted_changes_per_architect_hour",
+    "cross_boundary_coupling"
+   ],
+   "spell_schools": [
+    "transmutation",
+    "abjuration"
+   ]
+  },
+  {
+   "id": "CROWN-B02",
+   "bundle": "B02",
+   "domain": "Agent Runtime & Harness",
+   "question": "What is the minimal physical runtime membrane that unlocks peak frontier agency while giving cheap workers unbeatable reliability?",
+   "north_star": [
+    "task_pass_rate_per_dollar",
+    "harness_code_deleted_per_model_jump"
+   ],
+   "spell_schools": [
+    "cantrip",
+    "abjuration"
+   ]
+  },
+  {
+   "id": "CROWN-B03",
+   "bundle": "B03",
+   "domain": "Multi-Agent Comms & Swarms",
+   "question": "How do N agents communicate, partition state, and verify each other so capability scales with N without hitting error amplification or coordination collapse?",
+   "north_star": [
+    "effective_parallel_speedup_N",
+    "inter_agent_error_amplification"
+   ],
+   "spell_schools": [
+    "conjuration",
+    "abjuration"
+   ]
+  },
+  {
+   "id": "CROWN-B04",
+   "bundle": "B04",
+   "domain": "God-Level Compute & Test-Time Scaling",
+   "question": "When throwing 100x to 1,000,000x more tokens and compute at a problem, what search, simulation, and verification laws turn raw compute into genuine breakthroughs instead of noise?",
+   "north_star": [
+    "breakthrough_quality_per_log_compute",
+    "verified_frontier_jump"
+   ],
+   "spell_schools": [
+    "conjuration",
+    "meta-magic"
+   ]
+  },
+  {
+   "id": "CROWN-B05",
+   "bundle": "B05",
+   "domain": "Agent Efficiency & Context Physics",
+   "question": "How do we approach the Shannon information-theoretic minimum of tokens, RAM, and wall-time needed to solve any task at maximum intelligence?",
+   "north_star": [
+    "tokens_and_ms_per_accepted_change",
+    "kv_cache_hit_ratio"
+   ],
+   "spell_schools": [
+    "cantrip",
+    "divination"
+   ]
+  },
+  {
+   "id": "CROWN-B06",
+   "bundle": "B06",
+   "domain": "Spells & Meta-Magic",
+   "question": "How do Spells evolve from static prompts into self-compiling, self-iterating, ablation-verified capability primitives that get sharper every time they are cast?",
+   "north_star": [
+    "spell_ablation_lift_pp",
+    "pct_recurring_tasks_compiled_to_zero_token_cantrips"
+   ],
+   "spell_schools": [
+    "meta-magic",
+    "cantrip"
+   ]
+  },
+  {
+   "id": "CROWN-B07",
+   "bundle": "B07",
+   "domain": "Bedrock & Verification Physics",
+   "question": "How do we push verification speed toward sub-second physics while making our oracles 100% tamper-proof against superintelligent reward hacking?",
+   "north_star": [
+    "verification_latency_ms",
+    "mutant_and_cheat_kill_rate"
+   ],
+   "spell_schools": [
+    "abjuration",
+    "cantrip"
+   ]
+  },
+  {
+   "id": "CROWN-B08",
+   "bundle": "B08",
+   "domain": "Agent Kit & Distribution",
+   "question": "How does Agent Kit ride protocol-parasitically beneath every harness and client repo while delivering unmistakable Day-1 value and voluntary Layer-3 retention?",
+   "north_star": [
+    "cold_onboarding_minutes",
+    "voluntary_layer3_retention_pct"
+   ],
+   "spell_schools": [
+    "evocation",
+    "meta-magic"
+   ]
+  },
+  {
+   "id": "CROWN-B09",
+   "bundle": "B09",
+   "domain": "UI Hub & World-Class Agent UI",
+   "question": "How do we encode elite design taste, motion physics, and closed-loop visual perception so agents consistently ship Apple/Linear/Stripe-grade UI instead of AI slop?",
+   "north_star": [
+    "blind_human_taste_win_rate_pct",
+    "zero_cls_wcag_crucible_pass_rate"
+   ],
+   "spell_schools": [
+    "evocation",
+    "divination"
+   ]
+  },
+  {
+   "id": "CROWN-B10",
+   "bundle": "B10",
+   "domain": "People Graph & World Distillation",
+   "question": "How do we continuously harvest, verify, and distill the entire world's coolest builders and works into empirically ranked, zero-noise Spells?",
+   "north_star": [
+    "world_spell_ablation_survival_rate",
+    "hidden_master_discovery_rate"
+   ],
+   "spell_schools": [
+    "divination",
+    "transmutation"
+   ]
+  },
+  {
+   "id": "CROWN-B11",
+   "bundle": "B11",
+   "domain": "Recursive Self-Improvement",
+   "question": "How do we engineer a system strictly composed of Model-Complements ($\\partial V / \\partial M > 0$) so every cycle of compute, scars, and model progress compounds permanently?",
+   "north_star": [
+    "compounding_ratchet_velocity_per_month",
+    "repeat_scar_rate"
+   ],
+   "spell_schools": [
+    "meta-magic",
+    "abjuration"
+   ]
+  },
+  {
+   "id": "CROWN-B12",
+   "bundle": "B12",
+   "domain": "Founder Leverage & Economic Moats",
+   "question": "How does one founder with a lean elite team and 100+ agents select civilizational problems, stay in cognitive control, and build moats no future model can bypass for $0?",
+   "north_star": [
+    "verified_value_per_founder_hour",
+    "bypass_test_survival_score"
+   ],
+   "spell_schools": [
+    "divination",
+    "meta-magic"
+   ]
+  }
+ ]
+}

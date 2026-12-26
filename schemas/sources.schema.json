@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/sources.schema.json",
+  "title": "SOURCES.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "pinned_on",
+    "sources"
+  ],
+  "properties": {
+    "schema": {
+      "const": "great-library.sources/1"
+    },
+    "pinned_on": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "repository",
+          "commit",
+          "licence",
+          "mode",
+          "into",
+          "pii_audit"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z-]+$"
+          },
+          "repository": {
+            "type": "string",
+            "minLength": 1
+          },
+          "commit": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "origin_visibility": {
+            "enum": [
+              "public",
+              "private"
+            ]
+          },
+          "licence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "mode": {
+            "enum": [
+              "copied",
+              "pointer",
+              "held"
+            ]
+          },
+          "into": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "changed": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "held_out": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "pii_audit": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "on",
+              "note"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "pass",
+                  "pass-with-held-items",
+                  "held"
+                ]
+              },
+              "on": {
+                "type": "string",
+                "minLength": 1
+              },
+              "note": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

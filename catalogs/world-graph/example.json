@@ -1,0 +1,15 @@
+{
+  "id": "example-dataset",
+  "title": "Example dataset",
+  "reader": "csv",
+  "rows": 0,
+  "join_keys": [
+    "wikidata"
+  ],
+  "citation": {
+    "url": "https://example.org/data.csv",
+    "retrieved_at": "2026-12-26",
+    "licence": "CC0-1.0"
+  },
+  "contains_personal_data": false
+}

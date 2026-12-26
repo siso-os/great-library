@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/world-graph-manifest.schema.json",
+  "title": "One dataset the World Graph can read where it already lives",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "reader",
+    "citation",
+    "contains_personal_data"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "reader": {
+      "enum": [
+        "http",
+        "parquet",
+        "sqlite",
+        "csv",
+        "jsonl",
+        "sparql"
+      ]
+    },
+    "rows": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "join_keys": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "citation": {
+      "$ref": "citation.schema.json"
+    },
+    "contains_personal_data": {
+      "const": false
+    }
+  }
+}

@@ -1,0 +1,76 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  TZ: UTC
+  PYTHONDONTWRITEBYTECODE: '1'
+jobs:
+  library:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Layout, layers, licences, sources, entries, privacy, links
+        run: python3 engines/library/check.py
+      - name: The checks catch planted faults
+        run: python3 -m unittest discover -s engines/library/tests
+      - name: Twenty questions a newcomer would ask
+        run: python3 engines/library/library.py bench
+      - name: The web page matches the shelves
+        run: python3 web/build.py --check
+      - name: Declassified shelf
+        run: python3 engines/declassified/verify_module.py
+      - name: Atlas check
+        run: python3 -m unittest discover -s engines/atlas-check/tests
+      - name: Books
+        run: cd engines/books && python3 -m unittest discover -s tests
+      - name: Secrets, in every commit
+        env:
+          VERSION: 8.30.1
+          SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          echo "${SHA256}  /tmp/gitleaks.tgz" | sha256sum -c -
+          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
+          /tmp/gitleaks git --redact --no-banner .
+  people-graph:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Schema packet
+        run: cd catalogs/people-graph && python3 -m unittest discover -s tests/schema_v3
+      - name: Engine
+        run: |
+          cd engines/people-graph
+          for s in build_v3 loaders_youtube query_v3 sources_creators_media; do python3 -m unittest discover -s tests/$s -t . || exit 1; done
+          for s in identity_v3 integration_parallel sources_software_ai; do PYTHONPATH=. python3 -m unittest discover -s tests/$s || exit 1; done
+  ui-hub:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: engines/ui-hub
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24.22.3'
+          cache: npm
+          cache-dependency-path: engines/ui-hub/package-lock.json
+      - run: npm ci --no-audit --no-fund --ignore-scripts
+      - run: npm run verify

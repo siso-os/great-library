@@ -1,0 +1,12 @@
+# Engines
+
+Code that reads the shelves. It may use `schemas/` and `catalogs/`. It never runs on a client's system.
+
+| Engine | What it does | Test it, from the top folder |
+|---|---|---|
+| [library](library) | Search, the discovery benchmark and this repository's own checks | `python3 -m unittest discover -s engines/library/tests` |
+| [atlas-check](atlas-check/README.md) | Finds tests that fail only sometimes | `python3 -m unittest discover -s engines/atlas-check/tests` |
+| [people-graph](people-graph/README.md) | Builds, matches and queries a people graph | See its page |
+| [books](books/README.md) | Builds the book index | `cd engines/books && python3 -m unittest discover -s tests` |
+| [declassified](declassified) | Checks the declassified shelf | `python3 engines/declassified/verify_module.py` |
+| [ui-hub](ui-hub/README.md) | Compiles looks and checks screens | `cd engines/ui-hub && npm ci && npm run verify` |

@@ -1,0 +1,9 @@
+{
+  "id": "your-idea",
+  "title": "A short name",
+  "claim": "What would be true if this worked.",
+  "cheapest_test": "The smallest thing that could prove it wrong.",
+  "kill_if": "The result that ends it.",
+  "cleared_for_public": true,
+  "citations": []
+}

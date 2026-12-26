@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/idea.schema.json",
+  "title": "One idea that has been cleared for the public",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "title",
+    "claim",
+    "cheapest_test",
+    "kill_if",
+    "cleared_for_public"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "claim": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cheapest_test": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kill_if": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cleared_for_public": {
+      "const": true
+    },
+    "citations": {
+      "type": "array",
+      "items": {
+        "$ref": "citation.schema.json"
+      }
+    }
+  }
+}

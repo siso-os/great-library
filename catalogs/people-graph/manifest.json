@@ -1,0 +1,17 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "people-graph",
+  "title": "People Graph",
+  "what": "The schema for one graph of people who made things. It holds no people.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 0,
+  "unit": "people held here",
+  "sources": [
+    "siso-people-graph"
+  ],
+  "pii_audit": "pass-with-held-items",
+  "engine": "engines/people-graph",
+  "warning": "Schema and synthetic samples only. Records about real people do not belong in this repository."
+}

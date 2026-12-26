@@ -1,0 +1,19 @@
+{
+  "schema": "great-library.licence-allowlist/1",
+  "rule": "Only these licences may have files in this repository. Anything else is a pointer: a link and a commit, never a copy.",
+  "synced_from": {
+    "repository": "siso-os/siso-ecosystem",
+    "commit": "1774cb05b5bcc9dafd30535ed05f4018a01bf9c0",
+    "path": "corpus/ui/planet-libraries.json",
+    "field": "licenceFence.allowedSpdx"
+  },
+  "allowed": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "MPL-2.0",
+    "CC0-1.0"
+  ]
+}

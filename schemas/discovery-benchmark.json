@@ -1,0 +1,128 @@
+{
+  "schema": "great-library.benchmark/1",
+  "what_it_measures": "Whether a reader who knows nothing can reach the answer: AGENTS.md, one `find` with the question as asked, then the pages it lists, in order, until the answer appears. It measures the path. It does not run a model.",
+  "pass_at": 19,
+  "token_budget": 15000,
+  "questions": [
+    {
+      "id": "licences",
+      "ask": "Which licences are allowed in this repository?",
+      "answer_in": "schemas/licence-allowlist.json",
+      "answer": "MPL-2.0"
+    },
+    {
+      "id": "runtime",
+      "ask": "Does a client's production system need the Great Library at runtime?",
+      "answer_in": "docs/decisions/ADR-0001-great-library-boundary.md",
+      "answer": "never"
+    },
+    {
+      "id": "crown-architecture",
+      "ask": "What is the crown question about software architecture?",
+      "answer_in": "catalogs/god-questions/tier-0-crown-12.json",
+      "answer": "zero-lockin"
+    },
+    {
+      "id": "tiers",
+      "ask": "What are the three tiers of God Questions?",
+      "answer_in": "catalogs/god-questions/README.md",
+      "answer": "Tier 2"
+    },
+    {
+      "id": "tier2",
+      "ask": "Where does the live Tier 2 registry of God Questions live?",
+      "answer_in": "catalogs/god-questions/tier-2-pointers.json",
+      "answer": "siso-ecosystem"
+    },
+    {
+      "id": "held",
+      "ask": "Why were some God Questions held out?",
+      "answer_in": "catalogs/god-questions/README.md",
+      "answer": "held"
+    },
+    {
+      "id": "ui-ship",
+      "ask": "Can a client screen ship UI Hub looks?",
+      "answer_in": "catalogs/ui-hub/README.md",
+      "answer": "[Cc]atalogue only"
+    },
+    {
+      "id": "ui-source",
+      "ask": "Where do the UI Hub looks colours come from and who made them?",
+      "answer_in": "catalogs/ui-hub/NOTICE",
+      "answer": "VoltAgent"
+    },
+    {
+      "id": "software",
+      "ask": "Where is the list of open source replacements for paid software?",
+      "answer_in": "catalogs/software-hub/README.md",
+      "answer": "software-killers"
+    },
+    {
+      "id": "software-why",
+      "ask": "Why is the Software Hub list not copied here?",
+      "answer_in": "catalogs/software-hub/manifest.json",
+      "answer": "CC-BY-4.0"
+    },
+    {
+      "id": "books-get",
+      "ask": "How do I read one book by byte range without downloading the whole archive?",
+      "answer_in": "catalogs/books/README.md",
+      "answer": "curl -r"
+    },
+    {
+      "id": "books-schema",
+      "ask": "What must a book source manifest contain?",
+      "answer_in": "catalogs/books/manifests/schemas/book-source-1.schema.json",
+      "answer": "source_uri"
+    },
+    {
+      "id": "cia",
+      "ask": "Which declassified collection covers the CIA Reading Room?",
+      "answer_in": "catalogs/declassified/collections.json",
+      "answer": "DGR-COLL-001"
+    },
+    {
+      "id": "truth",
+      "ask": "What is the four-truth model for declassified records?",
+      "answer_in": "catalogs/declassified/README.md",
+      "answer": "custody"
+    },
+    {
+      "id": "people",
+      "ask": "Does the People Graph shelf hold real people?",
+      "answer_in": "catalogs/people-graph/README.md",
+      "answer": "no people"
+    },
+    {
+      "id": "merge",
+      "ask": "How does the People Graph avoid merging two people with the same name?",
+      "answer_in": "catalogs/people-graph/README.md",
+      "answer": "claim"
+    },
+    {
+      "id": "world",
+      "ask": "Where is the live World Graph catalogue of public datasets?",
+      "answer_in": "catalogs/world-graph/README.md",
+      "answer": "library.sisolabs.space"
+    },
+    {
+      "id": "idea",
+      "ask": "What does an idea need before it can be published?",
+      "answer_in": "catalogs/ideas/README.md",
+      "answer": "cheapest"
+    },
+    {
+      "id": "archive",
+      "ask": "What are the rules for the _archive folder?",
+      "answer_in": "_archive/README.md",
+      "answer": "import"
+    },
+    {
+      "id": "sources",
+      "ask": "Which commit of the book library was copied?",
+      "answer_in": "SOURCES.json",
+      "answer": "a54ee85679954ec60d9e46f5e2660a6e1052ce9c"
+    }
+  ]
+}

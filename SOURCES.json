@@ -1,0 +1,214 @@
+{
+  "schema": "great-library.sources/1",
+  "pinned_on": "2026-12-26",
+  "sources": [
+    {
+      "id": "siso-ui-bank",
+      "repository": "siso-os/siso-ui-bank",
+      "commit": "5f435eccf5949f5112f15a3fbcb342afba643466",
+      "origin_visibility": "public",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "catalogs/ui-hub",
+        "engines/ui-hub"
+      ],
+      "changed": [
+        "looks.json moved to the catalogue shelf",
+        "one test reads the committed looks file and no longer calls the internet",
+        "README replaced"
+      ],
+      "held_out": [
+        "docs/assets (pictures)",
+        ".github"
+      ],
+      "pii_audit": {
+        "status": "pass",
+        "on": "2026-12-26",
+        "note": "Synthetic tenants and example.com addresses only."
+      }
+    },
+    {
+      "id": "siso-book-library",
+      "repository": "siso-os/siso-book-library",
+      "commit": "a54ee85679954ec60d9e46f5e2660a6e1052ce9c",
+      "origin_visibility": "public",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "catalogs/books",
+        "engines/books"
+      ],
+      "changed": [
+        "one path to the shelf's SQL file"
+      ],
+      "held_out": [
+        "pictures",
+        "work logs",
+        "tools/verify_audit_findings.py (a finished audit tied to the old layout)"
+      ],
+      "pii_audit": {
+        "status": "pass",
+        "on": "2026-12-26",
+        "note": "Book metadata fixtures only."
+      }
+    },
+    {
+      "id": "siso-declassified-records",
+      "repository": "siso-os/siso-declassified-records",
+      "commit": "61ddaa4a98725b38efe4237c39494e8825936e67",
+      "origin_visibility": "public",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "catalogs/declassified",
+        "engines/declassified"
+      ],
+      "changed": [
+        "the verifier reads the shelf from its new folder"
+      ],
+      "held_out": [
+        "registry/events (names a person)",
+        "HANDOFF.md",
+        "pictures"
+      ],
+      "pii_audit": {
+        "status": "pass-with-held-items",
+        "on": "2026-12-26",
+        "note": "Two registry files that name a person were left out."
+      }
+    },
+    {
+      "id": "siso-people-graph",
+      "repository": "siso-os/siso-people-graph",
+      "commit": "0590f2ebbc1bdabb53b5b07202ad0e3c71e2e5f7",
+      "origin_visibility": "public",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "catalogs/people-graph",
+        "engines/people-graph"
+      ],
+      "changed": [
+        "schema paths point at the shelf",
+        "a reviewer name in test data and a schema comment is now a role",
+        "real people, channels and handles in test data are now made up"
+      ],
+      "held_out": [
+        "research/ (records and page pictures of real people)",
+        "watch/, factory/ and t0/ (tied to our own machines and stores)",
+        "tests/red_team and tools/ (finished audits tied to an old commit)",
+        "docs other than the version 3 design"
+      ],
+      "pii_audit": {
+        "status": "pass-with-held-items",
+        "on": "2026-12-26",
+        "note": "Schema, code and synthetic samples only. No row about a real private person."
+      }
+    },
+    {
+      "id": "software-killers",
+      "repository": "sisodias/software-killers",
+      "commit": "d0eb3dd5bd02cb107d2c25e5af0fb2a590a4694e",
+      "origin_visibility": "public",
+      "licence": "CC-BY-4.0",
+      "mode": "pointer",
+      "into": [
+        "catalogs/software-hub"
+      ],
+      "held_out": [
+        "every file: CC-BY-4.0 is outside the licence fence"
+      ],
+      "pii_audit": {
+        "status": "held",
+        "on": "2026-12-26",
+        "note": "Not copied, so not audited for release here."
+      }
+    },
+    {
+      "id": "siso-monorepo",
+      "repository": "sisodias/siso",
+      "commit": "c1f25060ded7f25a22d4a49a57ac285052c776ad",
+      "origin_visibility": "private",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "catalogs/god-questions"
+      ],
+      "changed": [
+        "the architecture page was rewritten for the public",
+        "the twelve crown questions were lifted into JSON"
+      ],
+      "held_out": [
+        "283 of 1,080 Tier 1 questions: internal work, people, machines or client delivery",
+        "bundle B12 as a whole (company strategy)"
+      ],
+      "pii_audit": {
+        "status": "pass-with-held-items",
+        "on": "2026-12-26",
+        "note": "Released under MIT by its owner. Every record was screened, and any doubt meant it was held."
+      }
+    },
+    {
+      "id": "siso-ecosystem",
+      "repository": "siso-os/siso-ecosystem",
+      "commit": "1774cb05b5bcc9dafd30535ed05f4018a01bf9c0",
+      "origin_visibility": "public",
+      "licence": "MIT",
+      "mode": "pointer",
+      "into": [
+        "catalogs/god-questions/tier-2-pointers.json",
+        "schemas/licence-allowlist.json"
+      ],
+      "pii_audit": {
+        "status": "pass",
+        "on": "2026-12-26",
+        "note": "Links and the list of licence names only."
+      }
+    },
+    {
+      "id": "atlas-check",
+      "repository": "unpublished SISO tooling (untracked files)",
+      "commit": null,
+      "origin_visibility": "private",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "engines/atlas-check"
+      ],
+      "sha256": "80bee7fcc3649515bb9f8a7414ae2ef92155b24308069cad786cca4f7cf12e7f",
+      "changed": [
+        "many.py takes the test command as an argument"
+      ],
+      "held_out": [
+        "11 Atlas collector files: byte for byte the same as files in a private repository of personal records"
+      ],
+      "pii_audit": {
+        "status": "pass-with-held-items",
+        "on": "2026-12-26",
+        "note": "One of twelve files released. It names no person, path or host."
+      }
+    },
+    {
+      "id": "great-library",
+      "repository": "siso-os/great-library",
+      "commit": null,
+      "origin_visibility": "public",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "schemas",
+        "catalogs/world-graph",
+        "catalogs/ideas",
+        "engines/library",
+        "web",
+        "docs"
+      ],
+      "pii_audit": {
+        "status": "pass",
+        "on": "2026-12-26",
+        "note": "Written for this repository."
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "books",
+  "title": "Books",
+  "what": "How to index the world's public-domain books: who wrote what, when they lived, and where the text is.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 79071,
+  "unit": "books in the published index",
+  "sources": [
+    "siso-book-library"
+  ],
+  "pii_audit": "pass",
+  "engine": "engines/books",
+  "pointer": {
+    "url": "https://github.com/siso-os/siso-book-library/releases",
+    "licence": "MIT",
+    "why": "The databases are release files of their source repository. They are too big for git."
+  }
+}

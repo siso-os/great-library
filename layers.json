@@ -1,0 +1,19 @@
+{
+  "schema": "great-library.layers/1",
+  "rule": "A folder may use the folders before it, never the ones after it. Nothing may use _archive.",
+  "order": [
+    "schemas",
+    "catalogs",
+    "engines",
+    "web"
+  ],
+  "outside_the_order": [
+    "docs",
+    "_archive"
+  ],
+  "ships_to_clients": false,
+  "code_in_catalogs": [
+    "catalogs/people-graph/tests"
+  ],
+  "code_in_catalogs_why": "The version 3 schema packet is locked by hash together with its tests, so they stay side by side."
+}

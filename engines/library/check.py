@@ -1,0 +1,266 @@
+"""The repository's own rules. Every rule fails closed: a file it cannot read is a finding, not a pass.
+
+    python3 engines/library/check.py
+
+GL_DENY_FILE=<file> adds private words, one a line. Keep that file out of git: a public list of private names is a leak.
+"""
+import ast
+import ipaddress
+import json
+import os
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+import schema  # noqa: E402
+
+ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore"}
+FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
+SHELVES = {"god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas"}
+CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
+BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
+FENCE = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "MPL-2.0", "CC0-1.0"]
+
+HOME = re.compile(r"(?:/" + r"Users/|/" + r"home/|/" + r"Volumes/|[A-Z]:\\" + r"Users\\)([\w.-]+)")
+STAND_IN = {"user", "example", "x", "me"}
+EMAIL = re.compile(r"(?<![\w.%+/-])[\w.%+-]+@((?:[\w-]+\.)+[A-Za-z]{2,})")
+SAFE_MAIL = re.compile(r"(?:^|\.)(?:example(?:\.\w+)?|test|invalid|localhost|users\.noreply\.github\.com)$", re.I)
+NOT_MAIL = {"py", "ts", "js", "json", "md", "sql", "yml", "tsx", "css", "html"}  # a package at a version is not a person
+IP = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])")
+PHONE = re.compile(r"(?<![\w.+-])\+\d{1,3}[ .-]?\(?\d{2,4}\)?(?:[ .-]?\d{2,4}){2,3}(?![\w-])")
+SECRETS = {
+    "private key": r"-----BEGIN (?:[A-Z]+ )?PRIVATE " + r"KEY-----",
+    "GitHub token": r"\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_\w{30,})",
+    "AWS key": r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b",
+    "API key": r"\b(?:sk|rk|pk)[-_](?:live|ant|proj|or)[-_][A-Za-z0-9_-]{16,}",
+    "Google key": r"\bAIza[0-9A-Za-z_-]{35}\b",
+    "Slack token": r"\bxox[abprs]-[A-Za-z0-9-]{10,}",
+    "JWT": r"\beyJ[A-Za-z0-9_-]{15,}\.eyJ[A-Za-z0-9_-]{15,}\.[A-Za-z0-9_-]{10,}",
+    "password in a link": r"[a-z][a-z0-9+]*://[^\s/:@'\"<>{}$]+:[^\s/@'\"<>{}$]+@",
+}
+SECRETS = {name: re.compile(p) for name, p in SECRETS.items()}
+
+
+def tracked(root):
+    """Every file git holds or would add, so a leak is found before the commit as well as after it."""
+    out = subprocess.run(["git", "-C", str(root), "ls-files", "-z", "--cached", "--others", "--exclude-standard"],
+                         check=True, capture_output=True).stdout.decode()
+    return sorted({p for p in out.split("\0") if p and (root / p).exists()})
+
+
+def private_ip(text):
+    try:
+        ip = ipaddress.ip_address(text)
+    except ValueError:
+        return False
+    shared = ip in ipaddress.ip_network((0x64400000, 10))  # the shared range private networks use
+    return (ip.is_private and not ip.is_loopback and not ip.is_unspecified) or shared
+
+
+def leaks(text, deny=()):
+    """[(line, what)] for everything that should not be public. It never repeats the value it found."""
+    found = []
+    for n, line in enumerate(text.splitlines(), 1):
+        if any(m[1].lower() not in STAND_IN for m in HOME.finditer(line)):
+            found.append((n, "a home or disk path"))
+        for m in EMAIL.finditer(line):
+            if not SAFE_MAIL.search(m[1]) and m[1].rsplit(".", 1)[1].lower() not in NOT_MAIL:
+                found.append((n, "an email address"))
+        if any(private_ip(m[0]) for m in IP.finditer(line)):
+            found.append((n, "a private network address"))
+        if PHONE.search(line):
+            found.append((n, "a phone number"))
+        found += [(n, f"a secret ({name})") for name, p in SECRETS.items() if p.search(line)]
+        low = line.lower()
+        found += [(n, "a private word") for w in deny if re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", low)]
+    return found
+
+
+def check_layout(root, files):
+    tops = {p.split("/")[0] for p in files if "/" in p and not p.startswith(".github/")}
+    found = [f"{t}/ is not one of the six folders" for t in sorted(tops - FOLDERS)]
+    found += [f"{t}/ is missing" for t in sorted(FOLDERS - tops)]
+    loose = {p for p in files if "/" not in p}
+    found += [f"{p} does not belong at the top" for p in sorted(loose - ROOT_FILES)]
+    found += [f"{p} is missing" for p in sorted(ROOT_FILES - loose)]
+    shelves = {p.split("/")[1] for p in files if p.startswith("catalogs/") and p.count("/") > 1}
+    if shelves != SHELVES:
+        found.append(f"catalogs/ differs from the eight shelves: {sorted(shelves ^ SHELVES)}")
+    return found + [f"{p} is a link; use a file" for p in files if (root / p).is_symlink()]
+
+
+def check_layers(root, files):
+    layers = json.loads((root / "layers.json").read_text())
+    if layers.get("order") != ["schemas", "catalogs", "engines", "web"] or layers.get("ships_to_clients") is not False:
+        return ["layers.json must keep the order schemas, catalogs, engines, web, and never ship to clients"]
+    found, order, allowed = [], layers["order"], tuple(p + "/" for p in layers["code_in_catalogs"])
+    use = re.compile(r"\b(?:import|from|require|source)\b|sys\.path|import\.meta\.url|\bPath\(|os\.path")
+    for p in files:
+        top = p.split("/")[0]
+        if Path(p).suffix not in CODE or top == "docs":
+            continue
+        if top in {"schemas", "_archive"} or (top == "catalogs" and not p.startswith(allowed)):
+            found.append(f"{p}: {top}/ holds no code")
+            continue
+        text = (root / p).read_text()
+        if p.startswith("engines/library/"):
+            continue  # these files name the folders in order to check them
+        for n, line in enumerate(text.splitlines(), 1):
+            if use.search(line) and re.search(r"(?<!\w)_archive(?!\w)", line):
+                found.append(f"{p}:{n} uses _archive")
+            later = order[order.index(top) + 1:] if top in order else []
+            if use.search(line) and any(re.search(rf"(?:\.\./|[\"']){f}(?:/|[\"'])", line) for f in later if f != "engines"):
+                found.append(f"{p}:{n} uses a later layer")
+        if p.endswith(".py"):
+            for node in ast.walk(ast.parse(text)):
+                names = [a.name for a in node.names] if isinstance(node, ast.Import) else \
+                    [node.module or ""] if isinstance(node, ast.ImportFrom) else []
+                if any(x.split(".")[0] == "_archive" for x in names):
+                    found.append(f"{p}:{node.lineno} imports _archive")
+    return found
+
+
+def check_licences(root, files):
+    allow = json.loads((root / "schemas/licence-allowlist.json").read_text())["allowed"]
+    found = [] if allow == FENCE else ["schemas/licence-allowlist.json no longer matches the fence in check.py"]
+    if not (root / "LICENSE").read_text().startswith("MIT License"):
+        found.append("LICENSE is not MIT")
+    for name in sorted(SHELVES):
+        path = root / "catalogs" / name / "manifest.json"
+        if not path.exists():
+            found.append(f"catalogs/{name} has no manifest.json")
+            continue
+        m = json.loads(path.read_text())
+        found += [f"catalogs/{name}/manifest.json: {e}" for e in schema.errors(m, schema.load("shelf.schema.json"))]
+        if m.get("id") != name:
+            found.append(f"catalogs/{name}/manifest.json has the id of another shelf")
+        extra = [p for p in files if p.startswith(f"catalogs/{name}/") and Path(p).name not in {"manifest.json", "README.md"}]
+        if m.get("licence") not in allow and (m.get("state") != "pointer" or extra):
+            found.append(f"catalogs/{name} is {m.get('licence')}, which is outside the fence, but holds more than a pointer")
+        if m.get("state") == "pointer" and "pointer" not in m:
+            found.append(f"catalogs/{name} is a pointer with nothing to point at")
+    said = re.compile(r'"(?:licen[cs]e|spdx(?:License|_license)?)"\s*:\s*"([A-Za-z][\w.+-]*)"', re.I)
+    for p in files:
+        if p.startswith("catalogs/") and p.endswith((".json", ".jsonl")) and not p.endswith("manifest.json"):
+            bad = {x for x in said.findall((root / p).read_text()) if x not in allow}
+            found += [f"{p} holds an entry under {x}" for x in sorted(bad)]
+        if Path(p).name in {"package.json", "package-lock.json"}:
+            bad = {x for x in said.findall((root / p).read_text()) if x not in allow}
+            found += [f"{p} depends on {x}" for x in sorted(bad)]
+    return found
+
+
+def check_sources(root, files):
+    data = json.loads((root / "SOURCES.json").read_text())
+    found = [f"SOURCES.json: {e}" for e in schema.errors(data, schema.load("sources.schema.json"))]
+    if found:
+        return found
+    allow, ids = json.loads((root / "schemas/licence-allowlist.json").read_text())["allowed"], [s["id"] for s in data["sources"]]
+    found += [f"SOURCES.json lists {i} twice" for i in sorted({i for i in ids if ids.count(i) > 1})]
+    for s in data["sources"]:
+        if s["mode"] == "copied" and s["licence"] not in allow:
+            found.append(f"SOURCES.json: {s['id']} is copied under {s['licence']}, which is outside the fence")
+        if s["mode"] == "copied" and s["pii_audit"]["status"] == "held":
+            found.append(f"SOURCES.json: {s['id']} is copied but its privacy audit says held")
+        if s["commit"] is None and "sha256" not in s and s["id"] != "great-library":
+            found.append(f"SOURCES.json: {s['id']} has neither a commit nor a hash")
+        found += [f"SOURCES.json: {s['id']} names {p}, which is not here" for p in s["into"] if not (root / p).exists()]
+    for name in sorted(SHELVES):
+        m = json.loads((root / "catalogs" / name / "manifest.json").read_text())
+        found += [f"catalogs/{name} names an unlisted source {i}" for i in m["sources"] if i not in ids]
+    covered = [p for s in data["sources"] for p in s["into"]]
+    for p in files:
+        if p.startswith(("engines/", "catalogs/")) and Path(p).name not in {"manifest.json", "README.md"}:
+            if not any(p == c or p.startswith(c + "/") for c in covered):
+                found.append(f"{p} comes from no listed source")
+    return found
+
+
+def check_entries(root, files):
+    found, one, seen = [], schema.load("god-question.schema.json"), {}
+    for p in files:
+        if p.endswith(".json"):
+            json.loads((root / p).read_text())
+        if re.fullmatch(r"catalogs/god-questions/tier-1/.+\.jsonl", p):
+            for n, line in enumerate((root / p).read_text().splitlines(), 1):
+                q = json.loads(line)
+                found += [f"{p}:{n} {e}" for e in schema.errors(q, one)]
+                if q["bundle"] != Path(p).stem or q["id"] in seen:
+                    found.append(f"{p}:{n} is in the wrong bundle or listed twice")
+                seen[q["id"]] = p
+    crown = json.loads((root / "catalogs/god-questions/tier-0-crown-12.json").read_text())["questions"]
+    entries = json.loads((root / "catalogs/god-questions/manifest.json").read_text())["entries"]
+    if len(crown) != 12 or len(seen) + 12 != entries:
+        found.append(f"god-questions manifest says {entries}; the shelf holds {len(crown)} + {len(seen)}")
+    for path, name in (("catalogs/ideas/template.json", "idea"), ("catalogs/world-graph/example.json", "world-graph-manifest"),
+                       ("schemas/discovery-benchmark.json", "benchmark")):
+        found += [f"{path}: {e}" for e in schema.errors(json.loads((root / path).read_text()), schema.load(name + ".schema.json"))]
+    return found
+
+
+def check_privacy(root, files):
+    source = os.environ.get("GL_DENY_FILE")
+    deny = [w.strip().lower() for w in Path(source).read_text().splitlines() if w.strip()] if source else []
+    found = []
+    for p in files:
+        found += [f"{p} has {what} in its name" for _, what in leaks(p, deny)]
+        if Path(p).suffix.lower() in BINARY:
+            found.append(f"{p} is a picture or font: nothing here can read it, so it stays out")
+            continue
+        try:
+            text = (root / p).read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            found.append(f"{p} cannot be read as text")
+            continue
+        if len(text) > 1_500_000:
+            found.append(f"{p} is over 1.5 MB")
+        found += [f"{p}:{n} has {what}" for n, what in leaks(text, deny)]
+    return found
+
+
+def check_links(root, files):
+    found = []
+    for p in files:
+        if not p.endswith(".md") or p.startswith("engines/ui-hub/packages/"):
+            continue
+        text = re.sub(r"```.*?```|`[^`\n]*`", "", (root / p).read_text(), flags=re.S)
+        for target in re.findall(r"\]\(([^)\s]+)\)", text):
+            target = target.split("#")[0]
+            if target and not re.match(r"[a-z]+:", target) and not (root / p).parent.joinpath(target).exists():
+                found.append(f"{p} links to {target}, which is not here")
+    return found
+
+
+CHECKS = {"layout": check_layout, "layers": check_layers, "licences": check_licences, "sources": check_sources,
+          "entries": check_entries, "privacy": check_privacy, "links": check_links}
+
+
+def run(root):
+    files = tracked(root)
+    result = {}
+    for name, fn in CHECKS.items():
+        try:
+            result[name] = fn(root, files)
+        except Exception as e:  # a check that cannot run has not passed
+            result[name] = [f"could not run: {type(e).__name__}: {e}"]
+    return files, result
+
+
+def main():
+    files, result = run(schema.ROOT)
+    for name, found in result.items():
+        print(f"{'FAIL' if found else 'ok  '} {name}")
+        for line in found[:40]:
+            print("     " + line)
+        if len(found) > 40:
+            print(f"     and {len(found) - 40} more")
+    bad = sum(map(len, result.values()))
+    print(f"{len(files)} files, {bad} problems")
+    return 1 if bad or not files else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

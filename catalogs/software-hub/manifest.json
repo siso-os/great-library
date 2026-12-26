@@ -1,0 +1,21 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "software-hub",
+  "title": "Software Hub",
+  "what": "Paid software, the open source that does its job, and what you would lose by switching.",
+  "state": "pointer",
+  "licence": "CC-BY-4.0",
+  "ships_to_clients": false,
+  "entries": 0,
+  "unit": "products copied here",
+  "sources": [
+    "software-killers"
+  ],
+  "pii_audit": "not-applicable",
+  "pointer": {
+    "url": "https://github.com/sisodias/software-killers",
+    "commit": "d0eb3dd5bd02cb107d2c25e5af0fb2a590a4694e",
+    "licence": "CC-BY-4.0",
+    "why": "CC-BY-4.0 is outside this repository's licence fence, so the list stays in its own repository."
+  }
+}

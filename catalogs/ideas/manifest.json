@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "ideas",
+  "title": "Ideas",
+  "what": "The form an idea fills in before it can be published. It holds no ideas yet.",
+  "state": "template",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 0,
+  "unit": "ideas",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "not-applicable"
+}
