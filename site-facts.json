@@ -5,7 +5,7 @@
   "ships_to_clients": false,
   "licence": "MIT",
   "generated_from": "engines/library/emit_site_facts.py",
-  "verified_at": "2026-12-26T14:33:31Z",
+  "verified_at": "2026-12-26T15:58:49Z",
   "sources_pinned_on": "2026-12-26",
   "sources_count": 9,
   "shelves_total": 8,
@@ -97,9 +97,9 @@
   "benchmark": {
     "receipt_path": "docs/receipts/library-bench.json",
     "command": "python3 engines/library/library.py bench",
-    "measured_at": "2026-12-26T14:33:31Z",
-    "measured_on_commit": "15e5e6b731fbe9a86946e40b6727a0f0b0ba916d",
-    "inputs_sha256": "ccf398548579363be4fc75e4261efd3aea7e0671f40913bdefd51e7c561c7bb0",
+    "measured_at": "2026-12-26T15:58:49Z",
+    "measured_on_commit": "d8cea2b18cc4b73c94efbb4ed7c54d3fea3b290e",
+    "inputs_sha256": "c42ac7637a88b00ac8a4c1f69ffd53f2ba42701f4fe5555ecb2986284f1315ad",
     "records_indexed": 998,
     "passed": 19,
     "total": 20,
@@ -108,6 +108,6 @@
     "token_budget": 15000,
     "median_tokens": 719,
     "max_tokens": 3864,
-    "elapsed_ms": 19402.6
+    "elapsed_ms": 3120.3
   }
 }

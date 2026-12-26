@@ -1,12 +1,12 @@
 {
   "schema": "great-library.bench-receipt/1",
   "command": "python3 engines/library/library.py bench",
-  "measured_at": "2026-12-26T14:33:31Z",
-  "measured_on_commit": "15e5e6b731fbe9a86946e40b6727a0f0b0ba916d",
-  "inputs_sha256": "ccf398548579363be4fc75e4261efd3aea7e0671f40913bdefd51e7c561c7bb0",
+  "measured_at": "2026-12-26T15:58:49Z",
+  "measured_on_commit": "d8cea2b18cc4b73c94efbb4ed7c54d3fea3b290e",
+  "inputs_sha256": "c42ac7637a88b00ac8a4c1f69ffd53f2ba42701f4fe5555ecb2986284f1315ad",
   "python_version": "3.12.16",
   "records_indexed": 998,
-  "elapsed_ms": 19402.6,
+  "elapsed_ms": 3120.3,
   "token_budget": 15000,
   "score": {
     "passed": 19,
@@ -18,7 +18,7 @@
     "min": 514,
     "median": 719,
     "max": 3864,
-    "mean": 1068.0,
+    "mean": 1071.0,
     "passed_median": 688,
     "passed_max": 3864
   },
@@ -62,7 +62,7 @@
     {
       "id": "held",
       "ok": true,
-      "tokens": 2366,
+      "tokens": 2387,
       "answer_in": "catalogs/god-questions/README.md",
       "reason": ""
     },
@@ -139,7 +139,7 @@
     {
       "id": "world",
       "ok": true,
-      "tokens": 656,
+      "tokens": 676,
       "answer_in": "catalogs/world-graph/README.md",
       "reason": ""
     },
@@ -160,7 +160,7 @@
     {
       "id": "sources",
       "ok": true,
-      "tokens": 1971,
+      "tokens": 1992,
       "answer_in": "SOURCES.json",
       "reason": ""
     }

@@ -11,5 +11,14 @@ npm run build:examples   # three example apps, into .out/
 npm run gate -- <path>   # check your own screens
 ```
 
-It needs Node 22.18 or newer. The looks are on [the shelf](../../catalogs/ui-hub/README.md). `packages/edg/spec.ts` is a copy of Bedrock's file, so fix it
+### MIT-only shadcn `registry.json` promotion compiler
+
+Compiles UI Hub catalogs into a deterministic shadcn Registry v2 bundle (`registry.json`, `all.json`, `PROMOTION-RECEIPT.json`) behind four fail-closed gates (strict permissive SPDX allowlist, full transitive dep/font/icon/asset closure, pinned provenance, and privacy/security scanning):
+
+```bash
+python3 engines/ui-hub/promote.py --mit-only --out /tmp/uihub-registry --json
+python3 -m unittest discover -s engines/ui-hub/tests -v
+```
+
+It needs Node 22.18 or newer for the TypeScript compiler, and Python 3.12+ (stdlib only) for `promote.py`. The looks are on [the shelf](../../catalogs/ui-hub/README.md). `packages/edg/spec.ts` is a copy of Bedrock's file, so fix it
 there.

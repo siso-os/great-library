@@ -53,7 +53,8 @@ Every figure below is computed directly from this checkout and enforced in CI (`
 | Token path across all 20 benchmark questions | **719** median / **3,864** max tokens (`998` records indexed) | `<= 15,000` tokens / query | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
 | Strict permissive SPDX client-promotion fence | **7** allowed (`MIT`, `Apache-2.0`, `BSD-2/3`, `ISC`, `0BSD`, `CC0-1.0`); `MPL-2.0` reference-only | Rejects `MPL-2.0`, `AGPL-3.0`, `BUSL-1.1`, `FSL-1.1-Apache-2.0` | [`schemas/licence-allowlist.json`](schemas/licence-allowlist.json) |
 | Zero-drift site facts generator (`emit_site_facts.py --check`) | **0** drift across all 8 shelves + receipt SHA-256 | `< 2,000 ms`, `$0` offline | [`site-facts.json`](site-facts.json) |
-| UI Hub DNA compiler, EDG v2, App Genome & anti-rewrite gate | **331 / 331** tests, **184** files law-checked (`0` findings) | `0` fail, `0` skip, `0` runtime deps | [`engines/ui-hub/package.json`](engines/ui-hub/package.json) |
+| UI Hub DNA compiler, EDG v2, App Genome & anti-rewrite gate | **331 / 331** tests, **186** files law-checked (`0` findings) | `0` fail, `0` skip, `0` runtime deps | [`engines/ui-hub/package.json`](engines/ui-hub/package.json) |
+| MIT-only UI Hub → shadcn `registry.json` compiler (`promote.py`) | **133 / 133** looks promoted (`0` refused), **12 / 12** unit & planted-bug tests | Strict permissive SPDX, transitive closure, pinned provenance & safety gates | [`engines/ui-hub/README.md`](engines/ui-hub/README.md) |
 
 ---
 
