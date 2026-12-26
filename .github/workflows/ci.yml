@@ -76,3 +76,7 @@ jobs:
           cache-dependency-path: engines/ui-hub/package-lock.json
       - run: npm ci --no-audit --no-fund --ignore-scripts
       - run: npm run verify
+      - name: MIT-only promotion compiler and planted-bug gates
+        run: python3 -m unittest discover -s tests -v
+      - name: Live UI Hub MIT-only shadcn registry dry-run
+        run: python3 promote.py --mit-only --out /tmp/uihub-promote-ci --json

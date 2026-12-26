@@ -9,4 +9,4 @@ Code that reads the shelves. It may use `schemas/` and `catalogs/`. It never run
 | [people-graph](people-graph/README.md) | Builds, matches and queries a people graph | See its page |
 | [books](books/README.md) | Builds the book index | `cd engines/books && python3 -m unittest discover -s tests` |
 | [declassified](declassified) | Checks the declassified shelf | `python3 engines/declassified/verify_module.py` |
-| [ui-hub](ui-hub/README.md) | Compiles looks and checks screens | `cd engines/ui-hub && npm ci && npm run verify` |
+| [ui-hub](ui-hub/README.md) | Compiles looks, checks screens, and compiles MIT-only shadcn `registry.json` bundles | `cd engines/ui-hub && npm ci && npm run verify && python3 -m unittest discover -s tests` |
