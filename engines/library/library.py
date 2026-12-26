@@ -34,12 +34,50 @@ def rel(path, root=ROOT):
     return path.relative_to(root).as_posix()
 
 
+def canonical(data):
+    return (json.dumps(data, sort_keys=True, ensure_ascii=False, allow_nan=False, separators=(",", ":")) + "\n").encode()
+
+
+def tracked(root):
+    """Git supplies membership and modes. Tracked edits are visible before staging."""
+    root = root.resolve()
+    raw = subprocess.check_output(["git", "-C", root, "ls-files", "--stage", "-z"])
+    modes = {}
+    for entry in raw.split(b"\0"):
+        if not entry:
+            continue
+        meta, name = entry.split(b"\t", 1)
+        mode, _, stage = meta.split()
+        if mode not in (b"100644", b"100755") or stage != b"0":
+            raise ValueError("expected regular, merged Git inputs")
+        name = name.decode()
+        path = root / name
+        if path.resolve() != path:
+            raise ValueError("unexpected link in tracked inputs")
+        modes[name] = mode
+    return modes
+
+
+def matching(root, files, pattern):
+    return sorted(p for p in root.glob(pattern) if files is None or rel(p, root) in files)
+
+
 def records(root=ROOT):
     """(where, title, text). Pages first, then single entries inside the big lists."""
+    files = tracked(root) if (root / ".git").exists() else None
     pages = [root / "README.md", root / "SOURCES.json", root / "_archive/README.md", root / "catalogs/ui-hub/NOTICE"]
-    pages += sorted((root / "docs").rglob("*.md")) + sorted((root / "catalogs").glob("*/README.md"))
-    pages += sorted((root / "catalogs").glob("*/manifest.json")) + sorted((root / "catalogs/books/manifests/schemas").glob("*.json"))
+    # The boot page is charged separately. Its source is not a second search hit.
+    pages += [p for p in matching(root, files, "docs/**/*.md") if p != root / "docs/agents.in.md"]
+    for pattern in ("catalogs/*/README.md", "catalogs/*/manifest.json", "catalogs/books/manifests/schemas/*.json"):
+        pages += matching(root, files, pattern)
     pages += [root / "schemas/licence-allowlist.json", root / "catalogs/god-questions/tier-2-pointers.json"]
+    if files is not None:
+        required = {rel(p, root) for p in pages} | {
+            "catalogs/god-questions/tier-0-crown-12.json", "catalogs/declassified/collections.json",
+            "catalogs/ui-hub/looks.json",
+        }
+        if not required <= files.keys():
+            raise ValueError("untracked discovery input")
     for p in pages:
         text = p.read_text()
         head = re.search(r"^# (.+)$", text, re.M) if p.suffix == ".md" else None
@@ -47,7 +85,7 @@ def records(root=ROOT):
     crown = root / "catalogs/god-questions/tier-0-crown-12.json"
     for q in json.loads(crown.read_text())["questions"]:
         yield rel(crown, root), q["question"], f"crown question {q['domain']} {q['question']}"
-    for p in sorted((root / "catalogs/god-questions/tier-1").glob("*.jsonl")):
+    for p in matching(root, files, "catalogs/god-questions/tier-1/*.jsonl"):
         for line in p.read_text().splitlines():
             q = json.loads(line)
             yield f"{rel(p, root)}#{q['id']}", q["question"], " ".join((q["question"], q["sub_domain"], q["current_cliff"]))
@@ -59,11 +97,16 @@ def records(root=ROOT):
         yield f"{rel(path, root)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
 
 
-def find(ask, limit=5, root=ROOT):
+def search_index(root):
     rows = list(records(root))
     counts = [collections.Counter(words(text) + 3 * words(title) + 2 * words(where)) for where, title, text in rows]
     size = [sum(c.values()) for c in counts]
-    mean, wanted, scored = sum(size) / len(size), set(words(ask)), []
+    return rows, counts, size
+
+
+def find(ask, limit=5, root=ROOT, *, index=None):
+    rows, counts, size = search_index(root) if index is None else index
+    mean, wanted, scored = sum(size) / len(size), sorted(set(words(ask))), []
     seen = collections.Counter(w for c in counts for w in wanted if c[w])
     for i, c in enumerate(counts):
         score = sum(math.log(1 + len(rows) / seen[w]) * c[w] * 2.2 / (c[w] + 1.2 * (0.25 + 0.75 * size[i] / mean))
@@ -106,6 +149,8 @@ def inputs_sha256(root=ROOT):
 
 
 def git_head(root=ROOT):
+    if subprocess.run(["git", "-C", root, "diff-index", "--quiet", "HEAD", "--"], capture_output=True).returncode:
+        return None  # A dirty workload cannot be attributed to the previous commit.
     proc = subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"], capture_output=True, text=True, check=False)
     sha = proc.stdout.strip()
     return sha if proc.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", sha) else None
@@ -113,11 +158,12 @@ def git_head(root=ROOT):
 
 def bench(root=ROOT):
     spec, rows = json.loads((root / "schemas/discovery-benchmark.json").read_text()), []
+    index = search_index(root)
     for q in spec["questions"]:
         if not re.search(q["answer"], (root / q["answer_in"]).read_text()):
             rows.append((q["id"], False, 0, "the answer is not in its own page"))
             continue
-        hits = find(q["ask"], root=root)
+        hits = find(q["ask"], root=root, index=index)
         used, ok = tokens((root / "AGENTS.md").read_text()) + tokens(show(hits)), False
         for where, _ in hits:
             text = opened(where, root=root)
@@ -179,7 +225,8 @@ def run_bench_receipt(root=ROOT):
 
 def main(argv):
     if argv[:1] == ["shelves"]:
-        for p in sorted((ROOT / "catalogs").glob("*/manifest.json")):
+        files = tracked(ROOT) if (ROOT / ".git").exists() else None
+        for p in matching(ROOT, files, "catalogs/*/manifest.json"):
             m = json.loads(p.read_text())
             print(f"{m['id']:14} {m['state']:10} {m['licence']:10} {m['what']}")
         return 0
@@ -205,7 +252,7 @@ def main(argv):
             if not out.is_absolute():
                 out = ROOT / out
             out.parent.mkdir(parents=True, exist_ok=True)
-            out.write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+            out.write_bytes(canonical(receipt))
             s = receipt["score"]
             print(f"wrote {out.relative_to(ROOT) if out.is_relative_to(ROOT) else out}: "
                   f"{s['passed']}/{s['total']} within {receipt['token_budget']} tokens in {receipt['elapsed_ms']} ms")
