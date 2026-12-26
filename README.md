@@ -22,7 +22,7 @@
 
 <p align="center">
   <a href="https://github.com/siso-os/great-library/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/siso-os/great-library/ci.yml?branch=main&label=CI&style=flat-square" alt="CI status"></a>
-  <a href="docs/receipts/library-bench.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsiso-os%2Fgreat-library%2Fmain%2Fsite-facts.json&query=%24.benchmark.passed&label=bench&suffix=%2F20&color=ff6a2b&style=flat-square" alt="Offline benchmark score from site-facts.json"></a>
+  <a href="docs/receipts/library-bench.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsiso-os%2Fgreat-library%2Fmain%2Fsite-facts.json&query=%24.results%5B0%5D.value&label=bench&suffix=%2F20&color=ff6a2b&style=flat-square" alt="Offline benchmark score from site-facts.json"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111110?style=flat-square" alt="MIT License"></a>
 </p>
 
@@ -45,12 +45,12 @@ python3 engines/library/emit_site_facts.py --check
 
 ## Measured Proof
 
-Every figure below is computed directly from this checkout and enforced in CI (`emit_site_facts.py --check` + `check.py`). Wall-clock timing, per-question tokens, and the SHA-256 input seal live in [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) and [`site-facts.json`](site-facts.json).
+CI replays the benchmark and checks [`site-facts.json`](site-facts.json) (`siso.site-facts/2`) against this checkout. [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) records elapsed time, per-question tokens and the SHA-256 input hash.
 
 | Check / Benchmark | Measured Result | Budget / Bar | Machine-Readable Receipt |
 |---|---|---|---|
-| Offline BM25 discovery bench (`20` newcomer questions, no LLM) | **19 / 20** reached (`1` honest miss: `ui-source`) | `>= 19 / 20` within `15,000` tok | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
-| Token path across all 20 benchmark questions | **719** median / **3,864** max tokens (`998` records indexed) | `<= 15,000` tokens / query | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
+| Offline BM25 discovery bench (`20` newcomer questions, no LLM) | **20 / 20** reached | `>= 19 / 20` within `15,000` tok | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
+| Token path across all 20 benchmark questions | **930** median / **4,044** max tokens (`998` records indexed) | `<= 15,000` tokens / query | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
 | Strict permissive SPDX client-promotion fence | **7** allowed (`MIT`, `Apache-2.0`, `BSD-2/3`, `ISC`, `0BSD`, `CC0-1.0`); `MPL-2.0` reference-only | Rejects `MPL-2.0`, `AGPL-3.0`, `BUSL-1.1`, `FSL-1.1-Apache-2.0` | [`schemas/licence-allowlist.json`](schemas/licence-allowlist.json) |
 | Zero-drift site facts generator (`emit_site_facts.py --check`) | **0** drift across all 8 shelves + receipt SHA-256 | `< 2,000 ms`, `$0` offline | [`site-facts.json`](site-facts.json) |
 | UI Hub DNA compiler, EDG v2, App Genome & anti-rewrite gate | **331 / 331** tests, **186** files law-checked (`0` findings) | `0` fail, `0` skip, `0` runtime deps | [`engines/ui-hub/package.json`](engines/ui-hub/package.json) |
