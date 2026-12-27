@@ -1,0 +1,90 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "merge-vcs",
+  "entries": [
+    {
+      "id": "merge-vcs/weave",
+      "shelf": "merge-vcs",
+      "title": "Ataraxy-Labs/weave",
+      "summary": "Entity-level Git merge driver that reduces false conflicts when parallel edits touch the same file; use it when line-based three-way merges collide across independent branches.",
+      "tags": [
+        "merge",
+        "git",
+        "ast",
+        "entity-merge",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Ataraxy-Labs/weave",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "8542cc4fec0196728646e664bac68793e3c7d10e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "merge-vcs/jj",
+      "shelf": "merge-vcs",
+      "title": "jj-vcs/jj",
+      "summary": "Git-compatible distributed version control system with first-class conflicts and an undoable operation log; use it when you want stacked changes and safer rebases on top of existing Git repositories.",
+      "tags": [
+        "vcs",
+        "git",
+        "rebasing",
+        "stacked-changes",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/jj-vcs/jj",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "2fb9383f75ef8940e840bdf6f31823d07724308c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "merge-vcs/difftastic",
+      "shelf": "merge-vcs",
+      "title": "Wilfred/difftastic",
+      "summary": "Syntax-aware structural diff tool that compares files by parsed tree instead of lines; use it when reviewing refactors where formatting or indentation noise hides logic changes.",
+      "tags": [
+        "diff",
+        "ast",
+        "syntax",
+        "review",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Wilfred/difftastic",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "b1c45a0af5a2995accce68c9b70a68aceef7cb06",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "merge-vcs/imara-diff",
+      "shelf": "merge-vcs",
+      "title": "pascalkuthe/imara-diff",
+      "summary": "Fast Rust diff library implementing Histogram and Myers algorithms with bounded worst-case behavior; use it when embedding diff computation in tools or Git utilities that must stay predictable on large files.",
+      "tags": [
+        "diff",
+        "rust",
+        "myers",
+        "histogram",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/pascalkuthe/imara-diff",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "f02e46a737c43c0d9c65a42e5e08046bd10fd739",
+        "locator": "branch:master"
+      }
+    }
+  ]
+}

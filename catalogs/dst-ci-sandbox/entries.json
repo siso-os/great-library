@@ -1,0 +1,244 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "dst-ci-sandbox",
+  "entries": [
+    {
+      "id": "dst-ci-sandbox/seccompiler",
+      "shelf": "dst-ci-sandbox",
+      "title": "rust-vmm/seccompiler",
+      "summary": "Rust library for compiling high-level syscall filters into Linux seccomp-bpf programs; use it as a reference for seccomp-bpf jailing, noting this standalone repository is archived and active code moved to the rust-vmm monorepo.",
+      "tags": [
+        "linux",
+        "seccomp",
+        "bpf",
+        "sandbox",
+        "archived",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rust-vmm/seccompiler",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "c05f20798917d8df814d1154aea3135a53f7f944",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/aya",
+      "shelf": "dst-ci-sandbox",
+      "title": "aya-rs/aya",
+      "summary": "Pure-Rust eBPF library and toolchain for writing, loading, and attaching kernel programs; use it when building Linux observability, tracing, or syscall-policy enforcement tools without relying on libbpf.",
+      "tags": [
+        "rust",
+        "ebpf",
+        "linux",
+        "observability",
+        "sandbox",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/aya-rs/aya",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "a71aed620f5caf5cbe50d76890ec5f00187e3018",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/turmoil",
+      "shelf": "dst-ci-sandbox",
+      "title": "tokio-rs/turmoil",
+      "summary": "Deterministic network simulation harness for async Rust distributed systems built on Tokio; use it when reproducing partitions, latency, and reorder bugs reliably under seeded runs in CI.",
+      "tags": [
+        "rust",
+        "dst",
+        "simulation",
+        "tokio",
+        "distributed",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/tokio-rs/turmoil",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5388c6a008a2950c87f1e4f0339f5038236b9a1e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/shuttle",
+      "shelf": "dst-ci-sandbox",
+      "title": "awslabs/shuttle",
+      "summary": "Randomized concurrency testing library for Rust that replaces sync primitives to explore thread interleavings; use it when finding deadlocks and race conditions deterministically without flaky stress loops.",
+      "tags": [
+        "rust",
+        "concurrency",
+        "testing",
+        "deterministic",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/awslabs/shuttle",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "401a2b83305807e6d8ea8e46a7fb518d4c6fc272",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/nextest",
+      "shelf": "dst-ci-sandbox",
+      "title": "nextest-rs/nextest",
+      "summary": "Parallel test runner for Rust with per-test process isolation, retries, and clean reporting; use it when replacing cargo test in CI to speed up runs and eliminate cross-test state leaks.",
+      "tags": [
+        "rust",
+        "ci",
+        "test-runner",
+        "parallel",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/nextest-rs/nextest",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "b24dbd1a950332f6082f27e809d9d1c2c72d031c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/wild",
+      "shelf": "dst-ci-sandbox",
+      "title": "wild-linker/wild",
+      "summary": "Fast incremental linker for Linux and WebAssembly written in Rust; use it when edit-compile-link loops in large Rust or C/C++ builds are dominated by linking time.",
+      "tags": [
+        "linker",
+        "linux",
+        "wasm",
+        "rust",
+        "build",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/wild-linker/wild",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "bd4f633527fc6adb38c58549a2e77d23b402874a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/cargo-zigbuild",
+      "shelf": "dst-ci-sandbox",
+      "title": "rust-cross/cargo-zigbuild",
+      "summary": "Cargo subcommand that uses Zig as a C linker to cross-compile Rust crates for target glibc versions; use it when building portable Linux or cross-platform binaries from a single CI host.",
+      "tags": [
+        "rust",
+        "cross-compile",
+        "zig",
+        "cargo",
+        "ci",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rust-cross/cargo-zigbuild",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "2d7628f79c96c8cbf7202550d351bed6cf85a03c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/cargo-dist",
+      "shelf": "dst-ci-sandbox",
+      "title": "axodotdev/cargo-dist",
+      "summary": "Release packaging and installer generator for Rust CLI binaries and libraries; use it when automating multi-platform archives, checksums, and install scripts from Cargo metadata.",
+      "tags": [
+        "rust",
+        "packaging",
+        "releases",
+        "cargo",
+        "ci",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/axodotdev/cargo-dist",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "96b686daf95ec7cefa58e1a4a83d3772ccbe4f91",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/cargo-mutants",
+      "shelf": "dst-ci-sandbox",
+      "title": "sourcefrog/cargo-mutants",
+      "summary": "Mutation testing tool for Rust that injects small faults and checks whether tests fail; use it when measuring whether CI tests actually catch behavioral regressions beyond line coverage.",
+      "tags": [
+        "rust",
+        "mutation-testing",
+        "ci",
+        "quality",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/sourcefrog/cargo-mutants",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "a7a932249b050727a9b38b39ec747474d2e28371",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/prek",
+      "shelf": "dst-ci-sandbox",
+      "title": "j178/prek",
+      "summary": "Fast Rust reimplementation of pre-commit for running Git hooks with drop-in configuration support; use it when hook setup or execution latency slows down local commits and CI checks.",
+      "tags": [
+        "git-hooks",
+        "pre-commit",
+        "rust",
+        "ci",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/j178/prek",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "cb03e4674ea7d13068c0ab795ee573cd929fd178",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/cargo-deny",
+      "shelf": "dst-ci-sandbox",
+      "title": "EmbarkStudios/cargo-deny",
+      "summary": "Cargo plugin that audits dependency graphs for licences, advisories, bans, and duplicate crates; use it when enforcing SPDX allowlists and supply-chain policy gates in Rust CI.",
+      "tags": [
+        "rust",
+        "spdx",
+        "licences",
+        "supply-chain",
+        "ci",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/EmbarkStudios/cargo-deny",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "20320c6fdfe3ca25572a6bdd67509079f6df5150",
+        "locator": "branch:main"
+      }
+    }
+  ]
+}

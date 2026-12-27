@@ -8,7 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "web" / "index.html"
 REPO = "https://github.com/siso-os/great-library"
 STATE = {"held-here": "Held here", "pointer": "A link", "template": "The form only"}
-ORDER = ["god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas"]
+ORDER = [
+    "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
+    "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media",
+]
 CSS = """
 :root{color-scheme:light dark;--ink:#1c1a17;--soft:#5d574e;--page:#faf8f4;--line:#ddd7cc;--link:#9a3d07}
 @media(prefers-color-scheme:dark){:root{--ink:#f3efe8;--soft:#b3aca0;--page:#171512;--line:#38342d;--link:#ff9a5c}}

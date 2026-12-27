@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "merge-vcs",
+  "title": "Merge & VCS",
+  "what": "Open-source merge drivers, version control systems, and structural diff tools for conflict-safe code changes.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 4,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

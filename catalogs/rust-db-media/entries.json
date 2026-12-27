@@ -1,0 +1,199 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "rust-db-media",
+  "entries": [
+    {
+      "id": "rust-db-media/pg_query.rs",
+      "shelf": "rust-db-media",
+      "title": "pganalyze/pg_query.rs",
+      "summary": "Rust bindings to PostgreSQL's own SQL parser for parsing, deparsing, and normalizing queries; use it when you need exact Postgres grammar fidelity rather than an approximate dialect parser.",
+      "tags": [
+        "postgres",
+        "sql",
+        "parser",
+        "rust",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/pganalyze/pg_query.rs",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "706ca5bf89dffe81498a200e963b9592b39e2d01",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/datafusion-sqlparser-rs",
+      "shelf": "rust-db-media",
+      "title": "apache/datafusion-sqlparser-rs",
+      "summary": "Extensible pure-Rust SQL lexer and parser covering multiple SQL dialects; use it when analyzing or transforming SQL without linking C libraries or requiring strict Postgres-only parsing.",
+      "tags": [
+        "sql",
+        "parser",
+        "lexer",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/apache/datafusion-sqlparser-rs",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "0238f5fe6215e80e00afca51994b565d2d805f0c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/pgcat",
+      "shelf": "rust-db-media",
+      "title": "postgresml/pgcat",
+      "summary": "PostgreSQL connection pooler in Rust with sharding, read-write load balancing, and failover; use it when scaling client connections or routing queries across Postgres replicas and shards.",
+      "tags": [
+        "postgres",
+        "pooler",
+        "sharding",
+        "failover",
+        "rust",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/postgresml/pgcat",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5b038813eb14f181434ab7b5509e74d9b1fe123b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/kingfisher",
+      "shelf": "rust-db-media",
+      "title": "mongodb/kingfisher",
+      "summary": "Secret scanner in Rust that detects leaked credentials, validates them, and maps blast radius; use it when gating repositories and artifacts for live secret exposure with CLI or embedded bindings.",
+      "tags": [
+        "secrets",
+        "security",
+        "scanner",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/mongodb/kingfisher",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4377c08f1f8d89c0e5ea59b659131eae7313d539",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/str0m",
+      "shelf": "rust-db-media",
+      "title": "algesten/str0m",
+      "summary": "Sans-I/O WebRTC implementation in Rust that separates protocol state from sockets and timers; use it when embedding WebRTC into a custom runtime, server loop, or deterministic simulation.",
+      "tags": [
+        "webrtc",
+        "sans-io",
+        "media",
+        "rust",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/algesten/str0m",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "83e8d745fac1e3ff741ff05369982b6eeefca271",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/xiu",
+      "shelf": "rust-db-media",
+      "title": "harlanc/xiu",
+      "summary": "Pure-Rust live media server supporting RTMP, RTSP, SRT, WebRTC, HLS, HTTP-FLV, and Media-over-QUIC; use it when ingesting or relaying live streams across protocols with a single binary.",
+      "tags": [
+        "streaming",
+        "rtmp",
+        "rtsp",
+        "webrtc",
+        "hls",
+        "rust",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/harlanc/xiu",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5f54c78532f37fe84c65bd0ac4cf6806aec6a939",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "rust-db-media/fast-ssim2",
+      "shelf": "rust-db-media",
+      "title": "imazen/fast-ssim2",
+      "summary": "Rust implementation of the SSIMULACRA2 perceptual image quality metric; use it when scoring compression quality or detecting visual regressions in image and media pipelines.",
+      "tags": [
+        "image",
+        "quality",
+        "ssimulacra2",
+        "media",
+        "rust",
+        "branch:main",
+        "spdx:bsd-2-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/imazen/fast-ssim2",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-2-Clause",
+        "commit": "f69929e751c6409f226c823f58bd40534363e039",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/rkyv",
+      "shelf": "rust-db-media",
+      "title": "rkyv/rkyv",
+      "summary": "Zero-copy deserialization framework for Rust that reads archived byte buffers in place; use it when startup latency or allocation overhead makes parsing large structured caches too expensive.",
+      "tags": [
+        "rust",
+        "serialization",
+        "zero-copy",
+        "cache",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rkyv/rkyv",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "d963abc24301a571605a9bafd963dfed72187fd7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "rust-db-media/sonic-rs",
+      "shelf": "rust-db-media",
+      "title": "cloudwego/sonic-rs",
+      "summary": "SIMD-accelerated JSON serialization and parsing library for Rust; use it when JSON throughput or lazy field extraction is a measured bottleneck on x86_64 or aarch64 targets.",
+      "tags": [
+        "rust",
+        "json",
+        "simd",
+        "serialization",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudwego/sonic-rs",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "b7a54be58ad84131f8262897171d2618da36ad03",
+        "locator": "branch:main"
+      }
+    }
+  ]
+}

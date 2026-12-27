@@ -64,6 +64,11 @@ SAFE_CORE_PREFIXES = (
     "catalogs/ideas/",
     "catalogs/software-hub/",
     "catalogs/world-graph/",
+    "catalogs/merge-vcs/",
+    "catalogs/formal-verif/",
+    "catalogs/ast-gates/",
+    "catalogs/dst-ci-sandbox/",
+    "catalogs/rust-db-media/",
     ".github/tapes/",
     "_archive/",
 )

@@ -1,0 +1,173 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "formal-verif",
+  "entries": [
+    {
+      "id": "formal-verif/rattle",
+      "shelf": "formal-verif",
+      "title": "rattle-foundation/rattle",
+      "summary": "Rust-like systems language with an integrated proof assistant that checks code against attached contracts; use it when you want compiled code backed by machine-checked functional proofs.",
+      "tags": [
+        "language",
+        "proofs",
+        "contracts",
+        "verification",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rattle-foundation/rattle",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "6e5902018c4f12499d303b8acb82c8f3c09bc52a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "formal-verif/rattle-guard",
+      "shelf": "formal-verif",
+      "title": "Krshs90/rattle-guard",
+      "summary": "Static contract auditor for Rattle that checks whether contracts are strong enough to reject wrong implementations; use it when guarding against vacuous or weak proofs during review or CI.",
+      "tags": [
+        "rattle",
+        "contracts",
+        "static-analysis",
+        "auditor",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Krshs90/rattle-guard",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "8d59a82dbd9a1372395a8316d78f0d97310f9800",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "formal-verif/lean4",
+      "shelf": "formal-verif",
+      "title": "leanprover/lean4",
+      "summary": "Dependently typed functional language and interactive theorem prover; use it when formalizing specifications, protocols, or mathematical invariants that require full proof checking.",
+      "tags": [
+        "theorem-prover",
+        "dependent-types",
+        "formal-methods",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/leanprover/lean4",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "10a199ed5bdc1a997d2c8f9775cda8db49d1159e",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "formal-verif/kani",
+      "shelf": "formal-verif",
+      "title": "model-checking/kani",
+      "summary": "Bit-precise bounded model checker for Rust built on CBMC; use it when verifying safety properties, panics, and unsafe invariants over all inputs up to a bound.",
+      "tags": [
+        "rust",
+        "model-checker",
+        "cbmc",
+        "verification",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/model-checking/kani",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "25d30eb6adb312993c567b3a037df0df17636658",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "formal-verif/bolero",
+      "shelf": "formal-verif",
+      "title": "camshaft/bolero",
+      "summary": "Unified property-testing, fuzzing, and bounded model-checking harness front-end for Rust; use it when you want one test target runnable under proptest, libFuzzer, or Kani.",
+      "tags": [
+        "rust",
+        "fuzzing",
+        "property-testing",
+        "kani",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/camshaft/bolero",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "968b6b3510acbc22123e035278b1665e671a4c21",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "formal-verif/cedar-spec",
+      "shelf": "formal-verif",
+      "title": "cedar-policy/cedar-spec",
+      "summary": "Formal definitional model of the Cedar authorization language with differential randomized testing utilities; use it when specifying policy semantics or checking an evaluator against a reference spec.",
+      "tags": [
+        "policy",
+        "authorization",
+        "drt",
+        "specification",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cedar-policy/cedar-spec",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "031ba9512ee863f709a3497b19133da7186c64ab",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "formal-verif/cadical",
+      "shelf": "formal-verif",
+      "title": "arminbiere/cadical",
+      "summary": "Simplified CDCL SAT solver in C++ with incremental solving and proof logging; use it when embedding Boolean satisfiability solving inside verifiers, synthesizers, or constraint checkers.",
+      "tags": [
+        "sat-solver",
+        "cdcl",
+        "cpp",
+        "verification",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/arminbiere/cadical",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "601d873c26b9061c6f35a5a39d59a18ed175010e",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "formal-verif/blood-oath",
+      "shelf": "formal-verif",
+      "title": "komplexkonjugat/blood-oath",
+      "summary": "Experimental proof layer for Blood that keeps a reviewed specification guarantee attached to optimized Blood IR; use it when exploring proof-carrying optimization inside the Blood toolchain.",
+      "tags": [
+        "blood",
+        "proofs",
+        "ir",
+        "verification",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/komplexkonjugat/blood-oath",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "695f1aa7809ba0813f5f7a6b470861c27dbfd0df",
+        "locator": "branch:main"
+      }
+    }
+  ]
+}

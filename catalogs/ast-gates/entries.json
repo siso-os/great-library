@@ -1,0 +1,134 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "ast-gates",
+  "entries": [
+    {
+      "id": "ast-gates/oxc",
+      "shelf": "ast-gates",
+      "title": "oxc-project/oxc",
+      "summary": "High-performance Rust suite of JavaScript and TypeScript parsers, linters, transformers, and resolvers; use it when building fast static checks or AST gates over JS/TS repositories.",
+      "tags": [
+        "javascript",
+        "typescript",
+        "parser",
+        "linter",
+        "ast",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/oxc-project/oxc",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "78c61d44548f7787a8c18eb5592d9e21ed70110b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "ast-gates/gritql",
+      "shelf": "ast-gates",
+      "title": "biomejs/gritql",
+      "summary": "Declarative query language and engine for searching, linting, and rewriting source code by syntax pattern; use it when enforcing structural rules or codemods across multiple languages without writing custom AST visitors.",
+      "tags": [
+        "query",
+        "lint",
+        "codemod",
+        "ast",
+        "structural",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/biomejs/gritql",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "b9e923aa431ca884009a39a3b994d36eb25a6502",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "ast-gates/salsa",
+      "shelf": "ast-gates",
+      "title": "salsa-rs/salsa",
+      "summary": "Incremental, on-demand query computation framework in Rust modeled on compiler query systems; use it when building analyzers, linters, or language servers that must recompute only affected results after edits.",
+      "tags": [
+        "rust",
+        "incremental",
+        "query",
+        "compiler",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/salsa-rs/salsa",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "9c5986a9c2eb2bc148a18421dc73fed0ba0c506c",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "ast-gates/blood",
+      "shelf": "ast-gates",
+      "title": "anomalyco/blood",
+      "summary": "Pre-alpha systems programming language with explicit effect and capability declarations; use it when experimenting with compile-time capability gating and native compilation, noting breaking changes before 1.0.",
+      "tags": [
+        "language",
+        "capabilities",
+        "effects",
+        "systems",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/blood",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "542dbe747edcacc30c854f4f4ace0e27a0b149f4",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "ast-gates/blood-cages",
+      "shelf": "ast-gates",
+      "title": "build-on-blood/blood-cages",
+      "summary": "Small pure Blood security and policy checks with empty capabilities exported as C ABI shared libraries; use it when isolating stateless input validation or spend-cap checks behind a zero-capability boundary.",
+      "tags": [
+        "blood",
+        "sandbox",
+        "c-abi",
+        "capabilities",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/build-on-blood/blood-cages",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "f64adea4efe3e75adec73a9a03769fdd5eafc956",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "ast-gates/blood-factory",
+      "shelf": "ast-gates",
+      "title": "build-on-blood/blood-factory",
+      "summary": "Starter build pipeline turning declarative capability specs into compile-gated, reproducible, tested Blood artifacts; use it when packaging Blood modules under explicit allowed-effect rules.",
+      "tags": [
+        "blood",
+        "capabilities",
+        "reproducible",
+        "pipeline",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/build-on-blood/blood-factory",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "97bdb107eb081926e6c288f1fb436091c988c793",
+        "locator": "branch:main"
+      }
+    }
+  ]
+}
