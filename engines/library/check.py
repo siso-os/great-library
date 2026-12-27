@@ -19,7 +19,10 @@ import schema  # noqa: E402
 
 ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json", "ECOSYSTEM.json"}
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
-SHELVES = {"god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas"}
+SHELVES = {
+    "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
+    "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media",
+}
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
 FENCE = ["MIT", "Apache-2.0", "BSD-2-Clause", "BSD-3-Clause", "ISC", "0BSD", "CC0-1.0"]
@@ -89,7 +92,7 @@ def check_layout(root, files):
     found += [f"{p} is missing" for p in sorted(ROOT_FILES - loose)]
     shelves = {p.split("/")[1] for p in files if p.startswith("catalogs/") and p.count("/") > 1}
     if shelves != SHELVES:
-        found.append(f"catalogs/ differs from the eight shelves: {sorted(shelves ^ SHELVES)}")
+        found.append(f"catalogs/ differs from the known shelves: {sorted(shelves ^ SHELVES)}")
     return found + [f"{p} is a link; use a file" for p in files if (root / p).is_symlink()]
 
 
@@ -226,6 +229,25 @@ def check_entries(root, files):
     for path, name in (("catalogs/ideas/template.json", "idea"), ("catalogs/world-graph/example.json", "world-graph-manifest"),
                        ("schemas/discovery-benchmark.json", "benchmark")):
         found += [f"{path}: {e}" for e in schema.errors(json.loads((root / path).read_text()), schema.load(name + ".schema.json"))]
+    entry_schema = schema.load("entry.schema.json")
+    seen_entries = set()
+    for p in files:
+        if re.fullmatch(r"catalogs/[^/]+/entries\.json", p):
+            shelf = Path(p).parent.name
+            doc = json.loads((root / p).read_text())
+            items = doc.get("entries", [])
+            if doc.get("shelf") != shelf or not isinstance(items, list):
+                found.append(f"{p}: shelf mismatch or missing entries list")
+                continue
+            for i, item in enumerate(items):
+                found += [f"{p}[{i}] {e}" for e in schema.errors(item, entry_schema)]
+                eid = item.get("id")
+                if item.get("shelf") != shelf or eid in seen_entries:
+                    found.append(f"{p}[{i}] has wrong shelf or duplicate id {eid!r}")
+                seen_entries.add(eid)
+            expected = json.loads((root / "catalogs" / shelf / "manifest.json").read_text())["entries"]
+            if len(items) != expected:
+                found.append(f"{shelf} manifest says {expected}; entries.json holds {len(items)}")
     return found
 
 

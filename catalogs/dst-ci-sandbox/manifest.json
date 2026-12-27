@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "dst-ci-sandbox",
+  "title": "DST, CI & Sandboxing",
+  "what": "Open-source sandboxing, eBPF, deterministic simulation testing, fast linkers, release tooling, and CI policy gates.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 11,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

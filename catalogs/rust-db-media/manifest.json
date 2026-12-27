@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "rust-db-media",
+  "title": "Rust DB, Security & Media",
+  "what": "Open-source SQL parsers, Postgres poolers, secret scanners, WebRTC, live media servers, image quality metrics, and fast codecs.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 9,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

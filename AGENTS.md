@@ -8,13 +8,18 @@ Use this shelf while building. Never import it, call it or ship it from a client
 2. For `path#ID`, search the file for that ID. Never read a whole `tier-1` file.
 3. `python3 engines/library/library.py shelves` describes each shelf and its licence.
 
-## 8 shelves
+## 13 shelves
 
+- ast-gates (held-here, MIT)
 - books (held-here, MIT)
 - declassified (held-here, MIT)
+- dst-ci-sandbox (held-here, MIT)
+- formal-verif (held-here, MIT)
 - god-questions (held-here, MIT)
 - ideas (template, MIT)
+- merge-vcs (held-here, MIT)
 - people-graph (held-here, MIT)
+- rust-db-media (held-here, MIT)
 - software-hub (pointer, CC-BY-4.0)
 - ui-hub (held-here, MIT)
 - world-graph (pointer, MIT)

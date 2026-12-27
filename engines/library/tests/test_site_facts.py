@@ -110,7 +110,7 @@ class SiteFactsGate(unittest.TestCase):
         self.assertEqual(record["boot_bytes"], (self.root / "AGENTS.md").stat().st_size)
         self.assertLessEqual(record["boot_bytes"], 4096)
         self.assertEqual(record["counts"]["components"], 6)
-        self.assertEqual(record["counts"]["capabilities.shelf"], 8)
+        self.assertEqual(record["counts"]["capabilities.shelf"], 13)
         for group in ("components", "edges", "sources", "capabilities", "checks", "benchmarks"):
             self.assertEqual(record["counts"][group], len(record[group]))
         facts = json.loads((self.root / "site-facts.json").read_bytes())

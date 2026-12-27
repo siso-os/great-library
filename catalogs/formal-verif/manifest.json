@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "formal-verif",
+  "title": "Formal Verification",
+  "what": "Open-source proof assistants, model checkers, contract auditors, and SAT solvers for checking code against specs.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 8,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

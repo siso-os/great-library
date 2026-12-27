@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "ast-gates",
+  "title": "AST & Code Gates",
+  "what": "Open-source parsers, structural query languages, incremental computation frameworks, and capability-gated toolchains.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 6,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

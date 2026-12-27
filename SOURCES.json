@@ -204,6 +204,11 @@
         "schemas",
         "catalogs/world-graph",
         "catalogs/ideas",
+        "catalogs/merge-vcs",
+        "catalogs/formal-verif",
+        "catalogs/ast-gates",
+        "catalogs/dst-ci-sandbox",
+        "catalogs/rust-db-media",
         "engines/library",
         "web",
         "docs"

@@ -192,6 +192,14 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
                 "status": "schema_template_only",
                 "entries_held_here": manifests["ideas"]["entries"],
             },
+            **{
+                shelf_id.replace("-", "_"): {
+                    "state": manifests[shelf_id]["state"],
+                    "licence": manifests[shelf_id]["licence"],
+                    "entries_held_here": len(_load_json(root / "catalogs" / shelf_id / "entries.json")["entries"]),
+                }
+                for shelf_id in ("merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media")
+            },
         },
         "benchmark": {
             "receipt_path": RECEIPT_REL,

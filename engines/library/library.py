@@ -95,6 +95,10 @@ def records(root=ROOT):
     path = root / "catalogs/ui-hub/looks.json"
     for look in json.loads(path.read_text())["looks"]:
         yield f"{rel(path, root)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
+    for p in matching(root, files, "catalogs/*/entries.json"):
+        for entry in json.loads(p.read_text())["entries"]:
+            tags = " ".join(entry.get("tags", []))
+            yield f"{rel(p, root)}#{entry['id']}", entry["title"], f"{entry['shelf']} {entry['title']} {entry['summary']} {tags}"
 
 
 def search_index(root):
@@ -133,7 +137,7 @@ def opened(where, root=ROOT):
     if path.endswith(".jsonl"):
         return next(line for line in text.splitlines() if json.loads(line)["id"] == item)
     data = json.loads(text)
-    rows = data.get("collections") or data["looks"]
+    rows = data.get("collections") or data.get("looks") or data["entries"]
     return json.dumps(next(r for r in rows if r.get("id", r.get("i")) == item))
 
 
