@@ -210,6 +210,7 @@
         "catalogs/dst-ci-sandbox",
         "catalogs/rust-db-media",
         "catalogs/frontier-labs",
+        "catalogs/sit-on-top-atlas",
         "engines/library",
         "web",
         "docs"
