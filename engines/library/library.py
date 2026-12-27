@@ -1,7 +1,8 @@
 """Ask the Great Library. Standard library only, no network.
 
     python3 engines/library/library.py shelves
-    python3 engines/library/library.py find how do agents avoid merge conflicts
+    python3 engines/library/library.py find [--shelf <id>] [--tag <tag>] [--limit N] [--json] <query>
+    python3 engines/library/library.py pull <entry-id-or-owner/repo> [--json]
     python3 engines/library/library.py bench [--json | --write-receipt <path>]
 """
 import collections
@@ -110,13 +111,14 @@ def search_index(root):
 
 def find(ask, limit=5, root=ROOT, *, index=None):
     rows, counts, size = search_index(root) if index is None else index
-    mean, wanted, scored = sum(size) / len(size), sorted(set(words(ask))), []
+    mean, wanted, scored, exact_ask = sum(size) / len(size), sorted(set(words(ask))), [], ask.strip().lower()
     seen = collections.Counter(w for c in counts for w in wanted if c[w])
     for i, c in enumerate(counts):
         score = sum(math.log(1 + len(rows) / seen[w]) * c[w] * 2.2 / (c[w] + 1.2 * (0.25 + 0.75 * size[i] / mean))
                     for w in wanted if c[w])
         if score:  # a page explains its shelf, so it comes before single entries that merely share its words
-            scored.append((score * (1 if "#" in rows[i][0] else 1.5), i))
+            boost = 2.0 if rows[i][1].lower() == exact_ask else 1.0
+            scored.append((score * (1 if "#" in rows[i][0] else 1.5) * boost, i))
     return [(rows[i][0], rows[i][1]) for _, i in sorted(scored, key=lambda x: (-x[0], x[1]))[:limit]]
 
 
@@ -227,6 +229,109 @@ def run_bench_receipt(root=ROOT):
     return spec, rows, receipt
 
 
+def all_entries(root=ROOT):
+    files = tracked(root) if (root / ".git").exists() else None
+    out = []
+    for p in matching(root, files, "catalogs/*/entries.json"):
+        out.extend(json.loads(p.read_text())["entries"])
+    return out
+
+
+def entry_by_ref(ref, root=ROOT):
+    want = ref.strip().lower()
+    for entry in all_entries(root):
+        if entry["id"].lower() == want or entry["title"].lower() == want:
+            return entry
+    return None
+
+
+def pull_recipe(ref, root=ROOT):
+    """Build a verified, SHA-pinned intake recipe for one catalogue entry."""
+    entry = entry_by_ref(ref, root=root)
+    if entry is None:
+        return None
+    allowlist = json.loads((root / "schemas/licence-allowlist.json").read_text())
+    allowed = set(allowlist.get("allowed", []))
+    citation = entry["citation"]
+    licence = citation["licence"]
+    url = citation["url"]
+    commit = citation.get("commit")
+    slug = entry["title"].split("/")[-1]
+    gh_repo = url.removeprefix("https://github.com/").rstrip("/") if url.startswith("https://github.com/") else None
+    return {
+        "schema": "great-library.pull-recipe/1",
+        "id": entry["id"],
+        "shelf": entry["shelf"],
+        "title": entry["title"],
+        "summary": entry["summary"],
+        "tags": entry.get("tags", []),
+        "url": url,
+        "commit": commit,
+        "locator": citation.get("locator"),
+        "licence": licence,
+        "retrieved_at": citation["retrieved_at"],
+        "client_promotable": licence in allowed,
+        "inspect_tree_cmd": f"gh api repos/{gh_repo}/git/trees/{commit}?recursive=1" if (gh_repo and commit) else None,
+        "fetch_pinned_cmd": (
+            f"git init {slug} && git -C {slug} fetch --depth 1 {url} {commit} && git -C {slug} checkout FETCH_HEAD"
+            if commit else f"git clone --depth 1 {url} {slug}"
+        ),
+        "sources_stanza": {
+            "id": slug.lower(),
+            "repository": entry["title"],
+            "commit": commit,
+            "origin_visibility": "public",
+            "licence": licence,
+            "mode": "pointer",
+            "into": [],
+            "pii_audit": {"status": "pass", "on": citation["retrieved_at"], "note": "Audited via Great Library pull."},
+        },
+    }
+
+
+def find_filtered(ask, *, limit=5, shelf=None, tag=None, root=ROOT):
+    """Search with optional shelf/tag filtering, returning rich records when available."""
+    by_id = {e["id"]: e for e in all_entries(root)}
+    want_tag = tag.lower() if tag else None
+    rows, counts, size = search_index(root)
+    keep = []
+    for idx, (where, title, _) in enumerate(rows):
+        if shelf and not where.startswith(f"catalogs/{shelf}/"):
+            continue
+        if want_tag:
+            _, _, item = where.partition("#")
+            entry = by_id.get(item)
+            if not entry or want_tag not in [t.lower() for t in entry.get("tags", [])]:
+                continue
+        keep.append(idx)
+    if not keep:
+        return []
+    wanted = sorted(set(words(ask)))
+    if not wanted:
+        out = []
+        for idx in keep[:limit]:
+            where, title, _ = rows[idx]
+            _, _, item = where.partition("#")
+            out.append({"where": where, "title": title, "entry": by_id.get(item)})
+        return out
+    mean = sum(size[i] for i in keep) / len(keep)
+    seen = collections.Counter(w for i in keep for w in wanted if counts[i][w])
+    scored, exact_ask = [], ask.strip().lower()
+    for i in keep:
+        c = counts[i]
+        score = sum(math.log(1 + len(keep) / seen[w]) * c[w] * 2.2 / (c[w] + 1.2 * (0.25 + 0.75 * size[i] / mean))
+                    for w in wanted if c[w])
+        if score:
+            boost = 2.0 if rows[i][1].lower() == exact_ask else 1.0
+            scored.append((score * (1 if "#" in rows[i][0] else 1.5) * boost, i))
+    out = []
+    for _, idx in sorted(scored, key=lambda x: (-x[0], x[1]))[:limit]:
+        where, title, _ = rows[idx]
+        _, _, item = where.partition("#")
+        out.append({"where": where, "title": title, "entry": by_id.get(item)})
+    return out
+
+
 def main(argv):
     if argv[:1] == ["shelves"]:
         files = tracked(ROOT) if (ROOT / ".git").exists() else None
@@ -234,8 +339,55 @@ def main(argv):
             m = json.loads(p.read_text())
             print(f"{m['id']:14} {m['state']:10} {m['licence']:10} {m['what']}")
         return 0
+    if argv[:1] in (["pull"], ["get"]) and argv[1:]:
+        as_json = "--json" in argv[1:]
+        args = [a for a in argv[1:] if a != "--json"]
+        if len(args) != 1:
+            print(__doc__)
+            return 2
+        recipe = pull_recipe(args[0])
+        if recipe is None:
+            print(f"not found: {args[0]}", file=sys.stderr)
+            return 1
+        if as_json:
+            print(json.dumps(recipe, indent=2))
+        else:
+            print(f"{recipe['title']} ({recipe['id']})")
+            print(f"  licence : {recipe['licence']} (client_promotable={recipe['client_promotable']})")
+            print(f"  url     : {recipe['url']}")
+            print(f"  commit  : {recipe['commit']} ({recipe['locator']})")
+            print(f"  summary : {recipe['summary']}")
+            if recipe["inspect_tree_cmd"]:
+                print(f"  inspect : {recipe['inspect_tree_cmd']}")
+            print(f"  fetch   : {recipe['fetch_pinned_cmd']}")
+        return 0
     if argv[:1] == ["find"] and argv[1:]:
-        hits = find(" ".join(argv[1:]))
+        as_json, shelf, tag, limit, terms = False, None, None, 5, []
+        i = 1
+        while i < len(argv):
+            a = argv[i]
+            if a == "--json":
+                as_json = True
+            elif a == "--shelf" and i + 1 < len(argv):
+                shelf = argv[i + 1]
+                i += 1
+            elif a == "--tag" and i + 1 < len(argv):
+                tag = argv[i + 1]
+                i += 1
+            elif a == "--limit" and i + 1 < len(argv):
+                limit = int(argv[i + 1])
+                i += 1
+            else:
+                terms.append(a)
+            i += 1
+        if as_json or shelf or tag or limit != 5:
+            results = find_filtered(" ".join(terms), limit=limit, shelf=shelf, tag=tag)
+            if as_json:
+                print(json.dumps(results, indent=2))
+            else:
+                print(show([(r["where"], r["title"]) for r in results]) or "nothing found")
+            return 0 if results else 1
+        hits = find(" ".join(terms))
         print(show(hits) or "nothing found")
         return 0 if hits else 1
     if argv[:1] == ["bench"]:

@@ -21,7 +21,7 @@ ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json"
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
-    "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media",
+    "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs",
 }
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
