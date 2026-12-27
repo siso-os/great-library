@@ -209,6 +209,7 @@
         "catalogs/ast-gates",
         "catalogs/dst-ci-sandbox",
         "catalogs/rust-db-media",
+        "catalogs/frontier-labs",
         "engines/library",
         "web",
         "docs"

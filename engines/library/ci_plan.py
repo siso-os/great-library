@@ -69,6 +69,7 @@ SAFE_CORE_PREFIXES = (
     "catalogs/ast-gates/",
     "catalogs/dst-ci-sandbox/",
     "catalogs/rust-db-media/",
+    "catalogs/frontier-labs/",
     ".github/tapes/",
     "_archive/",
 )

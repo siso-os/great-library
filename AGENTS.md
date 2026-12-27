@@ -4,17 +4,19 @@ Use this shelf while building. Never import it, call it or ship it from a client
 
 ## Find an answer
 
-1. `python3 engines/library/library.py find <your question>` lists five places. Open the first.
-2. For `path#ID`, search the file for that ID. Never read a whole `tier-1` file.
-3. `python3 engines/library/library.py shelves` describes each shelf and its licence.
+1. `python3 engines/library/library.py find [--shelf <id>] [--tag <tag>] [--json] <your question>` lists matching places. Open the first.
+2. `python3 engines/library/library.py pull <entry-id-or-owner/repo> [--json]` prints a verified, SHA-pinned intake recipe (licence check, zero-clone inspect command, shallow pinned fetch, and `SOURCES.json` stanza).
+3. For `path#ID`, search the file for that ID. Never read a whole `tier-1` file.
+4. `python3 engines/library/library.py shelves` describes each shelf and its licence.
 
-## 13 shelves
+## 14 shelves
 
 - ast-gates (held-here, MIT)
 - books (held-here, MIT)
 - declassified (held-here, MIT)
 - dst-ci-sandbox (held-here, MIT)
 - formal-verif (held-here, MIT)
+- frontier-labs (held-here, MIT)
 - god-questions (held-here, MIT)
 - ideas (template, MIT)
 - merge-vcs (held-here, MIT)

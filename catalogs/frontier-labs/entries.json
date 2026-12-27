@@ -1,0 +1,5222 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "frontier-labs",
+  "entries": [
+    {
+      "id": "frontier-labs/anomalyco/opencode",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opencode",
+      "summary": "Open-source coding agent combining a Rust Rune/WebGPU desktop app, 17-crate Rust CLI, Ghostty-based PTY daemon, and Effect v4 TS core with atomic SQLite session coordination and simulation layers.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "agent",
+        "rust",
+        "typescript",
+        "effect",
+        "coding-agent",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opencode",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "324377c10336dd205e54868917c3f527c937b455",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/rune",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/rune",
+      "summary": "Native GPU UI framework with 95 Rust crates including dynamic Wayland loading, safe SoA Flexbox/Grid layout, accessibility, native Mermaid diagrams, and headless snapshot verification.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "ui",
+        "rust",
+        "wayland",
+        "webgpu",
+        "desktop",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/rune",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "4c22c8f977ec205829af26c65de159492c88f096",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opentui",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opentui",
+      "summary": "Library for building high-performance terminal user interfaces, including direct SSH TUI serving without a web frontend.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "tui",
+        "typescript",
+        "terminal",
+        "ssh",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opentui",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "56d37916b2f37f72271c2b557e18b9221ef5dabd",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/hex",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/hex",
+      "summary": "Local offline voice dictation app for macOS, Windows, and Linux/Hyprland featuring custom phonetic vocabularies, CRF punctuation/ITN tagging, meeting transcription, and a local HTTP PCM streaming API.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "dictation",
+        "voice",
+        "stt",
+        "rust",
+        "wayland",
+        "hyprland",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/hex",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "a73c78f559e788c0e940a0acf1eeae098e802ae6",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/models.dev",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/models.dev",
+      "summary": "Open-source database and offline snapshot SDK of AI models with structured pricing across input, output, cache, audio, and reasoning tokens.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "llm",
+        "catalog",
+        "pricing",
+        "sdk",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/models.dev",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0ab22a54497a6fde0d34e66fa8885fe90d282b05",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/openauth",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/openauth",
+      "summary": "Universal standards-based OAuth2/OIDC authentication server designed for self-hosted deployments on Cloudflare Workers, AWS, or Node/Bun.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "auth",
+        "oauth",
+        "oidc",
+        "typescript",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/openauth",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "98dc59625e656eace1d7be165500af8ec351be41",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/bloodshot",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/bloodshot",
+      "summary": "Code-first film studio compiling 2D/3D/physics/audio scenes into deterministic native binaries with a CPU layout/WCAG-flash linter, contact-sheet generator, and BS.1770-4 loudness mastering.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "video",
+        "film",
+        "blood",
+        "audio",
+        "creative",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/bloodshot",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "808448278873f3fb7b8fd69a8179bd3ed68415cf",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/tear",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/tear",
+      "summary": "4-ring deterministic simulation and model-based testing framework featuring ELF vDSO patching, seccomp traps, DB-agnostic lock probes, identity-bound failure tokens, and cross-language PBT core.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "testing",
+        "dst",
+        "pbt",
+        "rust",
+        "determinism",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/tear",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "f7d86d82a70004f4d27030dbf635b5185f7f19e4",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/darkline",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/darkline",
+      "summary": "Dual-licensed local-first PDF reader, content-stream editor, permanent redactor, offline OCR engine, signer, and document exporter with CLI and MCP interfaces.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "pdf",
+        "ocr",
+        "rust",
+        "mcp",
+        "redaction",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:dev",
+        "dual-licensed",
+        "spdx:mit",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/darkline",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "6fdb992f30e2e371c70bc36a01d6eeadadbf172e",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/browse",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/browse",
+      "summary": "Rust + QuickJS browser automation MCP server letting agents drive a real user browser, including a Firefox WebExtension driver that avoids webdriver flags and remote debug ports.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "browser",
+        "mcp",
+        "rust",
+        "quickjs",
+        "firefox",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/browse",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "689093d415fc46d3adda2505081bebffbceda98a",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/rift",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/rift",
+      "summary": "MIT-verified Rust copy-on-write workspace cloner for APFS/Btrfs/FICLONE that preserves dirty and untracked files while skipping regenerable build artifact directories.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "workspace",
+        "cow",
+        "rust",
+        "btrfs",
+        "apfs",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/rift",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "7077f47ae1f3800bed2c689142d0b32ea568c5fa",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/spaceman",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/spaceman",
+      "summary": "macOS tiling window manager with stable logical windows and a reusable lock-safe rotating stderr daemon log sink.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "macos",
+        "window-manager",
+        "rust",
+        "rune",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/spaceman",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ae54efb78153b3f5395e11de373b56b4b71718f5",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/deadbolt",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/deadbolt",
+      "summary": "Local credential-injecting HTTP proxy enforcing process-subtree socket verification, streaming raw/URL/Base64 redaction, fail-closed compression handling, SigV4 re-signing, and hardened memory protections.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "security",
+        "proxy",
+        "secrets",
+        "rust",
+        "zero-trust",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/deadbolt",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c67d347fd0fee728a179563f541003cfe674fce7",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/psychoscript",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/psychoscript",
+      "summary": "Confined JavaScript runtime in lockstep TS, Rust, and Blood VMs with zero host exposure, fuel and reachable-heap caps, portable frame snapshots, and durable suspend/resume across restarts.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "sandbox",
+        "javascript",
+        "vm",
+        "rust",
+        "durable",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/psychoscript",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "bca03a8c46e9bd1bd741f105be14d3f07ee90fe3",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opentunnel",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opentunnel",
+      "summary": "Zero-trust blind SNI TLS tunnel with client-signed CSR scope locks, tiered byte budgets, proxy-protocol support, and a leaderless multi-region relay mesh.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "tunnel",
+        "tls",
+        "sni",
+        "rust",
+        "mesh",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opentunnel",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "066cbdf298cf05a6de36264105df134834d9a823",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/terminal-control",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/terminal-control",
+      "summary": "Terminal automation daemon and 9-tool MCP server built on libghostty-vt with prebuilt ARM64 binaries and semantic socket support.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "terminal",
+        "mcp",
+        "rust",
+        "libghostty",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/terminal-control",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "6c255aa4816d48fad78b45c9700235f3b7b71bc5",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/isocast",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/isocast",
+      "summary": "Daemonized dual-licensed Rust OBS alternative for macOS and Linux (PipeWire/NVENC) featuring 500ms crash-safe fragmented ISO recording, multi-destination RTMP, OBS-WS v5 compatibility, Tailscale remote engine, and Wasmtime plugins.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "streaming",
+        "media",
+        "rust",
+        "obs",
+        "mcp",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "dual-licensed",
+        "spdx:mit",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/isocast",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "712fe1ca85bffde5e5f0b4c868118343a739170a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/nightmail",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/nightmail",
+      "summary": "Agent-aware email platform featuring a ReDoS-safe two-tier output gate that blocks secret, JWT, internal-host, and cross-tenant data leaks before outbound sends.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "email",
+        "typescript",
+        "security",
+        "output-gate",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/nightmail",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5a2ee7f577160dc5504120fd34df2107cda88104",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/textjs",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/textjs",
+      "summary": "Experimental React renderer for building interactive applications directly inside browser developer consoles.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "react",
+        "devtools",
+        "console",
+        "framework",
+        "anomalyco",
+        "mode:pattern-only",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/textjs",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5c967da4962c181d169c3ae0c1d6be110c84a560",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/hokum",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/hokum",
+      "summary": "Wayland notification, PipeWire mixer, and BlueZ control center with live theme watching and a D-Bus sender scope check blocking sandboxed Flatpak/Snap command injection.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "wayland",
+        "omarchy",
+        "notifications",
+        "rust",
+        "security",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/hokum",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "e2e31b146792da21b9c6c691703433a6d2d72bbe",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/strobe",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/strobe",
+      "summary": "Pure-Rust multi-surface performance referee and causal explainer with 15+ validity gates, exact tied Wilcoxon/Hodges-Lehmann stats, V8 dominator-tree leak analysis, off-CPU waker attribution, and a 5-tool MCP.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "performance",
+        "profiling",
+        "rust",
+        "mcp",
+        "statistics",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/strobe",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ded12958992176de6e4027ad1495f6b665384fc5",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/wrath",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/wrath",
+      "summary": "Dual-licensed Rust home-automation platform with 60 crates enforcing single-transport plugin confinement, vault-injected secret handles, taint tracking, and a zero-IO seeded MCP shrinking simulator.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "automation",
+        "rust",
+        "plugins",
+        "security",
+        "simulation",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "dual-licensed",
+        "spdx:mit",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/wrath",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "46623631b3d4befd36b1fb2cc6209e7d5667b51c",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opencode-mobile",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opencode-mobile",
+      "summary": "Native SwiftUI/TCA iOS and Jetpack Compose Android clients paired with a Cloudflare Worker APNs/FCM notification relay and voice-log sink.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "mobile",
+        "ios",
+        "android",
+        "push-relay",
+        "swift",
+        "anomalyco",
+        "mode:pattern-only",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opencode-mobile",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "d69d73fecc6e42e604935010a5dd6aa18b0e854f",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/justice",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/justice",
+      "summary": "Compact Knuth-Plass paragraph justification engine and typography playground in TypeScript.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "typography",
+        "layout",
+        "typescript",
+        "knuth-plass",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/justice",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "86fdb296868bebf488cae44b2144ea42b214decd",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/kysely-data-api",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/kysely-data-api",
+      "summary": "MIT-verified (package.json) Kysely dialect enabling MySQL and Postgres access over the AWS RDS Data API.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "database",
+        "kysely",
+        "sql",
+        "rds",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/kysely-data-api",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c78be516f1d4e4520bf1d26bbe0880d9981431a2",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/thermite",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/thermite",
+      "summary": "Agent-first declarative infrastructure-as-code in Blood + Psychoscript with JSON-escaped secret handles, HMAC PR-safe fingerprints, coalesced delta state, and write-ahead crash-safe intents.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "iac",
+        "secrets",
+        "blood",
+        "state",
+        "agents",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/thermite",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "568c2e78696ff20ace2ce691a8c0842c0184f04a",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opencode-drive",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opencode-drive",
+      "summary": "Script-only Effect driver that runs isolated TUIs and Rune desktop windows against simulated LLMs and tools with replay-v1 traces and opt-in video exports.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "testing",
+        "e2e",
+        "effect",
+        "replay",
+        "tui",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opencode-drive",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "723f67d23fa4d26269e2fcdc72423ce85e7344e2",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/social-cards",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/social-cards",
+      "summary": "Legacy MIT serverless app template for dynamically rendering Open Graph social share cards.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "og-image",
+        "serverless",
+        "html",
+        "marketing",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/social-cards",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "924edceea758a3ed4cf13853c3f60b6efc5461c8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/ghostty-web",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/ghostty-web",
+      "summary": "MIT-licensed Ghostty WASM web terminal with xterm.js API compatibility and viewport/mouse fixes ahead of upstream.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "terminal",
+        "web",
+        "wasm",
+        "xterm",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/ghostty-web",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "6e24d040458ddd7aae81572fe2901deec32f9fe7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/phonecall",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/phonecall",
+      "summary": "Cloudflare Workers agent voice-calling bridge combining Grok Voice and Twilio; pauses mid-call to ask the calling agent for decisions and returns transcripts and summaries.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "voice",
+        "telephony",
+        "twilio",
+        "workers",
+        "agent",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/phonecall",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "066352836d4aaba9978be1f4da3dde524d1cc0cb",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/blood-watch",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/blood-watch",
+      "summary": "Pure-Blood GitHub tracker with zero-dependency WASM client, pure-Blood Open Graph PNG/TTF renderer, and a pre-publish static site verifier checking symlinks, CSP, sinks, CSV injection, and secret denylists.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "blood",
+        "wasm",
+        "ssg",
+        "security-gate",
+        "verify",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/blood-watch",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "405932fd8ca80c6b254bff035e17442fb6856058",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/bpack",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/bpack",
+      "summary": "Daemonless Linux OCI image builder written in Blood that compiles Dockerfiles directly without requiring a Docker daemon.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "containers",
+        "oci",
+        "blood",
+        "build",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/bpack",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "1b916d47e8befbac98a46b037a7fa7971597f119",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/anomaly-rune-ui",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/anomaly-rune-ui",
+      "summary": "MIT-verified (Cargo.toml) internal alpha shared UI kit extracting settings rows, 3D keycaps, shortcut recorders, modals, command palette, and permission rows from Hex, Spaceman, and Deadbolt.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "ui",
+        "rust",
+        "rune",
+        "components",
+        "anomalyco",
+        "mode:pattern-only",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/anomaly-rune-ui",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "2a9f7664d6d6b1572eb17b3d4ac7479eae34b179",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/blood-benchmarks",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/blood-benchmarks",
+      "summary": "MIT-licensed reproducible zero-unsafe benchmark suite comparing Blood against Rust, C, C++, and Go with published noise and loss disclosures.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "benchmarks",
+        "blood",
+        "rust",
+        "c",
+        "methodology",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/blood-benchmarks",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0e90979cd3e180ba52350dc0aea21c9154237f90",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/graft",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/graft",
+      "summary": "GitHub Desktop rebuilt 1:1 in native Rust using Rune.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "git",
+        "desktop",
+        "rust",
+        "rune",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/graft",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "b4514343d61c1306d5278b4e62f929b6dcb92668",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/furiten",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/furiten",
+      "summary": "MIT-verified (Cargo.toml) offline-first Markdown spaced-repetition flashcard app.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "flashcards",
+        "srs",
+        "markdown",
+        "rust",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/furiten",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "6b7981dc4641b1e07d3715f340448e75fce19305",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/bun-ffi-structs",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/bun-ffi-structs",
+      "summary": "Type-safe C-style struct packing and unpacking library with explicit memory layout control for Bun and Node node:ffi calls.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "ffi",
+        "bun",
+        "node",
+        "structs",
+        "typescript",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/bun-ffi-structs",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "b0bcb13536f58f3d6b0b56e06754c8b65081110e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opencode-plugin-lane",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opencode-plugin-lane",
+      "summary": "Thin MIT plugin wiring lukeed/lane copy-on-write worktrees as a pluggable worktree strategy for fast isolated agent checkouts.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "git",
+        "worktree",
+        "cow",
+        "plugin",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opencode-plugin-lane",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "161c20b88d25aba19a4677a9c736800d75d199dc",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opencode-console-cli",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opencode-console-cli",
+      "summary": "CLI bridging Claude Code, Codex, Pi, DeepSeek Harness, Hermes Agent, and OpenClaw to a centralized Console workspace's models, MCP servers, skills, instructions, and policies.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "cli",
+        "mcp",
+        "gateway",
+        "multi-agent",
+        "policy",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opencode-console-cli",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "45aeb40e36c56d4351b5aa4fb06fa3d0f420ab8f",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/knobs",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/knobs",
+      "summary": "Embeddable keyboard-first tuning panel, spring/OKLCH/curve editor, and live variation inspector for plain DOM, React, and Solid with copy-back code output.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "ui",
+        "design-tools",
+        "tuning",
+        "react",
+        "solid",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/knobs",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "594fb308d3ed0a8289f198f636cddebad7ad37f8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/tree-sitter-blood",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/tree-sitter-blood",
+      "summary": "Generated tree-sitter grammar mirror for the Blood programming language enabling syntax highlighting and structural code tooling.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "parser",
+        "tree-sitter",
+        "blood",
+        "editor",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/tree-sitter-blood",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "53868306130cb4039580b2d12bf9d57684f93ab8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/bun-yoga",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/bun-yoga",
+      "summary": "MIT Yoga flexbox layout bindings packaged for Bun.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "layout",
+        "flexbox",
+        "bun",
+        "typescript",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/bun-yoga",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "8fafeeeec0bbdec2f429c93eead2b43fc9f26a22",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/transcribe.cpp",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/transcribe.cpp",
+      "summary": "MIT-licensed ggml speech-to-text inference fork supporting 16+ model families, 60+ GGUF models including local Vietnamese speech recognition, speaker diarization, and ARM64 NEON optimizations.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "stt",
+        "cpp",
+        "ggml",
+        "onnx",
+        "multilingual",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/transcribe.cpp",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5700f127e38dd53c4735ea23ef743b4b538eacd4",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/blood-web",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/blood-web",
+      "summary": "MIT unified Blood web framework scaling from 0 KB static HTML through a ~3.3 KB Brotli microkernel to lazy zero-import WASM islands.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "web",
+        "blood",
+        "wasm",
+        "ssr",
+        "islands",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/blood-web",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5dabcfa6075f2bbea48917e94f46b3ecaa34bf3f",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/blood-textmate",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/blood-textmate",
+      "summary": "MIT standalone mirror of the Blood TextMate grammar for editors and GitHub Linguist.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "editor",
+        "grammar",
+        "blood",
+        "vscode",
+        "anomalyco",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/blood-textmate",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "4db39e947ca0e6bdb40dd884ea913ded95aad127",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/anomalyco/opencode-ai-sdk-provider",
+      "shelf": "frontier-labs",
+      "title": "anomalyco/opencode-ai-sdk-provider",
+      "summary": "Vercel AI SDK provider routing one key across configured models while returning per-response cost metadata.",
+      "tags": [
+        "lab:anomalyco",
+        "domain:anomalyco-stack",
+        "ai-sdk",
+        "provider",
+        "inference",
+        "cost",
+        "anomalyco",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anomalyco/opencode-ai-sdk-provider",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "1903e9a87cc711a0843269a37e5700c6aa819bc5",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jlongster/absurd-sql",
+      "shelf": "frontier-labs",
+      "title": "jlongster/absurd-sql",
+      "summary": "Classic MIT persistence backend running sqlite3 efficiently on top of browser IndexedDB.",
+      "tags": [
+        "lab:jlongster",
+        "domain:anomalyco-team",
+        "sqlite",
+        "indexeddb",
+        "wasm",
+        "browser",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jlongster/absurd-sql",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "1bff34fc3482a78955f00640f080bd7ec7852828",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/brendonovich/prisma-client-rust",
+      "shelf": "frontier-labs",
+      "title": "Brendonovich/prisma-client-rust",
+      "summary": "Archived Apache-2.0 type-safe Prisma database client for Rust.",
+      "tags": [
+        "lab:brendonovich",
+        "domain:anomalyco-team",
+        "rust",
+        "orm",
+        "database",
+        "archived",
+        "anomalyco-team",
+        "mode:pattern-only",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Brendonovich/prisma-client-rust",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4e1d3abff2bdb0d038c8f4a08aaa79ec56007bba",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/visual-effect",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/visual-effect",
+      "summary": "Interactive visual explanations of Effect concurrency, fibers, and structured error handling.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "effect",
+        "education",
+        "visualization",
+        "typescript",
+        "anomalyco-team",
+        "mode:pattern-only",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/visual-effect",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "2f910e4a2fe2910ed6f6f550e7531ca5afe73e94",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/ghui",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/ghui",
+      "summary": "Fast terminal UI for tracking and managing open GitHub pull requests across multiple repositories.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "github",
+        "tui",
+        "pr",
+        "typescript",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/ghui",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "e0b4ab18cdb323c787531b54e04db34a8d32eb52",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/scrawl",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/scrawl",
+      "summary": "MIT Rust app capturing screen, voice, and live on-screen annotations from a hotkey and packing them directly into an agent-ready context bundle.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "screen-recording",
+        "voice",
+        "annotation",
+        "agent-ux",
+        "rust",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/scrawl",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "706ea6e45ac4486781f566e0473e04d8da30101a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jlongster/tigma",
+      "shelf": "frontier-labs",
+      "title": "jlongster/tigma",
+      "summary": "MIT-verified (package.json) terminal-based design tool for drawing ASCII diagrams and layouts.",
+      "tags": [
+        "lab:jlongster",
+        "domain:anomalyco-team",
+        "ascii",
+        "diagrams",
+        "tui",
+        "design",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jlongster/tigma",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0f30326e8cb163b15d9366f760d242e01ccbd799",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/stack",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/stack",
+      "summary": "Squash-safe stacked PR/MR repair CLI built specifically for coding agents operating in repos that squash-merge and delete branches.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "git",
+        "stacked-prs",
+        "github",
+        "gitlab",
+        "agent",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/stack",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "cc918c499481993692c9859a4b61a91e4912a19c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/effect-solutions",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/effect-solutions",
+      "summary": "Opinionated guide to idiomatic Effect TypeScript patterns and service design.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "effect",
+        "docs",
+        "patterns",
+        "typescript",
+        "anomalyco-team",
+        "mode:pattern-only",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/effect-solutions",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "09f82e6c5c928e7232cd32daf04d7c6a830b63f7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/r44vc0rp/dashsplat",
+      "shelf": "frontier-labs",
+      "title": "R44VC0RP/dashsplat",
+      "summary": "Apache-2.0 pipeline turning six-camera dashcam footage into an orbitable 3D Gaussian-splat scene.",
+      "tags": [
+        "lab:r44vc0rp",
+        "domain:anomalyco-team",
+        "3d",
+        "gaussian-splat",
+        "video",
+        "python",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/R44VC0RP/dashsplat",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "56c652ff96df4667009f3e7e2bb30985e1963c2f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/psychopomp",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/psychopomp",
+      "summary": "Code-first motion graphics engine in Rust where scenes are pure functions of time, rendering 1080p60 video with true motion blur or interactive presentations.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "motion-graphics",
+        "video",
+        "rust",
+        "rendering",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/psychopomp",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "a32d347d5bf5d901cc66c738ed126b62411072bb",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/2password",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/2password",
+      "summary": "MIT Bun/1Password broker allowing coding agents to discover, use, and store credentials without exposing secret values or prompting constantly.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "secrets",
+        "1password",
+        "security",
+        "agent",
+        "typescript",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/2password",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "e011177d3e35f97a580b8903df6fff7e02593d16",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/brendonovich/swift-rs",
+      "shelf": "frontier-labs",
+      "title": "Brendonovich/swift-rs",
+      "summary": "Dual-licensed MIT OR Apache-2.0 (verified Cargo.toml) bridge for calling Swift functions ergonomically from Rust on Apple platforms.",
+      "tags": [
+        "lab:brendonovich",
+        "domain:anomalyco-team",
+        "rust",
+        "swift",
+        "ffi",
+        "macos",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "dual-licensed",
+        "spdx:mit",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Brendonovich/swift-rs",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "207e4bfe5d36fdd0cc08f28d1849ff94ac7e24b8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/motel",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/motel",
+      "summary": "Local OTLP/HTTP OpenTelemetry collector backed by SQLite with a terminal UI, web UI, and agent-queryable runtime traces.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "opentelemetry",
+        "sqlite",
+        "tui",
+        "observability",
+        "debugging",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/motel",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "31186212365f705ba539c4befbf34a9b9e4bbcfe",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/tailcode",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/tailcode",
+      "summary": "Terminal setup wizard connecting Tailscale and OpenCode to expose local agent sessions securely over a tailnet.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "tailscale",
+        "networking",
+        "cli",
+        "typescript",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/tailcode",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "7a173b590640a0af6268b32638ed3cd316eba76b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/r44vc0rp/sidetone",
+      "shelf": "frontier-labs",
+      "title": "R44VC0RP/sidetone",
+      "summary": "MIT webhook-to-iPhone platform delivering source-branded notifications, interactive approvals, Live Activities, and on-call paging.",
+      "tags": [
+        "lab:r44vc0rp",
+        "domain:anomalyco-team",
+        "mobile",
+        "ios",
+        "notifications",
+        "approvals",
+        "webhooks",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/R44VC0RP/sidetone",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "41131e3c3009b8a8607edffb4e79a621dc153ffe",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/rolling-number",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/rolling-number",
+      "summary": "Interruptible, locale-aware rolling number animation library with a framework-agnostic TypeScript core and React adapter.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "ui",
+        "animation",
+        "react",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/rolling-number",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5acea33e5a16326f887f6c8966c3ddea029257e7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/hona/opencode-ralph",
+      "shelf": "frontier-labs",
+      "title": "Hona/opencode-ralph",
+      "summary": "MIT autonomous Ralph-loop runner built on the OpenCode SDK and OpenTUI.",
+      "tags": [
+        "lab:hona",
+        "domain:anomalyco-team",
+        "agent-loop",
+        "opentui",
+        "sdk",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Hona/opencode-ralph",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "e38ef7f5d61885d50c2eb56d765fee5b2f408d21",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/tarquinen/opencode-vim",
+      "shelf": "frontier-labs",
+      "title": "Tarquinen/opencode-vim",
+      "summary": "MIT Vim-style modal prompt editing and conversation navigation plugin.",
+      "tags": [
+        "lab:tarquinen",
+        "domain:anomalyco-team",
+        "vim",
+        "tui",
+        "navigation",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Tarquinen/opencode-vim",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "e61aeca95c62c7918a3c8fb559ec9545123a9119",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/brendonovich/sceneify",
+      "shelf": "frontier-labs",
+      "title": "Brendonovich/sceneify",
+      "summary": "MIT TypeScript/JavaScript library for cleanly automating OBS Studio scenes, sources, and streaming workflows.",
+      "tags": [
+        "lab:brendonovich",
+        "domain:anomalyco-team",
+        "obs",
+        "streaming",
+        "websocket",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Brendonovich/sceneify",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "885e28b4ab73033dabcf33618d27dfb787206db2",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/hona/openeval",
+      "shelf": "frontier-labs",
+      "title": "Hona/openeval",
+      "summary": "MIT typed prompt-and-judge evaluation SDK, CLI, and evidence viewer supporting isolated runs with both deterministic code and LLM judges.",
+      "tags": [
+        "lab:hona",
+        "domain:anomalyco-team",
+        "evals",
+        "judges",
+        "agent",
+        "cli",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Hona/openeval",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0aa21c8e188ff43968d1a18cefac2ac51f3eb2a2",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/tarquinen/opencode-smart-title",
+      "shelf": "frontier-labs",
+      "title": "Tarquinen/opencode-smart-title",
+      "summary": "MIT plugin auto-generating concise session titles for coding-agent conversations.",
+      "tags": [
+        "lab:tarquinen",
+        "domain:anomalyco-team",
+        "sessions",
+        "ux",
+        "titles",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Tarquinen/opencode-smart-title",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "3511d1da4beb8f381df84ffa71000834308dc0a1",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/r44vc0rp/ndi-bar",
+      "shelf": "frontier-labs",
+      "title": "R44VC0RP/ndi-bar",
+      "summary": "MIT macOS menubar utility broadcasting connected displays as NDI LAN video sources for live production.",
+      "tags": [
+        "lab:r44vc0rp",
+        "domain:anomalyco-team",
+        "video",
+        "ndi",
+        "macos",
+        "streaming",
+        "swift",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/R44VC0RP/ndi-bar",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c6cc49523c801b27f3c0229fe8268006ee82bdc6",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kommander/tts-lab",
+      "shelf": "frontier-labs",
+      "title": "kommander/tts-lab",
+      "summary": "MIT local workbench for installing, comparing cold/warm latency, viewing spectra, and exporting WAV from open TTS models including Kokoro.",
+      "tags": [
+        "lab:kommander",
+        "domain:anomalyco-team",
+        "tts",
+        "voice",
+        "kokoro",
+        "benchmark",
+        "local-ai",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kommander/tts-lab",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0e7d845b8d64adce18ec301ce116165dd3bafcef",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kitlangton/skulk",
+      "shelf": "frontier-labs",
+      "title": "kitlangton/skulk",
+      "summary": "Durable timer and event-trigger daemon (systemd --user / launchd) that sleeps until a schedule, trigger, or polled command diff wakes an agent session.",
+      "tags": [
+        "lab:kitlangton",
+        "domain:anomalyco-team",
+        "scheduler",
+        "daemon",
+        "systemd",
+        "timers",
+        "agent",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kitlangton/skulk",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "290a7a3c8d93d3c253594cfcd6507e264eadcd47",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/r44vc0rp/query",
+      "shelf": "frontier-labs",
+      "title": "R44VC0RP/query",
+      "summary": "MIT macOS floating secret prompt letting agents request credentials out-of-band directly into a command, dotenv file, or stdout instead of chat logs.",
+      "tags": [
+        "lab:r44vc0rp",
+        "domain:anomalyco-team",
+        "secrets",
+        "macos",
+        "swift",
+        "agent-ux",
+        "security",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/R44VC0RP/query",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ad4a8d068bd7a2aceff05b6a31bd92e285e7bee1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/neriousy/opentui-browser",
+      "shelf": "frontier-labs",
+      "title": "neriousy/opentui-browser",
+      "summary": "MIT plugin rendering a hidden offscreen Electron/Chromium browser directly inside Kitty-graphics-capable terminals via OpenTUI.",
+      "tags": [
+        "lab:neriousy",
+        "domain:anomalyco-team",
+        "browser",
+        "kitty-graphics",
+        "opentui",
+        "electron",
+        "tui",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/neriousy/opentui-browser",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "a2bb20ea6c70b58fea259931392d1ce62b7b259d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jlongster/freezedry",
+      "shelf": "frontier-labs",
+      "title": "jlongster/freezedry",
+      "summary": "MIT build-time V8 initializer that captures live JS heaps via the inspector (closures, prototypes, Maps/Sets, settled promises) for near-instant cold starts.",
+      "tags": [
+        "lab:jlongster",
+        "domain:anomalyco-team",
+        "v8",
+        "heap-snapshot",
+        "startup",
+        "performance",
+        "javascript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jlongster/freezedry",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "fc0afc81b6cea54676e4fe30868475c915119681",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/r44vc0rp/homeport",
+      "shelf": "frontier-labs",
+      "title": "R44VC0RP/homeport",
+      "summary": "Apache-2.0 Rust QUIC server and macOS File Provider client mounting remote machines' folders directly in Finder over Tailscale.",
+      "tags": [
+        "lab:r44vc0rp",
+        "domain:anomalyco-team",
+        "tailscale",
+        "quic",
+        "macos",
+        "filesystem",
+        "rust",
+        "anomalyco-team",
+        "mode:external-tool",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/R44VC0RP/homeport",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "30383912db6ea6e3bcb784a7c21ce0ef75cd533d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jlongster/opencode-boxes",
+      "shelf": "frontier-labs",
+      "title": "jlongster/opencode-boxes",
+      "summary": "MIT agent plugin exposing boxes.pick, boxes.claim, exclusive/read-only leases, heartbeats, and load tracking for leasing work across a fleet of worker machines.",
+      "tags": [
+        "lab:jlongster",
+        "domain:anomalyco-team",
+        "fleet",
+        "leases",
+        "workers",
+        "agent",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jlongster/opencode-boxes",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "34c0207a90d4c352baff3f9aebb67fa934bce0cc",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/neriousy/compact-plugin",
+      "shelf": "frontier-labs",
+      "title": "neriousy/compact-plugin",
+      "summary": "MIT standalone plugin exposing session inspection and compaction as agent-callable tools rather than rigid heuristics.",
+      "tags": [
+        "lab:neriousy",
+        "domain:anomalyco-team",
+        "compaction",
+        "context",
+        "agent-tools",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/neriousy/compact-plugin",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ac2010883c94dc75c9682cabb3e4a92ac3dc1076",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/r44vc0rp/sek",
+      "shelf": "frontier-labs",
+      "title": "R44VC0RP/sek",
+      "summary": "MIT Touch ID / Secure Enclave API-key vault supporting sek:// references in .env files so agents use keys without seeing raw values.",
+      "tags": [
+        "lab:r44vc0rp",
+        "domain:anomalyco-team",
+        "secrets",
+        "secure-enclave",
+        "swift",
+        "macos",
+        "env",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/R44VC0RP/sek",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0bc6f291a54b59f3a68ea5398ddbf89b6a793c6b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/adamdotdevin/opencode-peers",
+      "shelf": "frontier-labs",
+      "title": "adamdotdevin/opencode-peers",
+      "summary": "MIT plugin letting concurrent local agent sessions discover which peers touched a file, ask targeted questions, and coordinate via groups.",
+      "tags": [
+        "lab:adamdotdevin",
+        "domain:anomalyco-team",
+        "multi-agent",
+        "ipc",
+        "discovery",
+        "conflicts",
+        "typescript",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/adamdotdevin/opencode-peers",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ed557833d37551227c39c46a0a7bed88cf3f5397",
+        "locator": "branch:dev"
+      }
+    },
+    {
+      "id": "frontier-labs/kommander/opencode-iroh",
+      "shelf": "frontier-labs",
+      "title": "kommander/opencode-iroh",
+      "summary": "MIT napi-rs Rust binding exposing a minimal Node/Bun API for iroh peer-to-peer endpoints and bidirectional streams.",
+      "tags": [
+        "lab:kommander",
+        "domain:anomalyco-team",
+        "iroh",
+        "p2p",
+        "quic",
+        "napi-rs",
+        "rust",
+        "anomalyco-team",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kommander/opencode-iroh",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c5346294ecb13bc7f66a0f7fcc75efea8cb2e89e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/openclaw/openclaw",
+      "shelf": "frontier-labs",
+      "title": "openclaw/openclaw",
+      "summary": "Local-first personal AI assistant bridging messaging channels, local tools, and OS automation with a clean MIT core.",
+      "tags": [
+        "lab:openclaw",
+        "domain:agent-runtime",
+        "agent-os",
+        "local-first",
+        "messaging",
+        "typescript",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/openclaw/openclaw",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "d5deee34341950406421f7ca8836c1bbeeac0396",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/garrytan/gstack",
+      "shelf": "frontier-labs",
+      "title": "garrytan/gstack",
+      "summary": "Opinionated MIT suite of review, QA, and destructive-command guardrails for shipping agent-written code.",
+      "tags": [
+        "lab:garrytan",
+        "domain:ai-ops",
+        "review",
+        "qa",
+        "guardrails",
+        "agent-skills",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/garrytan/gstack",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0e90804552d315be43138e35eb011e1998c98b02",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ggml-org/llama.cpp",
+      "shelf": "frontier-labs",
+      "title": "ggml-org/llama.cpp",
+      "summary": "Canonical MIT-licensed C/C++ LLM inference engine powering GGUF quantized models across CPUs, Metal, CUDA, Vulkan, and ROCm.",
+      "tags": [
+        "lab:ggml-org",
+        "domain:ml-infra",
+        "llm-inference",
+        "cpp",
+        "gguf",
+        "quantization",
+        "local-ai",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ggml-org/llama.cpp",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "fd36a77cf9f29abaabf0ab43dbd0667110077e15",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/earendil-works/pi",
+      "shelf": "frontier-labs",
+      "title": "earendil-works/pi",
+      "summary": "Minimalist TypeScript agent toolkit combining a unified LLM API, tight agent loop, TUI, and coding agent CLI.",
+      "tags": [
+        "lab:earendil-works",
+        "domain:agent-runtime",
+        "agent-sdk",
+        "tui",
+        "cli",
+        "llm-api",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/earendil-works/pi",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "295ba95efc37a1096fe9aea1f6ee518447968008",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/pingdotgg/t3code",
+      "shelf": "frontier-labs",
+      "title": "pingdotgg/t3code",
+      "summary": "Remote control interface for driving multiple CLI coding agents across desktop and mobile devices.",
+      "tags": [
+        "lab:pingdotgg",
+        "domain:agent-runtime",
+        "remote-control",
+        "multi-harness",
+        "typescript",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/pingdotgg/t3code",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "f7fb7a026de6a653dddcfd2c60531bda51281420",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/nexu-io/open-design",
+      "shelf": "frontier-labs",
+      "title": "nexu-io/open-design",
+      "summary": "Local-first collaborative AI design agent workspace released under Apache-2.0.",
+      "tags": [
+        "lab:nexu-io",
+        "domain:creative",
+        "design-agent",
+        "local-first",
+        "workspace",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/nexu-io/open-design",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "43b970b4769fb848cb8e551e2b03a8d587cf3cfb",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/denoland/deno",
+      "shelf": "frontier-labs",
+      "title": "denoland/deno",
+      "summary": "Permission-sandboxed MIT-licensed JavaScript/TypeScript runtime on V8 and Rust with integrated tooling and Web APIs.",
+      "tags": [
+        "lab:denoland",
+        "domain:browser-ui",
+        "js-runtime",
+        "typescript",
+        "rust",
+        "v8",
+        "secure-by-default",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/denoland/deno",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "6f5e8eb1a04c12ef91d19ae31d4e1bd148302392",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vllm-project/vllm",
+      "shelf": "frontier-labs",
+      "title": "vllm-project/vllm",
+      "summary": "High-throughput Apache-2.0 LLM serving engine featuring PagedAttention, continuous batching, and wide accelerator support.",
+      "tags": [
+        "lab:vllm-project",
+        "domain:ml-infra",
+        "llm-serving",
+        "pagedattention",
+        "gpu",
+        "inference",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vllm-project/vllm",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "15ed2a49b51113cbb94e5f10b1c2ad35ef31a034",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cloudflare/security-audit-skill",
+      "shelf": "frontier-labs",
+      "title": "cloudflare/security-audit-skill",
+      "summary": "Multi-phase coding-agent security audit skill that produces structured, verified vulnerability findings.",
+      "tags": [
+        "lab:cloudflare",
+        "domain:security",
+        "agent-skill",
+        "audit",
+        "findings",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudflare/security-audit-skill",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ff8913ca900023b4b50b7d0db54fb9c321d7d29f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/unslothai/unsloth",
+      "shelf": "frontier-labs",
+      "title": "unslothai/unsloth",
+      "summary": "Apache-2.0 accelerated fine-tuning and RL training toolkit delivering major VRAM savings and faster kernel paths for open models.",
+      "tags": [
+        "lab:unslothai",
+        "domain:ml-infra",
+        "fine-tuning",
+        "lora",
+        "rl",
+        "memory-efficient",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/unslothai/unsloth",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "d759e1a6331720b31aac0bfa5e6e50772302700a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ladybirdbrowser/ladybird",
+      "shelf": "frontier-labs",
+      "title": "LadybirdBrowser/ladybird",
+      "summary": "Independent BSD-2-Clause web browser engine built from scratch without Blink, WebKit, or Gecko heritage.",
+      "tags": [
+        "lab:ladybirdbrowser",
+        "domain:browser-ui",
+        "browser-engine",
+        "independent",
+        "bsd-2-clause",
+        "rust",
+        "branch:master",
+        "spdx:bsd-2-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/LadybirdBrowser/ladybird",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-2-Clause",
+        "commit": "bcee06d5e1cbbd7a7fde2b3a2783789aace3d3f4",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/jamiepine/voicebox",
+      "shelf": "frontier-labs",
+      "title": "jamiepine/voicebox",
+      "summary": "Permissive MIT-licensed local AI voice studio supporting cloning, dictation, and creation as a clean alternative to AGPL voice suites.",
+      "tags": [
+        "lab:jamiepine",
+        "domain:voice-ai",
+        "voice-studio",
+        "tts",
+        "dictation",
+        "local-first",
+        "2026-breakout",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jamiepine/voicebox",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "3448b18eb769349bf64a1e54737aa368a1446678",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/typst/typst",
+      "shelf": "frontier-labs",
+      "title": "typst/typst",
+      "summary": "Fast Rust markup typesetting engine replacing slow LaTeX pipelines for programmatic PDF, report, and white-paper generation.",
+      "tags": [
+        "lab:typst",
+        "domain:lang-compiler",
+        "typesetting",
+        "pdf",
+        "rust",
+        "latex-alternative",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/typst/typst",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "172df910adba27499c471d187b2b4461ea109828",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/justvugg/colibri",
+      "shelf": "frontier-labs",
+      "title": "JustVugg/colibri",
+      "summary": "Hierarchical C inference engine for frontier MoE models keeping hot experts on GPU, warm experts in RAM, and cold experts streamed from NVMe.",
+      "tags": [
+        "lab:justvugg",
+        "domain:ml-infra",
+        "moe",
+        "nvme-streaming",
+        "c",
+        "vulkan",
+        "cuda",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/JustVugg/colibri",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "3f367b9bd0b426db1856948c0df94219e1b1a0b7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/agent-browser",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/agent-browser",
+      "summary": "Fast Rust CLI giving AI agents deterministic, low-overhead browser navigation and interaction.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:agent-runtime",
+        "browser-automation",
+        "rust",
+        "cli",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/agent-browser",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e461e8e92fc8b90d1952259f52b0351045ee6594",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ggml-org/whisper.cpp",
+      "shelf": "frontier-labs",
+      "title": "ggml-org/whisper.cpp",
+      "summary": "Fast zero-dependency C/C++ port of Whisper for local speech-to-text transcription across CPUs, Apple Silicon Metal, and GPUs.",
+      "tags": [
+        "lab:ggml-org",
+        "domain:voice-ai",
+        "stt",
+        "whisper",
+        "cpp",
+        "local-ai",
+        "on-device",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ggml-org/whisper.cpp",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c331e9ca30b539cb5104150cabd654b6d6cd011c",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/yetone/magpie",
+      "shelf": "frontier-labs",
+      "title": "yetone/magpie",
+      "summary": "Pools multiple AI coding subscriptions into one unified local endpoint compatible across agent CLIs.",
+      "tags": [
+        "lab:yetone",
+        "domain:ai-ops",
+        "plan-pooling",
+        "quota-routing",
+        "go",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/yetone/magpie",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "e004e9cb47af3602f4cc5a61962a393b86552b27",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/omacom/omarchy",
+      "shelf": "frontier-labs",
+      "title": "omacom/omarchy",
+      "summary": "Modern, opinionated Wayland Linux desktop environment built around keyboard-first tiling workflows.",
+      "tags": [
+        "lab:omacom",
+        "domain:ui-terminal",
+        "wayland",
+        "hyprland",
+        "linux-desktop",
+        "branch:quattro",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/omacom/omarchy",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "61252ba72105406a2125c869f40c4d1f36d05133",
+        "locator": "branch:quattro"
+      }
+    },
+    {
+      "id": "frontier-labs/duckdb/duckdb",
+      "shelf": "frontier-labs",
+      "title": "duckdb/duckdb",
+      "summary": "In-process MIT-licensed analytical SQL engine built for fast local queries over Parquet, CSV, JSON, and lakehouse formats.",
+      "tags": [
+        "lab:duckdb",
+        "domain:storage-search",
+        "olap",
+        "embedded",
+        "sql",
+        "columnar",
+        "analytics",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/duckdb/duckdb",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "0a7e8df597f639b8e9d582962b9ae329a76e38e9",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ziglang/zig",
+      "shelf": "frontier-labs",
+      "title": "ziglang/zig",
+      "summary": "General-purpose systems language and drop-in C/C++ cross-compiler emphasizing simplicity, comptime, and zero hidden control flow.",
+      "tags": [
+        "lab:ziglang",
+        "domain:lang-compiler",
+        "zig",
+        "compiler",
+        "c-interop",
+        "cross-compile",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ziglang/zig",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "18ce961fca33704095d3d09ddbc34703164812d0",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/tailscale/tailscale",
+      "shelf": "frontier-labs",
+      "title": "tailscale/tailscale",
+      "summary": "BSD-3-Clause WireGuard-based zero-trust mesh networking client and daemon for encrypted peer-to-peer connectivity.",
+      "tags": [
+        "lab:tailscale",
+        "domain:security-kernel",
+        "wireguard",
+        "mesh-vpn",
+        "go",
+        "networking",
+        "zero-trust",
+        "branch:main",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/tailscale/tailscale",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-3-Clause",
+        "commit": "b3c6c81757947c70eb17104a2c5403dfbf3580a5",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/nushell/nushell",
+      "shelf": "frontier-labs",
+      "title": "nushell/nushell",
+      "summary": "Modern MIT-licensed Rust shell treating command output as typed structured tables rather than fragile text streams.",
+      "tags": [
+        "lab:nushell",
+        "domain:lang-compiler",
+        "shell",
+        "structured-data",
+        "rust",
+        "pipelines",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/nushell/nushell",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "37cc4f5c59e1b8373ddd89449a65135956bf92fb",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/pola-rs/polars",
+      "shelf": "frontier-labs",
+      "title": "pola-rs/polars",
+      "summary": "Multi-threaded MIT-licensed DataFrame engine in Rust built on Apache Arrow with lazy query optimization.",
+      "tags": [
+        "lab:pola-rs",
+        "domain:storage-search",
+        "dataframe",
+        "rust",
+        "apache-arrow",
+        "vectorized",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/pola-rs/polars",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "ec8d29d118c7e6987139906bf83c0227df1278d8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/sgl-project/sglang",
+      "shelf": "frontier-labs",
+      "title": "sgl-project/sglang",
+      "summary": "Fast serving and structured-generation runtime using RadixAttention prefix caching for high-throughput agentic workloads.",
+      "tags": [
+        "lab:sgl-project",
+        "domain:ml-infra",
+        "llm-serving",
+        "radix-attention",
+        "structured-output",
+        "gpu",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/sgl-project/sglang",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "bc47ea1aa125e400342095b3cf0e6f550b9614f2",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/firecracker-microvm/firecracker",
+      "shelf": "frontier-labs",
+      "title": "firecracker-microvm/firecracker",
+      "summary": "Battle-tested Apache-2.0 microVM VMM in Rust combining hardware virtualization with fast boot times for multi-tenant isolation.",
+      "tags": [
+        "lab:firecracker-microvm",
+        "domain:security-kernel",
+        "microvm",
+        "kvm",
+        "rust",
+        "isolation",
+        "serverless",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/firecracker-microvm/firecracker",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4c4355622379786165d92128ee3c452cc8362fd1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jdx/mise",
+      "shelf": "frontier-labs",
+      "title": "jdx/mise",
+      "summary": "Fast Rust polyglot dev-tool version manager, environment variable loader, and project task runner.",
+      "tags": [
+        "lab:jdx",
+        "domain:toolchain",
+        "dev-env",
+        "task-runner",
+        "rust",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jdx/mise",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "faf1791879aa7ef0a83b15a4c20e8caf148c38e8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/zellij-org/zellij",
+      "shelf": "frontier-labs",
+      "title": "zellij-org/zellij",
+      "summary": "MIT-licensed Rust terminal workspace and multiplexer with declarative layouts and WebAssembly plugins.",
+      "tags": [
+        "lab:zellij-org",
+        "domain:browser-ui",
+        "terminal",
+        "multiplexer",
+        "rust",
+        "wasm-plugins",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/zellij-org/zellij",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "f9f665b2fd9246c91a6071ac755ba2aca4de28fe",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/nandhakishorm/laya",
+      "shelf": "frontier-labs",
+      "title": "NandhaKishorM/laya",
+      "summary": "Non-autoregressive System 1 decision engine producing fast typed choices, scores, and binary classifications.",
+      "tags": [
+        "lab:nandhakishorm",
+        "domain:ai-ops",
+        "system-1",
+        "typed-decisions",
+        "non-autoregressive",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/NandhaKishorM/laya",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e61e9238bb45e4b75543104b429bff61e9ef8170",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/garrytan/gbrain",
+      "shelf": "frontier-labs",
+      "title": "garrytan/gbrain",
+      "summary": "Opinionated persistent memory and knowledge brain designed for local-first autonomous agent runtimes.",
+      "tags": [
+        "lab:garrytan",
+        "domain:agent-runtime",
+        "agent-memory",
+        "knowledge-graph",
+        "typescript",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/garrytan/gbrain",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "68df9aaed7ea501bb3b26b8d849285ea4e09c897",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/tobi/qmd",
+      "shelf": "frontier-labs",
+      "title": "tobi/qmd",
+      "summary": "Compact local CLI search engine for indexing and querying markdown docs, notes, and transcripts.",
+      "tags": [
+        "lab:tobi",
+        "domain:local-first-db",
+        "cli-search",
+        "docs",
+        "local-first",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/tobi/qmd",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "efce8a2f0e4a4e0a7de00757e1dd4c786691d779",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel/turborepo",
+      "shelf": "frontier-labs",
+      "title": "vercel/turborepo",
+      "summary": "High-speed incremental build system and task graph cache engineered for large repositories and coding agents.",
+      "tags": [
+        "lab:vercel",
+        "domain:toolchain",
+        "monorepo",
+        "build-cache",
+        "rust",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel/turborepo",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "08c3e43a2129610ccade6eb0858f21bad555158d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/better-auth/better-auth",
+      "shelf": "frontier-labs",
+      "title": "better-auth/better-auth",
+      "summary": "Framework-agnostic MIT-licensed TypeScript auth framework covering sessions, OAuth, passkeys, MFA, and multi-tenant orgs.",
+      "tags": [
+        "lab:better-auth",
+        "domain:security-kernel",
+        "auth",
+        "typescript",
+        "oauth",
+        "passkeys",
+        "framework-agnostic",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/better-auth/better-auth",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "7c1e9f9e669d0637004d2711d5866a10ab3d9916",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/wezterm/wezterm",
+      "shelf": "frontier-labs",
+      "title": "wezterm/wezterm",
+      "summary": "GPU-accelerated cross-platform terminal emulator and multiplexer in Rust with Lua config (verified MIT LICENSE.md).",
+      "tags": [
+        "lab:wezterm",
+        "domain:browser-ui",
+        "terminal",
+        "gpu",
+        "rust",
+        "lua",
+        "cross-platform",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/wezterm/wezterm",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5bd1a6af071cb65279e1bd0bd2aa2b455adb0050",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ml-explore/mlx",
+      "shelf": "frontier-labs",
+      "title": "ml-explore/mlx",
+      "summary": "Apple's MIT-licensed array framework purpose-built for unified-memory ML inference and fine-tuning on Apple Silicon.",
+      "tags": [
+        "lab:ml-explore",
+        "domain:ml-infra",
+        "apple-silicon",
+        "array-framework",
+        "metal",
+        "cpp",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ml-explore/mlx",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "eb476313de39b99af2501c9b4340840ce56bc86d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/agent-desktop",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/agent-desktop",
+      "summary": "Rust computer-use CLI enabling AI agents to inspect and control desktop environments reliably.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:agent-runtime",
+        "computer-use",
+        "rust",
+        "cli",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/agent-desktop",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "433a9ca3624e44ebdd56827e9b5017fb19803a32",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel/ai",
+      "shelf": "frontier-labs",
+      "title": "vercel/ai",
+      "summary": "Standard TypeScript AI toolkit providing unified model adapters, tool calling, and structured streaming primitives.",
+      "tags": [
+        "lab:vercel",
+        "domain:agent-runtime",
+        "ai-sdk",
+        "streaming",
+        "typescript",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel/ai",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "09efe8942f1e6d7daaab2ece35e46439a43f05cf",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/xerj-org/xerj",
+      "shelf": "frontier-labs",
+      "title": "xerj-org/xerj",
+      "summary": "Single-binary Apache-2.0 Rust AI search engine and MCP server for BM25, vector, and hybrid search across code, docs, logs, and PDFs.",
+      "tags": [
+        "lab:xerj-org",
+        "domain:storage-search",
+        "search-engine",
+        "mcp",
+        "rust",
+        "hybrid-search",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/xerj-org/xerj",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4206aa77642eb823dd0dcada40050191ffd403b6",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jundot/omlx",
+      "shelf": "frontier-labs",
+      "title": "jundot/omlx",
+      "summary": "Apache-2.0 continuous-batching LLM inference server with SSD KV caching tailored for Apple Silicon hardware.",
+      "tags": [
+        "lab:jundot",
+        "domain:ml-infra",
+        "apple-silicon",
+        "mlx",
+        "ssd-cache",
+        "continuous-batching",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/jundot/omlx",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "3c6dee197e2ad15d8c8ddced4c96f82e1f5b230f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/tursodatabase/turso",
+      "shelf": "frontier-labs",
+      "title": "tursodatabase/turso",
+      "summary": "MIT-licensed SQLite-compatible embedded database engine rewritten in Rust with modern async I/O foundations.",
+      "tags": [
+        "lab:tursodatabase",
+        "domain:storage-search",
+        "sqlite",
+        "rust",
+        "embedded-db",
+        "in-process",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/tursodatabase/turso",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c1021adcf0f994a54d8a28208d6c329d5a92a230",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/magnitudedev/magnitude",
+      "shelf": "frontier-labs",
+      "title": "magnitudedev/magnitude",
+      "summary": "Apache-2.0 Rust inference engine striping large models across GPU, RAM, and SSD on consumer Macs and PCs.",
+      "tags": [
+        "lab:magnitudedev",
+        "domain:ml-infra",
+        "inference-engine",
+        "rust",
+        "heterogeneous",
+        "ssd-offload",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/magnitudedev/magnitude",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4a4a598731cfbf3563c36ed4f28aec149ae09916",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/antirez/ds4",
+      "shelf": "frontier-labs",
+      "title": "antirez/ds4",
+      "summary": "Lean pure-C local inference engine supporting DeepSeek 4 models across Metal, CUDA, and ROCm.",
+      "tags": [
+        "lab:antirez",
+        "domain:ai-ops",
+        "local-inference",
+        "c",
+        "metal-cuda-rocm",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/antirez/ds4",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "859d5381b8071de3f6f1fb922bc196d2ab804a39",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/filosottile/age",
+      "shelf": "frontier-labs",
+      "title": "FiloSottile/age",
+      "summary": "Simple, modern file-encryption CLI and Go library with small explicit keys and zero configuration bloat.",
+      "tags": [
+        "lab:filosottile",
+        "domain:security",
+        "encryption",
+        "go",
+        "cli",
+        "branch:main",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/FiloSottile/age",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-3-Clause",
+        "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/1jehuang/jcode",
+      "shelf": "frontier-labs",
+      "title": "1jehuang/jcode",
+      "summary": "High-performance coding-agent harness written in Rust and tuned for sustained heavy sessions.",
+      "tags": [
+        "lab:1jehuang",
+        "domain:agent-runtime",
+        "rust",
+        "coding-agent",
+        "harness",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/1jehuang/jcode",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "493748ef4eee8dd5a6264096829ff8fd6bd38fb8",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/steipete/codexbar",
+      "shelf": "frontier-labs",
+      "title": "steipete/CodexBar",
+      "summary": "Lightweight macOS menu-bar utility displaying live coding-agent usage and rate-limit status without re-login.",
+      "tags": [
+        "lab:steipete",
+        "domain:ai-ops",
+        "usage-stats",
+        "swift",
+        "quota-monitor",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/steipete/CodexBar",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "4fe80b9893462a85ea3a472f76afdcba2d913a27",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/livekit/livekit",
+      "shelf": "frontier-labs",
+      "title": "livekit/livekit",
+      "summary": "Production-grade Apache-2.0 WebRTC SFU server in Go for ultra-low-latency audio, video, and data rooms.",
+      "tags": [
+        "lab:livekit",
+        "domain:media-stream",
+        "webrtc",
+        "sfu",
+        "realtime",
+        "go",
+        "video",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/livekit/livekit",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "59d5b8cc0c52e8325b08966eaba82f272d31bd24",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/gleam-lang/gleam",
+      "shelf": "frontier-labs",
+      "title": "gleam-lang/gleam",
+      "summary": "Statically typed functional language targeting Erlang/BEAM and JavaScript with a fast Apache-2.0 Rust compiler.",
+      "tags": [
+        "lab:gleam-lang",
+        "domain:lang-compiler",
+        "gleam",
+        "beam",
+        "type-safe",
+        "rust-compiler",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/gleam-lang/gleam",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "b55dc18ec262a80206b5609aa397b1911ffdc92d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/huggingface/candle",
+      "shelf": "frontier-labs",
+      "title": "huggingface/candle",
+      "summary": "Minimalist Apache-2.0 Rust ML framework running quantized LLMs, audio models, and WASM/Metal/CUDA inference without Python.",
+      "tags": [
+        "lab:huggingface",
+        "domain:ml-infra",
+        "rust",
+        "ml-framework",
+        "wasm",
+        "inference",
+        "zero-python",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/huggingface/candle",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e3e84bdddd7166561f862054a54a82fa49bde1b8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/nexu-io/openmotion",
+      "shelf": "frontier-labs",
+      "title": "nexu-io/openmotion",
+      "summary": "Apache-2.0 motion design and video editing engine translating reference videos into editable agent workflows.",
+      "tags": [
+        "lab:nexu-io",
+        "domain:creative",
+        "motion-graphics",
+        "video",
+        "ai-editor",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/nexu-io/openmotion",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "ce1962a7ffdfd0d911e898508786a9c339bd5499",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/bluenviron/mediamtx",
+      "shelf": "frontier-labs",
+      "title": "bluenviron/mediamtx",
+      "summary": "Zero-dependency Go media router supporting MoQ, SRT, WebRTC, RTSP, RTMP, and LL-HLS in one binary.",
+      "tags": [
+        "lab:bluenviron",
+        "domain:media-stream",
+        "moq",
+        "webrtc",
+        "rtsp",
+        "go",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/bluenviron/mediamtx",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "42e03cdf114d0981a9dea4ed070ce5c74e5b9f53",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/json-render",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/json-render",
+      "summary": "Structured generative-UI runtime rendering validated component trees directly from model JSON output.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:ui-terminal",
+        "generative-ui",
+        "json-schema",
+        "react",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/json-render",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "6907fa9944d22878bb3b62eb36b4dc1963d45f0b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/storytold/wordcraft",
+      "shelf": "frontier-labs",
+      "title": "storytold/wordcraft",
+      "summary": "Clean-room pure-Rust word processor part of the Craft suite (dual-licensed MIT/Apache-2.0).",
+      "tags": [
+        "lab:storytold",
+        "domain:creative",
+        "rust",
+        "word-processor",
+        "clean-room",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/storytold/wordcraft",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "27e60b50c7011196d63794f72514d04bb61981da",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/bytecodealliance/wasmtime",
+      "shelf": "frontier-labs",
+      "title": "bytecodealliance/wasmtime",
+      "summary": "Apache-2.0 WebAssembly and WASI runtime in Rust powered by Cranelift for memory-safe sandboxed plugin execution.",
+      "tags": [
+        "lab:bytecodealliance",
+        "domain:security-kernel",
+        "wasm",
+        "wasi",
+        "cranelift",
+        "rust",
+        "sandbox",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/bytecodealliance/wasmtime",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "2984ebe33cde25d67ea118063785fd101690c13b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/k2-fsa/omnivoice",
+      "shelf": "frontier-labs",
+      "title": "k2-fsa/OmniVoice",
+      "summary": "Apache-2.0 multilingual voice-cloning TTS model spanning 600+ languages built by the k2-fsa speech research group.",
+      "tags": [
+        "lab:k2-fsa",
+        "domain:voice-ai",
+        "tts",
+        "voice-cloning",
+        "multilingual",
+        "2026-breakout",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/k2-fsa/OmniVoice",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e3c7218c3b4ed7271d712a47f88085bda802bada",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/opensandbox-group/opensandbox",
+      "shelf": "frontier-labs",
+      "title": "opensandbox-group/OpenSandbox",
+      "summary": "Extensible, fast sandbox runtime built specifically for isolating untrusted AI agent execution.",
+      "tags": [
+        "lab:opensandbox-group",
+        "domain:sandbox",
+        "microvm",
+        "go",
+        "isolation",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/opensandbox-group/OpenSandbox",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "614dca01e248af8c9ada1aabb581a07b024c54ca",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/erkamyaman/rust-anything",
+      "shelf": "frontier-labs",
+      "title": "erkamyaman/rust-anything",
+      "summary": "Incremental rewrite workflow converting codebases into Rust piece by piece while checking parity against the original.",
+      "tags": [
+        "lab:erkamyaman",
+        "domain:ai-ops",
+        "rewrite",
+        "verification",
+        "agent-skill",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/erkamyaman/rust-anything",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "74abd121e58e00079c569653574eeb024c1bb345",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/pipecat-ai/pipecat",
+      "shelf": "frontier-labs",
+      "title": "pipecat-ai/pipecat",
+      "summary": "BSD-2-Clause framework for composing real-time conversational voice and multimodal AI pipelines across transports, VAD, STT, LLMs, and TTS.",
+      "tags": [
+        "lab:pipecat-ai",
+        "domain:voice-ai",
+        "voice-agent",
+        "multimodal",
+        "pipeline",
+        "python",
+        "branch:main",
+        "spdx:bsd-2-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/pipecat-ai/pipecat",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-2-Clause",
+        "commit": "7d96b511273d93a84ba1a1c762a89ea3a70477e1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/effect-ts/effect",
+      "shelf": "frontier-labs",
+      "title": "Effect-TS/effect",
+      "summary": "MIT-licensed TypeScript standard library for typed errors, structured concurrency, dependency injection, and observability.",
+      "tags": [
+        "lab:effect-ts",
+        "domain:lang-compiler",
+        "typescript",
+        "typed-errors",
+        "concurrency",
+        "functional",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Effect-TS/effect",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "7c0143158d8ec06cb5bd4b5cc354a71400a803a8",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/storytold/lightcraft",
+      "shelf": "frontier-labs",
+      "title": "storytold/lightcraft",
+      "summary": "Pure-Rust non-destructive photo editor built from scratch with zero proprietary core.",
+      "tags": [
+        "lab:storytold",
+        "domain:creative",
+        "rust",
+        "photo-editor",
+        "non-destructive",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/storytold/lightcraft",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "22b0853abf985563e7d6c5805f9a4cfa28419a41",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/quickwit-oss/tantivy",
+      "shelf": "frontier-labs",
+      "title": "quickwit-oss/tantivy",
+      "summary": "Embeddable MIT-licensed full-text search engine library in Rust delivering sub-millisecond BM25 and faceted retrieval.",
+      "tags": [
+        "lab:quickwit-oss",
+        "domain:storage-search",
+        "search-engine",
+        "full-text",
+        "rust",
+        "bm25",
+        "lucene-alt",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/quickwit-oss/tantivy",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "472077abd060cb38b266de61a5aa7cafc793617e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/electric-sql/pglite",
+      "shelf": "frontier-labs",
+      "title": "electric-sql/pglite",
+      "summary": "Apache-2.0 PostgreSQL compiled to WebAssembly for zero-dependency embedded, browser, and local-first storage.",
+      "tags": [
+        "lab:electric-sql",
+        "domain:storage-search",
+        "postgres",
+        "wasm",
+        "embedded-db",
+        "local-first",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/electric-sql/pglite",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4ec58971c51c33df9a379e6cbc9c090ae30e90e6",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/livekit/agents",
+      "shelf": "frontier-labs",
+      "title": "livekit/agents",
+      "summary": "Real-time voice and multimodal agent framework built atop LiveKit WebRTC rooms for turn detection, STT/LLM/TTS orchestration, and telephony.",
+      "tags": [
+        "lab:livekit",
+        "domain:media-stream",
+        "voice-agent",
+        "webrtc",
+        "realtime",
+        "python",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/livekit/agents",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "a1e3c415fa81fb5f2dee61e68ea5eca2fa58fe61",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cactus-compute/cactus",
+      "shelf": "frontier-labs",
+      "title": "cactus-compute/cactus",
+      "summary": "Sub-50MB Apache-2.0 multimodal engine targeting offline voice, vision, and agentic inference on consumer devices.",
+      "tags": [
+        "lab:cactus-compute",
+        "domain:voice-ai",
+        "edge-ai",
+        "voice",
+        "vision",
+        "sub-50mb",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cactus-compute/cactus",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "6712734e596a82a10ce8ad83624bbae5b4966308",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/qwenlm/qwen3-tts",
+      "shelf": "frontier-labs",
+      "title": "QwenLM/Qwen3-TTS",
+      "summary": "Apache-2.0 Qwen3-TTS model series supporting expressive streaming speech synthesis, free-form voice design, and voice cloning.",
+      "tags": [
+        "lab:qwenlm",
+        "domain:voice-ai",
+        "tts",
+        "voice-design",
+        "voice-cloning",
+        "streaming",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/QwenLM/Qwen3-TTS",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "022e286b98fbec7e1e916cb940cdf532cd9f488e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/eleutherai/lm-evaluation-harness",
+      "shelf": "frontier-labs",
+      "title": "EleutherAI/lm-evaluation-harness",
+      "summary": "Standardized MIT-licensed framework for reproducible evaluation of language models across hundreds of benchmarks.",
+      "tags": [
+        "lab:eleutherai",
+        "domain:ml-infra",
+        "evals",
+        "benchmarks",
+        "llm",
+        "reproducible",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/EleutherAI/lm-evaluation-harness",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "65a25f43a712bceced763bcb2a1e31e16936253f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/n0-computer/iroh",
+      "shelf": "frontier-labs",
+      "title": "n0-computer/iroh",
+      "summary": "Key-addressed QUIC networking library with hole-punching and relay fallback for direct peer-to-peer streams.",
+      "tags": [
+        "lab:n0-computer",
+        "domain:media-stream",
+        "quic",
+        "p2p",
+        "nat-traversal",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/n0-computer/iroh",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "8c8b4be4f95fda1309dbd78e74f050322cac2b6f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/portless",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/portless",
+      "summary": "Eliminates localhost port collisions across parallel dev servers by assigning stable named local URLs.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:toolchain",
+        "local-dev",
+        "routing",
+        "agents",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/portless",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "80a0c5bdd10be36e8b3b2a85d83a43f4a736733a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/noctalia-dev/noctalia",
+      "shelf": "frontier-labs",
+      "title": "noctalia-dev/noctalia",
+      "summary": "Sleek, customizable desktop shell crafted natively for Wayland compositors.",
+      "tags": [
+        "lab:noctalia-dev",
+        "domain:ui-terminal",
+        "wayland",
+        "desktop-shell",
+        "ui",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/noctalia-dev/noctalia",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "d928fbf17a70f2def86da95146f9731d171cb68a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/storytold/vectorcraft",
+      "shelf": "frontier-labs",
+      "title": "storytold/vectorcraft",
+      "summary": "Clean-room pure-Rust vector graphics editor designed for fast native rendering.",
+      "tags": [
+        "lab:storytold",
+        "domain:creative",
+        "rust",
+        "vector-art",
+        "svg",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/storytold/vectorcraft",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "6bb86c13d6df550848c553d88ad44695f626233d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cloudflare/cloudflare-os",
+      "shelf": "frontier-labs",
+      "title": "cloudflare/cloudflare-os",
+      "summary": "Edge-native AI productivity workspace running documents, apps, and collaborative agents on Workers.",
+      "tags": [
+        "lab:cloudflare",
+        "domain:agent-runtime",
+        "workspace",
+        "workers",
+        "edge-os",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudflare/cloudflare-os",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "f348329877d85e98087aa80f5ff984f1d20b2b67",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/lancedb/lancedb",
+      "shelf": "frontier-labs",
+      "title": "lancedb/lancedb",
+      "summary": "Embedded Apache-2.0 multimodal vector and hybrid-search database built on the columnar Lance format in Rust.",
+      "tags": [
+        "lab:lancedb",
+        "domain:storage-search",
+        "vector-db",
+        "multimodal",
+        "lance",
+        "embedded",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/lancedb/lancedb",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "97c8670b8a97501054a3e5bfdf8d93a01783fd67",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/simonw/datasette",
+      "shelf": "frontier-labs",
+      "title": "simonw/datasette",
+      "summary": "Versatile open-source tool for exploring, querying, and publishing structured SQLite datasets as APIs and web UIs.",
+      "tags": [
+        "lab:simonw",
+        "domain:local-first-db",
+        "sqlite",
+        "python",
+        "publishing",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/simonw/datasette",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "fa8ff0888421c6a68da33ac223072d0afbbc7462",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kyutai-labs/moshi",
+      "shelf": "frontier-labs",
+      "title": "kyutai-labs/moshi",
+      "summary": "Full-duplex spoken dialogue foundation model and streaming audio framework by Kyutai Labs. Enables low-latency two-way conversation directly in audio space without cascaded ASR/TTS pipelines.",
+      "tags": [
+        "lab:kyutai-labs",
+        "domain:voice-ai",
+        "speech-to-speech",
+        "full-duplex",
+        "rust",
+        "python",
+        "audio-lm",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/kyutai-labs/moshi",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e6a55d2722a65870ef52a6c9f6ecfc0e90f38362",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/hexgrad/kokoro",
+      "shelf": "frontier-labs",
+      "title": "hexgrad/kokoro",
+      "summary": "Lightweight Apache-2.0 open-weight TTS model delivering strong naturalness at minimal compute cost for local and edge synthesis.",
+      "tags": [
+        "lab:hexgrad",
+        "domain:voice-ai",
+        "tts",
+        "open-weight",
+        "fast",
+        "onnx",
+        "javascript",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/hexgrad/kokoro",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "dfb907a02bba8152ca444717ca5d78747ccb4bec",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kyutai-labs/pocket-tts",
+      "shelf": "frontier-labs",
+      "title": "kyutai-labs/pocket-tts",
+      "summary": "Compact MIT-licensed TTS model engineered for smooth real-time CPU inference on edge and consumer devices without a GPU.",
+      "tags": [
+        "lab:kyutai-labs",
+        "domain:voice-ai",
+        "tts",
+        "cpu",
+        "on-device",
+        "streaming",
+        "2026-breakout",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kyutai-labs/pocket-tts",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "796abfa0037a4172e9334566b3cfbf6df8eec240",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/astrid-runtime/astrid",
+      "shelf": "frontier-labs",
+      "title": "astrid-runtime/astrid",
+      "summary": "Apache-2.0 portable capability-secure OS runtime in Rust for composable, least-privilege software execution.",
+      "tags": [
+        "lab:astrid-runtime",
+        "domain:security-kernel",
+        "capability-os",
+        "rust",
+        "isolation",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/astrid-runtime/astrid",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "d6a65ee135d84903189d944f379bcbf73c6a2a8c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/modem-dev/hunk",
+      "shelf": "frontier-labs",
+      "title": "modem-dev/hunk",
+      "summary": "Review-first terminal diff viewer purpose-built for inspecting agent-generated patches quickly.",
+      "tags": [
+        "lab:modem-dev",
+        "domain:ui-terminal",
+        "diff-viewer",
+        "terminal",
+        "code-review",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/modem-dev/hunk",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "127a01f4653ca723e6ac95a66315af7d51aa1269",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cloudflare/computer",
+      "shelf": "frontier-labs",
+      "title": "cloudflare/computer",
+      "summary": "Virtual filesystem backed by SQLite inside a Durable Object with pluggable execution surfaces for agents.",
+      "tags": [
+        "lab:cloudflare",
+        "domain:agent-runtime",
+        "durable-objects",
+        "sqlite",
+        "virtual-fs",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudflare/computer",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "f34343742d3f5e579f989dc185ff36d8ba680ffe",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/superradcompany/microsandbox",
+      "shelf": "frontier-labs",
+      "title": "superradcompany/microsandbox",
+      "summary": "Local-first microVM runtime providing strong hardware virtualization isolation for agent workloads.",
+      "tags": [
+        "lab:superradcompany",
+        "domain:sandbox",
+        "microvm",
+        "rust",
+        "local-first",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/superradcompany/microsandbox",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "181904cde7ac3a9565adb33e9b909470b4c773b2",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/ui",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/ui",
+      "summary": "Composable UI primitives and behaviors built for streaming and agent-driven web interfaces.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:ui-terminal",
+        "agent-ui",
+        "components",
+        "typescript",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/ui",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "cd76faa793df87139be5474ddc0b8337d61fb25a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/deepsec",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/deepsec",
+      "summary": "Deep automated security analysis toolkit built to help engineering teams and agents catch vulnerabilities early.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:security",
+        "appsec",
+        "scanning",
+        "agent-tool",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/deepsec",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "631c499e3a5ee0c520d4f68a7f9fe40f66d9b75d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/dmtrkovalenko/fframes",
+      "shelf": "frontier-labs",
+      "title": "dmtrKovalenko/fframes",
+      "summary": "High-speed programmatic video rendering framework designed for code-driven motion pipelines.",
+      "tags": [
+        "lab:dmtrkovalenko",
+        "domain:creative",
+        "video-rendering",
+        "programmatic",
+        "perf",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/dmtrKovalenko/fframes",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "37bf1093a57a051082617470c4400b08a3c6d8fd",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/smol-machines/smolvm",
+      "shelf": "frontier-labs",
+      "title": "smol-machines/smolvm",
+      "summary": "Embeddable, portable, branchable virtual machine runtime tailored to safe local agent execution.",
+      "tags": [
+        "lab:smol-machines",
+        "domain:sandbox",
+        "microvm",
+        "branchable",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/smol-machines/smolvm",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4eace484f0dd635b7ea54e18f17e27946ed64064",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cloudflare/boringtun",
+      "shelf": "frontier-labs",
+      "title": "cloudflare/boringtun",
+      "summary": "Userspace WireGuard implementation written in Rust for portable, memory-safe encrypted tunnels.",
+      "tags": [
+        "lab:cloudflare",
+        "domain:security",
+        "wireguard",
+        "rust",
+        "vpn",
+        "branch:master",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudflare/boringtun",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-3-Clause",
+        "commit": "6dcc889a95ad82400932f785d874421d70308195",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/rivet-dev/rivet",
+      "shelf": "frontier-labs",
+      "title": "rivet-dev/rivet",
+      "summary": "High-density Rust orchestrator built for scaling stateful, long-lived agentic workloads.",
+      "tags": [
+        "lab:rivet-dev",
+        "domain:agent-runtime",
+        "orchestrator",
+        "rust",
+        "stateful",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rivet-dev/rivet",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "f667bbb4f72ecbf7cda48359558468038d820499",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/voidzero-dev/vite-plus",
+      "shelf": "frontier-labs",
+      "title": "voidzero-dev/vite-plus",
+      "summary": "Unified web toolchain entry point integrating build, lint, test, and task execution around Vite and Oxc.",
+      "tags": [
+        "lab:voidzero-dev",
+        "domain:toolchain",
+        "vite",
+        "unified-toolchain",
+        "web",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/voidzero-dev/vite-plus",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "8d5bafd896bc128fe6d872bbea2f0e51059b5bf6",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/loro-dev/loro",
+      "shelf": "frontier-labs",
+      "title": "loro-dev/loro",
+      "summary": "High-performance MIT-licensed CRDT library in Rust supporting rich text, movable trees, and Git-like time-travel history.",
+      "tags": [
+        "lab:loro-dev",
+        "domain:storage-search",
+        "crdt",
+        "local-first",
+        "rust",
+        "richtext",
+        "time-travel",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/loro-dev/loro",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "5c881fc0a50f560a82f92c14890ca79e56964bf7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel/eve",
+      "shelf": "frontier-labs",
+      "title": "vercel/eve",
+      "summary": "Filesystem-first durable agent framework where workspace files serve as the primary durable state surface.",
+      "tags": [
+        "lab:vercel",
+        "domain:agent-runtime",
+        "durable-agent",
+        "filesystem",
+        "typescript",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel/eve",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "27dacdc1d55b827248e0107884830570fb78d475",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/storytold/figcraft",
+      "shelf": "frontier-labs",
+      "title": "storytold/figcraft",
+      "summary": "Clean-room pure-Rust collaborative interface design and prototyping tool.",
+      "tags": [
+        "lab:storytold",
+        "domain:creative",
+        "rust",
+        "ui-design",
+        "prototyping",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/storytold/figcraft",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "747f800944dd2abfc90a56e606694f5a2c32c27f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/perryts/perry",
+      "shelf": "frontier-labs",
+      "title": "PerryTS/perry",
+      "summary": "MIT-licensed native TypeScript/JavaScript compiler in Rust using SWC and LLVM to produce standalone executables without a JS runtime.",
+      "tags": [
+        "lab:perryts",
+        "domain:lang-compiler",
+        "typescript",
+        "compiler",
+        "rust",
+        "llvm",
+        "native",
+        "2026-breakout",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/PerryTS/perry",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "08a7a21fe89b57b4afed1650aba5625087e7e24f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/mitchellh/vouch",
+      "shelf": "frontier-labs",
+      "title": "mitchellh/vouch",
+      "summary": "Explicit vouch-based community trust system for gating participation and reducing spam in open projects.",
+      "tags": [
+        "lab:mitchellh",
+        "domain:security",
+        "trust-graph",
+        "governance",
+        "open-source",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/mitchellh/vouch",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "d66fa29a64600490892131ad87597c30c91fcac4",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/0xshug0/audio.cpp",
+      "shelf": "frontier-labs",
+      "title": "0xShug0/audio.cpp",
+      "summary": "Pure C++ audio inference engine powered by ggml with zero Python dependency, covering TTS, STT, VAD, voice conversion, and music generation.",
+      "tags": [
+        "lab:0xshug0",
+        "domain:voice-ai",
+        "cpp",
+        "ggml",
+        "tts",
+        "stt",
+        "vad",
+        "zero-python",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/0xShug0/audio.cpp",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "0b2eb4972829716315dd5b96702aadb5e0a66257",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/rivet-dev/agentos",
+      "shelf": "frontier-labs",
+      "title": "rivet-dev/agentos",
+      "summary": "Compact Linux-compatible WebAssembly sandbox engine written in Rust for dense multi-tenant agent execution.",
+      "tags": [
+        "lab:rivet-dev",
+        "domain:sandbox",
+        "wasm",
+        "linux-compat",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rivet-dev/agentos",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "1bb25fca4667a0102cfbb447fbc0d4f7d293351f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/primeintellect-ai/verifiers",
+      "shelf": "frontier-labs",
+      "title": "PrimeIntellect-ai/verifiers",
+      "summary": "MIT-licensed library for composing verifiable RL environments, rubrics, and multi-turn evaluation harnesses.",
+      "tags": [
+        "lab:primeintellect-ai",
+        "domain:ml-infra",
+        "rl",
+        "evals",
+        "verifiers",
+        "agent-training",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/PrimeIntellect-ai/verifiers",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "78d74e6d0c5ab5ae90326ea694b29b5093d74a86",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/google/anneal",
+      "shelf": "frontier-labs",
+      "title": "google/anneal",
+      "summary": "Google's Apache-2.0 toolchain translating Rust programs into Lean 4 for machine-checked formal verification.",
+      "tags": [
+        "lab:google",
+        "domain:formal-dst",
+        "rust",
+        "lean4",
+        "formal-verification",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/anneal",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "67c96c46aa870c93d8bb0d4df4c82c163db879af",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/openmoss/moss-tts-nano",
+      "shelf": "frontier-labs",
+      "title": "OpenMOSS/MOSS-TTS-Nano",
+      "summary": "100M-parameter Apache-2.0 multilingual TTS model built for real-time CPU inference, voice cloning, and 48 kHz stereo output.",
+      "tags": [
+        "lab:openmoss",
+        "domain:voice-ai",
+        "tts",
+        "100m",
+        "cpu",
+        "48khz",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/OpenMOSS/MOSS-TTS-Nano",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "dc75ef90620157bc73cd2950614c79b4eba3ee01",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/verus-lang/verus",
+      "shelf": "frontier-labs",
+      "title": "verus-lang/verus",
+      "summary": "SMT-backed MIT-licensed verifier for proving functional correctness and memory/concurrency invariants directly in Rust code.",
+      "tags": [
+        "lab:verus-lang",
+        "domain:formal-dst",
+        "rust",
+        "formal-verification",
+        "smt",
+        "systems",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/verus-lang/verus",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "fb5279106582f89d3b3124a4650f55c31780443c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/fx",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/fx",
+      "summary": "Unix-style minimalist coding agent written in Zig for fast startup and composable CLI pipelines.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:agent-runtime",
+        "zig",
+        "coding-agent",
+        "unix",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/fx",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "802ef0b2b9ca4b1a6940ca88f24ff01a01d1bae5",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/antithesishq/bombadil",
+      "shelf": "frontier-labs",
+      "title": "antithesishq/bombadil",
+      "summary": "Property-based testing framework for automatically exploring and verifying web and terminal user interfaces.",
+      "tags": [
+        "lab:antithesishq",
+        "domain:dst-verif",
+        "property-testing",
+        "ui-fuzzing",
+        "verification",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/antithesishq/bombadil",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "7e3056c32f31b85a186230ad52d779778df79b29",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/slatedb/slatedb",
+      "shelf": "frontier-labs",
+      "title": "slatedb/slatedb",
+      "summary": "Embedded Apache-2.0 LSM-tree key-value storage engine built directly atop cloud object storage.",
+      "tags": [
+        "lab:slatedb",
+        "domain:storage-search",
+        "lsm",
+        "object-storage",
+        "embedded-db",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/slatedb/slatedb",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "3ee33690c516a40a863cd693bd06d77d13de0f06",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/oxc-project/tsrs",
+      "shelf": "frontier-labs",
+      "title": "oxc-project/tsrs",
+      "summary": "Rust port of the TypeScript 7 type checker targeting native compiler speed and low memory overhead.",
+      "tags": [
+        "lab:oxc-project",
+        "domain:toolchain",
+        "typescript-7",
+        "rust",
+        "type-checker",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/oxc-project/tsrs",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "4e41eb73ea829ccc69af899fa52b660dc48e3ae6",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/livestorejs/livestore",
+      "shelf": "frontier-labs",
+      "title": "livestorejs/livestore",
+      "summary": "Apache-2.0 local-first state and sync framework combining reactive SQLite queries with deterministic event sourcing.",
+      "tags": [
+        "lab:livestorejs",
+        "domain:storage-search",
+        "local-first",
+        "sqlite",
+        "event-sourcing",
+        "sync",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/livestorejs/livestore",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "5f2ed24daad8dd5eb7db610b3806a592df1a262d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ataraxy-labs/sem",
+      "shelf": "frontier-labs",
+      "title": "Ataraxy-Labs/sem",
+      "summary": "Entity-level semantic version-control CLI providing AST-aware diffs, blame, and impact analysis across languages.",
+      "tags": [
+        "lab:ataraxy-labs",
+        "domain:toolchain",
+        "semantic-diff",
+        "git",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Ataraxy-Labs/sem",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "099315b0edbf26d9214cf15f1d2fb88946d8a1d1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/openclaw/acpx",
+      "shelf": "frontier-labs",
+      "title": "openclaw/acpx",
+      "summary": "Headless CLI client for creating, resuming, and scripting stateful Agent Client Protocol sessions.",
+      "tags": [
+        "lab:openclaw",
+        "domain:agent-runtime",
+        "acp",
+        "headless",
+        "sessions",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/openclaw/acpx",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "1de388d48fa1a820fb49f10b9893e6c05ff0924d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vortex-data/vortex",
+      "shelf": "frontier-labs",
+      "title": "vortex-data/vortex",
+      "summary": "Extensible Apache-2.0 Rust columnar file and memory format engineered for compressed random access and fast analytical scans.",
+      "tags": [
+        "lab:vortex-data",
+        "domain:storage-search",
+        "columnar",
+        "parquet-alt",
+        "rust",
+        "zero-copy",
+        "branch:develop",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vortex-data/vortex",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "dbb05aa271ab9a0039d73f29cf0e5c204e2f35a1",
+        "locator": "branch:develop"
+      }
+    },
+    {
+      "id": "frontier-labs/filosottile/yubikey-agent",
+      "shelf": "frontier-labs",
+      "title": "FiloSottile/yubikey-agent",
+      "summary": "Seamless ssh-agent backed by YubiKey hardware keys with minimal setup and touch-verified signing.",
+      "tags": [
+        "lab:filosottile",
+        "domain:security",
+        "ssh-agent",
+        "hardware-key",
+        "go",
+        "branch:main",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/FiloSottile/yubikey-agent",
+        "retrieved_at": "2026-12-27",
+        "licence": "BSD-3-Clause",
+        "commit": "651b6a5ee11bdfc00934f0b908babeae3f3c3ed7",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/libkrun/libkrun",
+      "shelf": "frontier-labs",
+      "title": "libkrun/libkrun",
+      "summary": "Embeddable Apache-2.0 Rust dynamic library providing lightweight VM-based process isolation on Linux KVM and Apple Silicon.",
+      "tags": [
+        "lab:libkrun",
+        "domain:security-kernel",
+        "microvm",
+        "rust",
+        "virtualization",
+        "library",
+        "macos-linux",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/libkrun/libkrun",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "04d1f05277f7f14d3f2f1a9bcc8c85df5458e374",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/nickel-lang/nickel",
+      "shelf": "frontier-labs",
+      "title": "nickel-lang/nickel",
+      "summary": "Gradually typed MIT-licensed configuration language with runtime contracts, safe merging, and clean JSON/YAML/TOML export.",
+      "tags": [
+        "lab:nickel-lang",
+        "domain:lang-compiler",
+        "config-language",
+        "contracts",
+        "typed",
+        "rust",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/nickel-lang/nickel",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "6bffd546f2d43e7d95bbcde45ced69ac2214710e",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/nexu-io/opentv",
+      "shelf": "frontier-labs",
+      "title": "nexu-io/opentv",
+      "summary": "Open-source short-drama and motion-comic generation studio bundling 200+ reusable visual templates.",
+      "tags": [
+        "lab:nexu-io",
+        "domain:creative",
+        "short-drama",
+        "templates",
+        "video-ai",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/nexu-io/opentv",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "f5e8ec11d91f00548df498f6e09331f982667343",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/noctalia-dev/umbriel",
+      "shelf": "frontier-labs",
+      "title": "noctalia-dev/umbriel",
+      "summary": "Daily-driver Wayland compositor supporting scrolling, dwindle, and master layouts with shader extensibility.",
+      "tags": [
+        "lab:noctalia-dev",
+        "domain:ui-terminal",
+        "wayland",
+        "compositor",
+        "tiling",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/noctalia-dev/umbriel",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "19e814cae20129755d3d038484bfda4739b05dfd",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/earendil-works/gondolin",
+      "shelf": "frontier-labs",
+      "title": "earendil-works/gondolin",
+      "summary": "Experimental Linux microVM sandbox pairing a Rust hypervisor wrapper with a TypeScript control plane.",
+      "tags": [
+        "lab:earendil-works",
+        "domain:sandbox",
+        "microvm",
+        "rust",
+        "ts-control-plane",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/earendil-works/gondolin",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "aa075db96ebf566e120e5611fc2905532c5ee8e1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/arcboxlabs/arcbox",
+      "shelf": "frontier-labs",
+      "title": "arcboxlabs/arcbox",
+      "summary": "Rust runtime giving AI agents isolated Linux/macOS machines with dedicated kernels, filesystems, and networking.",
+      "tags": [
+        "lab:arcboxlabs",
+        "domain:sandbox",
+        "microvm",
+        "containers",
+        "rust",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/arcboxlabs/arcbox",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "31419ccf96e624f9e40724c936c86147e1ca92bc",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/quint-co/quint",
+      "shelf": "frontier-labs",
+      "title": "quint-co/quint",
+      "summary": "Modern Apache-2.0 executable specification language grounded in TLA+ with typechecking, simulation, and model-checking tooling.",
+      "tags": [
+        "lab:quint-co",
+        "domain:formal-dst",
+        "tla",
+        "specification",
+        "model-checking",
+        "typescript",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/quint-co/quint",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "2cc1e378af2d6099e952de647182488c54e7d4be",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/primeintellect-ai/prime-rl",
+      "shelf": "frontier-labs",
+      "title": "PrimeIntellect-ai/prime-rl",
+      "summary": "Apache-2.0 asynchronous distributed reinforcement learning trainer for frontier reasoning and agent post-training.",
+      "tags": [
+        "lab:primeintellect-ai",
+        "domain:ml-infra",
+        "rl",
+        "post-training",
+        "distributed",
+        "async-rl",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/PrimeIntellect-ai/prime-rl",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "ad60d2c37f14279000afc9bae4e224030161db56",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cedar-policy/cedar",
+      "shelf": "frontier-labs",
+      "title": "cedar-policy/cedar",
+      "summary": "Fast Apache-2.0 authorization policy language and Rust engine backed by Lean 4 formal specifications.",
+      "tags": [
+        "lab:cedar-policy",
+        "domain:security-kernel",
+        "authorization",
+        "policy-engine",
+        "rust",
+        "formally-verified",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cedar-policy/cedar",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "48982583c04173b2e03230e752e2a65464dd6661",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/1jehuang/mermaid-rs-renderer",
+      "shelf": "frontier-labs",
+      "title": "1jehuang/mermaid-rs-renderer",
+      "summary": "Fast native Rust Mermaid diagram renderer producing SVG output without spawning a headless browser.",
+      "tags": [
+        "lab:1jehuang",
+        "domain:ui-terminal",
+        "mermaid",
+        "rust",
+        "svg",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/1jehuang/mermaid-rs-renderer",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "3726ccbffe0e8032361eb9668694b24f77858060",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/moq-dev/moq",
+      "shelf": "frontier-labs",
+      "title": "moq-dev/moq",
+      "summary": "Media over QUIC transport and relay implementation built for real-time latency at massive scale.",
+      "tags": [
+        "lab:moq-dev",
+        "domain:media-stream",
+        "media-over-quic",
+        "rust",
+        "low-latency",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/moq-dev/moq",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "fdb1628259b543c15eb79b9ec495d206cd5926dd",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/aidenybai/tla-ts",
+      "shelf": "frontier-labs",
+      "title": "aidenybai/tla-ts",
+      "summary": "MIT-licensed toolkit bringing TLA+ formal specification and verification workflows directly to TypeScript (verified LICENSE).",
+      "tags": [
+        "lab:aidenybai",
+        "domain:formal-dst",
+        "typescript",
+        "tla",
+        "formal-verification",
+        "2026-breakout",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/aidenybai/tla-ts",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "4af83d5f263696a3b862f1979bcce870f9ffbf00",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/openclaw/crabbox",
+      "shelf": "frontier-labs",
+      "title": "openclaw/crabbox",
+      "summary": "Ephemeral test-box runner that warms a remote environment, syncs a local diff, and executes the test suite.",
+      "tags": [
+        "lab:openclaw",
+        "domain:sandbox",
+        "go",
+        "remote-test",
+        "ephemeral-box",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/openclaw/crabbox",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "99605c54937777b0f4438f35359edbea40ee4aaa",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/weavon/weavon",
+      "shelf": "frontier-labs",
+      "title": "weavon/weavon",
+      "summary": "Safe-Rust drop-in Pandoc replacement spanning 67 input and 86 output formats with built-in PDF rendering, RAG chunking, diff, lint, and WASM.",
+      "tags": [
+        "lab:weavon",
+        "domain:lang-compiler",
+        "pandoc-alternative",
+        "rust",
+        "pdf",
+        "rag-chunker",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/weavon/weavon",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e7777c69fbddf47636d33f77865b518f2468fbe9",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/erkamyaman/safe-anything",
+      "shelf": "frontier-labs",
+      "title": "erkamyaman/safe-anything",
+      "summary": "Agent skill focused on systematic codebase security review to surface exploitable flaws prior to release.",
+      "tags": [
+        "lab:erkamyaman",
+        "domain:security",
+        "security-review",
+        "agent-skill",
+        "audit",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/erkamyaman/safe-anything",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "80414db51a02ca47fe99de775056a02121b7e301",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/openclaw/lobster",
+      "shelf": "frontier-labs",
+      "title": "openclaw/lobster",
+      "summary": "Typed local-first workflow shell that composes agent skills and tools into deterministic macro pipelines.",
+      "tags": [
+        "lab:openclaw",
+        "domain:agent-runtime",
+        "workflow-shell",
+        "macros",
+        "local-first",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/openclaw/lobster",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "bd172ed820cc9202e03d6c454a5ac1d162647b22",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/cloudflare/sandbox-sdk",
+      "shelf": "frontier-labs",
+      "title": "cloudflare/sandbox-sdk",
+      "summary": "Apache-2.0 SDK (verified in packages/sandbox/LICENSE) for spinning up isolated code-execution sandboxes on edge infrastructure.",
+      "tags": [
+        "lab:cloudflare",
+        "domain:sandbox",
+        "workers",
+        "sdk",
+        "edge-sandbox",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudflare/sandbox-sdk",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "61cac81b53334b314e4a4daf04486b9cee9b65c2",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/jdx/mr-boxington",
+      "shelf": "frontier-labs",
+      "title": "jdx/mr-boxington",
+      "summary": "Rust build cache reusing Cargo compiler artifacts across parallel git worktrees to slash compile latency.",
+      "tags": [
+        "lab:jdx",
+        "domain:toolchain",
+        "rust",
+        "build-cache",
+        "worktrees",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jdx/mr-boxington",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "88a70b60a63c8c6213eb14611ca4643e3fa5e567",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/kavinsood/yaos",
+      "shelf": "frontier-labs",
+      "title": "kavinsood/yaos",
+      "summary": "0BSD-licensed zero-terminal real-time sync engine deployed directly on a self-hosted Cloudflare Worker.",
+      "tags": [
+        "lab:kavinsood",
+        "domain:storage-search",
+        "sync-engine",
+        "cloudflare-workers",
+        "crdt",
+        "local-first",
+        "2026-breakout",
+        "branch:main",
+        "spdx:0bsd"
+      ],
+      "citation": {
+        "url": "https://github.com/kavinsood/yaos",
+        "retrieved_at": "2026-12-27",
+        "licence": "0BSD",
+        "commit": "154e87dd3252de759525957863cbbdbcb5352e02",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/rivet-dev/open-orange",
+      "shelf": "frontier-labs",
+      "title": "rivet-dev/open-orange",
+      "summary": "Self-hostable runtime that executes Cloudflare Workers and Durable Objects unchanged on major clouds or bare metal.",
+      "tags": [
+        "lab:rivet-dev",
+        "domain:agent-runtime",
+        "workers",
+        "durable-objects",
+        "self-hosted",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rivet-dev/open-orange",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "42a23a4c1b48d9e39f040392598b96751f74d15e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/trailofbits/coop",
+      "shelf": "frontier-labs",
+      "title": "trailofbits/coop",
+      "summary": "Trail of Bits' Apache-2.0 isolated VM runner in Rust for safely executing autonomous coding agents.",
+      "tags": [
+        "lab:trailofbits",
+        "domain:security-kernel",
+        "vm-sandbox",
+        "rust",
+        "agent-security",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/trailofbits/coop",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "0873d9882e0cf88d92a51fc12df408bf12d82ec0",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/s2-streamstore/s2",
+      "shelf": "frontier-labs",
+      "title": "s2-streamstore/s2",
+      "summary": "Durable Streams API for building append-only, replayable event and agent-state logs.",
+      "tags": [
+        "lab:s2-streamstore",
+        "domain:local-first-db",
+        "durable-streams",
+        "append-log",
+        "storage",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/s2-streamstore/s2",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "f13e7a2d466e5ea78a7e5826f94578ce2ec36978",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/n0-computer/dumbpipe",
+      "shelf": "frontier-labs",
+      "title": "n0-computer/dumbpipe",
+      "summary": "Minimal Rust utility creating encrypted peer-to-peer Unix pipes across NATs between arbitrary devices.",
+      "tags": [
+        "lab:n0-computer",
+        "domain:media-stream",
+        "cli",
+        "p2p",
+        "unix-pipes",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/n0-computer/dumbpipe",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "db77f9fba667e5b9cfd741821aceaac690efc375",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/lalitmaganti/syntaqlite",
+      "shelf": "frontier-labs",
+      "title": "LalitMaganti/syntaqlite",
+      "summary": "Fast Rust parser, formatter, static analyzer, and language server dedicated to SQLite SQL.",
+      "tags": [
+        "lab:lalitmaganti",
+        "domain:local-first-db",
+        "sqlite",
+        "lsp",
+        "formatter",
+        "rust",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/LalitMaganti/syntaqlite",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "ed056bad41b4caf98b6c43e33ed55b52257a5c71",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/multikernel/sandlock",
+      "shelf": "frontier-labs",
+      "title": "multikernel/sandlock",
+      "summary": "Ultra-light Apache-2.0 Linux process sandbox in Rust using kernel primitives with no container, VM, or root privileges.",
+      "tags": [
+        "lab:multikernel",
+        "domain:security-kernel",
+        "landlock",
+        "sandbox",
+        "linux",
+        "rust",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/multikernel/sandlock",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "34f3a7356139a1b54335aca3f695e5cc76ab5918",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/itsthecsguy/ratchet",
+      "shelf": "frontier-labs",
+      "title": "itsthecsguy/ratchet",
+      "summary": "Static checker that validates AGENTS.md, CLAUDE.md, and SKILL.md rules as enforceable contracts.",
+      "tags": [
+        "lab:itsthecsguy",
+        "domain:dst-verif",
+        "skill-typecheck",
+        "guardrails",
+        "verification",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/itsthecsguy/ratchet",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "c42776be0a777aec649b7290e064c5707145d4e1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/storytold/boxcraft",
+      "shelf": "frontier-labs",
+      "title": "storytold/boxcraft",
+      "summary": "Pure-Rust virtual machine manager with guided OS setup and native virtualization (MIT/Apache-2.0 dual).",
+      "tags": [
+        "lab:storytold",
+        "domain:sandbox",
+        "vm-manager",
+        "rust",
+        "native-virt",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/storytold/boxcraft",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "3821c193d22e3cc3a1063b0b2dd4e5ea9e80d353",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/karib0u/rustinel",
+      "shelf": "frontier-labs",
+      "title": "Karib0u/rustinel",
+      "summary": "Self-hosted Apache-2.0 Rust endpoint detection running Sigma, YARA, and IOC rules on native OS telemetry without a cloud account.",
+      "tags": [
+        "lab:karib0u",
+        "domain:security-kernel",
+        "edr",
+        "ebpf",
+        "sigma",
+        "yara",
+        "rust",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Karib0u/rustinel",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "7d7978f3c69402a67d397b3c396325085268b833",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/vercel-labs/durable-harness",
+      "shelf": "frontier-labs",
+      "title": "vercel-labs/durable-harness",
+      "summary": "Durable execution wrapper that lets heterogeneous coding-agent harnesses survive crashes, pauses, and restarts.",
+      "tags": [
+        "lab:vercel-labs",
+        "domain:agent-runtime",
+        "durable-execution",
+        "multi-harness",
+        "wrapping",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vercel-labs/durable-harness",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "24a8871c99dc98ab318c770cf0ef6ea83af1e7f1",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/landlock-lsm/rust-landlock",
+      "shelf": "frontier-labs",
+      "title": "landlock-lsm/rust-landlock",
+      "summary": "Official safe-Rust bindings for Linux Landlock LSM enabling unprivileged process-local sandboxing (verified MIT/Apache-2.0).",
+      "tags": [
+        "lab:landlock-lsm",
+        "domain:security-kernel",
+        "landlock",
+        "linux-sandbox",
+        "rust",
+        "lsm",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/landlock-lsm/rust-landlock",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "a05c417578557827ddedabe130615bef1e9de376",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/antithesishq/antithesis-skills",
+      "shelf": "frontier-labs",
+      "title": "antithesishq/antithesis-skills",
+      "summary": "Reusable AI agent skills encapsulating deterministic simulation testing workflows and invariant checks.",
+      "tags": [
+        "lab:antithesishq",
+        "domain:dst-verif",
+        "dst",
+        "agent-skills",
+        "simulation",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/antithesishq/antithesis-skills",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "e69e5722f9e860d7bdd7314c7e5de130e462b76d",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/greyhavenhq/greywall",
+      "shelf": "frontier-labs",
+      "title": "GreyhavenHQ/greywall",
+      "summary": "Deny-by-default Apache-2.0 container-free sandbox for AI coding agents enforcing filesystem, network, and syscall isolation on Linux and macOS.",
+      "tags": [
+        "lab:greyhavenhq",
+        "domain:security-kernel",
+        "sandbox",
+        "landlock",
+        "agent-security",
+        "go",
+        "2026-breakout",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/GreyhavenHQ/greywall",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "60ab1b5bfd41c1683220435a85fc116dc29fd04f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/lalitmaganti/buildprof",
+      "shelf": "frontier-labs",
+      "title": "LalitMaganti/buildprof",
+      "summary": "Records every process and file access across a build and renders an interactive timeline to locate bottlenecks.",
+      "tags": [
+        "lab:lalitmaganti",
+        "domain:toolchain",
+        "build-profiler",
+        "io-trace",
+        "perf",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/LalitMaganti/buildprof",
+        "retrieved_at": "2026-12-27",
+        "licence": "Apache-2.0",
+        "commit": "3ef2a520875f1b97a2025d1bfcc84750c0e3bf4e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/ataraxy-labs/flint",
+      "shelf": "frontier-labs",
+      "title": "Ataraxy-Labs/flint",
+      "summary": "Drop-in cargo wrapper aiming to accelerate Rust development builds by bypassing heavy LLVM codegen.",
+      "tags": [
+        "lab:ataraxy-labs",
+        "domain:toolchain",
+        "rust",
+        "fast-builds",
+        "no-llvm",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Ataraxy-Labs/flint",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "b1b4358a10fff6f3d99336ca9765f2ea8ed5e004",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/s2-streamstore/mad-turmoil",
+      "shelf": "frontier-labs",
+      "title": "s2-streamstore/mad-turmoil",
+      "summary": "Deterministic scheduling helpers bringing madsim-style simulation guarantees to turmoil network tests.",
+      "tags": [
+        "lab:s2-streamstore",
+        "domain:dst-verif",
+        "rust",
+        "determinism",
+        "simulation",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/s2-streamstore/mad-turmoil",
+        "retrieved_at": "2026-12-27",
+        "licence": "MIT",
+        "commit": "81635fa343827dc4f2692023a27d32ac3ceb1d8d",
+        "locator": "branch:main"
+      }
+    }
+  ]
+}

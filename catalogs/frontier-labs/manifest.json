@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "frontier-labs",
+  "title": "Frontier Open-Source Labs",
+  "what": "Audited, SHA-pinned permissive open-source repositories across AnomalyCo, peer frontier engineering labs, principal builders, and 2026 breakout teams, with a verified licence-trap watchlist.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 219,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

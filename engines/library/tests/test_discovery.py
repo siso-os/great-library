@@ -20,6 +20,22 @@ class Discovery(unittest.TestCase):
         self.assertEqual(len(rows), 20)
         self.assertEqual([qid for qid, ok, _, _ in rows if not ok], [])
 
+    def test_find_filtered_and_pull_recipe(self):
+        hits = library.find_filtered("dictation hyprland", limit=5, shelf="frontier-labs")
+        self.assertTrue(any(h["title"] == "anomalyco/hex" for h in hits), hits)
+        tagged = library.find_filtered("", limit=10, shelf="frontier-labs", tag="lab:anomalyco")
+        self.assertTrue(len(tagged) >= 5, tagged)
+        recipe = library.pull_recipe("anomalyco/isocast")
+        self.assertIsNotNone(recipe)
+        self.assertEqual(recipe["id"], "frontier-labs/anomalyco/isocast")
+        self.assertTrue(recipe["client_promotable"])
+        self.assertRegex(recipe["commit"], r"^[0-9a-f]{40}$")
+        self.assertIn("git/trees/", recipe["inspect_tree_cmd"])
+        self.assertIn("fetch --depth 1", recipe["fetch_pinned_cmd"])
+        by_id = library.pull_recipe(recipe["id"])
+        self.assertEqual(by_id["commit"], recipe["commit"])
+        self.assertIsNone(library.pull_recipe("does-not-exist/nope"))
+
 
 def load_tests(loader, tests, pattern):
     """Each individually addressable entry should be findable by its own title."""
