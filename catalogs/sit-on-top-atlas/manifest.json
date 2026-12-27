@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "sit-on-top-atlas",
+  "title": "Sit-On-Top Internet Data Atlas",
+  "what": "Verified catalog of 462 permissive public-domain, open-government, and MIT/Apache/CC0 bulk datasets, registries, benchmark matrices, and high-value reference websites across all 12 internet verticals, each annotated with its scrape/bulk-ingest method and build-time synthesis play.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 462,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}
