@@ -1,0 +1,32 @@
+{
+  "schema": "siso.shard/1",
+  "id": "bedrock.code-kernel.mount",
+  "title": "Session-gated block mount lifecycle",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "sub_pillar": "code-kernel/block-lifecycle",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "One mount queue prevents every embedded surface from inventing its own race handling.",
+  "reasoning": [
+    "Give each namespace one owner.",
+    "Check session expiry and revocation before preload and again before mount.",
+    "Serialize cleanup before the next mount and project only approved public fields into the build."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController",
+      "note": "Cancellation of asynchronous operations. Background reference only."
+    }
+  ],
+  "success_criteria": "Revocation during preload prevents mount. Across two overlapping requests the old cleanup finishes before the new owner mounts. At most one owner is live.",
+  "falsifier": "A delayed preload mounts after the session expires.",
+  "target_consumers": [
+    "bedrock"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

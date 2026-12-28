@@ -1,0 +1,34 @@
+{
+  "schema": "siso.shard/1",
+  "id": "bedrock.trust-contract.p11",
+  "title": "P11 write-side idempotency for external actions",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "sub_pillar": "trust-contract/external-actions",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "Every connector can reuse the same retry and reconciliation tests.",
+  "reasoning": [
+    "Require an explicit account and fresh authorization.",
+    "Check rate limits before idempotency lookup.",
+    "Bind the key to scope and request content.",
+    "Retain failures as well as successes, mark replays and reconcile an indeterminate 500 before retrying.",
+    "Keep preview_only free of writes."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://docs.stripe.com/api/idempotent_requests",
+      "note": "Idempotent request semantics. Background reference only."
+    }
+  ],
+  "success_criteria": "Two identical authorized submissions produce one effect. A changed payload with the same key is rejected. Preview produces zero effects and revoked callers cannot replay.",
+  "falsifier": "A timeout causes a second charge before the first outcome is known.",
+  "target_consumers": [
+    "bedrock"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

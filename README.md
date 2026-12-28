@@ -61,6 +61,7 @@ Counted 2026-12-28 by `engines/library/holdings.py` in [Great Library](https://g
 | [AI models](https://models.sisolabs.space/) | Which model to buy and at what price | 1,446 models tested, 735 priced |
 | [Agent tools and lessons](https://agents.sisolabs.space/) | What works when agents do the work | 156 tools judged, 62 answers |
 | [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/main/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
+| [Architecture patterns](https://github.com/siso-os/great-library/tree/main/catalogs/architecture-patterns) | Which contract to use and how to test it | 15 patterns |
 | [God Questions](https://github.com/siso-os/great-library/tree/main/catalogs/god-questions) | What is still unsolved in engineering | 809 questions |
 | [Frontier lab code](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-labs) | What the best labs have published | 219 repositories |
 | [Sit-on-top sources](https://github.com/siso-os/great-library/tree/main/catalogs/sit-on-top-atlas) | What to build on instead of rebuilding | 462 permissive sources |
@@ -99,7 +100,7 @@ Ask it when it covers your subject.
 
 | Benchmark | The bar | Measure it |
 |---|---|---|
-| A newcomer's 20 questions are answered offline ([receipt](docs/receipts/library-bench.json)) | at least 19 of 20, each within 15,000 tokens | `python3 engines/library/library.py bench` |
+| A newcomer's 22 questions are answered offline ([receipt](docs/receipts/library-bench.json)) | at least 21 of 22, each within 15,000 tokens | `python3 engines/library/library.py bench` |
 | Published figures match the files | no drift | `python3 engines/library/emit_site_facts.py --check` |
 | Only permissive licences can be copied into client work ([list](schemas/licence-allowlist.json)) | no exceptions | `python3 engines/library/check.py` |
 | Every link on this page opens | no dead link | `python3 engines/library/holdings.py --check README.md` |
@@ -119,6 +120,7 @@ Ask it when it covers your subject.
 | [Frontier labs](catalogs/frontier-labs/README.md) | Code the leading labs published |
 | [Sit-on-top atlas](catalogs/sit-on-top-atlas/README.md) | Sources to build on |
 | [Ideas](catalogs/ideas/README.md) | A proposal format that says how the idea could be proved wrong |
+| [Architecture patterns](catalogs/architecture-patterns/README.md) | Search design contracts, check catalog growth and scan workspace licence boundaries |
 | [AST gates](catalogs/ast-gates/README.md), [Simulation testing](catalogs/dst-ci-sandbox/README.md), [Formal verification](catalogs/formal-verif/README.md), [Merge and version control](catalogs/merge-vcs/README.md), [Rust databases and media](catalogs/rust-db-media/README.md) | Short shelves of picked engineering sources |
 
 The offline search is [`engines/library`](engines/library/library.py).

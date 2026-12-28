@@ -1,0 +1,35 @@
+{
+  "schema": "siso.shard/1",
+  "id": "great-library.catalogs.gq-004",
+  "title": "GQ-004 MIT and AGPL monorepo split",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "sub_pillar": "catalogs/licensing",
+  "tier": 2,
+  "stage": "admitted",
+  "why_10x": "A repeatable package boundary scan narrows manual review to suspicious edges and unknowns.",
+  "reasoning": [
+    "Read package.json licenses per workspace.",
+    "Follow static import and re-export edges from MIT, Apache-2.0 and ISC packages.",
+    "Block paths into AGPL, GPL or NOASSERTION packages.",
+    "Review unknowns.",
+    "In one pilot 11 of 11 candidate packages declared MIT with no observed edge into the AGPL apps.",
+    "Isolated build and render remained untested."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/",
+      "note": "Package license and workspace metadata. Background reference only."
+    }
+  ],
+  "success_criteria": "The scanner accepts a separated workspace and rejects a planted MIT-to-AGPL import. Before reuse, independently verify notices, dependencies, isolated build and rendering.",
+  "falsifier": "A permissive package needs copyleft application code to build or render in isolation.",
+  "target_consumers": [
+    "great-library"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 14
+}

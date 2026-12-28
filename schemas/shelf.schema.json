@@ -70,6 +70,14 @@
       "type": "string",
       "minLength": 1
     },
+    "answer_release": {
+      "type": "string",
+      "minLength": 1
+    },
+    "qualified_consumer": {
+      "type": "string",
+      "minLength": 1
+    },
     "pii_audit": {
       "enum": [
         "pass",

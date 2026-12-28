@@ -15,9 +15,9 @@ class Discovery(unittest.TestCase):
         hits = library.find(question["ask"], limit=5)
         self.assertIn("catalogs/ui-hub/NOTICE", [where for where, _ in hits])
 
-    def test_all_twenty_questions_reach_their_answers(self):
+    def test_all_questions_reach_their_answers(self):
         _, rows = library.bench()
-        self.assertEqual(len(rows), 20)
+        self.assertEqual(len(rows), 22)
         self.assertEqual([qid for qid, ok, _, _ in rows if not ok], [])
 
     def test_find_filtered_and_pull_recipe(self):

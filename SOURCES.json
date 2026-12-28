@@ -202,6 +202,7 @@
       "mode": "copied",
       "into": [
         "schemas",
+        "catalogs/architecture-patterns",
         "catalogs/world-graph",
         "catalogs/ideas",
         "catalogs/merge-vcs",
@@ -214,6 +215,12 @@
         "engines/library",
         "web",
         "docs"
+      ],
+      "changed": [
+        "Original MIT pattern descriptions, acceptance tests and counterexamples synthesized from research at siso-monorepo revision 0864f8a1a5d9b7d2013025c21d7036aab01a49e4. Only aggregate pilot measurements are included."
+      ],
+      "held_out": [
+        "Underlying research documents, source code, raw observations and private identifiers"
       ],
       "pii_audit": {
         "status": "pass",

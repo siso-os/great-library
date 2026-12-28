@@ -1,0 +1,32 @@
+{
+  "schema": "siso.shard/1",
+  "id": "bedrock.machine-kernel.p14",
+  "title": "P14 multi-object recovery horizon",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "sub_pillar": "machine-kernel/recovery",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "A shared recovery calculation makes the weakest rollback dependency visible before each release.",
+  "reasoning": [
+    "For each composition take the shortest rollback window across code, config, secrets, schema, data, donor revision, route and connector credentials.",
+    "Select a runtime owner for package-in-host, microfrontend, sidecar service, worker or scheduled job.",
+    "Reject dual writers and unproven recovery."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.postgresql.org/docs/current/continuous-archiving.html",
+      "note": "Point-in-time recovery and log retention. Background reference only."
+    }
+  ],
+  "success_criteria": "All eight windows cover the support period. A 24-hour minimum permits 24 hours of support and refuses 25. A missing window blocks release.",
+  "falsifier": "A seven-day code rollback permits a week of support when data expires after a day.",
+  "target_consumers": [
+    "bedrock"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

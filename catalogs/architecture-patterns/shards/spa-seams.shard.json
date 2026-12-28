@@ -1,0 +1,36 @@
+{
+  "schema": "siso.shard/1",
+  "id": "agency-os.ui.spa-seams",
+  "title": "Five seams for donor SPA assimilation",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "sub_pillar": "ui/embedded-apps",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "A five-part checklist catches worker and route failures before integrating each new app.",
+  "reasoning": [
+    "Adapt the built artifact.",
+    "(1) Set asset base and publicPath.",
+    "(2) Scope the window.fetch bridge and restore it only while still owned.",
+    "(3) Install a Web Worker prelude because workers bypass window.fetch.",
+    "(4) Keep global navigation with the host and contextual routes with the guest.",
+    "(5) Prewarm cold assets.",
+    "Bind identity by immutable host ID."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/fetch",
+      "note": "Worker-specific fetch API. Background reference only."
+    }
+  ],
+  "success_criteria": "Cold-load a nested route. Both window and worker requests use the intended base. Unmount preserves a newer bridge installed by another owner.",
+  "falsifier": "The main view works but a worker still calls the original origin.",
+  "target_consumers": [
+    "agency-os"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

@@ -37,6 +37,39 @@
     },
     "citation": {
       "$ref": "citation.schema.json"
+    },
+    "pillar": {
+      "enum": [
+        "bedrock",
+        "agency-os",
+        "agent-os",
+        "great-library"
+      ]
+    },
+    "success_criteria": {
+      "type": "string",
+      "minLength": 1
+    },
+    "falsifier": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ui_hub_filter": {
+      "type": "object"
+    },
+    "shard": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stage": {
+      "enum": [
+        "found",
+        "reasoned",
+        "admitted",
+        "wired",
+        "proven",
+        "cut"
+      ]
     }
   }
 }

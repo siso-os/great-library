@@ -20,15 +20,15 @@
       "minLength": 1
     },
     "pass_at": {
-      "const": 19
+      "const": 21
     },
     "token_budget": {
       "const": 15000
     },
     "questions": {
       "type": "array",
-      "minItems": 20,
-      "maxItems": 20,
+      "minItems": 22,
+      "maxItems": 22,
       "items": {
         "type": "object",
         "additionalProperties": false,

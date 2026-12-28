@@ -1,0 +1,35 @@
+{
+  "schema": "siso.shard/1",
+  "id": "bedrock.code-kernel.p12",
+  "title": "P12 deterministic compatibility and authority solver",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "sub_pillar": "code-kernel/composition",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "One compatibility decision can replace repeated manual reviews for every candidate binding.",
+  "reasoning": [
+    "Run 22 ordered rules over 19 constraints in seven phases.",
+    "Check eligibility, host fit, port closure, exclusive ownership, authority, recovery and glue budget.",
+    "Keep namespace ownership separate from migration ownership.",
+    "Intersect host, capability, resource and approval scopes.",
+    "Return PASS, the first named FAIL or UNDERDETERMINED for missing evidence.",
+    "Never relax a rule."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.rfc-editor.org/rfc/rfc6749#section-3.3",
+      "note": "OAuth scope vocabulary. Background reference only."
+    }
+  ],
+  "success_criteria": "Permuting candidates preserves the verdict and first failing rule. Removing approval evidence prevents PASS. Every granted action belongs to all four scopes.",
+  "falsifier": "Two modules claim one migration owner under different namespaces and both pass.",
+  "target_consumers": [
+    "bedrock"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

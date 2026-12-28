@@ -1,0 +1,13 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "architecture-patterns",
+  "title": "Architecture patterns",
+  "what": "Design contracts for composing modules, routing work, recovering releases and qualifying sources. Each gives a test and a counterexample.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 15,
+  "unit": "patterns",
+  "sources": ["great-library"],
+  "pii_audit": "pass"
+}

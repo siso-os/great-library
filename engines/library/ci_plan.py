@@ -35,7 +35,8 @@ GLOBAL_FULL_PATHS = (
 # Exact path prefixes for shelf-scoped jobs and library sub-steps.
 SCOPED_PREFIXES = {
     "people-graph": ("catalogs/people-graph/", "engines/people-graph/"),
-    "ui-hub": ("catalogs/ui-hub/", "engines/ui-hub/"),
+    "ui-hub": ("catalogs/ui-hub/", "engines/ui-hub/",
+               "engines/library/license_split_scan.mjs", "engines/library/tests/test_license_split_scan.mjs"),
     "declassified": ("catalogs/declassified/", "engines/declassified/"),
     "atlas-check": ("engines/atlas-check/",),
     "books": ("catalogs/books/", "engines/books/"),
@@ -66,6 +67,7 @@ SAFE_CORE_PREFIXES = (
     "catalogs/world-graph/",
     "catalogs/merge-vcs/",
     "catalogs/formal-verif/",
+    "catalogs/architecture-patterns/",
     "catalogs/ast-gates/",
     "catalogs/dst-ci-sandbox/",
     "catalogs/rust-db-media/",

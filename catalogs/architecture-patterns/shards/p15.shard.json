@@ -1,0 +1,34 @@
+{
+  "schema": "siso.shard/1",
+  "id": "agent-os.evals.p15",
+  "title": "P15 signal_class router and OutcomeReceipt",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "sub_pillar": "evals/outcomes",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "Collapse a shared incident once instead of teaching every ranker the same wrong lesson.",
+  "reasoning": [
+    "Record subject, outcome, signal_class and cause_id in each OutcomeReceipt.",
+    "Only quality changes ranking.",
+    "Route environmental, contract_defect and binding_defect to their owners.",
+    "Collapse correlated reports by cause_id.",
+    "Keep the evidence minimum independent of ranking and never retire on silence."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://opentelemetry.io/docs/specs/otel/trace/api/",
+      "note": "Trace identity and correlation. Background reference only."
+    }
+  ],
+  "success_criteria": "Ten reports of one cause count once. Replaying the receipt leaves the rank unchanged. An environment outage and a quiet period cause zero quality penalties.",
+  "falsifier": "An unavailable host demotes every hosted module.",
+  "target_consumers": [
+    "agent-os"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

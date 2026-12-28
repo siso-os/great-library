@@ -1,0 +1,381 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "architecture-patterns",
+  "closure_complete": true,
+  "entries": [
+    {
+      "id": "architecture-patterns/p12",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "P12 deterministic compatibility and authority solver",
+      "summary": "Run 22 ordered rules over 19 constraints in seven phases. Check eligibility, host fit, port closure, exclusive ownership, authority, recovery and glue budget. Keep namespace ownership separate from migration ownership. Intersect host, capability, resource and approval scopes. Return PASS, the first named FAIL or UNDERDETERMINED for missing evidence. Never relax a rule.",
+      "tags": [
+        "bedrock",
+        "composition",
+        "solver",
+        "effective_authority",
+        "permissions"
+      ],
+      "success_criteria": "Permuting candidates preserves the verdict and first failing rule. Removing approval evidence prevents PASS. Every granted action belongs to all four scopes.",
+      "falsifier": "Two modules claim one migration owner under different namespaces and both pass.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/p12.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "P12 / FW-DETERMINISTIC-COMPOSER"
+      },
+      "shard": "shards/p12.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/minimum-evidence",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "Nine-family minimum evidence gate",
+      "summary": "Pin artifact and environment. Grade rights, tenancy, security, adaptation, workflow, incident, upgrade, fit and instrumentability separately. Take the minimum required tier. A missing required family yields UNDERDETERMINED. A tenancy or security failure overrides the score with NO_SHIP.",
+      "tags": [
+        "bedrock",
+        "qualification",
+        "evidence_tier",
+        "min-gate"
+      ],
+      "success_criteria": "Eight tiers of 4 and one of 1 yield 1. Remove rights evidence and the decision becomes unknown. Fail tenancy and shipping stops.",
+      "falsifier": "A successful build compensates for missing rights evidence.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/minimum-evidence.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "FW-EVIDENCE-QUALIFICATION"
+      },
+      "shard": "shards/minimum-evidence.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/module-contracts",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "Seven linked module contracts",
+      "summary": "Separate CapabilityContract, PackagingProfile, HostContract, BindingPlan, QualificationDossier, RegistryRecord and ReleaseManifest by change owner. Link immutable revisions through a source lock. Traverse reverse dependencies on revocation.",
+      "tags": [
+        "bedrock",
+        "module-contract",
+        "source-lock",
+        "revocation"
+      ],
+      "success_criteria": "Each release resolves all seven records. Revoking one source lock invalidates every dependent assembly and leaves unrelated assemblies eligible.",
+      "falsifier": "A registry update silently changes the code selected by a pinned release.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/module-contracts.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "FW-MODULE-CONTRACT-FAMILY"
+      },
+      "shard": "shards/module-contracts.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/p14",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "P14 multi-object recovery horizon",
+      "summary": "For each composition take the shortest rollback window across code, config, secrets, schema, data, donor revision, route and connector credentials. Select a runtime owner for package-in-host, microfrontend, sidecar service, worker or scheduled job. Reject dual writers and unproven recovery.",
+      "tags": [
+        "bedrock",
+        "rollback",
+        "support_window",
+        "composition_recovery_horizon",
+        "runtime"
+      ],
+      "success_criteria": "All eight windows cover the support period. A 24-hour minimum permits 24 hours of support and refuses 25. A missing window blocks release.",
+      "falsifier": "A seven-day code rollback permits a week of support when data expires after a day.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/p14.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "P14 / FW-RELEASE-RECOVERY / FW-RUNTIME-PROFILES-BUDGETS"
+      },
+      "shard": "shards/p14.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/p11",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "P11 write-side idempotency for external actions",
+      "summary": "Require an explicit account and fresh authorization. Check rate limits before idempotency lookup. Bind the key to scope and request content. Retain failures as well as successes, mark replays and reconcile an indeterminate 500 before retrying. Keep preview_only free of writes.",
+      "tags": [
+        "bedrock",
+        "connector",
+        "idempotent-replayed",
+        "reconciliation"
+      ],
+      "success_criteria": "Two identical authorized submissions produce one effect. A changed payload with the same key is rejected. Preview produces zero effects and revoked callers cannot replay.",
+      "falsifier": "A timeout causes a second charge before the first outcome is known.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/p11.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "P11 / FW-CONNECTOR-ACTION-AUTHORITY"
+      },
+      "shard": "shards/p11.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/void",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "VOID verdict and sabotage-verified evidence pinning",
+      "summary": "Select evidence by semantic key and digest. Report missing, ambiguous and digest_mismatch separately. Independently derive the tested subject. Mark wrong-subject evidence VOID. Before accepting a negative control, verify that the intended mutation took effect and triggered the expected check.",
+      "tags": [
+        "bedrock",
+        "key-selector",
+        "sabotage",
+        "negative-control",
+        "evidence"
+      ],
+      "success_criteria": "Reordering records preserves the pin. Duplicate keys are ambiguous, a changed value mismatches and a different artifact yields VOID.",
+      "falsifier": "A negative test counts as proof after its mutation matched zero records.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/void.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "Evidence pin shape / G5"
+      },
+      "shard": "shards/void.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/mount",
+      "shelf": "architecture-patterns",
+      "pillar": "bedrock",
+      "title": "Session-gated block mount lifecycle",
+      "summary": "Give each namespace one owner. Check session expiry and revocation before preload and again before mount. Serialize cleanup before the next mount and project only approved public fields into the build.",
+      "tags": [
+        "bedrock",
+        "lifecycleRef",
+        "session",
+        "assertOneOwner"
+      ],
+      "success_criteria": "Revocation during preload prevents mount. Across two overlapping requests the old cleanup finishes before the new owner mounts. At most one owner is live.",
+      "falsifier": "A delayed preload mounts after the session expires.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/mount.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "Block lifecycle / mount contract"
+      },
+      "shard": "shards/mount.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/p15",
+      "shelf": "architecture-patterns",
+      "pillar": "agent-os",
+      "title": "P15 signal_class router and OutcomeReceipt",
+      "summary": "Record subject, outcome, signal_class and cause_id in each OutcomeReceipt. Only quality changes ranking. Route environmental, contract_defect and binding_defect to their owners. Collapse correlated reports by cause_id. Keep the evidence minimum independent of ranking and never retire on silence.",
+      "tags": [
+        "agent-os",
+        "feedback",
+        "attribution",
+        "correlated",
+        "ranking"
+      ],
+      "success_criteria": "Ten reports of one cause count once. Replaying the receipt leaves the rank unchanged. An environment outage and a quiet period cause zero quality penalties.",
+      "falsifier": "An unavailable host demotes every hosted module.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/p15.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "P15 / FW-PRODUCTION-LEARNING / FW-OBSERVABILITY-ATTRIBUTION"
+      },
+      "shard": "shards/p15.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/a30",
+      "shelf": "architecture-patterns",
+      "pillar": "agent-os",
+      "title": "Plan then fill with A30 cheap-model routing",
+      "summary": "Use P12 to eliminate infeasible plans before model selection. Ask a small model only for spec-to-config mapping, bounded glue or closed token selection. Validate mechanically and allow one repair before escalation. The bounded pilot passed 83/90 first attempts (92.2%) and 90/90 within one repair.",
+      "tags": [
+        "agent-os",
+        "model-eval",
+        "plan-then-fill",
+        "bounded-diff"
+      ],
+      "success_criteria": "On the same 90-case protocol, at least 83 pass first try and all 90 pass by the first repair. An empty feasible set invokes no model.",
+      "falsifier": "A generated value outside the feasible set is accepted, or a second repair is counted as a pass.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/a30.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "A30 / bounded model evaluation"
+      },
+      "shard": "shards/a30.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/spa-seams",
+      "shelf": "architecture-patterns",
+      "pillar": "agency-os",
+      "title": "Five seams for donor SPA assimilation",
+      "summary": "Adapt the built artifact. (1) Set asset base and publicPath. (2) Scope the window.fetch bridge and restore it only while still owned. (3) Install a Web Worker prelude because workers bypass window.fetch. (4) Keep global navigation with the host and contextual routes with the guest. (5) Prewarm cold assets. Bind identity by immutable host ID.",
+      "tags": [
+        "agency-os",
+        "web-worker",
+        "prelude",
+        "routing",
+        "publicPath"
+      ],
+      "success_criteria": "Cold-load a nested route. Both window and worker requests use the intended base. Unmount preserves a newer bridge installed by another owner.",
+      "falsifier": "The main view works but a worker still calls the original origin.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/spa-seams.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "SPA assimilation / five integration seams"
+      },
+      "shard": "shards/spa-seams.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/intent-replay",
+      "shelf": "architecture-patterns",
+      "pillar": "agency-os",
+      "title": "Seven bounded editing verbs and intent replay",
+      "summary": "Allow text, theme, reorder, add, remove, replace and scoped data-binding. Persist stable target intent separately from disposable resolution. Reject DOM coordinates and arbitrary style literals. Replay intent on follow upgrades and block publication on DEGRADED or ORPHANED results.",
+      "tags": [
+        "agency-os",
+        "editing",
+        "upgrades",
+        "intent-replay"
+      ],
+      "success_criteria": "Replay all seven operations after layout changes. Each reaches the same semantic target or blocks publication with a diagnostic.",
+      "falsifier": "Removing a target causes its edit to move silently to the next sibling.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/intent-replay.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "FW-BOUNDED-EDITING"
+      },
+      "shard": "shards/intent-replay.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/design-dna",
+      "shelf": "architecture-patterns",
+      "pillar": "agency-os",
+      "title": "P07 DesignDNA token binding and P06 four-up preference trials",
+      "summary": "Use B1 native, B2 source-owned, B3 token-driven, B4 selector fallback or B5 isolated-origin binding. Scope variables to the mount and convert encodings. Filter by WCAG, OKLCH constraints and grammar before showing four screens plus None. Vary one dimension per round. Aim for 8–12 rounds with a floor of 5 and cap of 15. Select a validated immutable pack.",
+      "tags": [
+        "agency-os",
+        "designDNA",
+        "4-up",
+        "preference",
+        "token-pack",
+        "accessibility"
+      ],
+      "success_criteria": "Each offered pack passes contrast and mode checks. Choosing None records no winner. In a two-mount test, changing one pack leaves the other unchanged.",
+      "falsifier": "A rejected palette wins by default or donor variables leak into the document root.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/design-dna.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "P07 / P06 / design grammar and preference protocol"
+      },
+      "shard": "shards/design-dna.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/shared-shell",
+      "shelf": "architecture-patterns",
+      "pillar": "agency-os",
+      "title": "Shared-shell subdomain demos",
+      "summary": "Serve a common HTML shell and bind versioned per-app config.js by subdomain. Scope handoff to the selected app and require sign-in before privileged use. Keep connections tenant-specific and credentials outside the browser. Pilot deploys took 14.6–17.8 seconds and one prompt-to-live run took 47.5 seconds.",
+      "tags": [
+        "agency-os",
+        "demo",
+        "subdomain",
+        "tenant",
+        "onboarding"
+      ],
+      "success_criteria": "Publish two demos using identical shell bytes. Each subdomain loads only its own config, including after a cache hit. Reverting one config leaves the other unchanged.",
+      "falsifier": "A warm cache serves the previous subdomain’s configuration.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/shared-shell.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "Shared shell / subdomain deployment pilot"
+      },
+      "shard": "shards/shared-shell.shard.json",
+      "stage": "reasoned"
+    },
+    {
+      "id": "architecture-patterns/gq-010",
+      "shelf": "architecture-patterns",
+      "pillar": "great-library",
+      "title": "GQ-010 breadth mirage law",
+      "summary": "Separate closure_complete from admission_status. Require success criteria and a falsifier. At 10× row growth or more, require a new answer_release or qualified consumer. One catalog grew from 191 to 3,010 rows with zero qualified answers. For 21st.dev UI Hub intake, sample each family and inspect usability before bulk conversion.",
+      "tags": [
+        "great-library",
+        "admission_gate",
+        "anti-bloat",
+        "21st.dev",
+        "ui-hub",
+        "yield",
+        "reconstruction"
+      ],
+      "success_criteria": "Reject 15× growth without a named use even after closure. Assess strict usability independently of pixel similarity. Only 13 of 30 reconstructions were strictly usable.",
+      "falsifier": "A closed batch of 3,010 rows passes from a 191-row baseline with no new answer or consumer.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/gq-010.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "GQ-010 / G5 / component reconstruction pilot"
+      },
+      "ui_hub_filter": {
+        "source": "21st.dev",
+        "cases_per_family": 5,
+        "strict_usable_percent": {
+          "navigation": 80,
+          "heroes": 60,
+          "dashboards": 60,
+          "tables": 40,
+          "forms": 20,
+          "pricing": 0
+        },
+        "strict_usable": 13,
+        "sample_size": 30,
+        "overall_percent": 43.3,
+        "mean_pixel_similarity": 0.9544,
+        "recommendation": "Prioritize navigation for manual trials. Never bulk-convert on pixel similarity alone."
+      },
+      "shard": "shards/gq-010.shard.json",
+      "stage": "wired"
+    },
+    {
+      "id": "architecture-patterns/gq-004",
+      "shelf": "architecture-patterns",
+      "pillar": "great-library",
+      "title": "GQ-004 MIT and AGPL monorepo split",
+      "summary": "Read package.json licenses per workspace. Follow static import and re-export edges from MIT, Apache-2.0 and ISC packages. Block paths into AGPL, GPL or NOASSERTION packages. Review unknowns. In one pilot 11 of 11 candidate packages declared MIT with no observed edge into the AGPL apps. Isolated build and render remained untested.",
+      "tags": [
+        "great-library",
+        "license_split_scan",
+        "licence",
+        "import-graph",
+        "workspace"
+      ],
+      "success_criteria": "The scanner accepts a separated workspace and rejects a planted MIT-to-AGPL import. Before reuse, independently verify notices, dependencies, isolated build and rendering.",
+      "falsifier": "A permissive package needs copyleft application code to build or render in isolation.",
+      "citation": {
+        "url": "https://github.com/siso-os/great-library/blob/main/catalogs/architecture-patterns/shards/gq-004.shard.json",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "locator": "GQ-004 / falsifier 001"
+      },
+      "shard": "shards/gq-004.shard.json",
+      "stage": "admitted"
+    }
+  ]
+}
