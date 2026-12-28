@@ -1,0 +1,17 @@
+{
+  "schema": "siso.bedrock-ci/1",
+  "checks": [
+    { "name": "validate-shards", "cmd": ["node", "--test", "engines/library/tests/test_wiring_gate.mjs"] }
+  ],
+  "clocks": {
+    "edit": ["validate-shards"],
+    "pr": ["validate-shards"],
+    "trunk": ["validate-shards"]
+  },
+  "runner": { "runsOn": "ubuntu-24.04", "cacheDir": "build", "pgPoolMode": "off" },
+  "gates": {
+    "static": true,
+    "wiring-gate": { "config": "wiring-gate.config.json" }
+  },
+  "cachePolicy": { "edit": "read-only", "pr": "read-only", "trunk": "read-only" }
+}
