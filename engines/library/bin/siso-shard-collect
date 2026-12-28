@@ -1,0 +1,3 @@
+#!/bin/sh
+# Collect, distill and query public reasoning shards offline.
+exec python3 "$(dirname "$0")/../shard_collector.py" "$@"
