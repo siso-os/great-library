@@ -6,7 +6,7 @@
   "state": "held-here",
   "licence": "MIT",
   "ships_to_clients": false,
-  "entries": 11,
+  "entries": 25,
   "unit": "entries",
   "sources": [
     "great-library"
