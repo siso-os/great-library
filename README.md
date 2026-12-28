@@ -3,108 +3,146 @@
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/siso-os/great-library/media/hero-dark.webp">
       <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/siso-os/great-library/media/hero-light.webp">
-      <img src="https://raw.githubusercontent.com/siso-os/great-library/media/hero-dark.webp" width="100%" alt="The Great Library offline search and benchmark terminal demo">
+      <img src="https://raw.githubusercontent.com/siso-os/great-library/media/hero-dark.webp" width="100%" alt="The Great Library offline search and benchmark in a terminal">
     </picture>
   </a>
 </p>
 
 <h1 align="center">The Great Library</h1>
 
-<p align="center"><strong>Look it up offline in under 15,000 tokens before your agent guesses wrong: 809 frontier engineering questions, 133 curated UI looks + compiler, a 79,071-book index method, and 67 declassified archive records — stdlib Python, strict permissive SPDX, zero network calls.</strong></p>
+<p align="center"><strong>An index of what the world already knows, distilled into what it takes to run a business.</strong></p>
 
 <p align="center">
-  <a href="https://library.sisolabs.space"><strong>Library Site</strong></a> ·
-  <a href="https://ui.sisolabs.space"><strong>UI Hub</strong></a> ·
-  <a href="#10-second-proof">10-Second Proof</a> ·
-  <a href="#measured-proof">Measured Proof</a> ·
+  <a href="https://library.sisolabs.space"><strong>Library site</strong></a> ·
+  <a href="#start-in-one-minute">Start</a> ·
+  <a href="#what-is-inside">What is inside</a> ·
+  <a href="#goal-and-benchmarks">Benchmarks</a> ·
+  <a href="https://ui.sisolabs.space">UI Hub</a> ·
   <a href="https://www.sisolabs.space">SISO Labs</a>
 </p>
 
 <p align="center">
   <a href="https://github.com/siso-os/great-library/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/siso-os/great-library/ci.yml?branch=main&label=CI&style=flat-square" alt="CI status"></a>
-  <a href="docs/receipts/library-bench.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fsiso-os%2Fgreat-library%2Fmain%2Fsite-facts.json&query=%24.results%5B0%5D.value&label=bench&suffix=%2F20&color=ff6a2b&style=flat-square" alt="Offline benchmark score from site-facts.json"></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111110?style=flat-square" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/licence-MIT-111110?style=flat-square" alt="MIT licence"></a>
 </p>
 
-> **Why opt-in, never compulsory RAG:** In our blinded agent evaluations, compulsory RAG lost **4W–12L** and added **+19% tokens** versus a clean baseline. The Great Library is built for **opt-in, bounded task packs only** — read what you need during build time, verify its source and SPDX fence, and leave nothing coupled to client production.
+<!-- video: the two-minute tour of the Library goes here -->
 
----
+## Why it exists
 
-## 10-Second Proof
+Most software problems are already solved somewhere. The answer sits in a library nobody opened, a talk nobody watched or a book nobody read.
+An agent that does not look first builds it again, and worse.
 
-Requires Python 3.11+ and nothing else. Zero third-party packages. Zero network calls.
+**The aim:** every component library, every piece of software, every repository, every public dataset, every book and every trade on Earth,
+indexed, judged and ready to use. We are not there. The table below says how far we are.
+
+## What is inside
+
+Each row is a collection, with the count its source gave on the date shown.
+
+<!-- holdings:start -->
+Counted 2026-12-28 by `engines/library/holdings.py` in [Great Library](https://github.com/siso-os/great-library).
+
+| Collection | What it answers | Held today |
+|---|---|---|
+| [Screen parts](https://ui.sisolabs.space/browse) | Which component to take, with its licence and install line | 121,160 parts seen from 1,895 libraries. 85,938 install today |
+| [Design looks](https://github.com/siso-os/great-library/blob/main/catalogs/ui-hub/looks.json) | How well-known products set colour, corners and type | 133 looks |
+| [Software, paid and free](https://software.sisolabs.space/) | What can replace a paid product, and what you lose | 87,475 paid products, 74,186 open source projects, 5,747 compared one by one |
+| [Jobs software does](https://software.sisolabs.space/jobs) | What each kind of software is for | 356 jobs |
+| [GitHub projects](https://library.sisolabs.space/repos/) | Who has already built it | 3,363,261 with 10 stars or more. 23,778 rated |
+| [Companies](https://companies.sisolabs.space/) | Who exists and who owns whom | 9,044,635 companies, 560,694 ownership links |
+| [Public indexes of the world](https://library.sisolabs.space/indexes/) | Where the world keeps its lists | 13,993 public lists found. 72 rows of our own lists |
+| [World Graph data map](https://library.sisolabs.space/data/) | Which public dataset answers a question | 125 data sources mapped |
+| [Books](https://github.com/siso-os/great-library/tree/main/catalogs/books) | Who wrote what, and where the text is | 79,071 public-domain books indexed, 77,540 with full text |
+| [Book graph](https://github.com/siso-os/great-library/tree/main/catalogs/books) | How books, authors and ideas connect | Planned. Not built yet |
+| [Engineers' and founders' talks](https://source.sisolabs.space/) | What they said, linked to the second | 1,767 talks read into 127,336 quoted points |
+| [Lauren Tan's talks](https://source.sisolabs.space/p/poteto/) | How to run large teams of coding agents | 12 talks, 1,125 points |
+| [Industries studied](https://library.sisolabs.space/industries/) | How a trade works and where software is missing | 29 industries. A full workflow exists for only some |
+| [AI models](https://models.sisolabs.space/) | Which model to buy and at what price | 1,446 models tested, 735 priced |
+| [Agent tools and lessons](https://agents.sisolabs.space/) | What works when agents do the work | 156 tools judged, 62 answers |
+| [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/main/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
+| [God Questions](https://github.com/siso-os/great-library/tree/main/catalogs/god-questions) | What is still unsolved in engineering | 809 questions |
+| [Frontier lab code](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-labs) | What the best labs have published | 219 repositories |
+| [Sit-on-top sources](https://github.com/siso-os/great-library/tree/main/catalogs/sit-on-top-atlas) | What to build on instead of rebuilding | 462 permissive sources |
+| [Security holes](https://radar.sisolabs.space/) | Which holes are being used now | 1,821 exploited holes listed |
+| [Languages and toolchains](https://languages.sisolabs.space/) | What to write it in | 5,865 languages, 421 frameworks and toolchains |
+<!-- holdings:end -->
+
+## The knowledge behind this
+
+How we treat every collection:
+
+1. **Look at all of it.** Count what exists outside, and keep the address.
+2. **Hold what we can.** Index it, with its licence and its source.
+3. **Pick.** Rate it, try it and say what we would take and why.
+
+Some sources we only point at. A pointer is not a copy, and this repository holds fewer records than the sites it links to.
+[`site-facts.json`](site-facts.json) counts what is in git.
+
+## Start in one minute
+
+You need Git and Python 3.11 or newer. No packages, no network after the clone.
 
 ```bash
 git clone https://github.com/siso-os/great-library && cd great-library
 python3 engines/library/library.py find how do agents avoid merge conflicts
-python3 engines/library/library.py bench
-python3 engines/library/emit_site_facts.py --check
+python3 engines/library/library.py shelves
+python3 engines/library/library.py pull <owner/repo>   # a pinned, licence-checked way to take one
 ```
 
----
+Reading is opt-in. In our blinded test, forcing an agent to search the library first lost 4 to 12 against no library and used 19% more tokens.
+Ask it when it covers your subject.
 
-## Measured Proof
+## Goal and benchmarks
 
-CI replays the benchmark and checks [`site-facts.json`](site-facts.json) (`siso.site-facts/2`) against this checkout. [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) records elapsed time, per-question tokens and the SHA-256 input hash.
+**Goal:** the first place a person or an agent looks, because it is faster and more often right than a web search.
 
-| Check / Benchmark | Measured Result | Budget / Bar | Machine-Readable Receipt |
-|---|---|---|---|
-| Offline BM25 discovery bench (`20` newcomer questions, no LLM) | **20 / 20** reached | `>= 19 / 20` within `15,000` tok | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
-| Token path across all 20 benchmark questions | **930** median / **4,044** max tokens (`998` records indexed) | `<= 15,000` tokens / query | [`docs/receipts/library-bench.json`](docs/receipts/library-bench.json) |
-| Strict permissive SPDX client-promotion fence | **7** allowed (`MIT`, `Apache-2.0`, `BSD-2/3`, `ISC`, `0BSD`, `CC0-1.0`); `MPL-2.0` reference-only | Rejects `MPL-2.0`, `AGPL-3.0`, `BUSL-1.1`, `FSL-1.1-Apache-2.0` | [`schemas/licence-allowlist.json`](schemas/licence-allowlist.json) |
-| Zero-drift site facts generator (`emit_site_facts.py --check`) | **0** drift across all 8 shelves + receipt SHA-256 | `< 2,000 ms`, `$0` offline | [`site-facts.json`](site-facts.json) |
-| UI Hub DNA compiler, EDG v2, App Genome & anti-rewrite gate | **331 / 331** tests, **186** files law-checked (`0` findings) | `0` fail, `0` skip, `0` runtime deps | [`engines/ui-hub/package.json`](engines/ui-hub/package.json) |
-| MIT-only UI Hub → shadcn `registry.json` compiler (`promote.py`) | **133 / 133** looks promoted (`0` refused), **12 / 12** unit & planted-bug tests | Strict permissive SPDX, transitive closure, pinned provenance & safety gates | [`engines/ui-hub/README.md`](engines/ui-hub/README.md) |
-
----
-
-## Populated Catalogs & Engines
-
-| Shelf | What Ships Here (Measured) | Engine / Live Surface |
+| Benchmark | The bar | Measure it |
 |---|---|---|
-| **[God Questions](catalogs/god-questions/README.md)** | **809** public engineering frontier questions (**12** Tier-0 crown + **797** Tier-1 across **11** bundles + **5** Tier-2 Bedrock experiment pointers) | [`engines/library/library.py`](engines/library/library.py) |
-| **[UI Hub](catalogs/ui-hub/README.md)** | **133** curated product design looks (`looks.json`) + Design DNA compiler, EDG v2, App Genome & anti-rewrite gate (**catalogue only — never ships raw to clients**) | [`engines/ui-hub`](engines/ui-hub/README.md) · [ui.sisolabs.space](https://ui.sisolabs.space) |
-| **[Books](catalogs/books/README.md)** | Reproducible indexing method, **3** manifest JSON schemas & SQL reading-list queries for the **79,071**-book public-domain Gutenberg release index | [`engines/books`](engines/books/README.md) |
-| **[Declassified Records](catalogs/declassified/README.md)** | **67** catalogued entries (**30** archive collections + **37** verified sources, **32** official) using the four-truth custody model | [`engines/declassified/verify_module.py`](engines/declassified/verify_module.py) |
-| **Offline BM25 Engine** | Zero-dependency stdlib BM25 index over **998** records (`shelves`, `find`, `bench --write-receipt`) + `emit_site_facts.py` zero-drift gate | [`engines/library`](engines/library/library.py) · [library.sisolabs.space](https://library.sisolabs.space) |
+| A newcomer's 20 questions are answered offline ([receipt](docs/receipts/library-bench.json)) | at least 19 of 20, each within 15,000 tokens | `python3 engines/library/library.py bench` |
+| Published figures match the files | no drift | `python3 engines/library/emit_site_facts.py --check` |
+| Only permissive licences can be copied into client work ([list](schemas/licence-allowlist.json)) | no exceptions | `python3 engines/library/check.py` |
+| Every link on this page opens | no dead link | `python3 engines/library/holdings.py --check README.md` |
+| Counts on this page are fresh | rewritten from the sources | `python3 engines/library/holdings.py --write README.md` |
+| UI Hub compiler and its planted-bug tests | all pass | `cd engines/ui-hub && npm ci && npm run verify` |
 
-### Schemas, Pointers & Extensibility
+## The shelves in this repository
 
-Four additional shelves hold clean contracts and pointers rather than copied raw data, preserving privacy and licence boundaries:
+| Shelf | What is here |
+|---|---|
+| [God Questions](catalogs/god-questions/README.md) | The open engineering questions |
+| [UI Hub](catalogs/ui-hub/README.md) | Design looks and the [compiler](engines/ui-hub/README.md). A catalogue: nothing here ships raw to a client |
+| [Books](catalogs/books/README.md) | The indexing method, schemas and reading lists. [The engine](engines/books/README.md) |
+| [Declassified records](catalogs/declassified/README.md) | Where the published files are, with who holds them |
+| [World Graph](catalogs/world-graph/README.md) | The manifest format for a public dataset |
+| [Software Hub](catalogs/software-hub/README.md) | A pinned pointer to the list of free replacements |
+| [Frontier labs](catalogs/frontier-labs/README.md) | Code the leading labs published |
+| [Sit-on-top atlas](catalogs/sit-on-top-atlas/README.md) | Sources to build on |
+| [Ideas](catalogs/ideas/README.md) | A proposal format that says how the idea could be proved wrong |
+| [AST gates](catalogs/ast-gates/README.md), [Simulation testing](catalogs/dst-ci-sandbox/README.md), [Formal verification](catalogs/formal-verif/README.md), [Merge and version control](catalogs/merge-vcs/README.md), [Rust databases and media](catalogs/rust-db-media/README.md) | Short shelves of picked engineering sources |
 
-- **[People Graph](catalogs/people-graph/README.md):** v2 + hash-locked v3 SQL schemas (**9** DDL files + **4** synthetic sample fixtures + Python engine); **0** real private people held in git.
-- **[Software Hub](catalogs/software-hub/README.md):** Pinned commit pointer to open-source replacements for paid software (`CC-BY-4.0` stays outside the strict permissive copy fence).
-- **[World Graph](catalogs/world-graph/README.md):** Public dataset manifest schema (`world-graph-manifest.schema.json`) + live index at [library.sisolabs.space](https://library.sisolabs.space/?s=world).
-- **[Ideas](catalogs/ideas/README.md):** Falsifier-first proposal schema (`idea.schema.json`) ready for cleared public submissions.
+The offline search is [`engines/library`](engines/library/library.py).
 
-### SISO Labs Four-Domain Map
+## Where it sits
 
-Per [ADR-0001](docs/decisions/ADR-0001-great-library-boundary.md) (mirroring SISO ADR-0031), everything at [SISO Labs](https://www.sisolabs.space) lives in one of four domains:
-
-| Domain | Role | Runtime Client Dependency? |
+| Part | Its job | Runs in a client's business? |
 |---|---|---|
-| **Bedrock** | Verification kernel, formal cores, planted scars, machine reliability | Build & verify |
-| **Agency OS** | Shipped client Business OS & MIT-cleared UI kit | **Yes** (runs client businesses) |
-| **Agent OS** | Multi-agent harness, leases, evals, zero-polling lander | Never |
-| **Great Library** *(this repo)* | Build-time public reference catalogs & offline lookup | **Never** (`ships_to_clients: false`) |
+| [Bedrock](https://github.com/siso-os/siso-ecosystem) | Checks that stop known mistakes | When building and verifying |
+| [Agency OS](https://business-os.sisolabs.space) | The software a business runs on | Yes |
+| [Agent OS](https://github.com/siso-os/agent-os) | The agents that build it | Never |
+| **Great Library** | What they read while building | Never |
 
----
+The boundary is [ADR-0001](docs/decisions/ADR-0001-great-library-boundary.md). Switch this library off and every client business keeps running.
 
-## Licence Fence, Checks & Boundary
+## Licence and checks
 
-- **Build time only:** Switch this library off and every client business keeps running ([`layers.json`](layers.json): `schemas/` → `catalogs/` → `engines/` → `web/`, `ships_to_clients: false`).
-- **Strict permissive client-promotion fence:** Only `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD`, and `CC0-1.0` may live in [`schemas/licence-allowlist.json`](schemas/licence-allowlist.json) `allowed`. `MPL-2.0` is segregated under `reference_only_spdx` and hard-rejected for client promotion alongside `AGPL-3.0`, `BUSL-1.1`, and `FSL-1.1-Apache-2.0`.
-- **Zero private data & full provenance:** [`check.py`](engines/library/check.py) fails closed on home paths, private IPs, emails, phone numbers, secrets, and unlisted files; [`SOURCES.json`](SOURCES.json) pins every origin commit and held-out audit item.
+- **Copy rule:** only `MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD` and `CC0-1.0` may be copied into client work. Everything else stays a pointer.
+- **No private data:** [`check.py`](engines/library/check.py) fails on home paths, private addresses, emails, phone numbers, secrets and unlisted files. [`SOURCES.json`](SOURCES.json) pins where each thing came from.
 
 ```bash
-python3 engines/library/check.py                         # layout, layers, MIT fence, sources, entries, privacy, links
-python3 -m unittest discover -s engines/library/tests  # planted-fault, MIT-fence & site-facts drift tests
-python3 engines/library/library.py bench               # 20-question offline discovery benchmark
-python3 engines/library/emit_site_facts.py --check     # <2s $0 zero-drift site-facts gate
+python3 engines/library/check.py
+python3 -m unittest discover -s engines/library/tests
 ```
 
----
-
-## License & Trademarks
-
-Code and original schemas in this repository are licensed under the [MIT License](LICENSE). Third-party product names referenced in UI Hub looks belong to their respective owners without endorsement ([NOTICE](catalogs/ui-hub/NOTICE)). **SISO®** and **SISO Labs®** names and marks remain trademarks of SISO Labs.
+Code and schemas are [MIT](LICENSE). Product names in the UI Hub looks belong to their owners, who have not endorsed this ([notice](catalogs/ui-hub/NOTICE)).
+**SISO®** and **SISO Labs®** are trademarks of SISO Labs.
