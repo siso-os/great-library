@@ -1,0 +1,41 @@
+{
+  "shards": "catalogs/architecture-patterns/shards",
+  "pins": {
+    "latest": "caf3a997c86bc40a1b6612d9d154b42df2e3883f",
+    "max_drift": 0,
+    "consumers": [
+      {
+        "path": ".github/workflows/*.{yml,yaml}",
+        "regex": "uses:\\s*siso-os/siso-ecosystem/[^@\\s]+@(\\S+)"
+      },
+      {
+        "path": ".github/workflows/ci.yml",
+        "regex": "uses:\\s*siso-os/siso-ecosystem/\\.github/workflows/ci-fast\\.yml@\\S+\\s+with:\\s+ref:\\s*(\\S+)"
+      },
+      {
+        "path": "SOURCES.json",
+        "regex": "\"repository\":\\s*\"siso-os/siso-ecosystem\",\\s*\"commit\":\\s*\"([^\"]+)\""
+      },
+      {
+        "path": "schemas/licence-allowlist.json",
+        "json_path": "synced_from.commit"
+      },
+      {
+        "path": "catalogs/god-questions/tier-2-pointers.json",
+        "json_path": "commit"
+      },
+      {
+        "path": "catalogs/god-questions/tier-2-pointers.json",
+        "regex": "siso-os/siso-ecosystem/(?:blob|tree)/([^/\\s]+)/"
+      },
+      {
+        "path": "catalogs/god-questions/README.md",
+        "regex": "siso-os/siso-ecosystem/(?:blob|tree)/([^/\\s]+)/"
+      },
+      {
+        "path": "README.md",
+        "regex": "siso-os/siso-ecosystem/(?:blob|tree)/([^/\\s]+)/"
+      }
+    ]
+  }
+}

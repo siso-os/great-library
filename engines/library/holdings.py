@@ -32,7 +32,9 @@ SOFTWARE = "https://software.sisolabs.space"
 SOURCE = "https://source.sisolabs.space"
 GL = "https://github.com/siso-os/great-library"
 BEDROCK = "https://github.com/siso-os/siso-ecosystem"
-BEDROCK_RAW = "https://raw.githubusercontent.com/siso-os/siso-ecosystem/main/"
+BEDROCK_REVISION = next(source["commit"] for source in json.loads((ROOT / "SOURCES.json").read_text())["sources"]
+                        if source["id"] == "siso-ecosystem")
+BEDROCK_RAW = f"https://raw.githubusercontent.com/siso-os/siso-ecosystem/{BEDROCK_REVISION}/"
 
 
 def fetch(url, method="GET"):
@@ -108,7 +110,7 @@ ROWS = [
      lambda s: f"{s.held('ai-models'):,} models tested, {s.held('ai-prices'):,} priced"),
     ("agent-tools", "Agent tools and lessons", "what works when agents do the work", "https://agents.sisolabs.space/",
      lambda s: f"{s.held('agent-tools'):,} tools judged, {s.held('agent-answers'):,} answers"),
-    ("scars", "Bedrock's scars", "mistakes already made, each turned into a lesson", BEDROCK + "/blob/main/SCARS.json",
+    ("scars", "Bedrock's scars", "mistakes already made, each turned into a lesson", f"{BEDROCK}/blob/{BEDROCK_REVISION}/SCARS.json",
      lambda s: f"{len(s.data(BEDROCK_RAW + 'SCARS.json')['scars']):,} scars, {len(s.data(BEDROCK_RAW + 'rules.json')['rules']):,} enforced rules"),
     ("architecture-patterns", "Architecture patterns", "which contract to use and how to test it",
      GL + "/tree/main/catalogs/architecture-patterns",

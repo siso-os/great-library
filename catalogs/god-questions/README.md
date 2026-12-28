@@ -19,7 +19,7 @@ These are questions and proposed tests. Numbers in them are targets or claims to
 
 1. Search Tier 1 when you plan or research: `python3 engines/library/library.py find <words>`.
 2. Pick one only when you have a lever to pull, a baseline and a test that could prove you wrong.
-3. It then becomes a Tier 2 experiment in Bedrock, under the [five rules](https://github.com/siso-os/siso-ecosystem/blob/1774cb05b5bcc9dafd30535ed05f4018a01bf9c0/GOD-QUESTIONS/DOCTRINE.md).
+3. It then becomes a Tier 2 experiment in Bedrock, under the [five rules](https://github.com/siso-os/siso-ecosystem/blob/caf3a997c86bc40a1b6612d9d154b42df2e3883f/GOD-QUESTIONS/DOCTRINE.md).
 4. When the number moves, record it, and ask the question again from the new height.
 
 ## What was held out

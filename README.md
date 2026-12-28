@@ -60,7 +60,7 @@ Counted 2026-12-28 by `engines/library/holdings.py` in [Great Library](https://g
 | [Industries studied](https://library.sisolabs.space/industries/) | How a trade works and where software is missing | 29 industries. A full workflow exists for only some |
 | [AI models](https://models.sisolabs.space/) | Which model to buy and at what price | 1,446 models tested, 735 priced |
 | [Agent tools and lessons](https://agents.sisolabs.space/) | What works when agents do the work | 156 tools judged, 62 answers |
-| [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/main/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
+| [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/caf3a997c86bc40a1b6612d9d154b42df2e3883f/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
 | [Architecture patterns](https://github.com/siso-os/great-library/tree/main/catalogs/architecture-patterns) | Which contract to use and how to test it | 15 patterns |
 | [God Questions](https://github.com/siso-os/great-library/tree/main/catalogs/god-questions) | What is still unsolved in engineering | 809 questions |
 | [Frontier lab code](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-labs) | What the best labs have published | 219 repositories |
@@ -145,6 +145,8 @@ The boundary is [ADR-0001](docs/decisions/ADR-0001-great-library-boundary.md). S
 python3 engines/library/check.py
 python3 -m unittest discover -s engines/library/tests
 ```
+
+Every PR runs [Bedrock v3.40.0](https://github.com/siso-os/siso-ecosystem/tree/caf3a997c86bc40a1b6612d9d154b42df2e3883f/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce the job with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here. Stage new shards first.
 
 Code and schemas are [MIT](LICENSE). Product names in the UI Hub looks belong to their owners, who have not endorsed this ([notice](catalogs/ui-hub/NOTICE)).
 **SISO®** and **SISO Labs®** are trademarks of SISO Labs.

@@ -18,7 +18,8 @@ sys.path.insert(0, str(HERE))
 import admission_gate  # noqa: E402
 import schema  # noqa: E402
 
-ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json", "ECOSYSTEM.json"}
+ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json",
+              "ECOSYSTEM.json", "bedrock-ci.json", "wiring-gate.config.json"}
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",

@@ -1,6 +1,6 @@
 {
   "schema": "great-library.sources/1",
-  "pinned_on": "2026-12-26",
+  "pinned_on": "2026-12-28",
   "sources": [
     {
       "id": "siso-ui-bank",
@@ -154,18 +154,21 @@
     {
       "id": "siso-ecosystem",
       "repository": "siso-os/siso-ecosystem",
-      "commit": "1774cb05b5bcc9dafd30535ed05f4018a01bf9c0",
+      "commit": "caf3a997c86bc40a1b6612d9d154b42df2e3883f",
       "origin_visibility": "public",
       "licence": "MIT",
       "mode": "pointer",
       "into": [
+        ".github/workflows/ci.yml",
+        "bedrock-ci.json",
+        "wiring-gate.config.json",
         "catalogs/god-questions/tier-2-pointers.json",
         "schemas/licence-allowlist.json"
       ],
       "pii_audit": {
         "status": "pass",
-        "on": "2026-12-26",
-        "note": "Links and the list of licence names only."
+        "on": "2026-12-28",
+        "note": "Pinned public CI workflow, catalog links and licence names. No Bedrock code copied."
       }
     },
     {
