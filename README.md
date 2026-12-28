@@ -94,6 +94,11 @@ python3 engines/library/library.py pull <owner/repo>   # a pinned, licence-check
 Reading is opt-in. In our blinded test, forcing an agent to search the library first lost 4 to 12 against no library and used 19% more tokens.
 Ask it when it covers your subject.
 
+For offline market research, [compile an industry atlas](engines/vertical-atlas/README.md) from five JSONL tables
+and run `python3 engines/vertical-atlas/ask.py top-copy` to rank reusable tools.
+[Verify quotations](engines/verified-pages/README.md) against saved text with
+`python3 engines/verified-pages/verify.py report.json --out report.html`. The report is written only when every excerpt matches.
+
 ## Goal and benchmarks
 
 **Goal:** the first place a person or an agent looks, because it is faster and more often right than a web search.
@@ -144,6 +149,7 @@ The boundary is [ADR-0001](docs/decisions/ADR-0001-great-library-boundary.md). S
 ```bash
 python3 engines/library/check.py
 python3 -m unittest discover -s engines/library/tests
+python3 -m unittest discover -s engines -p 'test_*.py'
 ```
 
 Every PR runs [Bedrock v3.40.0](https://github.com/siso-os/siso-ecosystem/tree/caf3a997c86bc40a1b6612d9d154b42df2e3883f/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce the job with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here. Stage new shards first.
