@@ -216,10 +216,14 @@
         "catalogs/frontier-labs",
         "catalogs/sit-on-top-atlas",
         "engines/library",
+        "engines/vertical-atlas",
+        "engines/verified-pages",
+        "engines/test_research.py",
         "web",
         "docs"
       ],
       "changed": [
+        "Original offline market atlas, quote verification and report engines with synthetic examples and tests.",
         "Original MIT pattern descriptions, acceptance tests and counterexamples synthesized from research at siso-monorepo revision 0864f8a1a5d9b7d2013025c21d7036aab01a49e4. Only aggregate pilot measurements are included."
       ],
       "held_out": [
