@@ -1,0 +1,33 @@
+{
+  "schema": "siso.shard/1",
+  "id": "agency-os.ui.intent-replay",
+  "title": "Seven bounded editing verbs and intent replay",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "sub_pillar": "ui/editing",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "Replaying intent avoids repeating every edit after a layout change.",
+  "reasoning": [
+    "Allow text, theme, reorder, add, remove, replace and scoped data-binding.",
+    "Persist stable target intent separately from disposable resolution.",
+    "Reject DOM coordinates and arbitrary style literals.",
+    "Replay intent on follow upgrades and block publication on DEGRADED or ORPHANED results."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.rfc-editor.org/rfc/rfc6902",
+      "note": "Patch operations and address semantics. Background reference only."
+    }
+  ],
+  "success_criteria": "Replay all seven operations after layout changes. Each reaches the same semantic target or blocks publication with a diagnostic.",
+  "falsifier": "Removing a target causes its edit to move silently to the next sibling.",
+  "target_consumers": [
+    "agency-os"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

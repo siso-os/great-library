@@ -1,7 +1,7 @@
 {
   "schema": "great-library.benchmark/1",
   "what_it_measures": "Whether a reader who knows nothing can reach the answer: AGENTS.md, one `find` with the question as asked, then the pages it lists, in order, until the answer appears. It measures the path. It does not run a model.",
-  "pass_at": 19,
+  "pass_at": 21,
   "token_budget": 15000,
   "questions": [
     {
@@ -123,6 +123,18 @@
       "ask": "Which commit of the book library was copied?",
       "answer_in": "SOURCES.json",
       "answer": "a54ee85679954ec60d9e46f5e2660a6e1052ce9c"
+    },
+    {
+      "id": "worker-prelude",
+      "ask": "Why does a donor SPA need a Web Worker prelude?",
+      "answer_in": "catalogs/architecture-patterns/entries.json",
+      "answer": "workers bypass window.fetch"
+    },
+    {
+      "id": "ui-yield",
+      "ask": "What was the strict usable yield for 21st.dev component reconstruction?",
+      "answer_in": "catalogs/architecture-patterns/entries.json",
+      "answer": "43[.]3"
     }
   ]
 }

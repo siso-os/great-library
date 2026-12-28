@@ -1,0 +1,33 @@
+{
+  "schema": "siso.shard/1",
+  "id": "agency-os.hosting.shared-shell",
+  "title": "Shared-shell subdomain demos",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "sub_pillar": "hosting/demos",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "Sharing shell bytes reduces each new demo to a small configuration deployment.",
+  "reasoning": [
+    "Serve a common HTML shell and bind versioned per-app config.js by subdomain.",
+    "Scope handoff to the selected app and require sign-in before privileged use.",
+    "Keep connections tenant-specific and credentials outside the browser.",
+    "Pilot deploys took 14.6–17.8 seconds and one prompt-to-live run took 47.5 seconds."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+      "note": "Cache partitioning and response reuse. Background reference only."
+    }
+  ],
+  "success_criteria": "Publish two demos using identical shell bytes. Each subdomain loads only its own config, including after a cache hit. Reverting one config leaves the other unchanged.",
+  "falsifier": "A warm cache serves the previous subdomain’s configuration.",
+  "target_consumers": [
+    "agency-os"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "siso.shard/1",
+  "id": "bedrock.code-kernel.module-contracts",
+  "title": "Seven linked module contracts",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "sub_pillar": "code-kernel/modules",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "Independent record owners can update one contract without requalifying unrelated releases.",
+  "reasoning": [
+    "Separate CapabilityContract, PackagingProfile, HostContract, BindingPlan, QualificationDossier, RegistryRecord and ReleaseManifest by change owner.",
+    "Link immutable revisions through a source lock.",
+    "Traverse reverse dependencies on revocation."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://slsa.dev/spec/v1.0/provenance",
+      "note": "Build provenance and subjects. Background reference only."
+    }
+  ],
+  "success_criteria": "Each release resolves all seven records. Revoking one source lock invalidates every dependent assembly and leaves unrelated assemblies eligible.",
+  "falsifier": "A registry update silently changes the code selected by a pinned release.",
+  "target_consumers": [
+    "bedrock"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

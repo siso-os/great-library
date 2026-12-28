@@ -1,0 +1,34 @@
+{
+  "schema": "siso.shard/1",
+  "id": "bedrock.code-kernel.minimum-evidence",
+  "title": "Nine-family minimum evidence gate",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "sub_pillar": "code-kernel/qualification",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "One missing family stops a weak assembly before downstream teams repeat its tests.",
+  "reasoning": [
+    "Pin artifact and environment.",
+    "Grade rights, tenancy, security, adaptation, workflow, incident, upgrade, fit and instrumentability separately.",
+    "Take the minimum required tier.",
+    "A missing required family yields UNDERDETERMINED.",
+    "A tenancy or security failure overrides the score with NO_SHIP."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://slsa.dev/spec/v1.0/levels",
+      "note": "Assurance levels for supply chains. Background reference only."
+    }
+  ],
+  "success_criteria": "Eight tiers of 4 and one of 1 yield 1. Remove rights evidence and the decision becomes unknown. Fail tenancy and shipping stops.",
+  "falsifier": "A successful build compensates for missing rights evidence.",
+  "target_consumers": [
+    "bedrock"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

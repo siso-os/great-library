@@ -15,13 +15,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import admission_gate  # noqa: E402
 import schema  # noqa: E402
 
 ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json", "ECOSYSTEM.json"}
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
-    "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas",
+    "architecture-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas",
 }
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
@@ -229,6 +230,7 @@ def check_entries(root, files):
     for path, name in (("catalogs/ideas/template.json", "idea"), ("catalogs/world-graph/example.json", "world-graph-manifest"),
                        ("schemas/discovery-benchmark.json", "benchmark")):
         found += [f"{path}: {e}" for e in schema.errors(json.loads((root / path).read_text()), schema.load(name + ".schema.json"))]
+    found.extend(admission_gate.check_catalogs(root, os.environ.get("GL_BASE_SHA")))
     entry_schema = schema.load("entry.schema.json")
     seen_entries = set()
     for p in files:
@@ -241,6 +243,8 @@ def check_entries(root, files):
                 continue
             for i, item in enumerate(items):
                 found += [f"{p}[{i}] {e}" for e in schema.errors(item, entry_schema)]
+                if shelf == admission_gate.SHELF and "pillar" not in item:
+                    found.append(f"{p}[{i}] missing pillar")
                 eid = item.get("id")
                 if item.get("shelf") != shelf or eid in seen_entries:
                     found.append(f"{p}[{i}] has wrong shelf or duplicate id {eid!r}")

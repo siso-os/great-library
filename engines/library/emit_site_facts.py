@@ -198,7 +198,7 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
                     "licence": manifests[shelf_id]["licence"],
                     "entries_held_here": len(_load_json(root / "catalogs" / shelf_id / "entries.json")["entries"]),
                 }
-                for shelf_id in ("merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas")
+                for shelf_id in ("architecture-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas")
             },
         },
         "benchmark": {

@@ -240,7 +240,7 @@ def all_entries(root=ROOT):
 def entry_by_ref(ref, root=ROOT):
     want = ref.strip().lower()
     for entry in all_entries(root):
-        if entry["id"].lower() == want or entry["title"].lower() == want:
+        if entry["id"].lower() == want or entry["title"].lower() == want or entry["id"] == f"architecture-patterns/{want}":
             return entry
     return None
 
@@ -250,6 +250,8 @@ def pull_recipe(ref, root=ROOT):
     entry = entry_by_ref(ref, root=root)
     if entry is None:
         return None
+    if entry["shelf"] == "architecture-patterns":
+        return {**entry, "schema": "great-library.pattern/1", "client_promotable": False}
     allowlist = json.loads((root / "schemas/licence-allowlist.json").read_text())
     allowed = set(allowlist.get("allowed", []))
     citation = entry["citation"]
@@ -351,6 +353,9 @@ def main(argv):
             return 1
         if as_json:
             print(json.dumps(recipe, indent=2))
+        elif recipe["shelf"] == "architecture-patterns":
+            print(recipe["title"], recipe["pillar"], recipe["summary"],
+                  "Success criteria", recipe["success_criteria"], "Falsifier", recipe["falsifier"], sep="\n")
         else:
             print(f"{recipe['title']} ({recipe['id']})")
             print(f"  licence : {recipe['licence']} (client_promotable={recipe['client_promotable']})")

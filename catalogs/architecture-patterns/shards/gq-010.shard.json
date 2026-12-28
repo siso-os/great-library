@@ -1,0 +1,40 @@
+{
+  "schema": "siso.shard/1",
+  "id": "great-library.catalogs.gq-010",
+  "title": "GQ-010 breadth mirage law",
+  "kind": "research",
+  "pillar": "great-library",
+  "sub_pillar": "catalogs/admission",
+  "tier": 2,
+  "stage": "wired",
+  "why_10x": "One consumer check prevents entire batches of unused entries from inflating search results.",
+  "reasoning": [
+    "Separate closure_complete from admission_status.",
+    "Require success criteria and a falsifier.",
+    "At 10× row growth or more, require a new answer_release or qualified consumer.",
+    "One catalog grew from 191 to 3,010 rows with zero qualified answers.",
+    "For 21st.dev UI Hub intake, sample each family and inspect usability before bulk conversion."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://21st.dev/",
+      "note": "Registry sampled in the reconstruction pilot. Background reference only."
+    }
+  ],
+  "success_criteria": "Reject 15× growth without a named use even after closure. Assess strict usability independently of pixel similarity. Only 13 of 30 reconstructions were strictly usable.",
+  "falsifier": "A closed batch of 3,010 rows passes from a 191-row baseline with no new answer or consumer.",
+  "target_consumers": [
+    "great-library"
+  ],
+  "wired_in": [
+    {
+      "repo": "siso-os/great-library",
+      "path": "engines/library/check.py",
+      "symbol": "check_entries"
+    }
+  ],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

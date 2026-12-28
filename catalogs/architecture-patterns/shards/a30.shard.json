@@ -1,0 +1,33 @@
+{
+  "schema": "siso.shard/1",
+  "id": "agent-os.routing.a30",
+  "title": "Plan then fill with A30 cheap-model routing",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "sub_pillar": "routing/model-evaluation",
+  "tier": 2,
+  "stage": "reasoned",
+  "why_10x": "Deterministic pruning saves model calls on impossible plans and bounds repair cost on the rest.",
+  "reasoning": [
+    "Use P12 to eliminate infeasible plans before model selection.",
+    "Ask a small model only for spec-to-config mapping, bounded glue or closed token selection.",
+    "Validate mechanically and allow one repair before escalation.",
+    "The bounded pilot passed 83/90 first attempts (92.2%) and 90/90 within one repair."
+  ],
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://json-schema.org/understanding-json-schema/reference/enum",
+      "note": "Closed enumerations for validation. Background reference only."
+    }
+  ],
+  "success_criteria": "On the same 90-case protocol, at least 83 pass first try and all 90 pass by the first repair. An empty feasible set invokes no model.",
+  "falsifier": "A generated value outside the feasible set is accepted, or a second repair is counted as a pass.",
+  "target_consumers": [
+    "agent-os"
+  ],
+  "wired_in": [],
+  "created_at": "2026-12-28T14:36:00Z",
+  "updated_at": "2026-12-28T14:36:00Z",
+  "ttl_days": 30
+}

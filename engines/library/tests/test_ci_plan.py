@@ -96,7 +96,8 @@ class PathClassification(unittest.TestCase):
                     self.assertFalse(plan[gate], gate)
 
     def test_ui_hub_change_runs_only_ui_hub_and_library(self):
-        for path in ("catalogs/ui-hub/looks.json", "engines/ui-hub/promote.py"):
+        for path in ("catalogs/ui-hub/looks.json", "engines/ui-hub/promote.py",
+                     "engines/library/license_split_scan.mjs", "engines/library/tests/test_license_split_scan.mjs"):
             with self.subTest(path=path):
                 plan = ci_plan.plan_ci("pull_request", changed_paths=[path])
                 self.assertEqual(plan["mode"], "path-aware")
