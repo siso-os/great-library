@@ -1,34 +1,44 @@
 {
-  "schema": "siso.shard/1",
+  "created_at": "2026-12-28T14:36:00Z",
+  "falsifier": "A negative test counts as proof after its mutation matched zero records.",
   "id": "bedrock.trust-contract.void",
-  "title": "VOID verdict and sabotage-verified evidence pinning",
   "kind": "pattern",
   "pillar": "bedrock",
-  "sub_pillar": "trust-contract/evidence",
-  "tier": 2,
-  "stage": "reasoned",
-  "why_10x": "One negative-control protocol prevents many green checks on the wrong artifact.",
   "reasoning": [
     "Select evidence by semantic key and digest.",
     "Report missing, ambiguous and digest_mismatch separately.",
     "Independently derive the tested subject.",
     "Mark wrong-subject evidence VOID.",
-    "Before accepting a negative control, verify that the intended mutation took effect and triggered the expected check."
+    "Before accepting a negative control, verify that the intended mutation took effect and triggered the expected check.",
+    "Zero-check crash refusal: parse strict structured transcript lines (`PASS <id>: ...` / `FAIL <id>: ...`) from black-box conformance exams; if parsed check count === 0 (stack crashed before running a single check), refuse to write a receipt file, print an explicit error, and exit 1 — because a receipt that outlived a crashed run is a lie.",
+    "Per-part tally breakdown: group counts deterministically by `<part>.` prefix sorted lexicographically, bounding failure detail text (400 chars) and exiting 0 only when failed === 0 AND runner exitCode === 0."
   ],
+  "schema": "siso.shard/1",
   "sources": [
     {
-      "type": "url",
+      "note": "Artifact verification. Background reference only.",
       "ref": "https://slsa.dev/spec/v1.0/verifying-artifacts",
-      "note": "Artifact verification. Background reference only."
+      "type": "url"
+    },
+    {
+      "note": "Generalized from black-box conformance receipt wrapper engineering.",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T14:36:00Z",
+  "sub_pillar": "trust-contract/evidence",
   "success_criteria": "Reordering records preserves the pin. Duplicate keys are ambiguous, a changed value mismatches and a different artifact yields VOID.",
-  "falsifier": "A negative test counts as proof after its mutation matched zero records.",
   "target_consumers": [
-    "bedrock"
+    "bedrock",
+    "bedrock/trust-contract",
+    "bedrock/ci"
   ],
-  "wired_in": [],
-  "created_at": "2026-12-28T14:36:00Z",
-  "updated_at": "2026-12-28T14:36:00Z",
-  "ttl_days": 30
+  "tier": 2,
+  "title": "VOID verdict and sabotage-verified evidence pinning",
+  "ttl_days": 30,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "One negative-control protocol prevents many green checks on the wrong artifact.",
+  "wired_in": []
 }

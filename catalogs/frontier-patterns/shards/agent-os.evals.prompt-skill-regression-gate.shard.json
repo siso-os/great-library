@@ -8,7 +8,15 @@
     "Today work/evals stands at 0/40 unproven runs and skill-ablation harnesses sit unexecuted, allowing prompt/skill/hook edits to merge on prose review alone while steadily inflating Turn-0 context tax.",
     "Running neutral-arm blinded evaluations with a cross-family judge, stratified task slice, paired bootstrap confidence intervals, and a hard token-budget ceiling turns prompt iteration into reproducible engineering.",
     "Caching baseline arm scores per base SHA makes PR delta runs affordable and fast.",
-    "Automatically proposing deletion of any skill whose no-skill ablation delta is <=0 lets deterministic code walls carry quality at zero prompt-token cost."
+    "Automatically proposing deletion of any skill whose no-skill ablation delta is <=0 lets deterministic code walls carry quality at zero prompt-token cost.",
+    "Bitter Lesson paired eval decision law (`ATOM-BX-005`): merge a new/edited skill, rule, or prompt ONLY on a CI-signed paired cross-vendor eval showing `treatmentPass > controlPass` OR `(treatmentPass == controlPass && treatmentTokens <= 0.85 * controlTokens)`. A tie buys ZERO prose.",
+    "Automated omission ablation pruner: on every frontier model upgrade, ablate one skill/rule at a time on held-out tasks; if `deltaPass >= 0`, emit an automatic deletion PR.",
+    "Empirical signal that shape-only gates miss value: across 15 skills (56 KB), 0 had paired eval receipts; a 36-run small-model ablation pilot scored bare `6/9` vs with-skills `5/9, 4/9, 3/9` (insufficient sample, yet warning against assuming prose helps). Across a separate leverage ledger, 137 ideas + 78 benchmark rows yielded only 3 recorded outcomes.",
+    "Usability-with-guards eval gap: command guards are heavily tested against hostile inputs, yet ZERO automated tests verify that a legitimate agent can still complete standard tasks WITH guards enabled.",
+    "[measured-metric] token_cut_tie_threshold",
+    "[measured-metric] pilot_ablation_bare",
+    "[measured-metric] pilot_ablation_with_skills",
+    "[measured-metric] ideas_to_outcomes_gap"
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -29,6 +37,7 @@
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:50:00Z",
   "sub_pillar": "evals/skill-ab-gate",
   "success_criteria": "Runs automatically on PRs touching runtime/hooks, runtime/skills, or AGENTS.md using cached baselines; catches 100% of planted degraded-skill fixtures (p < 0.05 or >15% token inflation) and trims >=25% of Turn-0 prompt bytes with zero pass-rate loss.",
   "target_consumers": [
@@ -39,7 +48,7 @@
   "tier": 1,
   "title": "Automated Blinded Prompt, Skill & Hook A/B Regression Gate",
   "ttl_days": 60,
-  "updated_at": "2026-12-28T23:50:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Stops Turn-0 prompt bloat, placebo edits, and silent skill regressions by gating every AGENTS.md, SKILL.md, system-prompt, and hook PR behind a blinded, paired-bootstrap A/B eval against origin/main — automatically pruning skills whose ablation delta is <=0.",
   "wired_in": []
 }

@@ -9,7 +9,9 @@
     "Top 10 ranked self-verifying harnesses matched to model-family strength: (1) Mutation-guided test hardening (Meta ACH arXiv:2501.12862, 0.95P/0.96R equiv filter + stryker-js/cargo-mutants/mutmut); (2) Time-boxed immutable-oracle perf optimization (karpathy/autoresearch, SakanaAI/ShinkaEvolve island novelty rejection, openevolve); (3) Property-based API fuzzing + shrunk repro patches (schemathesis + Hypothesis, forbidding OpenAPI weakening); (4) Whole-graph dead-code/bundle pruning (knip/vulture/size-limit, forbidding ignore-glob cheating); (5) Git-history Fail-to-Pass eval harvesting (SWE-smith, R2E-Gym, harbor: C~1 FAIL x2, HEAD PASS x2).",
     "Harnesses 6-10: (6) Trace-driven Pareto skill/prompt optimization (gepa-ai/gepa + inspect_ai + promptfoo optimizing pass^, prompt_tokens v, trajectory_tokens v on locked splits); (7) AIxCC PoV -> verified security patch (trailofbits/buttercup); (8) Static-analysis verified autofix + scar rule synthesis (semgrep/codeql/ast-grep forbidding new suppression comments); (9) CPU-simulated zero-noise hot-path ratchets (codspeed/bencher/hyperfine Welch p<0.01 >=10%); (10) Coverage-delta branch closer paired with 1-mutant sanity check (qodo-cover, google/oss-fuzz-gen FalseCrashReducer).",
     "Explicit Goodhart ban list: NEVER admit 'raise line coverage %', 'audit repo & write report', 'clean up messy files', 'optimize without locked bench', or 'improve prompts without locked evals'.",
-    "EASY Backfill & Abstention discipline (marcus/nightshift MIT; sleepytoken MIT; claude-overnight MIT): pull ONLY pre-approved, off-cooldown, lease-free tasks while shadow-reserving 20% 5h interactive capacity; returning nil abstention when no approved job exists is logged as SUCCESS (prevents slop manufacturing)."
+    "EASY Backfill & Abstention discipline (marcus/nightshift MIT; sleepytoken MIT; claude-overnight MIT): pull ONLY pre-approved, off-cooldown, lease-free tasks while shadow-reserving 20% 5h interactive capacity; returning nil abstention when no approved job exists is logged as SUCCESS (prevents slop manufacturing).",
+    "marcus/nightshift (MIT, 1,106 stars) concrete overnight subscription-rinse budget defaults: spend AT MOST 75% of remaining weekly allotment per run with a 5% reserve, ship 20+ canned maintenance tasks, land strictly as branches/PRs.",
+    "Anantys-oss/koan provides another idle-quota background runner reference."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -52,9 +54,20 @@
       "note": "MIT overnight spare-token runner with reserve guards",
       "ref": "https://github.com/erkamyaman/sleepytoken",
       "type": "url"
+    },
+    {
+      "note": "marcus/nightshift (MIT, 1,106 stars)",
+      "ref": "https://github.com/marcus/nightshift",
+      "type": "url"
+    },
+    {
+      "note": "Anantys-oss/koan",
+      "ref": "https://github.com/Anantys-oss/koan",
+      "type": "url"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "compounding/rinse-queue",
   "success_criteria": "100% of overflow jobs pass all 5 admission gates; 0 PRs opened on non-improving runs; every merged PR shows verified ratchet delta or FAIL->PASS PoV; nil abstention logged cleanly when queue is empty.",
   "target_consumers": [
@@ -64,7 +77,7 @@
   "tier": 0,
   "title": "Self-Verifying Overflow 'Rinse Queue' & 5-Gate Anti-Goodhart Admission Contract",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Converts expiring subscription quota that would otherwise be wiped into zero-review-tax compounding codebase improvements (Meta ACH 73% engineer acceptance across 10,795 classes; oss-fuzz-gen +35% coverage; failed runs silently git reset --hard).",
   "wired_in": []
 }

@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A doc marks status=distilled without resolvable target refs, a plan ships bare multipliers without grade tags, or a check exits 0 when unable to read its inputs.",
+  "id": "bedrock.governance.first-principles-evidence-grading-and-doc-gc",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Five mandatory evidence grades for every numeric claim/multiplier/bound in plans: MEASURED (command+output+machine receipt), PRIMARY (author's own code/paper opened today), DERIVED (formula shown over graded inputs), VENDOR_CLAIM, UNVERIFIED (summaries, helper prose, memory — radar row only, never drives decisions). Bare '100x' claims are deleted; multipliers require '<N>x on <metric>, on <machine>'.",
+    "Physical-floor discipline: ratio = measured / floor (same units); ratio > 3 flags a wasted layer to profile. Musk 5-step order enforced strictly (question requirement -> delete -> simplify -> accelerate dominant term -> automate last). Token hierarchy: Tier 0 runnable check/receipt > Tier 1 trunk code > Tier 2 graded doc > Tier 3 chat/summaries (never a source).",
+    "Honest falsifier exit-code contract: 0 = survives, 1 = falsified, 2 = unmeasurable (missing git dates, unreadable targets, unavailable dependency). NEVER return 0 when measurement could not run!",
+    "Doc-GC v2 ('A document is a queue item, not an asset'): 14-day inbox TTL with required frontmatter (created, owner, status: open|distilled|retired, distill_to). Permanent allowlist line caps: README.md <=150, AGENTS.md <=100, **/AGENTS.md <=60, docs/adr/*.md <=120, docs/sop/*.md <=200. Distillation targets restricted to code-gate (one-way doors only), assumptions, sources, or radar. Six CI checks: orphan, expired, fake-distill (every distill_to ref must resolve AND target commit must name doc path!), over-cap, ungraded-number, and growth (>10% bytes/30d, warn at 5%). Ratchet existing violations via baseline JSON (shrink-only) + planted-bug fixtures.",
+    "Four-line decision output contract: (1) premise questioned, (2) what was deleted, (3) floor vs measured (grade+receipt), (4) door + check proving it. 'Do not build it' is a valid result."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "distilled legacy engineering pattern",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "governance/evidence-and-doc-gc",
+  "success_criteria": "CI fails exit 1 on orphan/expired/fake-distill/over-cap/ungraded-number docs, exits 2 when inputs are unreadable, passes planted-bug fixtures, and shrinks baseline markdown bytes over time.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 1,
+  "title": "First-Principles Evidence Grading ([MEASURED|PRIMARY|DERIVED|UNVERIFIED]), Exit-2 Honesty & Doc-GC v2 TTL Policy",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops markdown sprawl and unverified '100x' multiplier folklore by treating every document as a 14-day expiring queue item and failing CI when numbers lack explicit evidence grades or falsifiers confuse unmeasurable (exit 2) with pass (exit 0).",
+  "wired_in": []
+}

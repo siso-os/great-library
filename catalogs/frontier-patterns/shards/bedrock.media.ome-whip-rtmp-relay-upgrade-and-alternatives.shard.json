@@ -1,0 +1,130 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Exposing public TURN/TCP on OME <=v0.21.0, or claiming MediaMTX v1.20.0 natively transcodes Opus->AAC, or building an extra manual retry loop assuming OME lacks 1s push auto-retry.",
+  "id": "bedrock.media.ome-whip-rtmp-relay-upgrade-and-alternatives",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "OvenMediaEngine (renamed AirenSoft -> OvenMediaLabs/OvenMediaEngine, AGPL-3.0 unchanged since 2022; 568 commits in 2026 by 18 authors, top 3 = ~92%). v0.21.3 (2026-12-04) is the only release after v0.21.0 (2026-08-13), 119 commits later. No binaries are attached to GitHub releases — build from tag or extract sha256-pinned binary from ovenmedialabs/ovenmediaengine image.",
+    "Critical security & reliability wins in v0.21.3: (1) PR 2443 (2026-11-30) fixes a uint16 wrap on TURN ChannelData Length 0xFFF9-0xFFFF where an unauthenticated single UDP datagram or TURN/TCP packet crashes the entire process (dropping every push) or spins memory unboundedly; (2) PR 2340 (2026-10-08) reworks WHIP loss recovery (holds incomplete frame for full MaxHoldMs from LATEST packet instead of fixed ~85 ms, NACK retries every 100 ms, sends PLI on give-up, stops discarding large keyframes crawling over slow uplinks); (3) PR 2382 (2026-11-06) retransmits EVERY packet in a NACK, not only the first; (4) STUN, TURN, RTMP AMF0 & HTTP parser hardening; (5) PR 2379 saves ~35% origin CPU ONLY on unwatched WebRTC playback (minimal effect if only LL-HLS+Push publishers enabled).",
+    "Correction & remaining gaps: OME ALREADY retries dropped pushes every 1000 ms in PushApplication::SessionControlThread (both v0.21.0 and v0.21.3) — and note that this 1s retry ignores external retry budgets until stopPush! PR 2142 (already in v0.21.0) isolates each push sender thread. Still MISSING upstream at v0.21.3: native outbound proxy for pushes, REST-push persistence across process restarts (in-memory map; StreamMap XML survives), keyframe-spacing guarantee on passthrough, and WHEP (draft PR 2459 only). Open risks: Issue 2378 (LL-HLS packager race reported with StreamWorkerCount 0) and CVE-2026-118689 (CVSS 7.5 HIGH, OVT listener DoS through 0.21.0, issue 2330 open). Behavioural upgrade checks: MaxHoldMs, ICE early checks, SignedPolicy non-/32 prefixes, POST apps '*' rejection, and 13.26h RTP video timestamp wrap.",
+    "Why no alternative beats OME on WHIP-in + Opus->AAC + runtime per-destination RTMP push + embedded TURN: MediaMTX v1.20.0 (2026-08-05) added native push with 5s retry and PATCH config control (making old 'no push API' rejections stale!), but STILL lacks Opus->AAC transcoding (needs ffmpeg), uses fixed 2s PLI ticker, has open late-NACK freeze issue 6641, and lacks embedded TURN. ZLMediaKit (MIT) has clean push API + NACK/RTX, but ALL transcoding (including Opus->AAC) is closed-source Pro only. SRS transcodes Opus->AAC & retries every 3s, but lacks runtime per-destination push API. LiveKit Ingress+Egress re-encodes video (2 cores WHIP + 2 cores egress default). GStreamer lacks PLI source & control plane. None document a native outbound push proxy."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "OvenMediaEngine v0.21.3 (upgrade) | license=AGPL-3.0",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/releases/tag/v0.21.3",
+      "type": "url"
+    },
+    {
+      "note": "OvenMediaEngine v0.21.0 (stay) | license=AGPL-3.0",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/releases/tag/v0.21.0",
+      "type": "url"
+    },
+    {
+      "note": "MediaMTX v1.22.1 | license=MIT",
+      "ref": "https://github.com/bluenviron/mediamtx",
+      "type": "url"
+    },
+    {
+      "note": "SRS v6.0-r4 | license=MIT",
+      "ref": "https://github.com/ossrs/srs",
+      "type": "url"
+    },
+    {
+      "note": "ZLMediaKit (open-source edition) | license=NOASSERTION",
+      "ref": "https://github.com/ZLMediaKit/ZLMediaKit",
+      "type": "url"
+    },
+    {
+      "note": "LiveKit server + Ingress (WHIP) + Egress (RTMP) | license=Apache-2.0",
+      "ref": "https://github.com/livekit/livekit",
+      "type": "url"
+    },
+    {
+      "note": "DIY: GStreamer gst-plugins-rs WHIP server + rtmp2sink | license=Apache-2.0",
+      "ref": "https://github.com/GStreamer/gst-plugins-rs",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-07:",
+      "ref": "https://nvd.nist.gov/vuln/detail/CVE-2026-118689",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-08:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/pull/2340",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-10:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/pull/2382",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-14:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/pull/2443",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-32:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/pull/2459",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-34:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/issues/2378",
+      "type": "url"
+    },
+    {
+      "note": "OME-ISS-36:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/issues/2330",
+      "type": "url"
+    },
+    {
+      "note": "VERDICT-03:",
+      "ref": "https://github.com/bluenviron/mediamtx/releases/tag/v1.22.1",
+      "type": "url"
+    },
+    {
+      "note": "VERDICT-04:",
+      "ref": "https://github.com/ossrs/srs/releases/tag/v6.0-r4",
+      "type": "url"
+    },
+    {
+      "note": "VERDICT-05:",
+      "ref": "https://github.com/livekit/livekit/releases/tag/v1.14.1",
+      "type": "url"
+    },
+    {
+      "note": "VERDICT-06:",
+      "ref": "https://github.com/GStreamer/gst-plugins-rs/blob/main/net/webrtc/README.md",
+      "type": "url"
+    },
+    {
+      "note": "VERDICT-10:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/blob/v0.21.0/src/publishers/push/push_application.cpp",
+      "type": "url"
+    },
+    {
+      "note": "VERDICT-11:",
+      "ref": "https://github.com/OvenMediaLabs/OvenMediaEngine/blob/master/docs/push-publishing.md",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "media/whip-rtmp-relay",
+  "success_criteria": "Any OME relay runs >=v0.21.3 (sha256-pinned image/build), tests MaxHoldMs/SignedPolicy/13.26h RTP wrap in staging, disables unneeded OVT listeners, and runs an external reconciler for REST-push persistence across restarts.",
+  "target_consumers": [
+    "bedrock",
+    "great-library"
+  ],
+  "tier": 1,
+  "title": "OvenMediaEngine v0.21.0->v0.21.3 Security/WHIP Delta & Streaming Relay Alternatives Evaluation",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Documents the exact pre-auth single-packet TURN crash fix (PR 2443), reworked WHIP NACK/PLI loss recovery, and why OvenMediaEngine still beats MediaMTX, ZLMediaKit, SRS, LiveKit, and GStreamer for WHIP-in/RTMP-push-out relays.",
+  "wired_in": []
+}

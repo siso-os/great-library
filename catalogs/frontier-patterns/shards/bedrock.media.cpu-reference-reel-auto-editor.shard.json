@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Rendering requires paid cloud APIs, emits schema-invalid edit.json, or silently drops reference beats without surfacing them in the gap-check report.",
+  "id": "bedrock.media.cpu-reference-reel-auto-editor",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Dissect-once, render-many pipeline (100% CPU-local, zero cloud AI bill): analyze reference video for cuts, beats, on-screen text (local OCR), punch-ins, freeze frames, slow motion, and color grade; measure raw takes; emit a deterministic edit.json validated by a strict editor schema; render 1080x1920 30 fps H.264 draft.",
+    "Three composable operating modes: (1) reference-copy mode (match pacing/scenes of an exemplar), (2) minimal mode (clean trims/captions), and (3) voice-only talk mode (no reference needed).",
+    "Measured local ARM64 desktop throughput: 78-second reel renders in 80-122 seconds total (speech stage 36s cold, graphics 55s, base footage pass 22s) — ~$0 variable cost per reel.",
+    "Deterministic reference gap-checker: compares every beat/scene type in the dissected reference against the generated draft plan and enumerates exact misses; adding 5 missing scene primitives (pyramid, dashboard, outline, banner, CTA) raised plan coverage on a benchmark reference from 21% to 100%.",
+    "Queue daemon separation: wrap the pure Python/JS engine (~15.9k LOC, 40+ modules) behind a small user-level worker daemon (~584 LOC) so UI/board integration stays decoupled and verifiable independently."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from a built local CPU-only auto-editing engine (94 files, ~15,900 LOC, 18 test files, 80-122s per 78s reel on local ARM64 host).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "media/auto-edit",
+  "success_criteria": "End-to-end draft renders at 1080x1920 30 fps H.264 with zero network calls and produces a schema-valid edit.json.; Gap-checker reports exact missed beats/scene types deterministically and achieves >=95% plan coverage on supported scene primitives.; 78-second reference reel completes locally in <=150s on a modern ARM64 desktop host.",
+  "target_consumers": [
+    "bedrock/media",
+    "agency-os/content-pipelines"
+  ],
+  "tier": 1,
+  "title": "CPU-Only Reference-Video Auto-Editor with Schema-Validated Edit JSON & Beat Gap-Checker",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates per-clip cloud AI and manual editor fees by dissecting a reference short-form video once locally, transferring its pacing/beats/overlays onto raw takes via schema-validated edit.json, and closing missed beats automatically via a deterministic gap-checker (21% -> 100% plan coverage).",
+  "wired_in": []
+}

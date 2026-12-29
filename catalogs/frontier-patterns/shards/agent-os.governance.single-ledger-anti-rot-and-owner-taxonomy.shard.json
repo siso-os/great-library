@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An open issue persists >24h with a retired/missing owner label, a new hand-kept backlog file merges outside the allowlist, or typed goal counts drift from live issue queries.",
+  "id": "agent-os.governance.single-ledger-anti-rot-and-owner-taxonomy",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Collapse competing lists per organization onto ONE issue tracker (GitHub Issues) plus two code-checked files: (1) a generated `feature-map.json` (never hand-edited) and (2) an append-only numbered `DECISIONS.md` / scar register checked at commit time.",
+    "Enforce a minimal 5-family closed label set: `kind:task|bug|idea|feature|decision`, `owner:<live-lane-id>` (strictly drawn from `org/lanes.json`, nothing else), `waits:human|freeze|code|ops`, `p0..p2`, and `stale` (bot-managed only).",
+    "High-water-mark discipline (`check-rows.py` pattern): every decision/mistake/edge-case row past a frozen high-water mark MUST have a unique monotonic ID and explicitly cite the enforcing lint rule, gate, or test file; closed task rows MUST cite the landing commit/PR SHA; open P0/P1 rows MUST name a live owner and verification check.",
+    "Six automated anti-rot laws: (1) periodic check (every 5 min / daily) fails if any open issue lacks `kind:` or carries an owner label absent from current `lanes.json`; (2) daily job comments at 14 days idle and auto-closes at 30 days without requiring a human; (3) retiring a lane FAILS in CI until every issue carrying that lane label is reassigned; (4) every non-draft PR must reference `Fixes #issue`, and draft PRs idle >7 days auto-close; (5) status/goal pages never hand-type counts — all counts are generated from live issues; (6) a doctor rule blocks creating any new `*TASKS*`, `*BACKLOG*`, `ideas.jsonl`, or `bugs.json` outside the explicit allowlist.",
+    "Keep scout/radar streams (`ideas.jsonl`) strictly as feeder queues — only promoted/picked ideas become issues, preventing raw brainstorm bloat from polluting actionable backlogs."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "GitHub Actions stale issue/PR workflow pattern | license=MIT",
+      "ref": "https://github.com/actions/stale",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "governance/task-hygiene",
+  "success_criteria": "0 orphan owner labels across all open issues; 0 competing unallowlisted backlog files; 100% of new decision/scar rows past high-water mark cite an enforcing code check; lane retirement blocked when owned issues >0; auto-stale/close active at 14d/30d (7d draft PRs).",
+  "target_consumers": [
+    "engineering-orgs",
+    "multi-agent-fleets",
+    "repo-governance",
+    "issue-triage"
+  ],
+  "tier": 1,
+  "title": "Single Issue Ledger per House, Closed Owner Taxonomy & Automated Anti-Rot Laws",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops multi-list sprawl and silent backlog rot (empirical audit: 93/124 and 49/66 issues stale >14d, 46 orphan labels from retired lanes, 0/97 PRs assigned, 65/129 unclosed backlog rows unowned, duplicate JSON backlogs diverging by line 612, 173 refs to a retired owner) using one issue tracker, one closed label set, and automated expiry jobs.",
+  "wired_in": []
+}

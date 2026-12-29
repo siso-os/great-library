@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any public sink decodes a post-seal frame marker, any inter-keyframe gap exceeds 2.04s, or a valid ingress stream name falls through to foreign/unmanaged during restart adoption.",
+  "id": "bedrock.media.webrtc-whip-rtmp-five-sink-proof",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Private-transition receiver confirmation: a successful stopPush REST reply does not prove the downstream viewer stopped receiving queued frames; embed a synthetic monotonic frame counter in the test source, timestamp seal request / REST reply / final decoded public frame / first private marker, and fail if any public sink decodes a private marker.",
+    "Cross-boundary stream identity consistency: enforce one shared stream-name validator across WHIP ingress and restart adoption; divergent rules (e.g., mixed-case <=80 chars at ingress vs lowercase <=64 chars at adoption) cause prefixed streams to fall through as 'foreign' and escape orphan cleanup.",
+    "Downstream GOP keyframe ceiling verification: pass-through video engines bypass encoding, so sender FIR hints and codec preferences do not bound received GOP length; probe all 5 downstream sinks via ffprobe -select_streams v -skip_frame nokey and fail any inter-keyframe gap >2.04s (target 2.0s GOP across bitrate changes).",
+    "Relay-only mobile ingress receipt: when UDP is blocked, a 2-second ICE gathering timeout can post the offer before a TCP relay candidate arrives; record the selected candidate type and protocol under UDP-blocked conditions and across Wi-Fi-to-cellular handoffs.",
+    "Full WHIP Session Resource URL retention: never reduce the HTTP Location header from a WHIP POST to its final path segment; retain the resolved relative/nested/query-bearing resource URL through proxies so teardown hits the real session.",
+    "Distinguish unavailable vs authoritative-empty desired state: holding active pushes when the durable desired-state read returns empty prevents catastrophic drops on transient errors, so explicitly separate read-error from authoritative-empty to avoid preserving zombie pushes across restarts.",
+    "Isolated --network none five-sink verification harness: launch the media server container with --network none and use nsenter -t <pid> -n to run 5 loopback FFmpeg RTMP listeners, a 30 fps H.264 baseline zerolatency WHIP sender (keyint=60, sc_threshold=0, opus audio), and strict ffprobe checks verifying >=300 decoded H.264 frames, >=450 decoded 48 kHz AAC frames, and zero decode errors (-xerror).",
+    "Long-run A/V PTS drift and handset recovery proof: measure audio-minus-video PTS delta from start to finish under congestion (not just nominal 48 kHz config), and verify moving frames plus non-silent audio after mobile permission revoke/restore, background/resume, and wake-lock release."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "WebRTC-HTTP Ingestion Protocol (WHIP) session resource Location semantics.",
+      "ref": "https://datatracker.ietf.org/doc/rfc9725/",
+      "type": "url"
+    },
+    {
+      "note": "Reference media engine topology (isolated external process only; never link/vendor code). | license=AGPL-3.0",
+      "ref": "https://github.com/AirenSoft/OvenMediaEngine",
+      "type": "url"
+    },
+    {
+      "note": "WHIP muxer, RTMP sink listeners, and ffprobe keyframe/PTS verification (external CLI process). | license=LGPL-2.1+ / GPL-2+",
+      "ref": "https://ffmpeg.org",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "media/webrtc-edge",
+  "success_criteria": "All 5 isolated loopback RTMP sinks pass ffmpeg -xerror decode, >=300 H.264 frames, >=450 48 kHz AAC frames, and max inter-keyframe interval <=2.04s.; Zero public receivers decode any frame carrying the post-transition private marker across simulated slow sinks.; Stream names at max length and mixed case round-trip identically through ingress, push, restart adoption, and orphan cleanup.",
+  "target_consumers": [
+    "bedrock/media",
+    "multi-tenant-streaming-platforms"
+  ],
+  "tier": 1,
+  "title": "Receiver-Confirmed WebRTC/WHIP-to-Multi-RTMP Edge Audit & Five-Sink Proof Protocol",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces optimistic control-plane REST 200 assumptions with decoded-frame, keyframe-spacing, selected-ICE-pair, and A/V-PTS-drift proofs inside an isolated loopback namespace — catching silent frame leaks, orphan pushes, and mobile relay failures before live broadcasts.",
+  "wired_in": []
+}

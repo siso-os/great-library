@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Generated HTML is committed to git, unstaged files appear in published output, a kept route disappears silently, or background CPU load trips a raw wall-clock test failure.",
+  "id": "bedrock.docs.source-only-hub-git-show-sync-and-route-lock",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Source-only git discipline: commit data files and generator scripts ONLY — never rendered HTML sites (eliminates hundreds of repeated merge conflicts and repo-history bloat).",
+    "Cross-repo sync via git show HEAD: pull external repo data artifacts strictly via `git show HEAD:<path>` rather than filesystem reads so unstaged working-tree edits can never leak into a published hub, paired with a drift checker comparing copied snapshots against source.",
+    "Build-time publishing gates: (1) kept-route regression lock (routes.kept.json fails build if any permanent route vanishes), (2) automated safety pass blocking real personal names and secret-shaped strings, (3) link checker verifying internal/relative targets, (4) atomic release-directory swap retaining the previous release for instant rollback.",
+    "Access-scope isolation: when serving multiple internal sections behind a single auth-proxy forward_auth grant (e.g., app=hub), verify per-section app scoping BEFORE sharing any subsection externally — otherwise granting one subpath opens every sibling section.",
+    "Avoid hard-coded machine paths in generators: derive repo roots relative to import.meta.url rather than user home directories so generators run identically across machines and worktrees.",
+    "Bonus contention-adjusted radar budget (from parallel fault-radar runner): measure test budgets using CPU work time + (wall_clock - cgroup_cpu_wait_time) instead of raw wall-clock alone so noisy sibling jobs stop causing false timeouts; give parallel PG probes TMPDIR under OS temp dir (avoiding the 104-byte Unix socket path cap inside deep repo folders); add --report-only mode so running a radar beside repo tests never mutates files and invalidates 20 cached test passes; reap detached postmasters on teardown."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from persistent hub architecture findings (598 generated files churned 440-449x/6m) and parallel fault-radar runtime engineering.",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "docs/hub-publishing",
+  "success_criteria": "Zero generated HTML files tracked in git; builds reproduce cleanly from committed JSON + generators on any machine/worktree.; Deleting a route in routes.kept.json or planting a secret-shaped string fails the hub build immediately.; Parallel fault-radar runs with --report-only modify zero tracked/watched files and stay green under background CPU contention.",
+  "target_consumers": [
+    "bedrock/ci",
+    "bedrock/docs",
+    "agency-os/hub"
+  ],
+  "tier": 1,
+  "title": "Source-Only Persistent Docs Hub with git-show Cross-Repo Sync, Kept-Route Lock & Contention-Safe Radar",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates massive git bloat from committed generated HTML (measured failure: 598 generated files churned 440-449 times in 6 months), prevents broken deep links or secret leaks, and isolates multi-process test radars against noisy-neighbor CI flakes.",
+  "wired_in": []
+}

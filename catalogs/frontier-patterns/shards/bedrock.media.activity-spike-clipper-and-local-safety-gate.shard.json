@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any candidate clip transmits media to an external cloud LLM/classifier, auto-publishes without human sign-off, blurs a rejected frame instead of rejecting/slicing, or encodes/renders on the live ingest host.",
+  "id": "bedrock.media.activity-spike-clipper-and-local-safety-gate",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Raw-ring buffer insight: compressed archival shrinks (e.g., 480p15 at ~11.5 MB / 5 min vs 164 MB / 5 min raw 720p30 = 14x smaller) are too degraded for vertical 9:16 social reframing; retain a transient 3-segment (15 min, ~492 MB/stream) raw ring spool on the capture node and extract only ~10 candidate 60s windows via zero-CPU ffmpeg -c copy (~360 MB uploaded per 3h show).",
+    "Offload heavy processing off the live ingest node: the live node's NIC bandwidth is the binding constraint; run frame classification, speech transcription, and reframing exclusively on a separate local desktop/worker host.",
+    "Three-signal privacy-preserving spike detector: (1) payment burst S60(t) / max(P95_14d(S60), floor) gated by min count >=3 and distinct payers >=2; (2) outlier single-event spike >= max(P99_30d, outlier_floor); (3) message velocity z-score = (msgs_per_min - mean_20m) / max(std_20m, 1) >= 3 AND >=20 msgs/min (counts only — never reads chat body or sender IDs). Cluster triggers <120s apart, cap top 12/session, exclude private/state-change spans.",
+    "Four-layer fail-closed local safety gate (no cloud upload, zero auto-post in v1): L0 explicit tenant opt-in (default false); L1 local frame classifier sampled at 2 fps across full window + cover + first/last frame — reject if ANY frame exceeds explicit threshold OR >10% exceed borderline threshold (optional AGPL second-opinion veto in a separate container only); keep longest contiguous clean run >=12s with 1s safety margin rather than blurring/cropping bad frames; L2 policy-text check on captions; L3 human approval before publishing.",
+    "License-verified OSS pipeline stack: externalize AGPL/cloud components carefully — note openshorts is MIT at root but cloud/ is proprietary Commercial License and requirements pull ultralytics (AGPL-3.0) + Gemini by default (override LLM_BASE_URL to local!)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "TAKE-CODE-SEPARATE (isolated sidecar; promote_hot_windows activity-signal pattern; point LLM_BASE_URL to local model). | license=MIT (root; cloud/ is commercial; transitive ultralytics AGPL-3.0)",
+      "ref": "https://github.com/mutonby/openshorts",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: local speech transcription. | license=MIT",
+      "ref": "https://github.com/SYSTRAN/faster-whisper",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: optional word-level timestamp alignment. | license=BSD-2-Clause",
+      "ref": "https://github.com/m-bain/whisperX",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: optional shot boundary detection. | license=BSD-3-Clause",
+      "ref": "https://github.com/Breakthrough/PySceneDetect",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: local five-class image-safety classifier (primary L1 gate). | license=MIT",
+      "ref": "https://github.com/infinitered/nsfwjs",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE-SEPARATE: optional veto-only isolated container or SKIP. | license=AGPL-3.0",
+      "ref": "https://github.com/notAI-tech/NudeNet",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE-SEPARATE: fallback social scheduler sidecar. | license=MIT",
+      "ref": "https://github.com/inovector/mixpost",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE-SEPARATE: isolated API-only sidecar, never copy/modify. | license=AGPL-3.0",
+      "ref": "https://github.com/gitroomhq/postiz-app",
+      "type": "url"
+    },
+    {
+      "note": "SKIP for programmatic clip rendering. | license=NOASSERTION (source-available)",
+      "ref": "https://github.com/remotion-dev/remotion",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "media/highlight-clipper",
+  "success_criteria": "Stream-copy window extraction runs at negligible CPU on the live node without interrupting active broadcasts.; Frame safety gate runs 100% locally (0 outbound image/video API calls) and rejects 100% of synthetic flagged test frames without falling back to blur/crop.; Chat-velocity detector operates strictly on aggregate counts with zero reads of message text or sender identity.",
+  "target_consumers": [
+    "bedrock/media",
+    "agency-os/content-pipelines"
+  ],
+  "tier": 1,
+  "title": "Activity-Spike Short-Form Video Clipper with Transient Raw-Ring Spool & Local Fail-Closed Safety Gate",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Automates highlight extraction from multi-hour live broadcasts at ~$0 cloud compute by combining stream-copy ring extraction, multi-signal activity spike detection (zero message-body reading), and a 4-layer local fail-closed safety gate — cutting manual clipping labor >10x.",
+  "wired_in": []
+}

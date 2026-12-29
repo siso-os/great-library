@@ -8,7 +8,9 @@
     "Today pg-store/schema.ts uses append-only prefix-hashed DDL strings and Tier 2 packages apply raw sequential .sql files that can lock large tables and block instant rollback once columns change.",
     "rehearse.mjs and release.mjs verify single-release tarballs locally, but no fleet controller orchestrates TUF-signed pull-only rollouts, key rotation, freeze/rollback-attack protection, or automatic canary halts across 100-1,000+ self-hosted and managed hosts.",
     "Combining expand-contract online schema evolution (pgroll versioned Postgres views + throttled batched backfills + dual-write triggers) with TUF-signed staged rings guarantees vN and vN+1 serve traffic concurrently during cutover.",
-    "Pull-only cryptographic verification works even on locked-down self-hosted hosts with zero GitHub credentials, halting bad releases at the first 1-3 canary tenants via pre-flip smoke probes and post-flip synthetic transaction monitors."
+    "Pull-only cryptographic verification works even on locked-down self-hosted hosts with zero GitHub credentials, halting bad releases at the first 1-3 canary tenants via pre-flip smoke probes and post-flip synthetic transaction monitors.",
+    "COUNTER-EVIDENCE WARNING: Independent evaluation recorded pgroll ownership change (Xata->ClickHouse), baseline history reset, and open write-path bugs — verify before making pgroll an unconditional rollout default.",
+    "Signed release-receiver (INV-43): trust signatures by non-revoked keys only (never host); consume monotonic sequence number before unpack (never freed on failure); execute migrations on a DB copy; persist OUTBOUND_PAUSED.json before flip; forbid reverting old binary onto unreadable schema; power-cut tested at every write."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -21,9 +23,20 @@
       "note": "The Update Framework cryptographic metadata preventing freeze, replay, and rollback attacks.",
       "ref": "https://github.com/theupdateframework/go-tuf",
       "type": "url"
+    },
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "siso-disk-os/INVARIANTS.md (INV-43)",
+      "type": "file"
+    },
+    {
+      "note": "kind=evaluation_note",
+      "ref": "tombstone: pgroll ownership/write-path audit",
+      "type": "file"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:50:00Z",
   "sub_pillar": "deploy/fleet-rollout",
   "success_criteria": "3 consecutive breaking column/index migrations on a 1M-row PG16 DB incur 0 ACCESS EXCLUSIVE locks >50ms while vN and vN+1 serve concurrently; simulated 50-tenant rollout (3% -> 25% -> 100%) halts on a planted canary regression and auto-rolls back affected tenants in <60s with 0 lost rows and 0 manual SSH.",
   "target_consumers": [
@@ -31,12 +44,13 @@
     "agency-os/packages/siso-blocks/bin/release.mjs",
     "agency-os/packages/siso-blocks/bin/rehearse.mjs",
     "agency-os/packages/siso-sovereign-kit",
-    "bedrock-machine/core/disk_os/release_receiver"
+    "bedrock-machine/core/disk_os/release_receiver",
+    "agency-os"
   ],
   "tier": 0,
   "title": "Zero-Downtime Fleet Auto-Upgrade Controller (TUF Staged Canaries + pgroll Expand-Contract Schema Evolution)",
   "ttl_days": 60,
-  "updated_at": "2026-12-28T23:50:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Compresses multi-tenant fleet upgrades from O(N) manual maintenance windows into O(1) zero-touch staged rings (dogfood -> 3% canary -> 25% -> 100%) where vN and vN+1 binaries coexist on one live PG16 schema and roll back automatically in <60 seconds with zero data loss or snapshot restores.",
   "wired_in": []
 }

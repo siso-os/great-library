@@ -7,7 +7,10 @@
   "reasoning": [
     "packages/healer (392 LOC, 131L tests — currently 0 refs in agent-os) implements 4 conservative Class-A fixers (dead-import, ts-extension, import-type, fetch-signal) behind codeMask() (blanks comments, strings, templates, regexes at exact byte offsets so prose/strings can never be corrupted), a hard PROTECTED fence (**/money*, **/ledger*, **/auth*, **/capability*, **/secret*, **/migrations/**, CODEOWNERS, rules.json), pre/post parse proof via node:module stripTypeScriptTypes + vm.Script (byte-for-byte rollback on any regression), and atomic sibling-temp rename.",
     "Live hook kit upgrades on agent-os origin/main (PR #13): command-group.mjs safely injects process-group/resource wrappers into CLAUDE_ENV_FILE on Linux only (validating ownership, session-env containment, no .. traversal, and guarding against macOS POSIX-mode sh where BASH_VERSION remains set); ui-kit.mjs auto-layers brand CSS tokens beneath bare html_render/html_preview via CSS @layer without overriding custom rules or ever denying tool calls.",
-    "Empirical Free-Hook Law (from HOOKS-INDEX.md): unwiring noisy hooks (fleet.mjs: 1,187 errors/7d; park-guard: cut unarmed promises 19.5%->9.1% but forced 6 extra continuations/100 turns) proved a strict rule — keep a hook ONLY when it is free (no injected prompt text, no forced extra turn) AND either enforces a hard boundary or saves measurable tokens."
+    "Empirical Free-Hook Law (from HOOKS-INDEX.md): unwiring noisy hooks (fleet.mjs: 1,187 errors/7d; park-guard: cut unarmed promises 19.5%->9.1% but forced 6 extra continuations/100 turns) proved a strict rule — keep a hook ONLY when it is free (no injected prompt text, no forced extra turn) AND either enforces a hard boundary or saves measurable tokens.",
+    "hooks.manifest.json schema_version 2 (19 hooks across baseline/fleet profiles, Node >=20): Claude (.claude/settings.json), Codex (.codex/hooks.json, --no-spill), Antigravity (.gemini/config/hooks.json, --agy / --agy-drain on PreInvocation).",
+    "Fleet-profile guard hooks: diet-router, merge-guard (fails closed via Rattle-proved merge-verdict), model-guard (scout tiering + shared-checkout writer cap), subagent-no-ask (blocks interactive popups incl. deferred tool_call wrappers), watch-guard (hard-denies passive PR polling), session-guard (100k/120k handover hints, silent in helpers), ask-check (bounces needless permission asks on reversible work), end-check (runs stop-verify.sh once).",
+    "Excluded state contract: never ship credentials, prompt/response bodies, raw transcripts, personal memory, private socket topologies, or telemetry DBs."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -40,9 +43,15 @@
       "note": "Empirical free-hook noise & continuation-cost law",
       "ref": "siso:agents/harness/HOOKS-INDEX.md",
       "type": "file"
+    },
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "agent-os/runtime/hooks/hooks.manifest.json",
+      "type": "file"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "hooks/runtime",
   "success_criteria": "Zero agent retry turns caused by Class-A defects on non-protected TS files; healer p95 latency <50 ms/file; 0 mutations on PROTECTED globs; 0 forced continuation turns from active runtime hooks.",
   "target_consumers": [
@@ -52,7 +61,7 @@
   "tier": 1,
   "title": "Sub-50ms Proof-Gated PostToolUse Auto-Healer, Guarded Command-Group & Free-Hook Law",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Eliminates hundreds of daily agent repair round-trips by fixing Class-A mechanical syntax/import/fetch-timeout defects deterministically in <50 ms inside PostToolUse with mathematical parse-rollback safety and zero injected prompt noise.",
   "wired_in": []
 }

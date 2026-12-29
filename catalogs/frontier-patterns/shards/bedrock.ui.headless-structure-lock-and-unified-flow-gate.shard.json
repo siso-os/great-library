@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A missing browser binary silently skips a UI gate, a broken flow passes SSR+HAR checks, or multiple repos maintain diverging capture/settle scripts.",
+  "id": "bedrock.ui.headless-structure-lock-and-unified-flow-gate",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Audit across 28 UI systems revealed classic fragmentation: 5+ capture scripts with divergent settle logic, 4 competing design-token sets, 5 overlapping component banks, and a label-triggered warn-only PR UI job burning 477 runner-minutes/week while returning a result on only 1 of 22 PRs.",
+    "Layer 1 — Browserless SSR/HTML Structure Lock: run the exact same structural DOM/route/ARIA assertion function directly on SSR output with zero browser launch overhead, catching broken navigation, missing landmarks, and empty shells in milliseconds.",
+    "Layer 2 — Recorded-HAR Replay instead of hand-written mocks: record real DEV API responses once into sanitized HAR fixtures and replay them deterministically in E2E/journey tests — far lower drift than hand-authored mock response objects.",
+    "Layer 3 — Unified Viewport × Theme × Tap-Target Matrix: consolidate capture/settle/pixel-diff into ONE shared comparator running desktop + mobile (e.g., 1440px + 390px), dark + light mode, tap-target size, and CSP lint as a fail-closed check (exiting 2 on missing browser binaries rather than silently skipping).",
+    "Layer 4 — Denominator-backed flow manifest: track total discovered routes/flows in a machine-read manifest (not a frozen manual census or capped schema) so verification reports exact coverage (`X/Y` flows exercised) alongside optional privacy-gated real-user failure telemetry."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "W3C HTTP Archive (HAR) 1.2 specification",
+      "ref": "https://w3c.github.io/web-performance/specs/HAR/Overview.html",
+      "type": "url"
+    },
+    {
+      "note": "WCAG 2.2 Target Size (Minimum) 2.5.8",
+      "ref": "https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "ui/verification",
+  "success_criteria": "1 canonical token source and 1 capture/diff engine across repos; browserless structure lock runs in PR-fast without Chromium; recorded HAR fixtures replay deterministically with 0 live backend dependencies; missing tool exits 2 (never silent pass); PR UI check completion >=95%.",
+  "target_consumers": [
+    "frontend-apps",
+    "design-systems",
+    "e2e-harnesses",
+    "ci-pipelines"
+  ],
+  "tier": 1,
+  "title": "Browserless SSR Structure Lock, Recorded-HAR Replay & Unified Viewport/Theme UI Gate",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces 5 drifting screenshot scripts, 4 competing token sets, hand-written fake backend answers, and slow label-only PR rounds (1/22 PRs getting a result under runner load) with a deterministic browserless SSR structure lock, recorded-HAR replay, and one unified viewport/theme/tap-target matrix.",
+  "wired_in": []
+}

@@ -8,7 +8,13 @@
     "library-bench currently measures only self-retrieval and does not race SISO components against top permissive OSS tools (Tantivy, DuckDB, sqlite-vec, shadcn registries, inspect_ai) on identical frozen corpora and budgets.",
     "A declarative arena manifest (task, corpus_sha256, contenders[] with pinned OSS commit + SPDX license, metrics[], resource_caps) enforces apples-to-apples comparisons.",
     "Separating measurement from grading via frozen read-only evaluation sets eliminates benchmark gaming and Goodhart drift.",
-    "Publishing SHA-256-sealed arena receipts links every competitive claim directly to replayable bytes and triggers regression alerts at >5% slowdown or >1% accuracy drop."
+    "Publishing SHA-256-sealed arena receipts links every competitive claim directly to replayable bytes and triggers regression alerts at >5% slowdown or >1% accuracy drop.",
+    "10-category auto-discovering benchmark organism (`packages/*/bench.probe.json`): `inner-speed` (`<250ms` p95), `token-weight` (`<=64` tok green / `<=1,280` boot), `test-duration` (`>=70%` skip), `review-catch` (`100%` bypass, `>=90%` mutant kill, `<0.5` escapes/100 merges), `code-grader` (`>=90.0`, 0 silent skips), `upgrade-safety` (100% Crater pass), `corpus-recall` (`>=18/20` top-3, `<500` tok), `agent-eval-winrate` (100% paired receipts), `ci-wallclock` (`<60s` PR / `<120s` heavy), `storage-hygiene` (`>50 GiB` free, `<=8 MiB` 8-slot CoW).",
+    "Gap Radar priority ranking: `(1 - coverage) * headroom`; any self-iteration log entry stays `UNBENCHED` until its probe executes.",
+    "Slack-cap anti-pattern: benchmark ceilings set `5.8x–7.9x` above measured p50 (e.g. `250ms` vs `43.4ms`, `400ms` vs `62.4ms`, `1,500ms` vs `190.3ms`, `600ms` vs `94.4ms`) silently allow a 5x regression to stay green — enforce automated ratchet tests tightening caps near p95 + variance.",
+    "[measured-metric] categories_target",
+    "[measured-metric] observed_slack_cap_multiplier",
+    "[measured-metric] regression_fail_threshold_pct"
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -39,6 +45,7 @@
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:50:00Z",
   "sub_pillar": "bench/oss-arena",
   "success_criteria": ">=3 core categories (search/retrieval, UI component verification, entity resolution) run reproducible side-by-side arenas against >=5 pinned OSS contenders with SHA-256-sealed receipts and automatic alerts at >5% latency regression or >1% accuracy drop.",
   "target_consumers": [
@@ -50,7 +57,7 @@
   "tier": 1,
   "title": "Reproducible Head-to-Head OSS Benchmark Arena & Regression Ratchet",
   "ttl_days": 60,
-  "updated_at": "2026-12-28T23:50:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Replaces unverified 'faster/better' claims with containerized, hardware-recorded side-by-side arena runs proving SISO components beat top-10 permissive OSS contenders on latency, memory, accuracy, token cost, and license cleanliness — ratcheted on every commit.",
   "wired_in": []
 }

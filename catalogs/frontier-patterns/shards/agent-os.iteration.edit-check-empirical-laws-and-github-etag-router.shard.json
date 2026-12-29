@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Installing post-edit LSP/tsc hooks, pinning abandoned @typescript/native-preview, polling GitHub REST without If-None-Match ETags, or reporting cold-vs-warm latency ratios.",
+  "id": "agent-os.iteration.edit-check-empirical-laws-and-github-etag-router",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "14-day wall-clock telemetry across 944 Claude session files (829 sessions, 72,238 tool calls): model think time between tool calls (~10,200 min, gaps <3m) EXCEEDS tool wall time (~6,850 min) -> fewer, larger tool batches beat micro-optimizing fast searches! Plain reads/searches: 5,824 calls, 128 min (90% <1s), but whole-file reads returned 32 MB (~8M tokens, median 10 KB, 547 reads >20 KB; 52/184 MB = 29% of all tool output). SSH setup takes 0.29-0.37s (not the cost — remote work is).",
+    "Waiting myth overturned: of 1,667 sleep/poll minutes (1,338 calls), 1,198 min polled LOCAL processes/logs (median 22s, one 699-min outlier!), 246 min waited on SSH work, only 62 min on GitHub CI, 57 on other agents. Making jobs & CI faster beats building polling wrappers.",
+    "Per-edit typecheck/LSP hook is a DEAD END: 287/287 sampled TS edits were already self-typechecked (median 0.3 min later, p90 3.5 min, 236 within 2 min). Seeded study: diagnostic after every edit scored 1/12 (= NO checker!), whereas a gate at submission scored 11/12. Use ONE silent end-of-turn / submission gate (must include typechecking!).",
+    "TypeScript 7 native compiler vs preview vs tsc-rs: @typescript/native-preview is abandoned (last published 2026-07-07); move to stable TypeScript 7.x (1.17s vs 1.92s on kit, 10-16x speedup on real monorepo: 24.2s->1.5s, 15.2s->1.1s, 5.2s->0.4s, 60.8s cold->4.4s). tsc-rs 0.9.0 (pingdotgg/ts-rust) is fast (0.44s vs 1.43s full, 0.11s vs 0.47s repeat, 183 vs 567 MB, 60/60 planted changes caught) but too new/unreviewed for adoption yet (extra diagnostics on clean repos).",
+    "GitHub 5,000 req/h shared rate-limit architecture: (1) authorized conditional GETs returning 304 Not Modified DO NOT count against the primary rate limit (ETag caching makes repeat polling nearly free); (2) routing reads to a GitHub App requires a proven allow-list (tested across 22 read kinds — ownership-dependent reads & cross-owner searches silently return different results under App vs user login!); (3) watch out for GUI clients polling actions/runs directly with their own token bypassing gh wrappers.",
+    "13 empirical engineering/measurement lessons (L01-L13): L01 never restart an OAuth/App-manifest callback server while user may be mid-flow; L02 scripts must surface errors, never return empty (rate-limit looked like empty queue!); L03 compare warm-vs-warm and cold-vs-cold cache states; L04 record CPU time + wall time on busy hosts; L05 answer the goal, not just the link; L06 verify planted mutation faults actually applied (delimiter mangling caused fake misses!); L07 strip query string before path matching; L08 random fixture strings break negative text assertions (~1/1,500 runs); L09 read guard acceptance rules before escalating; L10 re-earn proof receipts, never hand-edit; L11 GitHub blocks re-running failed jobs until the entire workflow run finishes; L12 split overlapping work before editing; L13 classify shell commands by main program, NOT pipe tail (| head / | tail inflated search 5x: 784 vs 152 min!).",
+    "Note on source verification discipline: re-opening all 160 cited rows caught 137 true, 16 false, 7 unreached — always keep false rows annotated with corrections so nothing rests on false citations."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "microsoft/typescript-go (stable TS 7 native compiler)",
+      "ref": "https://github.com/microsoft/typescript-go",
+      "type": "url"
+    },
+    {
+      "note": "pingdotgg/ts-rust (tsc-rs 0.9.0, watch)",
+      "ref": "https://github.com/pingdotgg/ts-rust",
+      "type": "url"
+    },
+    {
+      "note": "GitHub REST API conditional requests (304 free)",
+      "ref": "https://docs.github.com/en/rest/using-the-rest-api/best-practices-for-using-the-rest-api#use-conditional-requests-if-appropriate",
+      "type": "url"
+    },
+    {
+      "note": "Turborepo remote caching",
+      "ref": "https://turborepo.dev/docs/core-concepts/remote-caching",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "iteration/empirical-laws",
+  "success_criteria": "No per-edit LSP/tsc hooks deployed; submission/end-of-turn gates run stable TS 7.x typechecking; GitHub read helpers send ETags and enforce allow-listed App routing; benchmark scripts report CPU+wall time, cache state, and classify shell commands by primary executable.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Empirical Agent Iteration-Loop Laws (944 Sessions), TypeScript 7 Benchmarks, GitHub 304 ETag Router & 13 Measurement Lessons",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Overturns naive agent-loop optimizations with 14 days of real session telemetry (72,238 tool calls): skips harmful per-edit typecheck hooks (1/12 vs 11/12 submission gate), targets real bottlenecks (think time & local waits), and unlocks free GitHub 304 polling.",
+  "wired_in": []
+}

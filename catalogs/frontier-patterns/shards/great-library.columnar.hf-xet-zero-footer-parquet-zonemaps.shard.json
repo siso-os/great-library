@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A remote Parquet shard mutating bytes under an unchanged strong ETag, or warm queries fetching >0 Parquet footer bytes.",
+  "id": "great-library.columnar.hf-xet-zero-footer-parquet-zonemaps",
+  "kind": "benchmark",
+  "pillar": "great-library",
+  "reasoning": [
+    "Live HTTP-206 Thrift footer harvesting minted 6 immutable HF Xet x-xet-hash zone-map sidecars paired with a zero-dependency footer-skipping buffer and a 29,105 B Quickwit Apache-2.0 single-footer WASM hotcache kernel.",
+    "Measured warm wire reductions (footerBytesFetched === 0): Psych-101 291.8x (57,566 B footer skipped), MMLU-Pro 71.4x (17,609 B skipped, 250 B read), cold-cases 19.0x (298,645 B skipped), HumanEval 5.3x (4,653 B skipped), BigCodeBench 5.2x (26,661 B skipped).",
+    "Keyed strictly on immutable content hashes (x-xet-hash == ETag); throws fail-closed immediately on ETag drift or any unplanned byte-slice fetch."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "sha256=b221c8b69c80bd7b93e4b888c9013ef57701af4b05c8db49666c6ef13024b1b2 | kind=stratum",
+      "ref": "corpus/strata/18-edge-zonemaps-executable-harvest-and-live-foundry.json (S13-001)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "columnar/zero-footer-reads",
+  "success_criteria": "Warm planned point queries enforce footerBytesFetched === 0.; WASM hotcache kernel stays <=32 KB.; ETag / x-xet-hash mismatch aborts immediately rather than returning corrupted offsets.",
+  "target_consumers": [
+    "great-library",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "HF Xet Strong-ETag Zero-Footer Parquet Zone-Maps & 29 KB Quickwit Single-Footer WASM Hotcache",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates repeated 20-300 KB Parquet Thrift footer fetches on remote HTTP-206 queries by caching row-group offsets and stats keyed to immutable strong ETags (x-xet-hash) — cutting warm wire transfer 5.2x to 291.8x with 0 footer bytes fetched.",
+  "wired_in": []
+}

@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A planted float-money field, secret field leak, raw HTML XSS sink, or contrast violation passing compile or --self-test silently; or a clean sealed bank organ triggering a false positive.",
+  "id": "agency-os.ui.edg-organ-compiler-and-uib31-gate",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Compiles edg.json (Bedrock EDG v2 entities/fields/tiers/rules) + brand.json (Design DNA tokens or preset) + screens/*.spec.json (~20-35 lines/screen) into static script-free HTML (390px-1280px) and React 19 TSX modules (use() reads, typed idempotent send port).",
+    "Refuses illegal business UI states at compile time: float/number/decimal on money-like fields, money as string, secret fields on screens, undeclared entities/fields/organs/capabilities, write actions missing create/update/delete capability or idempotent: true, role names used as permissions, markup/javascript:/inline handlers in labels.",
+    "Every generated React module's line 1 carries a SHA-256 seal over the remaining bytes; editing a single byte breaks the seal and triggers anti-rewrite checks.",
+    "Four deterministic Design DNA presets (obsidian-studio, warm-atelier, clinical-grid, signal-commerce); emitCss(dna) is byte-stable and throws ContrastViolationError on any WCAG 2.1 text, UI-boundary, or focus-ring contrast miss.",
+    "Six pure state-machine organs (record-table, ledger-money-view, entity-detail-drawer, approval-queue, kpi-telemetry-strip, form-wizard) governed by an 85/15 escape-hatch ceiling in App Genome verification.",
+    "Self-testing 31-rule static UI security & craft gate (UIB-01..31): anti-rewrite organs (01..07), craft/dark patterns (08..23), AI slop/neon glow/100vh traps/positive tabindex/a11y alt & aria-label (24..28), raw HTML XSS sinks (29), target=_blank opener leaks (30), and UIB-31.",
+    "Measured verification: 266/266 zero-dep tests pass in 5.0 s; laws.ts 152 files / 0 findings; siso-ui-gate --self-test 11/11 planted defects caught at $0 (constructed via string concatenation so self-scan stays 0 false positives).",
+    "Caveat recorded honestly: an earlier 73-pair calibration deck was synthetic by construction; a real human-labeled calibration deck remains pending."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "siso-ui-bank/README.md",
+      "type": "file"
+    },
+    {
+      "note": "sha256=ca0df227155f072ea684485dcdc1efce2203bd931d6d88a2c5b7e74c1e45de18 | kind=stratum",
+      "ref": "corpus/strata/18-edge-zonemaps-executable-harvest-and-live-foundry.json (S13-004)",
+      "type": "file"
+    },
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/08-ecosystem-banks-and-sovereignty.json (S8-005, S8-006)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "ui/organ-compiler",
+  "success_criteria": "Zero runtime dependencies; Node >=22.18 native .ts execution.; siso-ui-gate --self-test catches 100% of planted UIB-01..30 defects with 0 false positives on sealed compiled organs.; MCP catalog generated directly from organ registry so tool schemas cannot drift; answers fit <=180 tokens.",
+  "target_consumers": [
+    "agency-os",
+    "great-library",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "3-JSON Compiler-Bound UI Organ Bank (EDG v2 + Brand DNA + Screen Spec), Line-1 SHA-256 Seals & Self-Testing UIB-01..31 Gate",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates dead external UI shelves (13,684 files = 0 imports) and hand-written CRUD drift by compiling three tiny JSON files into script-free HTML previews and SHA-256-sealed React 19 modules with zero runtime dependencies and WCAG-contrast-enforcing tokens.",
+  "wired_in": []
+}

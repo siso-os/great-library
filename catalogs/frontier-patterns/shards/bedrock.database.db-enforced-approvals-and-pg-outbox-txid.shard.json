@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An approval check executes only in app middleware, allows self-approval on a secondary endpoint/raw SQL, reuses approval after payload mutation, or a PG outbox polls solely by sequence integer.",
+  "id": "bedrock.database.db-enforced-approvals-and-pg-outbox-txid",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Audit reality across 4 repos / 24 approval mechanisms & 12 flows: app-layer-only checks fail under two connections, retries, raw SQL, and secondary routes (only 2 of 12 checked flows refused self-approval; an older handler on the same address returned HTTP 201 allowing self-approval). Outside strict flows, most gates bound no content, never expired, or accepted a caller-supplied flag.",
+    "Canonical DB-enforced approvals design (identical conformance test suite on both Postgres and SQLite): (1) append-only facts table (no UPDATE/DELETE); (2) derived state view computing current status; (3) DB triggers refusing invalid transitions, self-approval, expired decisions, and missing fields; (4) single lock per subject serializing concurrent races; (5) cryptographic/content binding — an approval belongs to the EXACT version/amount/payee/payload approved and goes stale immediately when content moves (GitHub stale-approval pattern); (6) deny-by-default schema validation — a misspelled deny rule MUST fail hard as an error (Cedar pattern), never silently skip.",
+    "Postgres outbox sequence-number trap: BIGSERIAL/IDENTITY sequence numbers are allocated BEFORE transaction commit. A reader polling WHERE seq > last_seq silently and permanently skips any transaction that was allocated an earlier sequence number but committed AFTER a later one! Postgres outboxes MUST filter by transaction ID visibility (e.g., txid / pg_snapshot_xmin) from day one.",
+    "Adoption bottleneck law: writing more approval/outbox modules yields zero leverage if no real repo carries a lock/pin and upgrade path. Ship an unattended 3-way upgrade command that merges upstream fixes into copies via PR while preserving client edits."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Cedar policy validation (reject unknown/misspelled actions)",
+      "ref": "https://docs.cedarpolicy.com/policies/validation.html",
+      "type": "url"
+    },
+    {
+      "note": "PostgreSQL transaction snapshot functions (pg_snapshot_xmin)",
+      "ref": "https://www.postgresql.org/docs/current/functions-info.html",
+      "type": "url"
+    },
+    {
+      "note": "GitHub dismiss stale approvals on change",
+      "ref": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches#dismiss-stale-pull-request-approvals-when-new-commits-are-pushed",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "database/approvals-and-outbox",
+  "success_criteria": "One shared conformance suite passes on both Postgres and SQLite proving: self-approval rejected at SQL layer, mutated payload invalidates prior approval, concurrent double-approve serialized by subject lock, misspelled deny action throws error, and out-of-order committing PG outbox rows are never skipped.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os"
+  ],
+  "tier": 0,
+  "title": "Database-Enforced Approval Contract (Append-Only + Triggers + Parity) & Postgres Outbox Sequence/txid Trap",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Makes approval bypasses (self-approval, stale/unbound payloads, parallel races, raw SQL, alternate HTTP routes) structurally impossible across Postgres and SQLite — and eliminates silent dropped rows in Postgres outbox readers.",
+  "wired_in": []
+}

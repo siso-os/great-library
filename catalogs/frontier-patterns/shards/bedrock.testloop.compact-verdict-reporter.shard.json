@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An agent-mode green check exceeds 256 bytes on stdout+stderr combined, or a red check omits the failing target/rerun command or hides stderr noise outside the byte meter.",
+  "id": "bedrock.testloop.compact-verdict-reporter",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Verbose per-file passing test reporters optimized for scrolling human terminals emit ~113 lines / ~2,868 tokens just to communicate a 9-token green decision.",
+    "Enforce a strict byte-budgeted default for agent-invoked test and check CLIs: <=256 bytes total (counting BOTH stdout AND stderr!) on green exit 0, and <=1,500 bytes on red containing only the first actionable failure location, concise reason, and exact targeted-file rerun argv.",
+    "Never allow stderr to bypass the byte meter — uncounted stderr warnings silently blow context budgets.",
+    "Keep full verbose human output opt-in (e.g., `--verbose`), while making compact mode (`--agent-compact`) the default whenever invoked from an agent harness or non-TTY CI wrapper.",
+    "Distinct from generic MCP payload truncation (>10 KB spill): a verdict reporter guarantees deterministic structured diagnosis directly at the CLI producer without losing exit code, failing test file, or reproduction command."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "TAP / structured minimal test reporting specification",
+      "ref": "https://testanything.org/tap-version-14-specification.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "testloop/agent-output",
+  "success_criteria": "Green run stdout+stderr <=256 bytes (<=64 tokens); red run stdout+stderr <=1,500 bytes (<=375 tokens) containing exact failing file + line + targeted rerun argv; full exit-code fidelity preserved.",
+  "target_consumers": [
+    "test-runners",
+    "ci-clis",
+    "coding-agents",
+    "verification-harnesses"
+  ],
+  "tier": 1,
+  "title": "Compact Bounded Agent CLI Verdict Reporter (<=256B Green / <=1500B First-Failure)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Cuts green test-loop agent token burn 318x (2,868 estimated tokens across 113 verbose lines -> 9 tokens in <=256 bytes, ~5.15M tokens saved per 90 days across 10 lanes) while preserving actionable failure diagnosis and exact targeted rerun commands.",
+  "wired_in": []
+}

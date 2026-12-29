@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any deletion touching an L0 path, gitignored secret, tracked build fixture, or live-service cwd; or any silent df/CoW misreport causing ENOSPC during cleanup; or a replayed release sequence number accepted.",
+  "id": "bedrock.disk.cow-safe-invariants",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "INV-01 (L0 Wins; Unknown -> L4): Sacred paths (.ssh, .aws, .gnupg, .credentials, primary repo roots, declared sacred paths) are never mutated; unclassified or unleased paths fail closed to L4 (flag only).",
+    "INV-02 (Ignored Secrets Block Removal): git worktree remove and git clean -fdX silently destroy gitignored .env*, .sqlite*, .db, .pem, .key files; any checkout containing non-template matches fails closed to L4.",
+    "INV-03 (Per-Path Tracked-File Guard): Never delete node_modules, .next, dist, .turbo, target, __pycache__ by name alone; verify zero tracked files (git ls-files), zero nested .git, zero mountpoints, and zero sensitive files before L1.5 hibernation.",
+    "INV-04 (Kernel-Accurate CoW Telemetry): Never trust df alone on CoW filesystems. On Linux Btrfs read /sys/fs/btrfs/<uuid>/allocation/* and multiply devices/*/size by 512 bytes with live profile ratios (dup/raid1 = 2x); never run aggressive -musage balance when unallocated space is near zero.",
+    "INV-05 (Multi-Owner WAL Leases & Crash-Safe Intent): Store concurrent worktree owner leases and write-ahead operation intents in SQLite WAL keyed by workspace identity and per-owner token; journal intent before every filesystem effect.",
+    "INV-06 (Strict Tenant Isolation): Never co-locate mutually isolated tenants in one shared writable hardlink pool, git proof ledger, or backup destination.",
+    "INV-07 (Off-Host Restore Verification): Hidden archive refs (refs/archive/*) are pushed create-only after gitleaks scan and verified by empty-repo git fetch; Cold Vault offload uses Volume UUID check + server-side --append-only restic transport + byte-identical restore drill before unlinking local quarantine.",
+    "INV-08 (Honest Observability): Read-only scans pass --no-optional-locks and GIT_TERMINAL_PROMPT=0; timed-out walks record truncated=1 and are excluded from blame deltas.",
+    "INV-09 (Anchored Syscalls & Transition Locks): Resolve relative paths from pinned dirfd with RESOLVE_BENEATH | RESOLVE_NO_SYMLINKS | RESOLVE_NO_XDEV, use raw git ls-files -z, prune nested .git roots, hold 24h SQLite-journaled quarantine, and atomically claim UNDOING/PURGING transitions.",
+    "INV-10 (Live-Process & Service Immunity): Never hibernate, quarantine, or prune directories referenced by /proc/*/cwd+fd (Linux), ps -axo args= (macOS), systemd user units, or LaunchAgents regardless of mtime age.",
+    "INV-40 (Automatic Safe Archive): Unsaved work archives to private refs/archive/ only after gitleaks passes; files >25 MB, data, private, or flagged stay local; secrets in commits/modified files abort the save.",
+    "INV-41 (Byte-Verified CoW Deduplication): Deduplicate tracked files >=4 KiB, built dirs >=16 KiB, and folder blobs >=64 KiB via CoW clones only after exact byte comparison (git object hash only hints); skip open files, recent <30m edits (macOS), databases, L0 roots, and preserve group ownership.",
+    "INV-42 (Job CPU/Mem Accounting): Record 14-day per-job CPU seconds and memory (unseen time shown explicitly, never spread); deprioritize background timer jobs exceeding threshold (e.g., 3 CPUs at >=90% load) via taskpolicy -B without ever stopping services or agents.",
+    "INV-43 (Signed Release Receiver): Verify signatures from non-revoked keys (never trust host), burn monotonic sequence number before unpacking (never reused), run migrations on a copy, write OUTBOUND_PAUSED.json before DB flip, forbid rolling old code onto unreadable schema; power-cut tested at every write."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "siso-disk-os/INVARIANTS.md (INV-01..10, INV-38..43)",
+      "type": "file"
+    },
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "siso-disk-os/ARCHITECTURE.md",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "machine-kernel/disk-safety",
+  "success_criteria": "Every invariant INV-01..43 has an automated regression test against real filesystem / loopback-Btrfs adversarial fixtures.; Re-plan equality verified between dry-run and apply to defeat TOCTOU races.; Release receiver survives simulated power cuts at every write without data loss or schema rollback corruption.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "CoW-Safe Disk Governance Invariants (INV-01..10, INV-39..43): Reflink Sharing, Ignored-Secret Blocks & Signed Release Receiver",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Prevents irreversible data loss, secret destruction, and Btrfs/APFS telemetry lies during parallel agent worktree cleanup while reclaiming disk via byte-verified CoW reflinks and safe L1.5 build-dir hibernation.",
+  "wired_in": []
+}

@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any paraphrased quote, homonym false merge, duplicate alias, or cataloged dataset returning 401/403/404 or NC/SA/AGPL license on unauthenticated probe.",
+  "id": "great-library.foundry.zero-llm-speaker-pivot-and-graveyard-first-mining",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Folder-level distillation drops builders who appear primarily as guests; scanning 7,114 claims.jsonl files (267,482 claims across 217 dossiers) deterministically took 9.611 s warm (~27,800 claims/s, $0, 0 LLM tokens) and surfaced 2,664 canonical speakers including 277 rescued thin-folder individuals (>=40 high-signal claims).",
+    "Two promotion waves minted 50 verbatim quote-grounded entity spellbooks (19 -> 69 total, 1,119 verbatim spells, 3,145/3,145 exact-substring quotes & URLs verified, 0 grounding errors, 0 alias duplicates, 3/3 planted defects caught per wave, 4/4 homonym guard pass).",
+    "Era/domain homonym guard forbids origin=='github' auto-matching for historical figures (death_year < 2008) or non-software realms unless allowlisted.",
+    "Graveyard-first probing across 9 knowledge verticals blocked 37 broken/auth-walled/non-permissive endpoints (HTML-200 Missing Key traps, 403/429 walls, CC-BY-NC/SA/AGPL traps, undeclared HF cards) in append-only miners/graveyard.jsonl — 0 collisions across 42 clean Wave-2+3 datasets, 31/37 active bounded engines (osv-package-vulns 389 ms, deps-dependencies 126 ms, npm-downloads 115 ms), Oracle-B40 (40 cases, weight 54), 889/889 tests pass."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "sha256=da1745b232e372d2414f9c590bcc4118b91846bbb252ed67b91b03884af62940 | kind=stratum",
+      "ref": "corpus/strata/18-edge-zonemaps-executable-harvest-and-live-foundry.json (S13-003, S13-006)",
+      "type": "file"
+    },
+    {
+      "note": "sha256=0d94bac8aa1ca77fc20e226a873aab9a28caf68b55bb539a9f042d497bb3f0d9 | kind=stratum",
+      "ref": "corpus/strata/17-scripts-making-scripts-and-jit-cantrips.json (S12-008)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "foundry/deterministic-mining",
+  "success_criteria": "Every promoted entity JSON passes byte-exact quote substring, source URL, alias-dedupe, and 3/3 planted-defect validators.; CI fails if any cataloged dataset collides with graveyard.jsonl, lacks verified SPDX/exportClass, or omits measured probe latency.",
+  "target_consumers": [
+    "great-library",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Zero-LLM Speaker-Pivot Entity Foundry (27,800 claims/s) & Graveyard-First Live Dataset Probing",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Unlocks hidden high-signal speakers from existing multi-guest corpora at $0 in 9.61 s (zero scraping, zero LLM tokens) while blocking dead, auth-walled, and non-permissive APIs permanently in an append-only graveyard before cataloging.",
+  "wired_in": []
+}

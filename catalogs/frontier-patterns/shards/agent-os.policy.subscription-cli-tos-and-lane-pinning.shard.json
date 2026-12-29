@@ -1,0 +1,188 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any launcher imports/proxies vendor OAuth tokens, triggers failover across multiple consumer accounts of the same vendor on 429/limit, sets --bare or ANTHROPIC_API_KEY on subscription lanes, or depends on a discontinued/archived runner listed in the graveyard.",
+  "id": "agent-os.policy.subscription-cli-tos-and-lane-pinning",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Dec 2026 vendor policy matrix across four ecosystems: Claude (Pro/Max/Ultra/Team) allows headless claude -p on own machine and spawning unmodified binary for own use (grey if hosted for others); GitHub Action OAuth & cloud scheduled tasks (preview, 100 runs/account/h cap) allowed; third-party token reuse FORBIDDEN; several accounts per person GREY; Consumer Terms contain 'Non-commercial use only' liability sentence unresolved against Team/Enterprise Commercial Terms; Agent SDK billing change paused 2026-06-15 (help page 2026-10-30 says SDK & claude -p still draw plan limits).",
+    "ChatGPT plans via Codex: OpenAI is the most permissive vendor — Sign in with ChatGPT officially lists partner apps (OpenCode, T3 Code, OpenClaw, Pi; commercial: Amp Code, Conductor, Devin, Kilo Code, Warp) and documents codex exec on trusted private runners only (never public repos); raw auth file scraping remains unknown; API key lane advised for CI.",
+    "Google AI Pro/Ultra: Gemini CLI stopped serving consumer plans on 2026-06-18 (API-key only); Antigravity CLI (agy -p) replaced it; Antigravity terms (rewritten post-2026-11-28) allow ACP/headless wrappers if agy runs its own loop, but FORBID reusing Antigravity OAuth tokens in third-party software or acting as a raw model proxy. Google Jules read-only 2026-11-11, winds down 2026-12-31. Firebase Studio disabled new workspaces 2026-06-22, shuts 2027-03-22.",
+    "GitHub Copilot: copilot -p credit-metered (Pro 1,500, Pro+ 7,000 monthly AI credits since 2026-06-01); Agent HQ hosts Claude and Codex inside GitHub; automation/third-party use terms unknown; free accounts limited to one per person.",
+    "Safest multi-subscription architecture: (1) orchestrator never touches tokens, reads credential files, proxies requests, or runs its own OAuth flow — only spawns official binaries (claude -p / Agent SDK, codex exec, agy -p); (2) Claude uses one config dir per plan logged in interactively, pinned to a lane (repo/role/schedule), NOT a failover pool — stop/wait on limit, unset ANTHROPIC_API_KEY on subscription lanes, avoid --bare there; (3) Codex uses one trusted private machine, device-code login, one auth file per runner; (4) build an exit plan because labs cut rivals off on days' notice (Windsurf lost Claude <5 days notice 2025-06-03; xAI staff lost Claude via Cursor 2026-01; Anthropic spoof block cut OpenCode 2026-01-09).",
+    "Dec 2026 dead-end graveyard (skip to avoid wasted adoption): Vibe Kanban (company shut 2026-04-10, sunsetting), Terragon (shut 2026-01), Continue (repo read-only), Charlie Labs (shut 2026-10-05), Roo Code (archived 2026-05-15), githubnext/autoloop & goal (archived), microsoft/autogen (archived), langchain-ai/langgraph-supervisor-py (archived), smallcloudai/refact (archived), Conductor (acquired by Meta 2026-11-04, cloud shut 2026-11-20), Google Jules (ends 2026-12-31), Gemini CLI consumer plans (ended 2026-06-18), Firebase Studio (shuts 2027-03-22)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "H01-14:",
+      "ref": "https://developers.googleblog.com/en/an-important-update-transitioning-gemini-cli-to-antigravity-cli/",
+      "type": "url"
+    },
+    {
+      "note": "H03-07:",
+      "ref": "https://github.com/continuedev/continue",
+      "type": "url"
+    },
+    {
+      "note": "H04-17:",
+      "ref": "https://github.com/smallcloudai/refact",
+      "type": "url"
+    },
+    {
+      "note": "H07-07:",
+      "ref": "https://charlielabs.ai/blog",
+      "type": "url"
+    },
+    {
+      "note": "H12-09:",
+      "ref": "https://github.com/langchain-ai/langgraph-supervisor-py",
+      "type": "url"
+    },
+    {
+      "note": "H12-11:",
+      "ref": "https://github.com/microsoft/autogen",
+      "type": "url"
+    },
+    {
+      "note": "S1-18:",
+      "ref": "https://github.com/BloopAI/vibe-kanban",
+      "type": "url"
+    },
+    {
+      "note": "S3-01:",
+      "ref": "https://code.claude.com/docs/en/legal-and-compliance",
+      "type": "url"
+    },
+    {
+      "note": "S3-02:",
+      "ref": "https://code.claude.com/docs/en/legal-and-compliance#can-customers-offer-claude-code-in-their-products",
+      "type": "url"
+    },
+    {
+      "note": "S3-03:",
+      "ref": "https://code.claude.com/docs/en/authentication",
+      "type": "url"
+    },
+    {
+      "note": "S3-05:",
+      "ref": "https://code.claude.com/docs/en/github-actions",
+      "type": "url"
+    },
+    {
+      "note": "S3-06:",
+      "ref": "https://support.claude.com/en/articles/15036540-use-the-claude-agent-sdk-with-your-claude-plan",
+      "type": "url"
+    },
+    {
+      "note": "S3-09:",
+      "ref": "https://www.anthropic.com/legal/consumer-terms",
+      "type": "url"
+    },
+    {
+      "note": "S3-10:",
+      "ref": "https://www.anthropic.com/legal/aup",
+      "type": "url"
+    },
+    {
+      "note": "S3-12:",
+      "ref": "https://github.com/anomalyco/opencode/pull/18186",
+      "type": "url"
+    },
+    {
+      "note": "S3-15:",
+      "ref": "https://learn.chatgpt.com/docs/auth",
+      "type": "url"
+    },
+    {
+      "note": "S3-16:",
+      "ref": "https://learn.chatgpt.com/docs/auth/ci-cd-auth",
+      "type": "url"
+    },
+    {
+      "note": "S3-18:",
+      "ref": "https://learn.chatgpt.com/docs/sign-in-with-chatgpt",
+      "type": "url"
+    },
+    {
+      "note": "S3-21:",
+      "ref": "https://antigravity.google/terms",
+      "type": "url"
+    },
+    {
+      "note": "S3-23:",
+      "ref": "https://antigravity.google/docs/cli/headless",
+      "type": "url"
+    },
+    {
+      "note": "CS5-13:",
+      "ref": "https://github.com/terragon-labs/terragon-oss",
+      "type": "url"
+    },
+    {
+      "note": "CS5-24:",
+      "ref": "https://github.com/stravu/crystal",
+      "type": "url"
+    },
+    {
+      "note": "MKT-21:",
+      "ref": "https://vibekanban.com/blog/shutdown",
+      "type": "url"
+    },
+    {
+      "note": "OSS4-03:",
+      "ref": "https://github.com/RooCodeInc/Roo-Code",
+      "type": "url"
+    },
+    {
+      "note": "POL-05:",
+      "ref": "https://support.claude.com/en/articles/13189465-log-in-to-your-claude-account",
+      "type": "url"
+    },
+    {
+      "note": "POL-06:",
+      "ref": "https://support.claude.com/en/articles/15036540-use-claude-agent-sdk-with-your-claude-plan",
+      "type": "url"
+    },
+    {
+      "note": "POL-09:",
+      "ref": "https://venturebeat.com/technology/anthropic-cracks-down-on-unauthorized-claude-usage-by-third-party-harnesses",
+      "type": "url"
+    },
+    {
+      "note": "POL-10:",
+      "ref": "https://venturebeat.com/technology/anthropic-cuts-off-the-ability-to-use-claude-subscriptions-with-openclaw-and",
+      "type": "url"
+    },
+    {
+      "note": "POL-12:",
+      "ref": "https://ccleaks.com/news/anthropic-third-party-harness-extra-usage-warning",
+      "type": "url"
+    },
+    {
+      "note": "POL-14:",
+      "ref": "https://techcrunch.com/2025/06/03/windsurf-says-anthropic-is-limiting-its-direct-access-to-claude-ai-models",
+      "type": "url"
+    },
+    {
+      "note": "POL-15:",
+      "ref": "https://www.digit.in/news/general/anthropic-blocks-claude-access-for-elon-musks-xai-developers-says-xai-cofounder.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "policy/subscription-tos",
+  "success_criteria": "Every unattended agent launcher spawns unmodified vendor binaries with per-lane isolated config dirs, zero credential-file reads, ANTHROPIC_API_KEY unset on subscription lanes, zero automatic cross-account failover on rate limits, and a documented policy recheck date.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock",
+    "great-library"
+  ],
+  "tier": 0,
+  "title": "Vendor Subscription CLI ToS Matrix, Unmodified-Binary Spawning Contract & 2026 Agent Graveyard",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Prevents sudden account bans and days-notice harness cutoffs across multi-vendor AI subscriptions by enforcing one rule: orchestrators spawn unmodified official CLI binaries, pin one plan per lane, and never read/proxy OAuth tokens.",
+  "wired_in": []
+}

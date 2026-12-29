@@ -8,7 +8,9 @@
     "upstream.graft-lock/1 tracks SHA-256 hashes for vendored files and license_split_scan.mjs checks MIT/AGPL splits, but nothing monitors upstream API drift, relicensing (MIT -> BSL/AGPL), or newly published CVEs in grafted donors.",
     "World Graph already runs live osv-package-vulns, deps-dependencies, and github-releases engines; piping them into a deterministic lock-checker turns passive lookup engines into automated drift PRs and graveyard tombstones.",
     "Recording SPDX 3.0 license expressions and CycloneDX SBOMs alongside every graft blocks legal contamination before code crosses repository boundaries.",
-    "Propagating critical unpatched CVE and relicense tombstones straight into great-library/catalogs/architecture-patterns/shards/graveyard.jsonl stops future agents from adopting compromised donors."
+    "Propagating critical unpatched CVE and relicense tombstones straight into great-library/catalogs/architecture-patterns/shards/graveyard.jsonl stops future agents from adopting compromised donors.",
+    "Renovate-for-Copier update-PR pattern: keep the version pin in a single tool-owned file (never hand-edited by both sides, which guarantees conflicts on every upgrade), detect newer upstream tags, and open unattended 3-way-merge PRs preserving consumer edits.",
+    "Measured bottleneck lesson: writing more reusable modules does not produce reuse — adoption (presence of real graft locks + automated upstream/downstream PR loops) is the bottleneck."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -41,9 +43,15 @@
       "note": "Google Open Source Insights dependency metadata API.",
       "ref": "https://docs.deps.dev/",
       "type": "url"
+    },
+    {
+      "note": "Renovate Copier template update manager",
+      "ref": "https://docs.renovatebot.com/modules/manager/copier/",
+      "type": "url"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:50:00Z",
   "sub_pillar": "supplychain/graft-drift",
   "success_criteria": "Every grafted module resolves an SPDX expression, emits a valid CycloneDX SBOM, flags simulated OSV vulnerability hits and license-change commits within 24h, and auto-emits a tombstoned graveyard entry on critical unpatched advisories.",
   "target_consumers": [
@@ -56,7 +64,7 @@
   "tier": 0,
   "title": "License-Verified Donor Grafting, Upstream API Drift & OSV/CVE Tombstone Propagation",
   "ttl_days": 60,
-  "updated_at": "2026-12-28T23:50:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Eliminates silent vendored-code staleness, accidental copyleft/BSL relicensing leaks, and unpatched donor CVEs by binding every upstream.graft-lock/1 entry directly to SPDX 3.0 checks, OSV advisories, CycloneDX SBOMs, and automatic graveyard.jsonl tombstones.",
   "wired_in": []
 }

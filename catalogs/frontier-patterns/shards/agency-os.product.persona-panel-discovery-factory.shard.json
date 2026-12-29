@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any persona or score cell cites internal/private customer data or makes an unsourced quantitative claim.",
+  "id": "agency-os.product.persona-panel-discovery-factory",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Strict public-source-only data wall: zero private client, customer, or internal user records enter the corpus; every persona trait and market claim must trace back to a sourced JSONL evidence row.",
+    "Structured matrix architecture: define N composite buyer personas grouped across clear behavioral categories (reference implementation: 28 personas in 7 categories) and M candidate product ideas in a canonical registry (reference: 35 ideas backed by 403 sourced rows across 18 slices).",
+    "Cross-product panel evaluation: execute structured persona-panel runs scoring the full N x M matrix, emitting inspectable heatmap views plus drill-down links from every score cell straight to its underlying cited evidence row.",
+    "Honesty label invariant: every generated view and summary explicitly discloses that personas are public-source composites, never proprietary customer telemetry."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from a 329-file built product-discovery engine (28 composite personas x 35 ideas, 403 sourced research rows, 45 panel-run artifacts, interactive heatmap app).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "product/discovery-factory",
+  "success_criteria": "100% of personas and high-scoring matrix cells link to at least one verifiable public-source JSONL row with zero private data leakage.; Re-running panel evaluation outputs structured diffable scorecards and heatmap views from a single canonical registry.",
+  "target_consumers": [
+    "agency-os/product",
+    "great-library/research"
+  ],
+  "tier": 2,
+  "title": "Public-Source Composite Persona-Panel Product-Discovery Matrix",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces gut-feel software roadmaps and privacy-risky customer-data mining with a repeatable, citation-backed N-persona x M-idea scoring matrix built strictly from public sources — surfacing highest-leverage product builds with audit-ready row-level evidence.",
+  "wired_in": []
+}

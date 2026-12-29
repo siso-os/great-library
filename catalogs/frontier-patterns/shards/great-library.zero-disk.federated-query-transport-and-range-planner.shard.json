@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A query fetches a full Parquet file (200 response or intervening decoy column), follows an unpinned/private-IP redirect, leaks an internal-only entity bridge into an MIT score/count, exceeds memory/byte budget on a hostile payload, or writes application data during an interactive read.",
+  "id": "great-library.zero-disk.federated-query-transport-and-range-planner",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "Tier 0 (Git Control Plane, strictly <5,000,000 logical bytes): commit one `remote-engines.json` keyed per `engine x dataset x operation` (because two datasets on one engine carry different schemas, licences, and failure states) with states `active | catalog-only | requires-auth`. Data entries may ONLY narrow compiled recipe permissions (host/path/method); wildcard URIs, shell text, or response-returned URLs never become executable targets.",
+    "Tier 1 (Single Closed Transport & Budgets): every public I/O call routes through one federation-owned transport taking a closed discriminated union `RecipeRequest` (no adapter fetch/subprocess/extension network calls). Defaults: 3,000ms query deadline, 4,000ms per-engine ceiling, 5,000ms caller ceiling, max 3 concurrent engines / 1 outstanding request per origin, 8 MiB total / 4 MiB per-engine response-body cap (identity encoding requested, `Content-Length` preflighted, stream destroyed at first excess byte), max 8 HTTP exchanges/engine, 32 input candidates, 20 default / 50 max output rows, 16 MiB decoded ceiling + 64 MiB worker heap + separate 16 MiB external ArrayBuffer cap (V8 heap limits do not bound external ArrayBuffers!).",
+    "SSRF & Redirect Defense: HTTPS port 443 only, refuse credentials/fragments/IP literals/unapproved query keys. Resolve DNS, validate ALL answers against non-public/special-use/mapped-IPv6 deny lists, bind socket via custom `node:https` lookup while preserving TLS certificate verification & SNI for the original hostname. Default 0 redirects (max 2 predeclared CDN hops, re-validating DNS and dropping auth on origin change).",
+    "Two-Stroke HTTP-206 Parquet Range Planner (using pinned `hyparquet@1.35.0`, MIT, 0 deps, 314,325 unpacked bytes): (1) fetch `Range: bytes=-8`, require HTTP 206 + coherent `Content-Range` + trailing `PAR1` + strong `ETag`; (2) fetch exact bounded footer (<=512 KiB) with `If-Match`, abort on HTTP 200/412/ETag change; (3) set `initialFetchSize: 8` (default library fetch is 512 KiB and swallows small files!); (4) evaluate conservative min/max/null-count stats and project only predicate + result columns (+ dicts) into a strict-subset interval ledger forbidding prefetch of intervening decoy columns; (5) re-apply exact predicate on decoded rows inside a cancellable worker.",
+    "Measured live reference oracle: OpenAlex 2016-06-24 shard (`322,063 B`, ETag `\"55f43980175910c53a2ba7c6cfc7e860\"`) fetched trailer `322055-322062` (8 B), footer `265973-322054` (56,082 B, SHA-256 `626eb9beb9145954b9701de82c2c0ebd1cde56e64cb70168af13f04247c9b9ac`), and Snappy `id` column `4-5411` (5,408 B) = **61,498 B total**, matching `https://openalex.org/W1001888705` once at physical zero-based row 397. Note: ClickHouse Play readonly profile rejects caller `max_execution_time` with HTTP 500 code 164 — use fixed indexed SQL shapes with bound `?param_*` values.",
+    "Explicit 17-state `Outcome` enum (`ok`, `empty`, `unsupported-plan`, `unverified`, `licence-denied`, `auth-required`, `rate-limited`, `circuit-open`, `timeout`, `budget`, `schema-drift`, `range-refused`, `version-changed`, `host-denied`, `unavailable`, `suppressed`, `invalid-response`); breaker opens 30s after 3 consecutive transient failures with 1 half-open canary. Exit codes: 0 for `ok`/`degraded` hits, 1 for `absent`/save failure, 2 for invalid invocation. An empty checked page never asserts 'entity does not exist'.",
+    "Tier 2 (Identity & Licence-First Fusion): apply licence taint lattice `mit-ok < attribution < share-alike < nc < unknown` BEFORE identity resolution, deduplication, ranking, and serialization (an internal bridge must never merge two MIT-visible rows or leak via score/count!). Deterministic integer rank v1 (cap 9,500): match `0..5,000` + authority `0|1,000|2,000` + recency `0|250|500|1,000` (500 neutral for immutable identity) + corroboration `0|750|1,500` across independent *origin families* (3 mirrors of HN count as 1 origin!). Separate attention (stars/points) and empirical utility fields so popularity never alters ordering. Preserve case-sensitive versioned PURLs (do not generically lowercase PURLs).",
+    "Tier 3 (Opt-In Gold Publication, strictly <50,000,000 bytes/release): batch cohort cap selects top `floor(N / 100_000)` (<=0.001%) qualified distinct facts (N=99,999 -> 0, N=100,000 -> 1, N=200,000 -> 2; <=2,048 narrow rows/req, 10m/256 req/64 MiB batch budget, 200k fact-hash cap), writes ZSTD Parquet via constant-SQL DuckDB CLI with zero network/spill, stages privately, re-checks takedown epoch, publishes draft manifest last."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "hyparam/hyparquet (v1.35.0, zero-dep ESM Parquet decoder) | license=MIT",
+      "ref": "https://github.com/hyparam/hyparquet",
+      "type": "url"
+    },
+    {
+      "note": "Apache Parquet File Format specification",
+      "ref": "https://parquet.apache.org/docs/file-format/",
+      "type": "url"
+    },
+    {
+      "note": "ClickHouse HTTP Interface & parameterized queries",
+      "ref": "https://clickhouse.com/docs/interfaces/http",
+      "type": "url"
+    },
+    {
+      "note": "OpenAlex works snapshot manifest",
+      "ref": "https://openalex.s3.amazonaws.com/data/parquet/works/manifest.json",
+      "type": "url"
+    },
+    {
+      "note": "DuckDB HTTPFS partial HTTPS reads",
+      "ref": "https://duckdb.org/docs/lts/core_extensions/httpfs/https",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "zero-disk/federation",
+  "success_criteria": "Clean clone with zero DB/data mount answers `query hn:1` returning 1 entity, 2 retrieval receipts (ClickHouse Play + HN Algolia), 1 origin family, and 0 app bytes written; OpenAlex 2016-06-24 range probe hits row 397 in exactly 3x 206 ranges (61,498 B); all 15 exportClass x sink pairs pass with zero hidden-bridge leakage; control plane <5 MB; gold release <50 MB.",
+  "target_consumers": [
+    "knowledge-graphs",
+    "research-agents",
+    "data-federation",
+    "rag-systems"
+  ],
+  "tier": 0,
+  "title": "Zero-Disk Live Federated Query Architecture, DNS-Pinned Transport & Two-Stroke HTTP-206 Parquet Planner",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Answers live queries across global public SQL, SPARQL, registry APIs, and remote Parquet objects from a clean clone with 0 DB and 0 application bytes written to disk — proven at 61,498 bytes read on a 322,063-byte OpenAlex shard (single exact row hit) and <5 MB committed Git routing control plane.",
+  "wired_in": []
+}

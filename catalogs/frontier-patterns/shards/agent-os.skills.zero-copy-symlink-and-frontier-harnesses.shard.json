@@ -8,7 +8,14 @@
     "Zero-copy symlink spell compiler (MGQ-116): project one canonical spells/ directory into Claude Code, Codex, Gemini, and Cursor via symlinks + unified SHA-256 lockfile verification (<100 ms, 0 duplicate tracked skill files). Pair with SWE-Skills-Bench (arXiv:2603.15401: 92/98 published prose skills neutral) — prefer single-file zero-build scripts (Node 22.18+ erasable TS / PEP 723 uv) with --help/--json over prose bloat.",
     "Compile prose rules into deterministic checks: itsthecsguy/ratchet (MIT, Rust — compiles CLAUDE.md/AGENTS.md/SKILL.md into deterministic rules), agent-sh/agnix (Apache-2.0, Rust — linter/LSP for AGENTS.md/SKILL.md/hooks/MCP), simonw/showboat (Apache-2.0, Go — executable agent proof documents), vercel-labs/opensrc (Apache-2.0 — fetches exact dependency source to ground agents), bearcove/tracey (Apache-2.0 — spec coverage CLI/LSP/MCP).",
     "Multi-box leasing & E2E harness drivers (all MIT): jlongster/opencode-boxes (boxes.pick/claim, exclusive/read-only leases, heartbeats, load tracking), openclaw/crabbox (Go — warm box, sync diff, run suite), openclaw/acpx (headless ACP client), anomalyco/opencode-drive (Effect v3 script-only E2E driver w/ replay-v1 & video export), adamdotdevin/opencode-peers (concurrent local file-touch discovery).",
-    "Minimalist 2026 reference harnesses to study/benchmark against (all MIT/Apache-2.0): earendil-works/pi (minimal loop powering openclaw), openai/codex & openai/symphony, deepseek-ai/deepseek-harness, google-research/harness2, NousResearch/hermes-agent-self-evolution, garrytan/gstack & g-harness-evals, Hona/openeval, gastownhall/beads, letta-ai/agent-file."
+    "Minimalist 2026 reference harnesses to study/benchmark against (all MIT/Apache-2.0): earendil-works/pi (minimal loop powering openclaw), openai/codex & openai/symphony, deepseek-ai/deepseek-harness, google-research/harness2, NousResearch/hermes-agent-self-evolution, garrytan/gstack & g-harness-evals, Hona/openeval, gastownhall/beads, letta-ai/agent-file.",
+    "Separate skills cleanly into 3 non-overlapping tiers: Tier 1 global upstream skills pinned by lockfiles (kit.lock + agent-kit.lock) and updated via one sync command (never hand-edited downstream); Tier 2 downstream-owned domain skills pack carrying proprietary vertical SOPs synced via client-pack mechanism; Tier 3 executable domain invariant questions layered over the core question engine.",
+    "Copy-pasting upstream skills into a client repo guarantees drift and wasted maintenance; strict lockfile layering gives compounding upstream upgrades at $0 extra maintenance cost.",
+    "Spells 2.0 structural type (siso.spell/1): 7 schools (cantrip, divination, evocation, abjuration, transmutation, conjuration, meta-magic), 4 cast tiers (T0-cantrip $0 <2s, T1-ritual ~$0.05-0.30, T2-runic, T3), downward compilation breakeven N*(c_agent - c_cantrip) > C + upkeep.",
+    "Zero-break harness compiler: canonical spells/<id>/SPELL.md -> zero-copy SKILL.md symlinks, Turn-0 cap <=7 peers + 1 router, 0 duplicate tracked SKILL.md files, SHA-256 lock parity.",
+    "Crown reasoning kernel: <=650 high-entropy tokens (~220+300+130), realm FTS5 lookup <50 ms, <=120 lines.",
+    "Self-iterating spell-evolve steward: observations.jsonl -> ONE async subagent (fork-bomb fuse depth===1, never recursive), subtract-or-compress ratchet (net lines <=0), promote only on delta pass >0 or delta cost <=-10% at equal accuracy; rejected mutations logged to tombstones.jsonl.",
+    "Triple Tax of Always-On Skills: audited session paid ~56x reference Turn-0 skill tax (0/46 opted out vs reference 59/60). Set disable-model-invocation: true on heavy/side-effecting skills. Safety-Wall First Law: prove deterministic wall rejects fixture violation with prose absent BEFORE hiding any safety skill. 3-arm /no-prose ablation (27 fresh sessions = 3 tasks x 3 arms x 3 reps); kill richer prose gaining <10 pts."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -51,19 +58,37 @@
       "note": "SWE-Skills-Bench empirical skill audit",
       "ref": "https://arxiv.org/abs/2603.15401",
       "type": "url"
+    },
+    {
+      "note": "Generalized from multi-repo kit.lock / agent-kit.lock 3-tier skill-layering architecture (16 pinned upstream skills + custom vertical pack).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/16-spells-world-spellbook-and-god-questions.json (S11-001..S11-005)",
+      "type": "file"
+    },
+    {
+      "note": "sha256=0a61f001b2166280783393e476dc61b5c2e3d4ffaebb7703c004fee687ce47ea | kind=stratum",
+      "ref": "corpus/strata/stratum-15 (S10-004)",
+      "type": "file"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "skills/harness-ecosystem",
   "success_criteria": "0 duplicate tracked skill files across harnesses; symlink compiler + lock check runs <100 ms; prose guardrails verified by agnix/ratchet in CI; multi-box leases prevent colliding remote writes.",
   "target_consumers": [
     "agent-os",
-    "great-library"
+    "great-library",
+    "agent-os/skills",
+    "agency-os/vertical-packs"
   ],
   "tier": 1,
   "title": "Zero-Copy Symlink Spell Compiler, Skill-to-Rule Linters & 2026 Frontier Harness Stack",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Eliminates cross-harness skill drift (68 duplicate copies / 4 colliding locks), compiles prose CLAUDE.md/SKILL.md guardrails into deterministic CI rules, and cherry-picks 2026's cleanest MIT/Apache-2.0 multi-box and proof-document primitives.",
   "wired_in": []
 }

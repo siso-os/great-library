@@ -1,0 +1,240 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A team builds a custom IDE fork, raw terminal multiplexer, or standalone multi-lab chat harness from scratch when T3 Code/herdr + ACP already covers the layer.",
+  "id": "agent-os.control-plane.t3-herdr-and-autonomous-agent-catalog",
+  "kind": "url_pack",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Only TWO open-source control planes score 5/5 on the multi-lab/remote/parallel rubric: (1) T3 Code (pingdotgg/t3code, MIT, 104,491 stars, 2,926 PRs merged/week, 29,555 commits/12 wks, ~5,565 bot commits, 972 releases, ~497 linked + 1,289 unlinked contributors; ships durable ~/.t3/workflows with agent/code steps, schedules, webhooks, PR triggers, ask() approvals, delegate_task across machines/worktrees, /mcp endpoint, ACP + Claude/Codex/Antigravity/OpenCode/Pi). Maintainer-claimed ~28-36.5T tokens/day (unaudited; '200B/mo' unverified). Risks: 2,071 open issues, 3,303 open PRs, top author wrote 14,359/34,107 commits, CONTRIBUTING discourages external PRs, Nov 2026 telemetry controversy, mobile is remote-control only (host must stay on). (2) herdr (Apache-2.0 Rust terminal multiplexer, 55,828 stars, 2.84M downloads): owns unmodified interactive terminals (23 agents screen-read, 5 self-reporting), detach/reattach, spans SSH hosts, socket API for spawn/prompt — slower cadence (last stable 2026-10-14, last push 2026-12-05).",
+    "Nearest autonomous codebase-improvement products (none hit 5/5): Hive (hivecommons/hive, 4/5: 24/7 governor, trust ladder, config packs, hold labels/CI, audit log; lacks LLM lead & gated self-improvement), Gas Town (gastownhall/gastown, 4/5, ~19k stars: Mayor + Witness + Deacon + Beads issue tracking; lacks pre-wired objectives), Compound Engineering plugin (EveryInc, 4/5: pre-wired pipeline + learning loop; lacks gated self-improvement & Gemini), kodo (ikamensh/kodo, MIT, ~140 stars, 4/5: Claude/Codex/Gemini cycles with separate architect+tester), Threebot (swk-tools/threebot, MIT, 124 stars, created 2026-11-02: T3-native long-lived bot threads, zero-token gates, synced .bot/skills/), Nightshift (marcus/nightshift, MIT, 1,106 stars: overnight subscription runner, 20+ tasks, PR output), CORAL (Human-Agent-Society/CORAL, ~1.2k stars: graded evolution loop), Everything Claude Code (affaan-m/ECC, ~323k stars), Agentic Harness Engineering (china-qijizhifeng/agentic-harness-engineering), karpathy/autoresearch + uditgoenka/autoresearch.",
+    "Compete vs adopt verdict: ADOPT native harnesses (Claude Code, OpenAI Codex Apache-2.0 139k stars, Antigravity), T3 Code / herdr control planes, and ACP. BUILD evals, routing, budgets, governance, and vertical workflows ABOVE the control plane. AVOID building new harnesses, IDE forks, or standalone control-surface businesses (which repeatedly get acquired/shut down).",
+    "Note on 'HUDA' / 'Cursor Glass' folklore: no product named HUDA exists (nearest match is herdr); Cursor Glass is not an official product."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Hive | license=Apache-2.0",
+      "ref": "https://github.com/hivecommons/hive",
+      "type": "url"
+    },
+    {
+      "note": "Gas Town | license=MIT",
+      "ref": "https://github.com/gastownhall/gastown",
+      "type": "url"
+    },
+    {
+      "note": "Compound Engineering plugin | license=MIT",
+      "ref": "https://github.com/EveryInc/compound-engineering-plugin",
+      "type": "url"
+    },
+    {
+      "note": "kodo | license=MIT",
+      "ref": "https://github.com/ikamensh/kodo",
+      "type": "url"
+    },
+    {
+      "note": "Everything Claude Code (ECC) | license=MIT",
+      "ref": "https://github.com/affaan-m/ECC",
+      "type": "url"
+    },
+    {
+      "note": "GitHub Agentic Workflows + agentics | license=MIT",
+      "ref": "https://github.github.com/gh-aw/",
+      "type": "url"
+    },
+    {
+      "note": "CORAL | license=Apache-2.0",
+      "ref": "https://github.com/Human-Agent-Society/CORAL",
+      "type": "url"
+    },
+    {
+      "note": "autoresearch skill | license=MIT",
+      "ref": "https://github.com/uditgoenka/autoresearch",
+      "type": "url"
+    },
+    {
+      "note": "Orchestrator.inc (formerly ComposioHQ agent-orchestrator) | license=Apache-2.0",
+      "ref": "https://github.com/OrchestratorInc/agent-orchestrator",
+      "type": "url"
+    },
+    {
+      "note": "TheBotCompany | license=MIT",
+      "ref": "https://github.com/syifan/thebotcompany",
+      "type": "url"
+    },
+    {
+      "note": "Hermes Agent | license=NOASSERTION",
+      "ref": "https://github.com/NousResearch/hermes-agent",
+      "type": "url"
+    },
+    {
+      "note": "oh-my-openagent (OmO, formerly oh-my-opencode) | license=NOASSERTION",
+      "ref": "https://github.com/code-yeongyu/oh-my-openagent",
+      "type": "url"
+    },
+    {
+      "note": "Agentic Harness Engineering (AHE) | license=MIT",
+      "ref": "https://github.com/china-qijizhifeng/agentic-harness-engineering",
+      "type": "url"
+    },
+    {
+      "note": "Claude Code cloud scheduled tasks + subagents",
+      "ref": "https://code.claude.com/docs/en/routines",
+      "type": "url"
+    },
+    {
+      "note": "Codex automations + subagents | license=Apache-2.0",
+      "ref": "https://github.com/openai/codex",
+      "type": "url"
+    },
+    {
+      "note": "Factory Missions",
+      "ref": "https://factory.ai",
+      "type": "url"
+    },
+    {
+      "note": "Devin",
+      "ref": "https://devin.ai",
+      "type": "url"
+    },
+    {
+      "note": "OpenAI Symphony | license=Apache-2.0",
+      "ref": "https://github.com/openai/symphony",
+      "type": "url"
+    },
+    {
+      "note": "OpenHands Agent Canvas + Automations | license=MIT",
+      "ref": "https://github.com/OpenHands/OpenHands",
+      "type": "url"
+    },
+    {
+      "note": "Kōan | license=GPL-3.0",
+      "ref": "https://github.com/Anantys-oss/koan",
+      "type": "url"
+    },
+    {
+      "note": "Jules",
+      "ref": "https://jules.google",
+      "type": "url"
+    },
+    {
+      "note": "GitHub Copilot Agent HQ",
+      "ref": "https://github.com/features/copilot",
+      "type": "url"
+    },
+    {
+      "note": "T3 Code | license=MIT",
+      "ref": "https://t3.codes",
+      "type": "url"
+    },
+    {
+      "note": "herdr",
+      "ref": "https://herdr.dev",
+      "type": "url"
+    },
+    {
+      "note": "Claude Code (CLI, desktop Code tab, web, IDE, Agent SDK)",
+      "ref": "https://code.claude.com",
+      "type": "url"
+    },
+    {
+      "note": "OpenAI Codex (CLI, desktop app, cloud, app-server) | license=Apache-2.0",
+      "ref": "https://developers.openai.com/codex",
+      "type": "url"
+    },
+    {
+      "note": "Grok Build (formerly Cursor; SpaceX/xAI)",
+      "ref": "https://cursor.com",
+      "type": "url"
+    },
+    {
+      "note": "Google Antigravity (IDE, desktop, agy CLI)",
+      "ref": "https://antigravity.google",
+      "type": "url"
+    },
+    {
+      "note": "OpenCode | license=MIT",
+      "ref": "https://opencode.ai",
+      "type": "url"
+    },
+    {
+      "note": "Pi (earendil-works/pi) | license=MIT",
+      "ref": "https://github.com/earendil-works/pi",
+      "type": "url"
+    },
+    {
+      "note": "Kilo Code | license=MIT",
+      "ref": "https://kilo.ai",
+      "type": "url"
+    },
+    {
+      "note": "Paradev (formerly Superset)",
+      "ref": "https://github.com/superset-sh/superset",
+      "type": "url"
+    },
+    {
+      "note": "Conductor (Meta)",
+      "ref": "https://conductor.build",
+      "type": "url"
+    },
+    {
+      "note": "Zed (ACP host) | license=NOASSERTION",
+      "ref": "https://zed.dev",
+      "type": "url"
+    },
+    {
+      "note": "Happy | license=MIT",
+      "ref": "https://github.com/slopus/happy",
+      "type": "url"
+    },
+    {
+      "note": "T3 Code (MIT, 104,491 stars)",
+      "ref": "https://github.com/pingdotgg/t3code",
+      "type": "url"
+    },
+    {
+      "note": "marcus/nightshift (MIT, 1,106 stars)",
+      "ref": "https://github.com/marcus/nightshift",
+      "type": "url"
+    },
+    {
+      "note": "swk-tools/threebot (MIT, 124 stars)",
+      "ref": "https://github.com/swk-tools/threebot",
+      "type": "url"
+    },
+    {
+      "note": "mattpocock/skills (~347k stars)",
+      "ref": "https://github.com/mattpocock/skills",
+      "type": "url"
+    },
+    {
+      "note": "obra/superpowers (~337k stars)",
+      "ref": "https://github.com/obra/superpowers",
+      "type": "url"
+    },
+    {
+      "note": "github/spec-kit (~155k stars)",
+      "ref": "https://github.com/github/spec-kit",
+      "type": "url"
+    },
+    {
+      "note": "addyosmani/agent-skills (~125k stars)",
+      "ref": "https://github.com/addyosmani/agent-skills",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "control-plane/oss-catalog",
+  "success_criteria": "New agent orchestrators run above T3 Code (GUI/durable workflows) or herdr (unmodified terminal policy safety) rather than reimplementing harness loops, and maintain an exit plan against upstream churn.",
+  "target_consumers": [
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 1,
+  "title": "2026 Multi-CLI Control Planes (T3 Code, herdr) & Autonomous Codebase-Agent OSS Catalog",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces reinvented orchestrators and control surfaces with a verified Dec 2026 comparison of T3 Code (GUI/remote/durable workflows, 104k stars), herdr (Apache-2.0 Rust terminal multiplexer, 55k stars), and 20+ autonomous runners.",
+  "wired_in": []
+}

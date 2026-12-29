@@ -9,7 +9,9 @@
     "Statistical Judge Calibration & Skill Ablation (siso-ecosystem:packages/god-questions, 764 LOC — currently 0 integration in agent-os/work/evals): judge-calibrate.ts requires n>=73 human-labeled pairs, kappa>=0.90, MCC>=0.90, lower95>=0.80 bound to (judgeModel, promptHash) — explicitly blocking the trap where 0.97 self-consistency masks 0.04 human agreement; skill-ablate.ts deletes skill prose unless it beats minimal by >=10% lift across >=3 cases x 3 replicates with 0 regressions.",
     "40-Job Frozen Beat-Stock Contract (agent-os:work/evals/contract.json, offline.shard.json): keeps 'beats stock' explicitly UNPROVEN until matched 40x2 clean-checkout runs achieve >=20% lower total cost per passed job with >= stock pass count (all attempt costs included; cheaper 39/40 arm loses to 40/40); delete non-helping harness parts that fail.",
     "Platt-Ashby-Madison Adversarial Crucible (COMBO-07): circuit-break passive file reading after 3 read-only turns to force >=3 competing hypotheses + cheapest falsifying probe (MGQ-071); separate Builder != Verifier != Policy Gate (PGQ-224/225); require paired Goodhart counter-metrics on every KPI (PGQ-114); invert 3 premises on strategy memos to flag easy-to-vary fluff (MGQ-093).",
-    "Detect-Never-Train CoT Firewall (MGQ-080) & Bitter-Lesson-Proof Calibration (MGQ-208): audit raw reasoning traces asynchronously with a disjoint model family and NEVER feed audit verdicts back into the builder's retry/RL loop (preserves ~95% covert-hack recall instead of collapsing to 0%); mix 50% stratified i.i.d. draws with 50% boundary forks so human taste sets transfer to successor model generations (Lowell, Lipton & Wallace 2019)."
+    "Detect-Never-Train CoT Firewall (MGQ-080) & Bitter-Lesson-Proof Calibration (MGQ-208): audit raw reasoning traces asynchronously with a disjoint model family and NEVER feed audit verdicts back into the builder's retry/RL loop (preserves ~95% covert-hack recall instead of collapsing to 0%); mix 50% stratified i.i.d. draws with 50% boundary forks so human taste sets transfer to successor model generations (Lowell, Lipton & Wallace 2019).",
+    "Blinded skill-eval hygiene (pstack): forbid eval vocabulary in candidate workspaces; grade chain-following strictly from actual opened files in transcripts (never self-report); run pairwise judging swapped A/B.",
+    "Sample-size law (S19-023): 5 runs per arm only reliably detects a huge effect; run ~40 per arm for a fair effect."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -37,9 +39,20 @@
       "note": "MGQ-071 ACH, MGQ-080 Detect-Never-Train, MGQ-093 Premise Inversion, MGQ-208 50/50 calibration",
       "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
       "type": "file"
+    },
+    {
+      "note": "pstack v0.15.51, MIT | kind=public_repo",
+      "ref": "https://github.com/cursor/plugins",
+      "type": "url"
+    },
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/19-agents-at-work.json (S19-023)",
+      "type": "file"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "evals/jury-and-calibration",
   "success_criteria": "Position-swap flip rate <5%; human-judge kappa >=0.90 (lower95 >=0.80, n>=73); jury cost >=5x lower than flagship judge; 40-job beat-stock runner moves from 0/40 PENDING to live measured verdict; >=85% covert-hack recall with blind builder.",
   "target_consumers": [
@@ -49,7 +62,7 @@
   "tier": 1,
   "title": "Cross-Family PoLL Auto-Eval Jury, Statistical Judge Calibration (k>=0.90), Beat-Stock & Adversarial Crucible",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Replaces single-model self-grading bias and unrun benchmarks (0/40 PENDING) with a 7x cheaper calibrated cross-family jury (PoLL + SPRT), rigorous kappa>=0.90 judge gates, 40-job beat-stock verification, and an un-Goodhartable Detect-Never-Train CoT firewall.",
   "wired_in": []
 }

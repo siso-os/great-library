@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any production incident matching one of S20-001..028 occurring in a repo claiming compliance with this shard.",
+  "id": "bedrock.postmortems.paid-for-once-28-production-laws",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Payments & Holds (S20-001..006): (1) Close payment page when inventory/slot hold expires; (2) Checkout completion != paid — fulfill only on verified provider webhook; (3) Persist local order row with own ID BEFORE calling payment gateway; (4) Route post-cancellation payments to human review queue; (5) Store request fingerprint beside idempotency key (same key + different body = error); (6) Centralize idempotency logic in one helper (avoid hand-copying 3 statements into 61 files).",
+    "Auth & Sessions (S20-007..009, 011, 017): (7) Dual session counters (identity_ver + authz_ver) copied into session for instant revocation; (8) Count failed logins per account (never one global page counter); (9) Cross-app SSO pass: 1-min TTL, single-use, POST body (never URL query string); (11) Compare signatures as bytes/text and dedup replays by message ID/nonce (never raw signature spelling); (17) Fail closed at boot if secret/setting is missing — no empty default.",
+    "Messaging, Queues & Ops (S20-010, 012..016, 018..019, 023): (10) Mail stubs must refuse to boot in live mode; (12) Monitor rendered visitor output from visitor vantage — moving bytes can still be a black picture; (13) Poison-row dead-letter quarantine + count alarm so one bad row never blocks the queue; (14) Dead-man's-switch heartbeat to external watcher; (15) Whatever opens an alarm must auto-close it when cleared; (16) Run a small scheduled canary against real third-party APIs so mock drift surfaces; (18) Drain in-flight sign-ups/flows before restart; (19) Separate 4xx refusals (stop & alert human) from 5xx breakdowns (retry later); (23) Never compare raw cross-host wall clocks as one — use arrival order or measured offset.",
+    "Verification, Rewrites & Honest UI (S20-020..022, 024..028): (20) Trace reachability from the real entrypoint so built+tested parts aren't dark/unwired; (21) Convert every old-code lesson into a regression test before rewriting (prevents forgetting 21 lessons); (22) Enforce invariants at the single door all callers cross (usually DB constraints/RLS); (24) Asked != done — read back from the remote side; (25) Report exact coverage denominator whenever sampling (never present 1/100 as 'all'); (26) Try to break every invariant promise against the real DB and real low-privilege role; (27) Bind test DB lifetime to an OS pipe that closes on test crash/kill (prevents leaked DBs); (28) Never render '0 items' or 'not found' when data failed to load or wasn't told — distinguish empty vs error vs loading."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/20-paid-for-once.json (S20-001..S20-028)",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "postmortems/production-laws",
+  "success_criteria": "Every payment/auth/queue/deploy module links applicable S20-* checks to concrete automated negative-control tests on the real DB/role.; UI data-fetching boundaries distinguish loading, error/unfetched, and genuinely empty states.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Paid For Once: 28 Generalized Production Post-Mortem Laws (Payments, Auth, Queues, Canaries & Honest UI)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Compresses 28 real production failures across payments, auth, queues, monitoring, deploys, and UI into crisp general-language checks so every new product pays for each class of bug zero times instead of repeating them.",
+  "wired_in": []
+}

@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Hand-rolling a custom packages/beads clone or committing private checkpoint transcripts to public MIT repositories.",
+  "id": "agent-os.strategy.adopt-over-build-zero-drop-knowledge-stack",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Problem across 30+ parallel agent lanes: on context compaction, ~99.9% of reasoning, prompt provenance, and open caveats vanish. Hand-rolling custom obligation trackers violates Adopt > Build.",
+    "Recommended unmodified OSS stack (wire via thin hooks/adapters after licence gate + radar check): (1) gastownhall/beads (`bd` CLI over `.beads/issues.jsonl` DAG for zero-drop obligation tracking); (2) EntireHQ checkpoints (**private repos ONLY** — never pollute public MIT git!); (3) git-ai (`refs/notes/ai` commit provenance); (4) Fission-AI/OpenSpec (delta specs); (5) claude-mem + OpenAI doc-gardening paired with repo KB/doc-gc/scars ledgers."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "gastownhall/beads (bd CLI DAG)",
+      "ref": "https://github.com/gastownhall/beads",
+      "type": "url"
+    },
+    {
+      "note": "Fission-AI/OpenSpec (delta specs)",
+      "ref": "https://github.com/Fission-AI/OpenSpec",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "memory/provenance-stack",
+  "success_criteria": "Zero custom hand-rolled obligation tracker code; agent prompt/decision provenance survives compaction via thin adapters; EntireHQ checkpoints restricted strictly to private repos.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Adopt > Build Zero-Drop Agent Provenance & Knowledge Stack (Beads, EntireHQ, git-ai, OpenSpec, claude-mem)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops 99.9% reasoning/prompt provenance loss across 30+ parallel agent lanes WITHOUT hand-rolling brittle custom issue trackers — wiring five unmodified OSS tools via thin adapters.",
+  "wired_in": []
+}

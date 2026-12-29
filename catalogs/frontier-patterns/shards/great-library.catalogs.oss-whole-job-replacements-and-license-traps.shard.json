@@ -1,0 +1,151 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Shipping SSPL/BSL/noncommercial dependencies into commercial/CI paths, pinning archived MinIO for new production storage, or deploying OpenShorts without overriding cloud transcript/voice endpoints.",
+  "id": "great-library.catalogs.oss-whole-job-replacements-and-license-traps",
+  "kind": "url_pack",
+  "pillar": "great-library",
+  "reasoning": [
+    "The whole-job adoption bar (validated on media/translation/proxy services): (1) unmodified upstream run as a separate process, (2) pinned by sha256/digest, (3) thin REST client only, (4) contract tests pinning relied-on behaviors, (5) weekly upstream watch, and (6) named owner running a 48h DEV trial recording adopt OR reject so ranked lists don't endlessly stall (noting prior lists of 64, ~80, and 15 items stalled with zero stand-ups).",
+    "High-fit verified OSS whole-job picks: Documenso (AGPL-3.0, 16,125 stars, run unmodified) or DocuSeal (e-signing), listmonk (mailing), whisper.cpp + LibreTranslate v1.11.0 (subtitles/translation), Shlink (tracking links), Mixpost (MIT, lighter) vs Postiz (heavy: 9 Compose services incl. Temporal + Elasticsearch — measure RAM first!), Ollama (local models), OpenShorts (MIT, REST+MCP clipper — warning: defaults to cloud LLM/voice keys unless LLM_BASE_URL overridden), Chatwoot, Hatchet (MIT, PG-backed durable jobs), Temporal (MIT), Conductor OSS (Apache-2.0), pg-boss (MIT, outbox trial arm), Steel Browser, graftcp (GPL-3.0 ptrace+seccomp-BPF TCP redirector without LD_PRELOAD), sing-box (GPL-3.0+) vs mihomo (MIT default branch), Garage (AGPL S3 stand-in replacing archived minio/minio!).",
+    "12 verified license/architecture/archive traps (DO NOT adopt): Browserless (SSPL/commercial; paid for closed CI), Kasm Workspaces CE (non-commercial; recording paid-only), Inngest (SSPL), Restate & Golem (BSL 1.1), n8n (Sustainable Use License), Trigger.dev self-host (splits webapp 3vCPU/6GB + worker 4vCPU/8GB across hosts), pg_durable (requires PG 17/18, incompatible with PG 16), diffy (CC BY-NC-ND), GoReplay (last release 2021, Pro commercial), SupoClip (relicensed noncommercial 2026-11-19), Selenoid (archived 2024-12-17; Moon is K8s-only), minio/minio (ARCHIVED, last push 2026-04-24).",
+    "Buy-back-first principle: before adding a durable workflow engine (Hatchet/Temporal) over a tiny 27.9 KB outbox layer, run a 48h head-to-head trial (current drainer vs minimal simplification vs pg-boss) — adopt only if an entire claim/retry/reclaim code path is deleted."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Documenso | license=AGPL-3.0",
+      "ref": "https://github.com/documenso/documenso",
+      "type": "url"
+    },
+    {
+      "note": "DocuSeal | license=AGPL-3.0",
+      "ref": "https://github.com/docusealco/docuseal",
+      "type": "url"
+    },
+    {
+      "note": "listmonk | license=AGPL-3.0",
+      "ref": "https://github.com/knadh/listmonk",
+      "type": "url"
+    },
+    {
+      "note": "whisper.cpp | license=MIT",
+      "ref": "https://github.com/ggml-org/whisper.cpp",
+      "type": "url"
+    },
+    {
+      "note": "LibreTranslate (already adopted) | license=AGPL-3.0",
+      "ref": "https://github.com/LibreTranslate/LibreTranslate",
+      "type": "url"
+    },
+    {
+      "note": "Shlink | license=MIT",
+      "ref": "https://github.com/getshlink/shlink",
+      "type": "url"
+    },
+    {
+      "note": "Postiz | license=AGPL-3.0",
+      "ref": "https://github.com/gitroomhq/postiz-app",
+      "type": "url"
+    },
+    {
+      "note": "Mixpost | license=MIT",
+      "ref": "https://github.com/inovector/mixpost",
+      "type": "url"
+    },
+    {
+      "note": "Ollama | license=MIT",
+      "ref": "https://github.com/ollama/ollama",
+      "type": "url"
+    },
+    {
+      "note": "OpenShorts | license=MIT",
+      "ref": "https://github.com/mutonby/openshorts",
+      "type": "url"
+    },
+    {
+      "note": "Chatwoot | license=NOASSERTION",
+      "ref": "https://github.com/chatwoot/chatwoot",
+      "type": "url"
+    },
+    {
+      "note": "pg-boss (outbox trial arm) | license=MIT",
+      "ref": "https://github.com/timgit/pg-boss",
+      "type": "url"
+    },
+    {
+      "note": "Hatchet | license=MIT",
+      "ref": "https://github.com/hatchet-dev/hatchet",
+      "type": "url"
+    },
+    {
+      "note": "Temporal | license=MIT",
+      "ref": "https://github.com/temporalio/temporal",
+      "type": "url"
+    },
+    {
+      "note": "Steel Browser | license=Apache-2.0",
+      "ref": "https://github.com/steel-dev/steel-browser",
+      "type": "url"
+    },
+    {
+      "note": "graftcp | license=GPL-3.0",
+      "ref": "https://github.com/hmgle/graftcp",
+      "type": "url"
+    },
+    {
+      "note": "sing-box | license=NOASSERTION",
+      "ref": "https://github.com/SagerNet/sing-box",
+      "type": "url"
+    },
+    {
+      "note": "k6 | license=AGPL-3.0",
+      "ref": "https://github.com/grafana/k6",
+      "type": "url"
+    },
+    {
+      "note": "Keploy | license=Apache-2.0",
+      "ref": "https://github.com/keploy/keploy",
+      "type": "url"
+    },
+    {
+      "note": "Toxiproxy (already used) | license=MIT",
+      "ref": "https://github.com/Shopify/toxiproxy",
+      "type": "url"
+    },
+    {
+      "note": "minio/minio (ARCHIVED 2026-04-24)",
+      "ref": "https://github.com/minio/minio",
+      "type": "url"
+    },
+    {
+      "note": "Garage S3 replacement (AGPL)",
+      "ref": "https://git.deuxfleurs.fr/Deuxfleurs/garage",
+      "type": "url"
+    },
+    {
+      "note": "Conductor OSS (Apache-2.0)",
+      "ref": "https://github.com/conductor-oss/conductor",
+      "type": "url"
+    },
+    {
+      "note": "mihomo (MIT default branch)",
+      "ref": "https://github.com/MetaCubeX/mihomo",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "catalogs/whole-job-replacements",
+  "success_criteria": "Every candidate replacement runs a 48h time-boxed DEV trial with digest pin, license check (unmodified service isolation for AGPL/GPL; reject SSPL/BSL/noncommercial), contract test, and logged adopt/reject decision.",
+  "target_consumers": [
+    "great-library",
+    "agency-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Whole-Job OSS Replacements Catalog (Unmodified Service Pattern) & 12 Verified License/Archive Traps (Dec 2026)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces hand-built protocol-heavy jobs with unmodified, sha256-pinned OSS services behind thin REST clients & contract tests — and flags 12 exact SSPL/BSL/noncommercial/archived traps before adoption.",
+  "wired_in": []
+}

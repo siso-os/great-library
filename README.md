@@ -62,7 +62,7 @@ Counted 2026-12-28 by `engines/library/holdings.py` in [Great Library](https://g
 | [Agent tools and lessons](https://agents.sisolabs.space/) | What works when agents do the work | 156 tools judged, 62 answers |
 | [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/caf3a997c86bc40a1b6612d9d154b42df2e3883f/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
 | [Architecture patterns](https://github.com/siso-os/great-library/tree/main/catalogs/architecture-patterns) | Which contract to use and how to test it | 15 patterns |
-| [Frontier patterns](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-patterns) | Which proposals to test across the four pillars | 74 shards |
+| [Frontier patterns](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-patterns) | Which proposals to test across the four pillars | 130 shards |
 | [God Questions](https://github.com/siso-os/great-library/tree/main/catalogs/god-questions) | What is still unsolved in engineering | 809 questions |
 | [Frontier lab code](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-labs) | What the best labs have published | 219 repositories |
 | [Sit-on-top sources](https://github.com/siso-os/great-library/tree/main/catalogs/sit-on-top-atlas) | What to build on instead of rebuilding | 462 permissive sources |

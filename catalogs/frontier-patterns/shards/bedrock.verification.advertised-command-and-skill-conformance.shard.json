@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An agent following documented `AGENTS.md`, status JSON, or `SKILL.md` instructions hits `unknown verb`, `ENOENT`, invalid flag exit 2, regex crash, or an undocumented sandbox block on any supported OS.",
+  "id": "bedrock.verification.advertised-command-and-skill-conformance",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Hash-pin-only skill validators (`verify-skills` checking frontmatter, line count, and SHA-256 pin) pass green even when a skill invokes a deleted script (`verify.mjs` absent from `git ls-files`), an invalid flag (`--runs 3` where CLI enforces `5..100`), a Linux-only path (`/dev/shm` undocumented on macOS), or a legacy 2-way script contract superseded by a 3-way binary.",
+    "Every doc generator (e.g. status JSON `howToUpdate`, auto-generated `REPO-MAP.md`) must execute or parse-resolve its own emitted command and enforce its stated byte-budget promise (observed drift: header promised `<4 KB`, actual file grew to `11,535 B` = `2.9x`, and nested `bin/` CLIs were misreported as `0 ts files`).",
+    "Derive dispatcher `USAGE` help text directly from the command routing table and test every verb/flag advertised across `AGENTS.md`, `README.md`, status JSON, ADRs, and `SKILL.md` files (including hidden verbs omitted from help and duplicate-named colliding scripts like two distinct `vault` entrypoints or 5 competing `prove` entrypoints).",
+    "Distinguish ADR `[new]` forward pointers from existing files so Accepted ADRs cannot ship dead paths claiming to exist (observed: 7 real dead paths across 51 candidates in Accepted ADRs).",
+    "Test command-guard hooks for BOTH security AND cross-OS usability: escape arbitrary shell variable values before compiling dynamic regexes (preventing fail-closed crash on `[...]`), document exact guard-allowlisted forms (e.g., mandatory ` -- ` separator before args), and provide explicit macOS/darwin sandbox fallback (`sandbox-exec`) or honest platform-blocked capability messaging instead of silently bricking 171/175 commands when Linux `bwrap`/`prlimit` are absent.",
+    "Enforce a single sibling test (`cli.test.ts`) covering 100% of dispatcher branches (observed gap: only 7/25 dispatch paths covered anywhere)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Node.js built-in test runner",
+      "ref": "https://nodejs.org/api/test.html",
+      "type": "url"
+    },
+    {
+      "note": "Apple sandbox-exec / Seatbelt overview (man page ref)",
+      "ref": "https://keith.github.io/xcode-man-pages/sandbox-exec.1.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "verification/dx-conformance",
+  "success_criteria": "100% of commands advertised in boot docs, status JSON, ADRs, and skills resolve to real verbs/files/flags and pass `--help` or smoke execution inside the target OS agent sandbox; 0 unescaped dynamic regexes in guard hooks; generated doc sizes strictly within header budgets.",
+  "target_consumers": [
+    "cli-dispatchers",
+    "skill-authors",
+    "agent-sandboxes",
+    "doc-generators"
+  ],
+  "tier": 1,
+  "title": "Executable Advertised-Command, Doc-Path & Cross-OS Guard Conformance Gate",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops silent DX rot where 175 documented commands exist statically yet only 4/175 execute in an agent sandbox, skills pin broken flags (`--runs 3` vs min 5) or missing scripts, and generated status docs emit dead CLI verbs.",
+  "wired_in": []
+}

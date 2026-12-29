@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any obfuscated dropper, curl|sh payload, tampered byte, or nested GPL-3.0 NOTICE file surviving into the searchable FTS5 catalog.",
+  "id": "agent-os.security.anti-toxicskills-executable-quarantine",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Auditing 64 already-approved permissive skill repos exposed a massive harvester blindspot: indexing SKILL.md/AGENTS.md alone left 3 runnable scripts on disk while 2,380 executable scripts sat unharvested.",
+    "Harvesting 18 MIT/Apache-2.0 repos at pinned 40-char SHAs yielded 350 clean deduplicated executable scripts (3.54 MB indexed, 4.8 MB on disk under 25 MB hard cap) across 9 buckets: hooks (111), evals (52), task-memory (38), sandbox (36), codemode (35), codegraph (31), stdout-compression (30), git-pr (12), ui-gate (5).",
+    "7 flagged true positives were strictly quarantined out of SQLite FTS5; live probe of 35 upstream scripts passed 34 clean and blocked 1 security hazard plus archived/copyleft/unlicensed traps.",
+    "Scanner v2 self-test verified 34/34 checks (earlier v2 31/31): 9 original vectors, 8 adversarial bypasses, 11 benign non-FP controls (including Persian U+200C ZWNJ), 3 transitive copyleft NOTICE/script-wall checks, and determinism check.",
+    "Ingestion re-verifies SHA-256 and scan=='clean' before inserting any row into FTS5; queried in 2.41 ms at $0. Untrusted scripts execute only inside OS sandboxes (Seatbelt/bwrap)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "sha256=3a62c1162e1ca1a243b984e9680319c223f721cc71d335ab2b8d104d5591a996 | kind=stratum",
+      "ref": "corpus/strata/18-edge-zonemaps-executable-harvest-and-live-foundry.json (S13-002)",
+      "type": "file"
+    },
+    {
+      "note": "sha256=3b2aab9930bf93d26a90c9816dc248e54faa6b675766708fd40d3f619d83b342 | kind=stratum",
+      "ref": "corpus/strata/17-scripts-making-scripts-and-jit-cantrips.json (S12-006)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "security/script-quarantine",
+  "success_criteria": "quarantine_harvester.py --self-test passes 100% before any --harvest-scripts run.; 0 non-clean, tampered, or copyleft-NOTICE scripts present in FTS5 index; all quarantined files chmod 0444.; Local script lookup stays <=5 ms at $0.",
+  "target_consumers": [
+    "agent-os",
+    "great-library",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Anti-ToxicSkills Scanner v2 & Executable-Script Quarantine Harvest (Closing the 2,380-Script Blindspot)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Prose-only SKILL.md harvesting misses the actual executable scripts (.sh/.py/.ts/.mjs/.go) that drive token cuts AND carry the highest supply-chain blast radius; Scanner v2 gates pinned permissive SHAs into 0444 read-only quarantine with 34/34 self-tests and 2.41 ms local search.",
+  "wired_in": []
+}

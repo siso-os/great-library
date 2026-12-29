@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A pass verdict publishes with shows < minShowsRequired, non-zero pending reviews, mismatched source sums, or any leaked path/ID/secret pattern in the JSON payload.",
+  "id": "bedrock.observability.fail-closed-public-quality-wall",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Dual-source SHA-matched evidence accounting: read totals from primary DEV and secondary real-world test servers separately, counting the secondary source ONLY when its running release SHA matches the primary SHA. Each source carries state in {counted, release_mismatch, not_reached}; unreached/mismatched sources MUST report null count, and sum(counted) MUST equal releaseGate.shows.",
+    "Small-cohort suppression (MIN_PUBLIC_COHORT = 3): when 0 < shows < minShowsRequired, the sanitizer requires passPct, avgBlindPct, maxFreezeMs, and viewerSampled to be strictly null so tiny cohorts neither expose individual sessions nor mislead stakeholders.",
+    "Second-wall invariant re-check at publication time: refuse status='pass' unless shows >= minShowsRequired, viewerSampled === shows, pending === 0, avgBlindPct <= MAX_PUBLIC_BLIND_PCT (10%), deploy timestamp is present, and passPct >= minPassPct — holding release-gate math independently inside the publisher even if upstream miscomputed.",
+    "Serialization-level leak firewall (assertNoPrivateLeaks): serialize the entire output snapshot to JSON and test against regex barriers rejecting PII, tenant/room IDs, raw git SHAs, source file paths, raw error prose, and secret tokens before publishing.",
+    "Synthetic codec lab invariant ratchet: pair production telemetry with a deterministic multi-clip benchmark (Direct Stage-1 vs simulated 1.5 Mbps tandem re-encode) reporting VMAF-NEG (mean, P5, P1), VMAF v1, CAMBI banding, XPSNR-Y, bpppf, IDR share, LUFS, and hard audio true-peak ceiling (<= -1.0 dBTP). Disqualify any profile failing even 1 invariant from winning.",
+    "Clean-archive lock-protected publishing: acquire a cross-process lock, fetch origin/main into a private bare git cache, validate a clean archive (never execute from a mutable working checkout), skip duplicate/older snapshots, and keep serving the last-known-good tree if git fetch or validation fails."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from a deployed fail-closed static-worker quality publisher and sanitizer test suite.",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "observability/public-wall",
+  "success_criteria": "Planting a secret, path, raw SHA, email, or small-cohort metric inside a snapshot causes assertNoPrivateLeaks to throw and abort publication.; A mismatched or unreachable secondary test source renders as release_mismatch/not_reached with null count while primary DEV still publishes accurately.; Manual on-demand publishes and scheduled publishes serialize cleanly on the shared lock and never publish older snapshots.",
+  "target_consumers": [
+    "bedrock/observability",
+    "agency-os/status-walls"
+  ],
+  "tier": 1,
+  "title": "Fail-Closed Public Quality Snapshot Wall with Small-Cohort Suppression & Dual-Source Accounting",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Lets teams publish live release-quality dashboards externally with zero risk of PII/path/secret leaks, zero fake-green low-sample metrics, and zero silent evidence-source omission — validating invariants a second time at the render/publish boundary.",
+  "wired_in": []
+}

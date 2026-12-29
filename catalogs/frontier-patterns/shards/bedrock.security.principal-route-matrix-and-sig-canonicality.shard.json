@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any route accepts an unauthenticated/expired/revoked credential, any cross-tenant UUID differs from a nil UUID response, any respelt signature bypasses replay tracking, or any internal RPC hits a test-stand-in-only path.",
+  "id": "bedrock.security.principal-route-matrix-and-sig-canonicality",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Exhaustive principal x route matrix: tests 7 principal states (anonymous, expired, revoked, tenant-user, limited-staff, staff, admin) across every OpenAPI session route (~684 routes) AND discovers source-literal routes outside OpenAPI (~25 unlisted routes). Requires exact 401 on anonymous/expired/revoked and uniform scope-404 (indistinguishable from nil UUID) on cross-tenant access.",
+    "Bidirectional signed-RPC replay-ledger symmetry: verifying that A->B rejects verbatim replays inside the skew window (300s -> 409) does NOT prove B->A does; test BOTH directions explicitly for caller:signature replay storage.",
+    "Base64url spare-bit signature canonicality: decoding bytes before comparison accepts up to 4 distinct base64url text spellings for the same signed payload; if a future replay ledger keys on raw signature text, a respelling bypasses deduplication. Pin canonical text equality OR key the replay ledger strictly on decoded bytes.",
+    "Cross-service RPC contract liveness: verify every signed internal RPC a service calls (e.g., /v2/vault/reveal vs /v2/vault/reveal-ticket) is actually mounted on the real peer composition — not merely on a test stand-in (prevents 100% production 404/503 failures passing unit tests).",
+    "Single-use grant/ticket and lockout invariants: no grant -> 403 (never 503), 5 wrong credentials -> 429 lockout even for the right password afterward, per-hour reveal ceiling -> 429, single-use tickets -> 410 on replay or expiry, TTL capped <=10 min (422 above).",
+    "Non-UTC timezone boundary & wide-event redaction checks: round-trip edge calendar dates with both client and DB in a non-UTC zone (e.g., America/Bogota, UTC-5) asserting byte-identical storage; plant secrets, cookies, bearer tokens, emails, and PII into requests and assert wide-event logs redact every planted marker."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from a 127-invariant real-server adversarial auth/flows matrix (727 OpenAPI + 25 unlisted + 170 peer routes tested in 4.1s).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "security/auth-matrix",
+  "success_criteria": "100% of registered session routes and unlisted source-literal routes return 401 for anonymous/expired/revoked principals and uniform 404/403 across tenants.; Both inter-service signing directions reject verbatim replays and non-canonical base64url respellings within the 300s skew window.; Zero planted secrets/PII appear in emitted structured logs or wide events.",
+  "target_consumers": [
+    "bedrock/security",
+    "agency-os/auth",
+    "agent-os/governance"
+  ],
+  "tier": 0,
+  "title": "Exhaustive OpenAPI Principal x Route Auth Matrix, Signature Canonicality & Non-UTC Boundary Testing",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces sampled authorization tests with a ~4-second exhaustive matrix over every registered route (plus source literals outside OpenAPI) across all principal states, catching silent replay gaps, non-canonical base64url signatures, dead RPC contracts, and timezone bugs.",
+  "wired_in": []
+}

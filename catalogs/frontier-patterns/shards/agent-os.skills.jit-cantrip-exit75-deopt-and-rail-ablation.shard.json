@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A blinded cheap-rail ablation (n>=30/arm, 0 tamper) where a prose spell beats bare walls by >=10pp (p<=0.05) and lower USD/pass without timeouts; or compiled T0 scripts silently corrupting state on OOD inputs / de-opting >15% without retirement.",
+  "id": "agent-os.skills.jit-cantrip-exit75-deopt-and-rail-ablation",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Measured Cheap-Rail Ablation (36 blinded runs, 75s cap): ALL 5 prose spells regressed (-11.1pp to -33.3pp, 8/8 timeouts), while compiled $0 T0 cantrips achieved 100% SASR (bullshit-detector +40pp, p=1.72e-4; static UI gate +50pp, p=7.80e-8).",
+    "Measured Frontier-Rail Ablation (40 blinded runs, effort high, 420s soft cap, 0 tamper): bare, crown-only, realm-packs, and cantrips all tied 6/7 (85.7%, p=1.0) because 4/6 single-repo tasks were ceiling-saturated; crown-only cut mean wall time 8.8% (193.4s vs 212.1s) and cantrips hit 7/7 adoption with 0 timeouts.",
+    "Throwaway-Script Tax & 90.3% Discovery Dark Matter (7-day telemetry): 8,398 inline throwaway scripts (5,100 Python heredocs across 549 threads), 2.856B input tokens (78.8% sent above 100K ctx), 98.0% of Codex sessions calling zero MCP tools; 84/93 (90.3%) local binaries referenced in zero skills/spells, 0/93 exposed --schema, 1/93 exposed --self-test.",
+    "V8-Style JIT Tiering: T2 (frontier prose <=650 tokens) for novel judgment, T1 (hybrid cantrip shell) for $0 gather/verify around 1 bounded LLM step, T0 (compiled button) at $0 in <180 ms (p50 88.06 ms = 566.3x faster than 49,869 ms LLM cast).",
+    "4-class Exit Contract: 0 = pass, 1 = domain failure, 2 = usage/unreadable, 75 = out-of-distribution de-optimization bailout emitting strict JSON deopt-packet/1 on stdout (completedSteps + stateSnapshot) for lossless LLM takeover; diagnostics only on stderr; NODE_TEST_CONTEXT scrubbed.",
+    "Cross-lab convergence (N_eff=8): compact executable Code Mode / push-button CLIs beat bloated JSON MCP catalogs (Anthropic PTC 78.5%-98.7% token cut; Vercel d0 deleted 80% of tools for 100% accuracy & 3.5x speedup; CodeAct +20%).",
+    "5-level Scripts-Making-Scripts ladder (L0 ad-hoc bash -> L1 push-button CLI -> L2 trace-to-script -> L3 meta-script generators -> L4 benchmark-gated CoW multiverse foundry ~98.2 ms) — external tamper-proof oracle + planted-defect negative controls mandatory.",
+    "Two-stage graduation & TTL GC prevent a 327-script graveyard: Rule-of-Three (>=3 passing runs in 14d, >=0.90 command-DAG LCS, non-irreversible side effects, 3 shadow replays) + casts.jsonl TTL flagging 0-use scripts after 60d or >15% exit-75 deopt rate. Break-even at cast #4; pure compile 1.35-7.21 ms (820 ms with full isolated self-test)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "sha256=fa75ff751419570eabe45436484b6149aa4bd1a10d86860d9062e4c22ff495e5 | kind=stratum",
+      "ref": "corpus/strata/17-scripts-making-scripts-and-jit-cantrips.json (S12-001..S12-007)",
+      "type": "file"
+    },
+    {
+      "note": "sha256=2911bcdf71802f43cc16a33b956c583f56f42eec331b4e742a0ac3428b6e77fb | kind=stratum",
+      "ref": "corpus/strata/18-edge-zonemaps-executable-harvest-and-live-foundry.json (S13-005)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "skills/jit-cantrips",
+  "success_criteria": "Every canonical agent binary implements --json, --schema, and --self-test (cast-abi/1) and stays discoverable inside a <=500-token menu (measured 90-103 tokens, 0.17-11.2 ms).; Cheap-rail model profiles reject loading preferredModelClass=frontier prose spells.; Frontier ablations pass Stage-0 bare-pilot calibration in [15%, 70%] before committing Stage-1 budget.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "V8-Style JIT Spell-to-Script Tiering (Exit-75 De-Opt Bailout), Cheap-vs-Frontier Rail Ablation Law & TTL Script GC",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces fragile brittle scripts and costly prose loops with a 4-exit JIT tiering contract (exit 75 hands structured state snapshots cleanly to an LLM on OOD inputs) while empirically banning prose cognitive spells on cheap-rail models where they regressed -11.1pp to -33.3pp.",
+  "wired_in": []
+}

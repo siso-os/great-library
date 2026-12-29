@@ -1,0 +1,85 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A catalog sums overlapping subsets or unmeasured `U` entries into headline PB totals, embeds `SELECT *` probes pulling >32 MB per query, or leaks `nc`/`share-alike` sources into an MIT pack.",
+  "id": "great-library.zero-disk.verified-petabyte-lake-and-hidden-datasets",
+  "kind": "research",
+  "pillar": "great-library",
+  "reasoning": [
+    "Strict `sizeTag` honesty taxonomy (doctor rejects `tier: V` unless `V`/`V-lb`/`D`) with `countsTowardTotal` subset deduplication (excludes FineWeb-Edu, smollm, DCLM parquet dupe, Zyda-2, olmo-mix, finewiki, cc-index): across **148 entries** (78 AWS, 65 HF, 5 catalog-level; 132 anonymous, 8 gated-auto, 2 gated-manual, 4 requester-pays, 2 free-login; `exportClass`: 34 `mit-ok`, 49 `attribution`, 10 `share-alike`, 6 `nc`, 49 `unknown`), honest totals are **`0.759 PB` (V+V-lb)** + **`19.54 PB` (D: Common Crawl 8.76 PB + Sentinel-2 10.78 PB)** = **`20.30 PB` measured/derived** (`20.23 PB` anonymous) + **`24.35 PB` (E: NCBI SRA 21.83 PB + NOAA/CESM/NWM)** = **`44.65 PB` grand total** (52 `U` entries count as 0).",
+    "Major corrections to prior 8.10 PB estimates: Common Crawl `1,099 TB` + `1,000 TB` overlapped -> replace with `8.76 PB` derived (127/130 crawls, 8.725M WARC paths); Sentinel-2 `1 PB` -> `~10.78 PB` derived (52.43M items x ~206 MB, ±50%); Software Heritage `0 B` -> **`45.21 TB`** (1,823 objects, tag V); Overture `10 GB` -> **`624 GB`** (`2026-11-18.0`, 1,036 objects, tag V); OpenAlex `74 GB` -> **`801.4 GB` / `586.2M` records** across 13 entities (`2026-10-14` manifest); CourtListener partial >=1.78 TB.",
+    "AWS Open Data Registry census (2026-12-10): `1,511` YAMLs (`1,488` live, `7,579` buckets, only 6 requester-pays), **96 directly columnar/array-queryable** (Parquet 31, GeoParquet 4, Zarr 63). Note: HuggingFace `datasets-server` auto-converts 34/65 probed repos (603.0 TB gross / 528.5 TB deduped) to queryable Parquet. Planetary catalog counts: Source Cooperative `681` products, Planetary Computer `141` collections, Earth Search `9` collections, NASA Earthdata CMR `9,558` cloud collections, CERN Open Data `82,444` records.",
+    "8 cold DuckDB `httpfs` zero-disk proofs (0 B stored; ~380 KB/s link to us-west-2): GBIF `64.7 KiB / 5 GETs / 1.60s`, HN auto-parquet `23.3 KiB / 3 GETs / 2.85s`, OpenAlex `6.1 MiB / 13.95s`, FineWeb `6.9 MiB / 15.3s`, Overture `17.0 MiB / 78.8s`, Common Crawl index `66.3 MiB / 99.5s`, Ookla `104.1 MiB / 129.0s`, Parquet 8-byte footer probe `880ms` (`PAR1`). Lesson: `LIMIT 3` still pulls a whole column chunk of row group 0 — never `SELECT *` on wide-text files, probe footer first, enforce 32 MB probe cap.",
+    "79 verified hidden high-value sources (`52 ZERO-DISK-REMOTE`, `16 ON-DEMAND-SLICE`, `11 MICRO-DISTILL` <=10 MB GitHub Release Parquets) + 19 rejected: OSSInsight HF Parquet archive (`~649 GB`, ODC-BY), HN Algolia (`47,060,669` hits), YC directory (`6,415` companies, 1.1 MB), INSEE SIRENE (`30,397,333` French legal units, 721.8 MB Parquet, 14.1s remote `count(*)`), SEC XBRL frames (2,682 filers/call), Open Ownership BODS 0.4 (UK 3.67 GB, GLEIF 1.11 GB, CC0), EU TED v3 (`504,847` notices), EU High-Value Datasets Reg. 2023/138 (`189,512` datasets via SPARQL!), TW GCIS (keyless), SG ACRA (`2,133,906` rows), Vietnamese public laws HF (`2,412,471` rows, 4.37 GB, CC-BY-4.0 — cite official IDs, public law only), JP e-Gov Laws v2 (keyless), Epoch AI (`3,735` AI models), MITRE ATT&CK/CAPEC/CWE (~62 MB raw -> <10 MB edges).",
+    "CRITICAL Dec 2026 Breakage Alerts: (1) **OSSInsight API HTTP 410** shut down Dec 4, 2026 -> migrated to HuggingFace `ossinsight/ossinsight-aggregates` (ODC-BY); (2) **PatentsView legacy S3 HTTP 403** -> moved to USPTO Open Data Portal (key required); (3) **Papers with Code** redirects to `huggingface.co/papers/trending`.",
+    "Strict legal/licence walls: EXCLUDE `EleutherAI/pile` (Books3/shadow-library) — use `monology/pile-uncopyrighted`. Keep `OpenSanctions` and `Reliance on Science` in `non-commercial-only` reference lenses (never MIT packs). Keep `ICIJ` (ODbL), `LittleSis`, `ecosyste.ms`, `HUPD`, and `Stack Exchange` in isolated `share-alike` lenses. Resolve dated URLs dynamically at runtime (SIRENE via data.gouv API, OpenSanctions via `index.json`)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "OSSInsight Aggregates on HuggingFace (ODC-BY, replaces HTTP 410 API) | license=ODC-BY-1.0",
+      "ref": "https://huggingface.co/datasets/ossinsight/ossinsight-aggregates",
+      "type": "url"
+    },
+    {
+      "note": "HN Algolia Search API",
+      "ref": "https://hn.algolia.com/api/v1/search?query=duckdb&hitsPerPage=1",
+      "type": "url"
+    },
+    {
+      "note": "YC-OSS Companies JSON",
+      "ref": "https://yc-oss.github.io/api/companies/all.json",
+      "type": "url"
+    },
+    {
+      "note": "INSEE SIRENE Parquet (Licence Ouverte 2.0) | license=Licence-Ouverte-2.0",
+      "ref": "https://static.data.gouv.fr/resources/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/20261201-075253/stock-stockunitelegale-parquet.parquet",
+      "type": "url"
+    },
+    {
+      "note": "Open Ownership BODS 0.4 UK | license=CC0-1.0",
+      "ref": "https://oo-bodsdata.s3.amazonaws.com/data/uk_version_0_4/parquet.zip",
+      "type": "url"
+    },
+    {
+      "note": "EU TED v3 Procurement Search API",
+      "ref": "https://api.ted.europa.eu/v3/notices/search",
+      "type": "url"
+    },
+    {
+      "note": "Epoch AI Models CSV",
+      "ref": "https://epoch.ai/data/all_ai_models.csv",
+      "type": "url"
+    },
+    {
+      "note": "MITRE ATT&CK Enterprise STIX",
+      "ref": "https://raw.githubusercontent.com/mitre-attack/attack-stix-data/master/enterprise-attack/enterprise-attack.json",
+      "type": "url"
+    },
+    {
+      "note": "Source Cooperative Products API",
+      "ref": "https://source.coop/api/v1/products",
+      "type": "url"
+    },
+    {
+      "note": "AWS Open Data Registry | license=Apache-2.0",
+      "ref": "https://registry.opendata.aws/",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "zero-disk/dataset-census",
+  "success_criteria": "Every cataloged remote lake entry carries explicit `sizeTag` + `countsTowardTotal` dedup + `exportClass`; zero shadow-library datasets admitted; zero live integrations call shut-down OSSInsight API / PatentsView S3 / PwC; interactive probes abort above 32 MB.",
+  "target_consumers": [
+    "world-graphs",
+    "dataset-catalogs",
+    "research-agents",
+    "compliance-gates"
+  ],
+  "tier": 1,
+  "title": "Honest Size-Tagged 44.65 PB Remote Dataset Census, 79 Hidden Zero-Disk Sources & API Shutdown Alerts",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces unmeasured round-number petabyte claims (8.10 PB overlapping guesses) with a strict `V|V-lb|D|E|U` subset-deduped census (**20.30 PB measured/derived**, **44.65 PB incl. publisher-reported**, **0 B downloaded**), 79 verified hidden high-value APIs/Parquet sources, and critical Dec 2026 API breakage alerts (OSSInsight 410, PatentsView 403, PwC redirect).",
+  "wired_in": []
+}

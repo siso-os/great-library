@@ -1,0 +1,169 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An evaluation claims model X beats model Y without recording identical harness version, or reports SWE-bench Verified percentages without auditing task defects, or deploys parallel writer swarms expecting linear gains.",
+  "id": "agent-os.benchmarks.harness-variance-and-native-economics",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Terminal-Bench 2.1 same-model pairs: lab-native harness beats neutral Terminus-2 in 4 of 5 pairs (GPT-5.5 +5.2, Fable 5 +3.3, Opus 4.7 +2.8, Gemini 3.1 Pro +0.2) and loses once (Gemini 3 Pro -8.1). Even Anthropic's Opus 4.6 launch footnote states: 'All runs used the Terminus-2 harness, except for OpenAI's Codex CLI.'",
+    "Terminal-Bench 2.0 (142 entries to 2026-05-15): in 16 model groups containing both native and tuned third-party harnesses, the lab's own harness tops ONLY 2. Opus 4.6: 58.0% Claude Code vs 62.9% Terminus-2 vs 69.9% Droid vs 76.4% Meta-Harness. Trial analysis: Opus 4.6 ranges 63.5%-74.9% across 6 wrappers, GPT-5.3-Codex 65.5%-77.3% across 5. Median within-model scaffold range is 15.6 pp vs within-scaffold model range 12.0 pp!",
+    "Terminal-Bench 4.1 (2026-11-17): multi-model router GitHub Copilot Fusion Max leads at 71.2%, +5.4 pp ahead of single-model Opus 5.5 and Fable 5.2 (mirror lists Codex + GPT-6.3 Astra 68.2%).",
+    "Shipping speed != quality: across 35 releases of fast-moving scaffolds, there was NO significant pass-rate trend while tokens per task rose >70%. Harness-only changes moved TB2 pass@1 from 69.7% to 77.0%, and Opus 4.5 scored 55.4% in Claude Code vs 45.9% under SEAL on SWE-bench Pro. Rule: always disclose the exact harness and version alongside any model score.",
+    "OpenRouter State of AI 2026 (API-key traffic only, invisible to flat-rate plans): 2026-10-04 to 11-02 ~200T CLI-agent tokens (Claude Code 44.69T / 22.3% / +74%, Kilo Code 23.59T, pi 16.58T, Codex 13.20T, Cline 11.13T / -37%, OpenHands 2.91T, Cursor 1.25T; general agents Hermes 52.54T, OpenClaw 10.82T). Agentic keys sent 79% of tokens in Nov 2026 (vs 19% Dec 2025) and 54% of spend. Anthropic's coding-spend share fell 76% -> 39% while DeepSeek's coding-token share rose 3% -> 36%.",
+    "Lab-native scale & market consolidation (Dec 2026): Claude Code run-rate revenue >$2.5B (2026-02-12); Codex >5M weekly active users (2026-06-02); SpaceX $60B all-stock acquisition of Anysphere/Cursor (now Grok Build, 2026-06-16; OpenAI models returned 2026-12-02); Cognition >$2B raised at $48B (2026-09-08; Windsurf -> Devin Desktop 2026-06-02).",
+    "METR Q4 2026 & benchmark integrity: 50% time horizon doubles every 3.61 months (95% CI 2.08-4.94) on combined suite, 1.65 months on verifiable subset; top pooled ~40 h (CI 13-2645 h). Uplift RCT: experienced devs were +19% SLOWER in early 2025 while believing they were 20% faster; 2026 update estimates -4% (CI -15% to +9%, 'only very weak'). SWE-bench Verified top ~97% yet 59.4% of 138 audited problems have material flaws and maintainers wouldn't merge ~50% of test-passing PRs; SWE-bench Pro top 61.5% with ~30% estimated broken; TB2.0 top 84.7%; merged share of closed agent PRs: Codex 77.9%, Cursor 74.5%, Claude Code 71.9%.",
+    "Safety, reliability & self-authorship baselines: Veracode 2025 found 45% of AI-generated code samples introduce vulnerabilities; command-guard bypass worked in 10 of 11 OSS coding agents; independent Devin review succeeded on 3/20 tasks; Factory Missions example: 16.5 h, 185 agent runs, 778.5M tokens, 89.25% statement coverage; multi-agent research vs single agent: +90.2% internal eval at ~15x chat tokens (coding parallel subagents: +1-5 pp at up to 3.8x cost; read-only/single-writer works, parallel writer swarms fail); Aider writes 70-80% of its own releases (88% in v0.86.0); Claude Code reported ~90% self-authored."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "BENCH-01:",
+      "ref": "https://www.tbench.ai/leaderboard/terminal-bench/2.0",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-02:",
+      "ref": "https://snorkel.ai/leaderboard/terminal-bench-2-0/",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-05:",
+      "ref": "https://snorkel.ai/leaderboard/terminal-bench-2-1/",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-06:",
+      "ref": "https://snorkel.ai/leaderboard/terminal-bench/",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-08:",
+      "ref": "https://gist.github.com/simonw/3bff274abcbbbf8766e9437a542db248",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-10:",
+      "ref": "https://www.anthropic.com/news/claude-opus-4-6",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-14:",
+      "ref": "https://scale.com/blog/swe-atlas-complete",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-18:",
+      "ref": "https://www.alphaxiv.org/abs/2609.17394.md",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-21:",
+      "ref": "https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-24:",
+      "ref": "https://openai.com/index/introducing-upgrades-to-codex/",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-25:",
+      "ref": "https://cursor.com/blog/codex-model-harness",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-27:",
+      "ref": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/text-editor-tool",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-29:",
+      "ref": "https://blog.github.com/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/",
+      "type": "url"
+    },
+    {
+      "note": "BENCH-30:",
+      "ref": "https://huggingface.co/papers/2607.03691",
+      "type": "url"
+    },
+    {
+      "note": "IDE3-03:",
+      "ref": "https://devin.ai/blog/windsurf-is-now-devin-desktop",
+      "type": "url"
+    },
+    {
+      "note": "LAB1-22:",
+      "ref": "https://simonwillison.net/2026/feb/12/anthropic",
+      "type": "url"
+    },
+    {
+      "note": "LAB1-23:",
+      "ref": "https://openai.com/index/codex-for-knowledge-work",
+      "type": "url"
+    },
+    {
+      "note": "LIT-08:",
+      "ref": "https://www.anthropic.com/engineering/multi-agent-research-system",
+      "type": "url"
+    },
+    {
+      "note": "LIT-26:",
+      "ref": "https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/",
+      "type": "url"
+    },
+    {
+      "note": "LIT-27:",
+      "ref": "https://metr.org/blog/2026-02-24-uplift-update/",
+      "type": "url"
+    },
+    {
+      "note": "H09-01:",
+      "ref": "https://metr.org/blog/2026-11-20-q4-2026-capability-update/",
+      "type": "url"
+    },
+    {
+      "note": "H09-04:",
+      "ref": "https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/",
+      "type": "url"
+    },
+    {
+      "note": "H09-07:",
+      "ref": "https://labs.scale.com/leaderboard/swe_bench_pro_public",
+      "type": "url"
+    },
+    {
+      "note": "H09-08:",
+      "ref": "https://openai.com/index/separating-signal-from-noise-coding-evaluations/",
+      "type": "url"
+    },
+    {
+      "note": "H09-09:",
+      "ref": "https://openai.com/index/why-we-no-longer-evaluate-swe-bench-verified/",
+      "type": "url"
+    },
+    {
+      "note": "H09-15:",
+      "ref": "https://arxiv.org/abs/2605.22534",
+      "type": "url"
+    },
+    {
+      "note": "H09-20:",
+      "ref": "https://www.vals.ai/benchmarks/swebench-2025-09-29",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "evals/harness-benchmarks",
+  "success_criteria": "Every internal model/agent eval report pins exact harness name, version, and token/cost totals, compares against tuned non-native and single-agent baselines, and disqualifies self-reported developer speedups as proof.",
+  "target_consumers": [
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 1,
+  "title": "Harness-vs-Model Variance Benchmarks, Terminal-Bench 2.0/2.1/4.1, METR Time Horizons & OpenRouter 2026 Economics",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces folklore about 'which model is best' with measured evidence that the harness/scaffold moves scores 11-30 points — more than switching models (12.0 pp median) — and establishes exact Dec 2026 benchmark baselines and flaw rates.",
+  "wired_in": []
+}
