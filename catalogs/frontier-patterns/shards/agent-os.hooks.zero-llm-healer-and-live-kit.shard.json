@@ -1,0 +1,58 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Auto-healer modifies a PROTECTED file, alters runtime semantics inside a string/template literal, introduces a parse regression, or increases average turns per task.",
+  "id": "agent-os.hooks.zero-llm-healer-and-live-kit",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "packages/healer (392 LOC, 131L tests — currently 0 refs in agent-os) implements 4 conservative Class-A fixers (dead-import, ts-extension, import-type, fetch-signal) behind codeMask() (blanks comments, strings, templates, regexes at exact byte offsets so prose/strings can never be corrupted), a hard PROTECTED fence (**/money*, **/ledger*, **/auth*, **/capability*, **/secret*, **/migrations/**, CODEOWNERS, rules.json), pre/post parse proof via node:module stripTypeScriptTypes + vm.Script (byte-for-byte rollback on any regression), and atomic sibling-temp rename.",
+    "Live hook kit upgrades on agent-os origin/main (PR #13): command-group.mjs safely injects process-group/resource wrappers into CLAUDE_ENV_FILE on Linux only (validating ownership, session-env containment, no .. traversal, and guarding against macOS POSIX-mode sh where BASH_VERSION remains set); ui-kit.mjs auto-layers brand CSS tokens beneath bare html_render/html_preview via CSS @layer without overriding custom rules or ever denying tool calls.",
+    "Empirical Free-Hook Law (from HOOKS-INDEX.md): unwiring noisy hooks (fleet.mjs: 1,187 errors/7d; park-guard: cut unarmed promises 19.5%->9.1% but forced 6 extra continuations/100 turns) proved a strict rule — keep a hook ONLY when it is free (no injected prompt text, no forced extra turn) AND either enforces a hard boundary or saves measurable tokens."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Proof-gated PostToolUse auto-healer with PROTECTED fence",
+      "ref": "siso-ecosystem:packages/healer/index.ts",
+      "type": "file"
+    },
+    {
+      "note": "4 deterministic Class-A fixers",
+      "ref": "siso-ecosystem:packages/healer/fixers.ts",
+      "type": "file"
+    },
+    {
+      "note": "Exact-offset codeMask preventing string/comment corruption",
+      "ref": "siso-ecosystem:packages/healer/mask.ts",
+      "type": "file"
+    },
+    {
+      "note": "Safe Linux bash command-group wrapper hook",
+      "ref": "agent-os:runtime/hooks/hooks/command-group.mjs",
+      "type": "file"
+    },
+    {
+      "note": "Non-blocking CSS @layer UI kit hook",
+      "ref": "agent-os:runtime/hooks/hooks/ui-kit.mjs",
+      "type": "file"
+    },
+    {
+      "note": "Empirical free-hook noise & continuation-cost law",
+      "ref": "siso:agents/harness/HOOKS-INDEX.md",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "hooks/runtime",
+  "success_criteria": "Zero agent retry turns caused by Class-A defects on non-protected TS files; healer p95 latency <50 ms/file; 0 mutations on PROTECTED globs; 0 forced continuation turns from active runtime hooks.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Sub-50ms Proof-Gated PostToolUse Auto-Healer, Guarded Command-Group & Free-Hook Law",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates hundreds of daily agent repair round-trips by fixing Class-A mechanical syntax/import/fetch-timeout defects deterministically in <50 ms inside PostToolUse with mathematical parse-rollback safety and zero injected prompt noise.",
+  "wired_in": []
+}

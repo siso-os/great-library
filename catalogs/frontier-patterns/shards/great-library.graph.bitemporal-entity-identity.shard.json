@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Two runs on identical atom inputs emit different canonical cluster IDs, or organization/collective strings leak into >1% of sampled human entity clusters.",
+  "id": "great-library.graph.bitemporal-entity-identity",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "atlas-check/identity.py, engines/people-graph/identity_v3/, and world-graph/packages/identity/ currently maintain separate merge rules, risking collective-credit contamination and duplicate person/org clusters.",
+    "Recording every merge/split with both valid_time (real-world affiliation window) and transaction_time (when the graph learned/changed the link) makes career moves, acquisitions, and bad-merge reversals 100% auditable.",
+    "Combining exact hard-key joins (ORCID, Wikidata QID, ROR, LEI, GitHub numeric ID) with calibrated Fellegi-Sunter probabilistic scoring prevents false name collapses while boosting recall across books, papers, repos, and talks.",
+    "Sharing one canonical Arrow/SQLite identity artifact across all knowledge repos eliminates cross-repo identity drift."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Probabilistic Fellegi-Sunter entity resolution at scale (MIT).",
+      "ref": "https://github.com/moj-analytical-services/splink",
+      "type": "url"
+    },
+    {
+      "note": "Bi-temporal valid-time vs transaction-time SQL data model (MIT).",
+      "ref": "https://github.com/xtdb/xtdb",
+      "type": "url"
+    },
+    {
+      "note": "Zero-copy columnar entity/cluster interchange format (Apache-2.0).",
+      "ref": "https://github.com/apache/arrow",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "graph/bitemporal-identity",
+  "success_criteria": "Unified identity ledger passes 100% replay determinism (build_twice_equal), holds collective-credit contamination <=0.5% on 200-node stratified audits, and achieves >=98% precision and >=90% recall on labeled hard-key and ambiguous pairs.",
+  "target_consumers": [
+    "great-library/engines/people-graph/identity_v3",
+    "great-library/engines/atlas-check/identity.py",
+    "world-graph/packages/identity"
+  ],
+  "tier": 1,
+  "title": "Deterministic Bi-Temporal Entity Resolution & Identity Evolution Ledger",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces fragmented per-repo alias tables and fragile name-only matching with one deterministic Fellegi-Sunter + hard-key bi-temporal identity ledger supporting full merge/split reversibility and historical time-travel across People Graph, World Graph, and Atlas.",
+  "wired_in": []
+}

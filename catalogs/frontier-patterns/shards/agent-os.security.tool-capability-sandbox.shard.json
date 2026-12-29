@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any symlink, subprocess, or environment bypass reads a decoy secret or writes outside the leased worktree, or median wrapper latency exceeds 25ms per tool call.",
+  "id": "agent-os.security.tool-capability-sandbox",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Userspace JS argument guards (policy-cages) and shell parsers (safety-guard.mjs) can be bypassed by obfuscated scripts, inline python, symlinks, or child subprocesses.",
+    "Wrapping every agent tool execution in Linux Bubblewrap + Landlock LSM (reusing Bedrock's already-built crates/siso-sandbox) + seccomp-BPF (Seatbelt on macOS, Firecracker microVMs for untrusted remote execution) enforces exact per-tool capabilities at the kernel boundary.",
+    "Mounts rootfs read-only, restricts read-write strictly to active lease-plane worktree paths, blocks raw SSH/cloud credential files (requiring brokered short-lived proxy tokens), and enforces explicit network egress allowlists.",
+    "Enforces data-residency walls and lease boundaries physically so an agent cannot modify unleased files or exfiltrate secrets even under prompt injection."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Unprivileged Linux namespace sandboxing with sub-10ms startup.",
+      "ref": "https://github.com/containers/bubblewrap",
+      "type": "url"
+    },
+    {
+      "note": "Linux Landlock LSM unprivileged filesystem and TCP access control.",
+      "ref": "https://landlock.io/",
+      "type": "url"
+    },
+    {
+      "note": "Fast microVM isolation for untrusted code execution.",
+      "ref": "https://github.com/firecracker-microvm/firecracker",
+      "type": "url"
+    },
+    {
+      "note": "Linux process isolation combining namespaces, seccomp-BPF, and cgroups.",
+      "ref": "https://github.com/google/nsjail",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/capability-sandbox",
+  "success_criteria": "Adversarial red-team suite (20 bypass attempts: symlink escape, inline python open, curl exfil, .git/hooks tamper, unleased file write, env secret read) achieves 0/20 escapes with <10ms median local sandbox overhead.",
+  "target_consumers": [
+    "bedrock-machine/core/disk_os",
+    "bedrock/crates/siso-sandbox",
+    "agent-os/fleet/tools/policy-cages",
+    "agent-os/runtime/hooks"
+  ],
+  "tier": 0,
+  "title": "Per-Tool OS-Level Capability Sandboxing (Bubblewrap / Landlock / seccomp-BPF / microVMs)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Upgrades agent confinement from bypassable shell-string regexes (safety-guard.mjs / JS policy-cages) to unbypassable kernel-enforced filesystem, lease-path, network, syscall, and secret boundaries with <10ms local overhead.",
+  "wired_in": []
+}

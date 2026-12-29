@@ -1,0 +1,64 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "AST merge introduces >2% compiles-but-fails-test semantic corruption vs textual merge, jj git export breaks CI branch protection, or N>4 unbounded WIP beats USL-throttled WIP.",
+  "id": "agent-os.fleet.jj-weave-multiverse-and-build-speed",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Lock-free operation-log VCS (jj-vcs/jj, Apache-2.0) + symbol-level optimistic reservations replace pessimistic single-SQLite path-glob locks (leases.py) and .git/index.lock contention: 50 parallel agents commit non-blockingly with automatic descendant rebasing, first-class conflict trees, and O(1) jj op restore undo for an entire bad swarm.",
+    "Entity-level structural 3-way merge: Ataraxy-Labs/weave (v0.7.1, MIT/Apache-2.0 — NOT inspect which is FSL-1.1!) + Ataraxy-Labs/sem (Apache-2.0) score 31/31 vs Git 17/31 (~95% fewer false conflicts, zero GPL mergiraf). Pairs with agent-os weave-merge (PR #11) for deterministic 3-way JSON registry merging with RFC 6901 conflict pointers and __proto__ guards.",
+    "save-scum 4-stage multiverse tournament (98.198 ms p50 at $0 on 200-file packed repo, ~508x faster than 1 LLM retry): (1) direct APFS clonefile(2) 1.733 ms (15.1x faster than cp -cR, 21.7x faster than git worktree add; Linux cp --reflink=auto; preflight git gc -q when >50 loose objects avoids 2.5x cliff); (2) $0 cantrip verify 88.06 ms; (3) zero-checkout git merge-tree --write-tree conflict sieve 8.41 ms. Pair with Gunther USL empirical WIP cap (MGQ-064, default K<=4).",
+    "Multi-worktree CoW & Rust/TS build speed stack (all MIT/Apache-2.0): anomalyco/rift (verified MIT in Cargo.toml:7 — CoW clones excluding 26+ artifact dirs while preserving dirty/untracked files), jdx/mr-boxington (shared Cargo cache across parallel worktrees!), davidlattimore/wild (incremental linker), oxc-transform-react (22.2x vs Babel), LalitMaganti/buildprof (interactive build timeline X-ray), j178/prek (10x Rust hook runner), kitlangton/stack (squash-safe stacked PR repair), and shallow CI checkouts (54% faster clone)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Apache-2.0 lock-free Git-colocated operation-log VCS",
+      "ref": "https://github.com/jj-vcs/jj",
+      "type": "url"
+    },
+    {
+      "note": "MIT/Apache-2.0 tree-sitter entity-level 3-way merge",
+      "ref": "https://github.com/Ataraxy-Labs/weave",
+      "type": "url"
+    },
+    {
+      "note": "MIT CoW workspace cloner excluding regenerable artifacts",
+      "ref": "https://github.com/anomalyco/rift",
+      "type": "url"
+    },
+    {
+      "note": "MIT shared Cargo cache across parallel worktrees",
+      "ref": "https://github.com/jdx/mr-boxington",
+      "type": "url"
+    },
+    {
+      "note": "MIT incremental Rust linker",
+      "ref": "https://github.com/davidlattimore/wild",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 process+file build timeline profiler",
+      "ref": "https://github.com/LalitMaganti/buildprof",
+      "type": "url"
+    },
+    {
+      "note": "3-way structural JSON merge driver with RFC 6901 pointers",
+      "ref": "agent-os:fleet/tools/weave-merge/json-merge.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "fleet/vcs-and-concurrency",
+  "success_criteria": "50 concurrent agents editing disjoint symbols complete with 0 lock errors, >=85% clean semantic merges, <100 ms packed multiverse fork-verify-merge, shared Cargo cache across worktrees, and <1 s swarm undo via operation log.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Lock-Free JJ VCS, Weave AST 3-Way Merge, 98ms Save-Scum Multiverse & Shared Worktree Build Stack",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates the #1 measured multi-agent throughput killer (merge collision rising 7% <15m -> 78% >4h, .git/index.lock stalls, and unshared Cargo targets) with ~95% fewer false conflicts, 98.2 ms K-way CoW multiverse tournaments, and 5x-22x faster worktree builds.",
+  "wired_in": []
+}

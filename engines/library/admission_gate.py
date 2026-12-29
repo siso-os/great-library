@@ -66,7 +66,7 @@ def check_catalogs(root, base_ref=None):
                      if not p.with_name("entries.json").exists())
     previous = set(git("ls-tree", "-r", "--name-only", base_ref, "catalogs").splitlines()) if base_ref else set()
     for name in sorted(previous):
-        if name.startswith(f"catalogs/{SHELF}/shards/") and name.endswith(".shard.json"):
+        if name.endswith(".shard.json") and Path(name).parts[2:3] == ("shards",):
             if not (root / name).exists():
                 yield f"{name}: cut the shard instead of deleting it"
                 continue

@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Draft acceptance rate falls below 40% over 50 consecutive candidates, any draft enters catalogs without a valid schema+source receipt, or catalog doubles with no drop in weekly zero-hit query rate over 60 days.",
+  "id": "great-library.pipeline.demand-driven-frontier-radar",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Today research enters Great Library manually, ttl_days expirations go unnoticed, and World Graph's query-miss logs (wg misses) and MCP usage counters are disconnected from Great Library's GQ-010 admission_gate.py.",
+    "World Graph already ships papers, pulse, openalex-search, crossref-work, and github-releases engines, and Bedrock already ships packages/compound/distill.ts (Jaccard/TF dedupe + REINVENTS_TOMBSTONE detection); wiring them into one deterministic queue avoids duplicating fetchers.",
+    "Ranking daily upstream discoveries against anonymized top-20 zero-hit query clusters and open God Question cliffs ensures collection effort compounds decision impact per byte instead of raw row count.",
+    "Routing every draft through admission_gate.py (primary source + success_criteria + falsifier + qualified consumer) filters >=90% RSS noise, while flagging expired ttl_days shards and quarantining zero-pull bloat preserves high search precision."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "arXiv API metadata feed specification.",
+      "ref": "https://info.arxiv.org/help/api/index.html",
+      "type": "url"
+    },
+    {
+      "note": "OpenAlex scholarly graph API.",
+      "ref": "https://docs.openalex.org/",
+      "type": "url"
+    },
+    {
+      "note": "Crossref scholarly metadata API (MIT).",
+      "ref": "https://github.com/crossref/rest-api-doc",
+      "type": "url"
+    },
+    {
+      "note": "Immutable columnar snapshot storage format.",
+      "ref": "https://github.com/apache/parquet-format",
+      "type": "url"
+    },
+    {
+      "note": "Structured usage and query-miss telemetry event model.",
+      "ref": "https://github.com/open-telemetry/opentelemetry-specification",
+      "type": "url"
+    },
+    {
+      "note": "Local OLAP aggregation over JSONL usage and miss logs (MIT).",
+      "ref": "https://github.com/duckdb/duckdb",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "pipeline/frontier-radar",
+  "success_criteria": "Ingests >=3 upstream feeds daily, filters >=90% noise via God-Question cliff matching + top-20 zero-hit miss demand + GQ-010 rules, attributes >=80% of new shard admissions to a recorded query miss or open God Question ID, flags 100% of expired ttl_days shards, and keeps median search token cost flat or declining.",
+  "target_consumers": [
+    "great-library/engines/library/admission_gate.py",
+    "great-library/catalogs/god-questions",
+    "great-library/catalogs/architecture-patterns/shards",
+    "world-graph/packages/papers",
+    "world-graph/packages/cli",
+    "bedrock/packages/compound/distill.ts"
+  ],
+  "tier": 0,
+  "title": "Demand-Driven Continuous Upstream Radar, Query-Miss Telemetry & GQ-010 Admission Controller",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces ad-hoc manual research sweeps and speculative catalog bloat with one closed-loop pipeline: agent search misses and open God Question cliffs steer daily arXiv/OpenAlex/GitHub radar ingestion into Bedrock's compound distiller -> schema-valid siso.shard/1 PRs, while auto-quarantining stale or unused holdings.",
+  "wired_in": []
+}

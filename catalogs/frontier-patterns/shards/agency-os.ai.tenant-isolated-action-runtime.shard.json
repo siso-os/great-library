@@ -1,0 +1,47 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any tainted context triggers a write, payment, or egress tool without human step-up approval, or local audit history can be rewritten undetected against the external anchor.",
+  "id": "agency-os.ai.tenant-isolated-action-runtime",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Agency OS already built strong isolated primitives (foundation.ts write caps, chain.ts hash log, oracle-dock proposal tray, client-wall-core 576-entry proved egress table, read-back-outbox), but they are not composed into one mandatory execution runtime.",
+    "chain.ts explicitly warns that anyone holding local storage can rewrite a local hash chain unless the chain head is externally anchored to a signed checkpoint/transparency log.",
+    "Tagging external inbound data (emails, webhooks, chats, uploaded PDFs) as tainted lets a unified Cedar/OpenFGA policy engine automatically downgrade tainted tool calls from auto-execute to human step-up approval across both app code and Postgres RLS.",
+    "Binding every committed AI side effect to a deterministic compensating undo_receipt verified by read-back-outbox guarantees safe 1-click reversal."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Declarative capability and policy evaluation engine.",
+      "ref": "https://github.com/cedar-policy/cedar",
+      "type": "url"
+    },
+    {
+      "note": "Relationship-based fine-grained authorization model.",
+      "ref": "https://github.com/openfga/openfga",
+      "type": "url"
+    },
+    {
+      "note": "Transactional TypeScript execution and idempotent step recovery.",
+      "ref": "https://github.com/dbos-inc/dbos-transact-ts",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "ai/action-runtime",
+  "success_criteria": "100% of agent tool invocations traverse unified policy + taint + budget gates; planted indirect prompt-injection suite achieves 0 unauthorized write/payment/egress calls; every non-external mutation supports deterministic 1-click undo with externally anchored signed audit heads.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/bos/workspace/src/agents",
+    "agency-os/packages/siso-blocks/bos/workspace/src/yes",
+    "agency-os/packages/oracle-dock",
+    "agency-os/packages/read-back-outbox",
+    "agency-os/packages/client-wall-core"
+  ],
+  "tier": 0,
+  "title": "Tenant-Isolated AI Action Runtime with Taint Quarantine, External Audit Anchors & Undo Receipts",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Turns tenant AI assistants from risky chat widgets into cryptographically bounded, reversible business operators — cutting human review load 10x on safe reads/drafts while guaranteeing zero unauthorized money movement or indirect prompt-injection exfiltration.",
+  "wired_in": []
+}

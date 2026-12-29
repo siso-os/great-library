@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Exposed debug port on user browser, Flatpak scope bypass, mouse escape garbage in non-mouse shell, or axe rule passing a known-failing W3C fixture.",
+  "id": "agent-os.ui.native-browser-terminal-mermaid-and-act-prover",
+  "kind": "url_pack",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Native real-browser automation (anomalyco/browse, MIT, Rust+QuickJS): injects Patchright into Page.createIsolatedWorld without Runtime.enable/Console.enable; Firefox --webext + WebDriver BiDi keeps navigator.webdriver === false with ZERO --remote-debugging-port and one-time XXXX-XXXX pairing; ProtectedFrameTracker + fair CPU scheduler + security fixes #701 (unnamed-ref DOM-swap hijack) and #961 (Speculation Rules prerender allowlist bypass).",
+    "Terminal & Desktop control (all MIT/Apache-2.0): anomalyco/terminal-control (crates.io libghostty-vt=0.2.1 + prebuilt linux-arm64-gnu/darwin-arm64 npm binaries, 9 rmcp tools, resvg PNGs, TERMCTRL_SEMANTIC_SOCKET structured TUI trees); anomalyco/hokum (critical Linux security catch: verify D-Bus sender systemd scope / /.flatpak-info so sandboxed Flatpak apps cannot inject host exec commands!); kitlangton/scrawl (1-hotkey screen+voice+draw -> agent context bundle); agent-sh/computer-use-linux (AT-SPI) & agent-workspace-linux; vercel-labs/{agent-browser,portless}; shadcn-ui/lint.",
+    "GPU UI & 500x-1000x Browserless Diagrams: 1jehuang/mermaid-rs-renderer (MIT — 500x-1000x faster browserless Rust Mermaid!), anomalyco/rune (MIT, #![forbid(unsafe_code)] SoA layout + rune-mermaid + headless --snap/--tree), anomalyco/opentui (@opentui/ssh TUIs over Tailscale), anomalyco/blood-web & blood-watch (pre-publish static security gate), zed-industries/gpui, DioxusLabs/blitz.",
+    "UI Verification & Anti-Slop Gates (siso:packages/ui/bin + UIB-17..28): uihub-mcp (zero-dep stdio component index), act_rules.py + act_prove.mjs (meta-proves every W3C axe rule fails on known-bad fixtures and passes on known-good ones!), census (reads UI components straight from git ref without checkout), plus deterministic UIB anti-slop gates catching raw linear/ease transitions, hover-only opacity lacking keyboard focus, magic z-index >=999, and purple-to-pink AI-slop gradients."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT Rust+QuickJS browser relay with Firefox --webext & #701/#961 fixes",
+      "ref": "https://github.com/anomalyco/browse",
+      "type": "url"
+    },
+    {
+      "note": "MIT prebuilt libghostty-vt terminal MCP",
+      "ref": "https://github.com/anomalyco/terminal-control",
+      "type": "url"
+    },
+    {
+      "note": "MIT Wayland control center with Flatpak D-Bus scope verification",
+      "ref": "https://github.com/anomalyco/hokum",
+      "type": "url"
+    },
+    {
+      "note": "MIT 500x-1000x faster browserless Rust Mermaid",
+      "ref": "https://github.com/1jehuang/mermaid-rs-renderer",
+      "type": "url"
+    },
+    {
+      "note": "MIT 1-hotkey screen+voice+draw agent context bundle",
+      "ref": "https://github.com/kitlangton/scrawl",
+      "type": "url"
+    },
+    {
+      "note": "MIT agent-first Tailwind/component linter",
+      "ref": "https://github.com/shadcn-ui/lint",
+      "type": "url"
+    },
+    {
+      "note": "W3C ACT accessibility rule self-prover",
+      "ref": "siso:packages/ui/bin/act_prove.mjs",
+      "type": "file"
+    },
+    {
+      "note": "Zero-dep stdio MCP component index",
+      "ref": "siso:packages/ui/bin/uihub-mcp",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "ui/browser-and-terminal",
+  "success_criteria": "Real browser preserves navigator.webdriver === false with 0 exposed debug ports and blocks prerender/DOM-swap escapes; D-Bus rejects Flatpak command injection; Mermaid renders browserless <5 ms; every axe/UIB rule fails on known-bad fixtures.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "Native Rust+QuickJS Browser Driver (Firefox --webext), libghostty-vt Terminal, 500x Mermaid & ACT Self-Prover",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Replaces heavy Playwright/CDP wrappers and headless bot traps with a single-digit-MB Rust+QuickJS relay (navigator.webdriver === false, zero debug port), prebuilt libghostty-vt terminal MCP, 500x-1000x faster browserless Mermaid diagrams, and self-proved W3C accessibility gates.",
+  "wired_in": []
+}

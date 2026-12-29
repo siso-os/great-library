@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Accepts any planted illegal transition sequence or takes >60 seconds to validate 100,000 structured events.",
+  "id": "bedrock.formal.trace-to-tla-conformance",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "packages/formal and packages/formal-lean prove abstract specs and small extracted cores, while packages/formal/tla-runner.ts never ingests real runtime traces from integration, shadow, or production runs.",
+    "Offline trace refinement (PObserve / TLA+ trace validation style) reads existing structured wide-event and OTel JSONL streams after test or shadow runs with zero runtime agent overhead.",
+    "When a trace violates the proved state machine, the checker emits the exact transition index, violated invariant name, and divergent state diff, feeding directly into packages/equiv/merkle-ddmin.ts shrinking.",
+    "Reuses Bedrock's existing packages/formal/tla-runner.ts and packages/trace-compile to bridge abstract models and evolving implementations continuously."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "TLA+ formal specification and trace-validation tooling.",
+      "ref": "https://github.com/tlaplus/tlaplus",
+      "type": "url"
+    },
+    {
+      "note": "PObserve runtime trace-validation against formal state machines.",
+      "ref": "https://github.com/p-org/P",
+      "type": "url"
+    },
+    {
+      "note": "Trace-driven concurrency and state-machine assertion patterns.",
+      "ref": "https://github.com/microsoft/coyote",
+      "type": "url"
+    },
+    {
+      "note": "Structured OTel span/event schema for trace ingestion.",
+      "ref": "https://github.com/open-telemetry/opentelemetry-specification",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "formal/trace-conformance",
+  "success_criteria": "Validates >=10,000 structured runtime events/sec against >=3 Bedrock formal cores (ledger-core, agent-lease-core, release-crash-core) and rejects 100% of planted illegal state transitions, double-spends, and stale-lease commits.",
+  "target_consumers": [
+    "bedrock/packages/formal",
+    "bedrock/packages/trace-compile",
+    "bedrock/packages/dst",
+    "bedrock/packages/shadow"
+  ],
+  "tier": 1,
+  "title": "Live Runtime Trace-to-Formal-Model Conformance Checker (PObserve / TLA+ Trace Refinement)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Eliminates formal model drift — the #1 failure mode where TLA+/Lean proofs stay green while live code diverges — by validating real JSONL/OTel execution traces offline against proved state machines at >=10,000 events/sec with zero production overhead.",
+  "wired_in": []
+}

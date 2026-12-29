@@ -206,6 +206,7 @@
       "into": [
         "schemas",
         "catalogs/architecture-patterns",
+        "catalogs/frontier-patterns",
         "catalogs/world-graph",
         "catalogs/ideas",
         "catalogs/merge-vcs",
@@ -223,6 +224,7 @@
         "docs"
       ],
       "changed": [
+        "Original public frontier pattern summaries from two 2026-12-28 sweeps. DISTILL-LEDGER.jsonl pins each input by SHA-256. The collector canonicalized JSON and generated the index and unwired backlog.",
         "Original offline market atlas, quote verification and report engines with synthetic examples and tests.",
         "Original MIT pattern descriptions, acceptance tests and counterexamples synthesized from research at siso-monorepo revision 0864f8a1a5d9b7d2013025c21d7036aab01a49e4. Only aggregate pilot measurements are included."
       ],

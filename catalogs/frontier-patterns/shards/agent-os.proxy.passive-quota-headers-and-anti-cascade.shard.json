@@ -1,0 +1,54 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Failover leaks x-codex-turn-state across accounts, a single poisoned request benches >1 seat, or passive quota cache diverges >5% from provider usage endpoints.",
+  "id": "agent-os.proxy.passive-quota-headers-and-anti-cascade",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Passive response header capture on EVERY 200/429 reply with zero SSE buffering overhead (CLIProxyAPI, MIT; ArkNill analysis n=37,363 showed 5h binding 77.4%, 7d 22.6%): extract anthropic-ratelimit-unified-{5h,7d}-{utilization,reset,status,representative-claim} and Codex x-codex-active-limit (keeping model-scoped namespaces separate from global limits) + x-codex-credits-*.",
+    "Monotonic within-window merging (cc-switch, MIT) & stale-feedback fence (CLIProxyAPI, MIT): out-of-order concurrent SSE replies keep max(prev.usedPct, next.usedPct) within |dReset|<=60s; ignore late 429s where requestStartedAt <= seat.quotaResetAt so pre-reset failures never re-bench freshly reset accounts.",
+    "Cross-account x-codex-turn-state echo guard (OmniRoute, MIT) + warmChats affinity (claude-code-router, MIT): track turnStateOrigins only on committed response headers and strip x-codex-turn-state on cross-account failover; extend affinity TTL 5m -> 60m when extended-cache-ttl or ttl:'1h' is active.",
+    "Anti-cascade protection (clean-room protocol patterns): one bare 429 (no details/Retry-After/reset) may cool AT MOST 1 account per request; split credential-wide blocks (401, global 5h/7d) from (seat, modelScope) blocks; stage up to 64 KB of pre-first-output SSE preamble so HTTP-200 immediate SSE errors fail over transparently; allow only 1 concurrent HalfOpen probe per cooling seat with finally release.",
+    "Cache-preserving auto-drain ordering & unconditional tenant isolation: filter tenant/house boundaries BEFORE ranking (even when headroom is null or pinned), never evict warm chats for auto-drain, and forbid synthetic active probes on idle accounts (cpa-plugin-codex-turn-state, MIT). Irreversible credit redemption requires per-account lock, persisted UUID idempotency key, durable org fence, and 3x post-reset verification."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT passive quota header capture & stale-feedback fence",
+      "ref": "https://github.com/router-for-me/CLIProxyAPI",
+      "type": "url"
+    },
+    {
+      "note": "MIT monotonic within-window outranks() merge",
+      "ref": "https://github.com/farion1231/cc-switch",
+      "type": "url"
+    },
+    {
+      "note": "MIT cross-account x-codex-turn-state failover strip",
+      "ref": "https://github.com/cheaper-inference/OmniRoute",
+      "type": "url"
+    },
+    {
+      "note": "MIT warmChats affinity & extended TTL",
+      "ref": "https://github.com/musistudio/claude-code-router",
+      "type": "url"
+    },
+    {
+      "note": "MIT passive-only account safety rule",
+      "ref": "https://github.com/arden-aaai/cpa-plugin-codex-turn-state",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "routing/inference-proxy",
+  "success_criteria": "Zero cross-tenant request leakage under null/pinned/draining failover tests; 0 pool-wide bare-429 outages; 0 regressed usedPct values from out-of-order SSE completions; warm chats remain pinned during auto-drain.",
+  "target_consumers": [
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Zero-Polling Passive Quota Header Proxy, Turn-State Failover Guard & Anti-Cascade Cooldowns",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates ~50% polling-429 blindness with zero extra upstream requests, stops a single poisoned 2 MB request from cascading and benching an entire account pool, and eliminates cross-account turn-state contradictions on failover.",
+  "wired_in": []
+}

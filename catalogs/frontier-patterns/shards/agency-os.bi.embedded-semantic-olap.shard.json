@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any metric disagrees across dashboard, export, and AI query, or ad-hoc analytics queries degrade live checkout/POS p95 latency by >10%.",
+  "id": "agency-os.bi.embedded-semantic-olap",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "bos/workspace/src/numbers builds bespoke dashboards directly on app queries, and bos/AREAS.md notes that full workspace history currently loads into the browser before hitting 50 orders/day.",
+    "Duplicating revenue, margin, or cohort formulas across Home, Invoices, Reports, and AI chat produces conflicting numbers across business views.",
+    "Defining dimensions, measures, and joins once in a semantic metric layer (Cube model) ensures Home KPIs, custom pivots, CSV exports, and AI Q&A tool calls return 100% identical numbers.",
+    "Exporting closed monthly partitions as immutable Parquet files queried in-browser or locally via DuckDB-WASM eliminates analytical CPU spikes on primary PG16 OLTP databases while keeping all data sovereign."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "In-browser columnar OLAP query execution over Parquet.",
+      "ref": "https://github.com/duckdb/duckdb-wasm",
+      "type": "url"
+    },
+    {
+      "note": "Governed semantic metric layer and pre-aggregation model.",
+      "ref": "https://github.com/cube-js/cube",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "bi/semantic-olap",
+  "success_criteria": "Identical semantic metric definition serves Home KPIs, ad-hoc pivot builder, and AI Q&A with 100% numeric agreement; slicing 1M archived order rows completes in <150ms p95 with 0 primary PG16 OLTP CPU impact.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/bos/workspace/src/numbers",
+    "agency-os/packages/siso-blocks/sheets"
+  ],
+  "tier": 1,
+  "title": "Embedded Semantic BI & In-Browser Parquet/DuckDB-WASM Metric Layer",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces slow transactional SQL reports and inconsistent per-page KPI formulas with one governed semantic metric graph queried in <150ms over immutable Parquet snapshots via DuckDB-WASM — delivering sub-second ad-hoc pivots over 1M+ rows with zero OLTP load and zero external BI SaaS.",
+  "wired_in": []
+}

@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Contradiction rate on superseded decisions exceeds 5%, stale expired facts pass review gates, or retrieved tombstones fail to reduce repeat dead-end attempts.",
+  "id": "agent-os.memory.bitemporal-crdt-graph-and-refutation-topology",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Verified gap: agent-os lead-memory.mjs injects raw capped Markdown dumps (OBJECTIVES.md, MEMORY.md up to 10 KB each) at SessionStart with zero entity typing, conflict detection, expiry TTL, or cross-agent supersession when decisions reverse.",
+    "Bi-Temporal Typed Knowledge Graph (getzep/graphiti, arXiv:2501.13956): model Entity, Decision, Constraint, Defect, Owner, Artifact nodes with 4 timestamps per edge (valid_at, invalid_at, ingested_at, expired_at), commit/PR/receipt provenance_ref, and privacy_scope. Serve Turn-0 context via zero-LLM hybrid BM25 + exact symbol/path traversal + vector recall over active edges only, capped <=800 tokens.",
+    "4-Tier Living CRDT Memory (COMBO-08): L0 cold raw transcripts (never auto-injected) -> L1 append-only CRDT vault (<1 ms FTS5 query, 35.7 ms full rebuild; auto-surfaces top-3 Wald tombstones pre-dispatch) -> L2 speaker-keyed packs & Parquet zone-maps -> L3 $0 compiled CI gates.",
+    "Epistemic hygiene primitives: Refutation Topology (MGQ-072: every failed PR/branch logs {hypothesis, failure_evidence, killed_assumption, reopen_condition} into REFUTATIONS.jsonl); Epistemic Half-Life Clock (MGQ-095: 30d pricing, 90d OSS stars, 365d math theorems) + 30-day executable re-benchmark scripts (MGQ-102); MDL Causal Compression (MGQ-076: keep rules that compress held-out incidents, delete prose); Brier Calibration Ledger (MGQ-073) & Contradiction Mining across experts (MGQ-083).",
+    "Unify with Data OS (siso:packages/data-os, MIT, 18 TS modules + Rust near-scan): one portable folder (space.db + files/ + space.json) serving humans (web UI + scoped links) and agents (5 MCP tools: data_find/open/ask/put/spaces) with content-hash dedup, OCR, and local audio/video transcription."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Apache-2.0 bi-temporal knowledge graph for agents",
+      "ref": "https://github.com/getzep/graphiti",
+      "type": "url"
+    },
+    {
+      "note": "Zep/Graphiti temporal memory architecture",
+      "ref": "https://arxiv.org/abs/2501.13956",
+      "type": "url"
+    },
+    {
+      "note": "Current 10 KB raw Markdown boot injector",
+      "ref": "agent-os:runtime/hooks/hooks/lead-memory.mjs",
+      "type": "file"
+    },
+    {
+      "note": "Content-addressed single-folder human+agent knowledge engine",
+      "ref": "siso:packages/data-os/README.md",
+      "type": "file"
+    },
+    {
+      "note": "MGQ-072/073/076/083/095/102 memory & epistemology invariants",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "memory/knowledge-graph",
+  "success_criteria": ">=90% temporal accuracy on 100-question reversed-decision benchmark with >=70% fewer injected memory tokens vs flat Markdown; local retrieval p95 <100 ms; repeat dead-end rate drops >=60%; 0 duplicate conflicting files across Data OS.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "4-Tier Bi-Temporal Living CRDT Memory Graph, Refutation Topology, Half-Life Clock & Data OS",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Cuts per-session boot memory tokens 10x-30x (<=800 tokens vs 10-25 KB flat Markdown dumps), kills stale-decision hallucinations via bi-temporal edge invalidation, cuts repeat dead-end exploration >=60%, and unifies human + agent knowledge into one portable folder.",
+  "wired_in": []
+}

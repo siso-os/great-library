@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Governor emits MOST ROOM on stale/elapsed readings, triggers cross-house routing, or produces higher rework/cache churn than baseline.",
+  "id": "agent-os.governor.deterministic-quota-reset-governor",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Printed resets_at timestamps cannot be trusted: real weekly logs showed 65.9h median window life vs 168h nominal (one reset arrived 144.2h early). Naive 7-day linear pacing triggered HOT (slow down) 8h before a wipe, whereas feeding a first-class notice (E = min(resets_at, notice.expect_at)) triggered DRAIN_URGENT 13h ahead.",
+    "Atoms -> Disposable Lens architecture: append-only snapshots-YYYY-MM.jsonl, immutable resets.jsonl ([min..est..max] wipe bounds, confidence, avoidable_pct, supersedes pointer), first-class notices.jsonl, and sent.jsonl dedup receipts compile into one atomic latest.json lens.",
+    "Exact crossing semantics: sort by read_at (reject future skew >300s), jitter tolerance <=60s (<=600s drift, <-600s requires 2nd agreeing read), key strictly by (provider, underlying_account, bucket, window_min) — never folder name or array position. Classify crossings as scheduled | early | redeemed | in_place | unmeasured.",
+    "Hard STALE_UNKNOWN invariant: an elapsed resets_at without a newer reading (or age >120m) is ALWAYS STALE_UNKNOWN, NEVER 0% — auto-zeroing manufactures phantom MOST ROOM capacity. Never sum across providers or mix 5h sub-windows into 7d waste totals.",
+    "Dual-window & asymmetric hysteresis: flip immediately to DRAIN_URGENT when 7d.resets_at <= 5h.resets_at (claude-pacer, MIT); subtract 14-day hour_of_day daytime foreground demand (nightshift, MIT) and in-flight dispatched work (slack infimum + fast-suppress / slow-recover +1 worker/tick, koordinator Apache-2.0); never fire HOT on early-reset-prone plans below 80%; escalate immediately, de-escalate after 4-8 agreeing 15m ticks.",
+    "Monotonic stage-latched receipts (CodexBar, MIT): reserve receipt before sending and latch all lower stages on wake to prevent wake storms; log explicit 'nothing' abstention as conscious restraint (preventing autonomous slop rinsing when no ranked oracle-gated task exists). Corroborate via $0 public early-reset feeds (resetbeacon.com, willcodexquotareset.com, codex.lunarwerx.com + Statuspage JSON/RSS); never apply wipe timers to bonus/banked resets."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT dual-window 5h/7d pacing",
+      "ref": "https://github.com/drpwchen/claude-pacer",
+      "type": "url"
+    },
+    {
+      "note": "MIT daytime demand subtraction & clean nil abstention",
+      "ref": "https://github.com/marcus/nightshift",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 slack infimum & fast-suppress/slow-recover",
+      "ref": "https://github.com/koordinator-sh/koordinator",
+      "type": "url"
+    },
+    {
+      "note": "MIT monotonic stage-latched receipts",
+      "ref": "https://github.com/steipete/CodexBar",
+      "type": "url"
+    },
+    {
+      "note": "Public $0 early-reset forecast feed",
+      "ref": "https://resetbeacon.com/api/forecast",
+      "type": "url"
+    },
+    {
+      "note": "Public 78-event reset ledger + Brier calibration",
+      "ref": "https://codex.lunarwerx.com/api/v1/forecast",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "governor/quota-reset",
+  "success_criteria": "Replaying 377-reading historical fixture yields exact 7 crossings, 0 duplicate closures on re-run, 0 false HOT alerts below 80%, STALE_UNKNOWN on all elapsed unread windows, and <=3 deduplicated notices per (meter, reset_boundary).",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Deterministic $0 Quota-Reset Governor: Early-Reset Detection, Notices, Hysteresis & STALE_UNKNOWN",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Closes a gap 0 of 14 open-source agent orchestrators solve — live steering around expiring/early-resetting subscription quota windows (measured Dec logs: 6/7 resets arrived 24-164h early, up to 1.77 plan-weeks at risk; one notice-driven rinse lifted utilization 1% -> 95% in 4h).",
+  "wired_in": []
+}

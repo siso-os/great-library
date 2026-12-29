@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Idle-host skew persists (>30% queue wait while a matching host has free slots), or any job lands on a host violating its residency or hardware constraint.",
+  "id": "agent-os.fleet.work-stealing-scheduler",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Today siso-room-fast reports only local host headroom, siso-route requires manual per-host snapshots, and remote offload uses hardcoded host wrappers.",
+    "A pull-based work-stealing queue with priority tiers (p0 interactive, p1 wave, p2 backfill — reusing saturator priority semantics) matches jobs by architecture (arm64/x64), GPU, RAM, warm repo cache, and data-residency fence.",
+    "Heartbeat-leased workers steal unstarted tasks whenever a peer finishes early or drops offline, and instantly preempt p2 backfill when interactive p0 jobs arrive.",
+    "Residency and privacy labels are hard admission constraints enforced before lease assignment so pinned-host-only workloads can never schedule onto unauthorized nodes."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Distributed pull/work-stealing task scheduling and locality-aware placement.",
+      "ref": "https://github.com/ray-project/ray",
+      "type": "url"
+    },
+    {
+      "note": "Lightweight heterogeneous cluster scheduling with constraint/affinity tags.",
+      "ref": "https://github.com/hashicorp/nomad",
+      "type": "url"
+    },
+    {
+      "note": "Multi-cloud/multi-host cost-aware compute routing and failover.",
+      "ref": "https://github.com/skypilot-org/skypilot",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "fleet/work-stealing",
+  "success_criteria": "Zero manual host flags needed for CI/eval/backfill batches; p95 queue wait drops >=50% under burst load; 0 data-residency label violations; simulated host loss redistributes queued jobs within 30 seconds.",
+  "target_consumers": [
+    "agent-os/fleet/rust/siso-room-fast",
+    "agent-os/fleet/bin/siso-route",
+    "bedrock-machine/core/disk_os/local_admission",
+    "token-factory/saturator"
+  ],
+  "tier": 1,
+  "title": "Multi-Host Work-Stealing Compute & Agent Scheduler with Residency Fences",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Eliminates manual host selection, idle build boxes sitting beside overloaded developer machines, and head-of-line queue blocking — increasing multi-machine fleet throughput 3x-5x at constant hardware spend while strictly enforcing data-residency labels.",
+  "wired_in": []
+}

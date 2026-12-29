@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": ">20% of compiled gates are flaky, fail to catch the parent bug commit, or trigger false positives on clean main.",
+  "id": "agent-os.evals.failure-to-gate-compiler",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "work/evals/scar_compiler.py compiles static scars.json into jobs.jsonl and trace-to-cantrip-bridge.ts sketches trace conversion, but neither automatically ingests real reverts, CI reds, or OutcomeReceipt failures into runnable repository gates.",
+    "Extracting the minimal failing diff/trace and classifying whether it belongs in static AST (ast-grep/Semgrep), property/contract testing (Hypothesis/fast-check), or hidden eval fixtures selects the cheapest permanent wall.",
+    "Requiring mechanical proof that the generated gate FAILS on the pre-fix parent commit and PASSES on the post-fix commit eliminates test theater before a PR is opened.",
+    "Whenever a compiled code wall enforces a rule previously held in skill or prompt prose, the compiler proposes deleting the redundant prose to shrink Turn-0 context tax."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Fast structural AST lint rule engine for compiled static walls.",
+      "ref": "https://github.com/ast-grep/ast-grep",
+      "type": "url"
+    },
+    {
+      "note": "Pattern and taint rule language for regression prevention.",
+      "ref": "https://github.com/semgrep/semgrep",
+      "type": "url"
+    },
+    {
+      "note": "Python property-based test synthesis and shrinking.",
+      "ref": "https://github.com/HypothesisWorks/hypothesis",
+      "type": "url"
+    },
+    {
+      "note": "TypeScript property-based test verification.",
+      "ref": "https://github.com/dubzzz/fast-check",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "evals/failure-compiler",
+  "success_criteria": "Given 20 historical reverted or bug-fix commits, compiles >=12 deterministic gates that independently fail on the parent commit and pass on the fix commit with 0 false positives on main, reducing repeat recurrence in covered classes to 0.",
+  "target_consumers": [
+    "agent-os/work/evals/scar_compiler.py",
+    "agent-os/work/kit/src/cantrips/trace-to-cantrip-bridge.ts",
+    "agent-os/runtime/outcomes",
+    "bedrock/packages/scar-promote"
+  ],
+  "tier": 0,
+  "title": "Automated Failure-to-Gate Compiler (Bug/Revert to Verified Code Wall & Prose Deletion)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Converts every real production bug, PR revert, repeated CI failure, or failed OutcomeReceipt into a permanent $0 deterministic code check (AST rule, property test, or planted-bug eval) proven to fail on the parent SHA and pass on the fix SHA — compounding reliability while deleting redundant prose rules.",
+  "wired_in": []
+}

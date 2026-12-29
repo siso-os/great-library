@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any single-pillar baseline (plain BM25 or plain grep) matches or beats the hybrid cascade's Recall@5 within 2 percentage points at equal token budget, or cold-start RAM exceeds 256 MB.",
+  "id": "great-library.retrieval.hybrid-cross-pillar-index",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "great-library/engines/library/library.py currently scans 1,748 single-repo records with naive un-cached in-memory TF/IDF, missing World Graph datasets, People Graph talks, UI Hub components, Corpus strata, and code symbols.",
+    "World Graph already ships chunked BM25, RaBitQ quantization, and cascade modules in packages/retrieval/ — unifying them across pillars avoids building separate search engines.",
+    "Cascading exact ID/SCIP symbol lookup -> chunked BM25 -> quantized RaBitQ dense recall -> reciprocal-rank fusion (RRF) achieves semantic recall at minimal RAM/disk footprint with zero vector-DB daemon overhead.",
+    "Exposing one read-only federation contract (query, pillar_filter, max_tokens, pin) and caching compiled indexes by content SHA-256 preserves offline execution and instant cold starts across every CLI and MCP server."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "RaBitQ quantized high-dimensional vector search paper.",
+      "ref": "https://arxiv.org/abs/2405.16497",
+      "type": "url"
+    },
+    {
+      "note": "BM25 inverted index architecture (MIT).",
+      "ref": "https://github.com/tantivy-search/tantivy",
+      "type": "url"
+    },
+    {
+      "note": "Embedded SQLite vector search extension (MIT/Apache-2.0).",
+      "ref": "https://github.com/asg017/sqlite-vec",
+      "type": "url"
+    },
+    {
+      "note": "SCIP code intelligence symbol index protocol (Apache-2.0).",
+      "ref": "https://github.com/sourcegraph/scip",
+      "type": "url"
+    },
+    {
+      "note": "MCP tool contract for uniform agent retrieval.",
+      "ref": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "retrieval/federated-hybrid",
+  "success_criteria": "Cross-pillar discovery benchmark achieves >=95% Recall@5 across >=200 held-out multi-pillar queries (code symbol + concept + UI part + quoted speaker + dataset) at p95 <=25ms, <=1,200 median tokens, and <=256 MB RAM offline.",
+  "target_consumers": [
+    "great-library/engines/library/library.py",
+    "world-graph/packages/retrieval",
+    "world-graph/packages/mcp",
+    "people-graph/query",
+    "great-library/engines/ui-hub/packages/mcp"
+  ],
+  "tier": 0,
+  "title": "Zero-Token Federated Hybrid Retrieval (BM25 + RaBitQ Vectors + SCIP/AST Symbols) Across All Knowledge Pillars",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces 4 disconnected lexical-only lookups (each blind to the other 3 pillars) with one sub-25ms, zero-boot-token federated cascade returning pinned cross-pillar citations across shards, OSS repos, datasets, UI parts, code symbols, and timestamped talks.",
+  "wired_in": []
+}

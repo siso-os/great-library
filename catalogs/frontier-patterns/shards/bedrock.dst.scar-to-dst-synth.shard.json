@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Synthesized schedules fail to reproduce >=5/10 historical incidents, or PCT/POS fails to beat uniform random exploration at equal step budgets.",
+  "id": "bedrock.dst.scar-to-dst-synth",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Today packages/flywheel/bug-to-scar.ts requires a hand-authored bug row and packages/dst explores hand-written simulations.",
+    "packages/dst/minimize.ts already implements algebraic trace minimization and packages/dst/explore.ts emits replayable seeds.json receipts; the missing bridge is ingesting real JSONL/OTel/WAL traces into typed PlanCommand sequences.",
+    "Adding PCT (Probabilistic Concurrency Testing) and POS (Partial Order Sampling) schedulers finds deep depth-3+ interleaving bugs orders of magnitude faster than uniform random swarm exploration.",
+    "Every synthesized schedule exports directly as a SCARS.json entry with zero manual repro writing, compressing bug-to-permanent-regression-guard from hours to under 30 seconds.",
+    "Sanitizing structural trace shapes through packages/scar-promote/fence.ts lets universal concurrency guards promote safely across repos with zero private data leakage."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Deterministic simulation testing and fault-injection architecture.",
+      "ref": "https://github.com/apple/foundationdb",
+      "type": "url"
+    },
+    {
+      "note": "VOPR deterministic swarm simulator and seed-replay verification.",
+      "ref": "https://github.com/tigerbeetle/tigerbeetle",
+      "type": "url"
+    },
+    {
+      "note": "PCT/POS systematic concurrency testing schedulers.",
+      "ref": "https://github.com/microsoft/coyote",
+      "type": "url"
+    },
+    {
+      "note": "State-machine concurrency modeling and schedule exploration.",
+      "ref": "https://github.com/p-org/P",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "dst/scar-synthesis",
+  "success_criteria": "Given 10 historical concurrency, retry, or crash incidents, auto-synthesizer reproduces >=8/10 as deterministic minimized packages/dst seeds with zero manual schedule authoring, and PCT/POS beats uniform swarm.ts by >=5x on planted depth-3+ interleaving bugs at equal step budgets.",
+  "target_consumers": [
+    "bedrock/packages/dst",
+    "bedrock/packages/flywheel/bug-to-scar.ts",
+    "bedrock/packages/scar-promote",
+    "bedrock/packages/equiv/merkle-ddmin.ts"
+  ],
+  "tier": 0,
+  "title": "Production-Trace & Crash-to-DST Auto-Synthesizer with PCT/POS Concurrency Exploration",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Automatically compiles real production/DEV failure traces (HTTP logs, SQL WAL writes, actor interleavings, OTel spans) into minimized deterministic packages/dst schedules plus PCT/POS fault mutations, converting 1 outage into 10,000+ permanent regression probes in under 30 seconds.",
+  "wired_in": []
+}

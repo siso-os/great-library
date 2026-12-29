@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Speculative batching raises checks/landing under >20% PR failure rate, production React/OverlayFS hides a real fault, or a skipped shard passes CI green.",
+  "id": "bedrock.ci.queue-first-green-batching-and-subsecond-physics",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Queue-first reality: removing all warm cached checks saved 0s wall time across 367 real runs, while adding 1 free worker cut wait 8.5x (12x with heavy main checks moved off the quick queue). Batch ONLY already-green changes (2.3% red rate -> 0.25-0.29 checks/landing = 3.5x-4x cheaper), NEVER unproven changes (36% red rate -> 2.10-2.22 checks/landing, strictly worse than solo 1.56!). Use Zuul adaptive window (+1 green, halve on red) + Uber SubmitQueue (ICSE-SEIP 2025: -53% CI resource) + Kueue first-check fairness (age from initial submit across rebases, reserve slot at 60s) + batched releases (5.4x cheaper than 1:1).",
+    "Generated-file collision killer (siso-ecosystem#604): hashing ONLY semantic inputs instead of a 305k-char generated digest dropped merge collisions 78% -> 0.9% and jumped sequential landings 2 -> 14 (7x!). Pair with Relative-to-Main ratchets (broke 75 seat-hours of 0-commit deadlock on red main -> 44 commits in 2.5h) and live HEAD^1 ratchet diffs (blood/t3code MIT).",
+    "Sub-second CI physics: git update-index -q --refresh post-worktree cuts diff-files 858ms -> 7ms (120x) and status 932ms -> 21ms (44x) (t3code#21341); OverlayFS test sandboxes cut 7,700-file copy 738-986ms -> 24-35ms (28x); in-process pure test batching cuts startup 32ms -> 0.3ms (100x) and warm Node spawn pool runs 2.13x wall / 6.42x short cmds with 0/1,500 diffs; tmpfs PG with deadlock_timeout='50ms' flags deadlocks in 50ms instead of 20m hangs; production React in component tests cuts CPU 148 -> 97s catching identical faults.",
+    "Strict shard completeness gate (anomalyco/nightmail, MIT): downstream CI asserts expected-shard list AND sum(ran) == total so missing shards or silent skipIf files can NEVER turn CI green. Wire siso-ecosystem:packages/testloop (7,605 LOC, 28 test suites): LD_PRELOAD WarpClock virtual time, seccomp ftrace, Ed25519-signed trunk CAS (siso.ci-proof/2), prove-fix, and --compact agent output. Never trust fanotify/bpftrace for cache skips (dropped events)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Uber SubmitQueue ICSE-SEIP 2025 (-53% CI resource)",
+      "ref": "https://arxiv.org/html/2501.03440v1",
+      "type": "url"
+    },
+    {
+      "note": "Zuul adaptive speculative merge window",
+      "ref": "https://zuul-ci.org/docs/zuul/latest/config/pipeline.html",
+      "type": "url"
+    },
+    {
+      "note": "Kueue quota lending & first-check fairness",
+      "ref": "https://kueue.sigs.k8s.io/docs/concepts/cluster_queue/",
+      "type": "url"
+    },
+    {
+      "note": "MIT tmpfs PG 50ms deadlock alarm & sum(ran)==total shard gate",
+      "ref": "https://github.com/anomalyco/nightmail",
+      "type": "url"
+    },
+    {
+      "note": "MIT post-worktree git update-index 120x diff-files speedup",
+      "ref": "https://github.com/pingdotgg/t3code/pull/21341",
+      "type": "url"
+    },
+    {
+      "note": "MIT/Apache-2.0 3.38x Cargo test archiving & partitioning",
+      "ref": "https://github.com/nextest-rs/nextest",
+      "type": "url"
+    },
+    {
+      "note": "Ed25519-signed trunk CAS manifests",
+      "ref": "siso-ecosystem:packages/testloop/ci-proof-v2.ts",
+      "type": "file"
+    },
+    {
+      "note": "LD_PRELOAD discrete-event virtual clock",
+      "ref": "siso-ecosystem:packages/testloop/warpclock.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "ci/scheduling-and-speed",
+  "success_criteria": "Median first-check wait <=60s; green batches run <=0.35 checks/landing; generated inventory conflicts <2%; git diff-files <20ms post-checkout; 0 silent skipped shards (sum(ran)==total); 0 unsigned CAS proof hits.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Queue-First CI Redesign (Green-Only Batching, Two Clocks) & Sub-Second CI Physics Primitives",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Cuts average CI wait 8.5x-12x (88% of first-check latency was waiting: 2,255s wait vs 165s run!), cuts re-checks 3.5x-4x via green-only batching, unlocks 7x sequential landings via semantic-only inventory hashing, and stacks 20x-120x local CI physics speedups.",
+  "wired_in": []
+}

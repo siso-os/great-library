@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Cross-family jury correlates worse with hidden-test/7-day-survival outcomes than deterministic heuristics, self-preference bias exceeds 5% after blinding, or 50/50 sampling fails to outperform pure-boundary on a successor model family.",
+  "id": "agent-os.evals.cross-family-poll-calibration-and-adversarial-crucible",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Cross-Family PoLL Jury (arXiv:2404.18796) + SPRT sequential stopping: continuously sample blinded production trajectory pairs (randomized order, stripped vendor signatures, neutral arm IDs), combine deterministic gates (hidden tests, mutation kills, 7-day survival) with >=3 smaller disjoint-family judges using order-swap consistency checks, and stop early via SPRT (alpha=0.05, beta=0.10).",
+    "Statistical Judge Calibration & Skill Ablation (siso-ecosystem:packages/god-questions, 764 LOC — currently 0 integration in agent-os/work/evals): judge-calibrate.ts requires n>=73 human-labeled pairs, kappa>=0.90, MCC>=0.90, lower95>=0.80 bound to (judgeModel, promptHash) — explicitly blocking the trap where 0.97 self-consistency masks 0.04 human agreement; skill-ablate.ts deletes skill prose unless it beats minimal by >=10% lift across >=3 cases x 3 replicates with 0 regressions.",
+    "40-Job Frozen Beat-Stock Contract (agent-os:work/evals/contract.json, offline.shard.json): keeps 'beats stock' explicitly UNPROVEN until matched 40x2 clean-checkout runs achieve >=20% lower total cost per passed job with >= stock pass count (all attempt costs included; cheaper 39/40 arm loses to 40/40); delete non-helping harness parts that fail.",
+    "Platt-Ashby-Madison Adversarial Crucible (COMBO-07): circuit-break passive file reading after 3 read-only turns to force >=3 competing hypotheses + cheapest falsifying probe (MGQ-071); separate Builder != Verifier != Policy Gate (PGQ-224/225); require paired Goodhart counter-metrics on every KPI (PGQ-114); invert 3 premises on strategy memos to flag easy-to-vary fluff (MGQ-093).",
+    "Detect-Never-Train CoT Firewall (MGQ-080) & Bitter-Lesson-Proof Calibration (MGQ-208): audit raw reasoning traces asynchronously with a disjoint model family and NEVER feed audit verdicts back into the builder's retry/RL loop (preserves ~95% covert-hack recall instead of collapsing to 0%); mix 50% stratified i.i.d. draws with 50% boundary forks so human taste sets transfer to successor model generations (Lowell, Lipton & Wallace 2019)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Replacing Judges with Juries (PoLL)",
+      "ref": "https://arxiv.org/abs/2404.18796",
+      "type": "url"
+    },
+    {
+      "note": "siso.beat-stock/1 40-job frozen eval contract",
+      "ref": "agent-os:work/evals/contract.json",
+      "type": "file"
+    },
+    {
+      "note": "n>=73 kappa>=0.90 lower95>=0.80 judge calibration gate",
+      "ref": "siso-ecosystem:packages/god-questions/src/judge-calibrate.ts",
+      "type": "file"
+    },
+    {
+      "note": "3-arm skill prose ablation gate",
+      "ref": "siso-ecosystem:packages/god-questions/src/skill-ablate.ts",
+      "type": "file"
+    },
+    {
+      "note": "MGQ-071 ACH, MGQ-080 Detect-Never-Train, MGQ-093 Premise Inversion, MGQ-208 50/50 calibration",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "evals/jury-and-calibration",
+  "success_criteria": "Position-swap flip rate <5%; human-judge kappa >=0.90 (lower95 >=0.80, n>=73); jury cost >=5x lower than flagship judge; 40-job beat-stock runner moves from 0/40 PENDING to live measured verdict; >=85% covert-hack recall with blind builder.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Cross-Family PoLL Auto-Eval Jury, Statistical Judge Calibration (k>=0.90), Beat-Stock & Adversarial Crucible",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Replaces single-model self-grading bias and unrun benchmarks (0/40 PENDING) with a 7x cheaper calibrated cross-family jury (PoLL + SPRT), rigorous kappa>=0.90 judge gates, 40-job beat-stock verification, and an un-Goodhartable Detect-Never-Train CoT firewall.",
+  "wired_in": []
+}

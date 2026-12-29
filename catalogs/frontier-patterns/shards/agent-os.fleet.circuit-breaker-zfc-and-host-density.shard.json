@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Circuit breaker false-opens on >5% of productive tasks, cgroup.freeze deadlocks active IPC callers, or KSM overhead >1% without >=200 MiB RAM saved.",
+  "id": "agent-os.fleet.circuit-breaker-zfc-and-host-density",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "3-state stagnation circuit breaker (frankbria/ralph-claude-code, MIT): atomic CLOSED/HALF_OPEN/OPEN JSON tripping immediately on permission_denials >= 2, no_progress >= 3 (requiring objective git diff/artifact), same_error >= 5, or >70% output-length collapse, with 30m NTP-skew-safe cooldown.",
+    "ZFC liveness & progressive escalation (overstory, agent-deck, gastown — MIT): trust OS truth in strict priority (1. tmux session > 2. OS PID kill 0 > 3. DB/JSON), use hook-first footer-anchored detection with supersededIDs so late hooks never resurrect exited panes, escalate warn -> nudge -> T1 triage -> kill, and trip a per-provider correlated mass-death breaker on auth/429 cliffs (plus global estop & restore-before-health-check).",
+    "Kill 38 GB git-maintenance storms (t3code#60389, MIT): export GIT_CONFIG_COUNT=2 maintenance.auto=false gc.auto=0 in all agent shells (744 concurrent git procs / 38 GB RAM / 2 kernel panics eliminated!) and run 1 centralized off-peak maintenance timer; set Codex daemon_auto_start=false (saves ~1 GB RAM spike + 420 MB copy/start) and --maxWorkers=2 / CARGO_BUILD_JOBS=2 (-42.5% Vitest RAM).",
+    "Cgroup v2 & T3OS host density (t3os PRs #153/#182/#197/#202/#204/#208/#209, t3code#65585): user-writable cgroup.freeze (0% idle CPU), proactive memory.reclaim into 2x zstd zram (4.3x ratio), MemoryHigh=infinity (soft throttling caused 19h stalls!), full ancestor-chain MemoryLow=2G + OOMScoreAdjust=-900 protecting sshd/tailscaled/user.slice, raw /proc/<pid>/environ scan (102x lower heap), direct libX11+libpng16 capture (6x-8x less CPU), 1 shared Playwright/CDP server w/ isolated BrowserContexts (20-40 MiB vs 400 MiB = 10x RAM), and worktree hygiene blocking cd .worktrees/ (poteto/noodle, MIT).",
+    "Hibernate-at-Edge + Burst-on-ARM (MGQ-041/039): hold 1,000 idle client/monitoring agents at ~$0 inside hibernating Cloudflare Durable Objects, bursting only on alarm/webhook to cheap ARM workers; share 1 resident tsgo --lsp + codegraph + mcp-gateway daemon (>80% cockpit RAM cut)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT 3-state stagnation circuit breaker",
+      "ref": "https://github.com/frankbria/ralph-claude-code",
+      "type": "url"
+    },
+    {
+      "note": "MIT ZFC liveness & progressive nudge ladder",
+      "ref": "https://github.com/jayminwest/overstory",
+      "type": "url"
+    },
+    {
+      "note": "MIT hook-first footer-anchored liveness",
+      "ref": "https://github.com/asheshgoplani/agent-deck",
+      "type": "url"
+    },
+    {
+      "note": "MIT mass-death breaker & Refinery queue",
+      "ref": "https://github.com/steveyegge/gastown",
+      "type": "url"
+    },
+    {
+      "note": "MIT disable auto git maintenance in agent shells",
+      "ref": "https://github.com/pingdotgg/t3code/pull/60389",
+      "type": "url"
+    },
+    {
+      "note": "Direct libX11+libpng16 6x-8x faster capture",
+      "ref": "https://github.com/pingdotgg/t3os/pull/209",
+      "type": "url"
+    },
+    {
+      "note": "MIT worktree CWD and primary-checkout guards",
+      "ref": "https://github.com/poteto/noodle",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "fleet/resilience-and-density",
+  "success_criteria": "0 git pack-objects storms across 15 parallel agents; 100% permission-denied loops trip OPEN within 2 tries; 0 crash-loop storms during 429 cliffs; shared CDP context <=40 MiB; 1,000 idle DO agents <$5/mo; sshd/tailscaled survive slice OOM spikes.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "3-State Stagnation Circuit Breaker, ZFC Liveness, T3OS Host Fleet Density & Hibernate-at-Edge",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Stops runaway workers from burning 20%-100% of weekly quota on crash/permission loops, packs 10-20 concurrent agents onto 16 GiB workstations without OOM (6x-8x less screenshot CPU, 10x less browser RAM, 0 git-pack storms), and runs 1,000 idle monitoring agents for <$5/mo.",
+  "wired_in": []
+}

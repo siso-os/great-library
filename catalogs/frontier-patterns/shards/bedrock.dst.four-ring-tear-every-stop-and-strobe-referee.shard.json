@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Non-reproducible replay token, false speedup approved on SharedRunner/DevBuild, planted mid-flight double-send missed by ReplaySwitch, or every-stop missing a partial-write crash.",
+  "id": "bedrock.dst.four-ring-tear-every-stop-and-strobe-referee",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "4-Ring Determinism (anomalyco/tear, MIT): OS namespace/ASLR-off -> 4 KB TEAR_SHM + ELF [vdso] patch + SECCOMP_RET_TRAP + portable tmath -> runtime flags -> PCT StepScheduler, mid-flight HTTP ReplaySwitch (pause outbound payment/email mid-delivery, crash/restore server, prove zero double-send!), and self-cleaning tamper-checked .tear-failures/*.jsonl running tpbt2_ tokens FIRST until fixed. Caveat preserved: Tear's shipped DbGates implements MySQL wire protocol; steal its PCT scheduler, HTTP ReplaySwitch, and failure_db.rs (and pair with siso-pg-proxy / ~200 LOC pg_locks probe for Postgres).",
+    "Wire mature dormant siso-ecosystem:packages/dst (3,249 LOC, 15 test suites — currently 0 refs in agent-os lease/lander write paths): every-stop.ts injects stop|lost|fail|half at EVERY write act boundary; exhaustive.ts + model.ts run bounded-exhaustive differential oracle checks; reach.ts runs state-signature-guided search; swarm.ts runs swarm+magnitude configs; explore.ts emits seeds.json consumed directly by flywheel/siso-next-work.",
+    "Causal Performance Referee (anomalyco/strobe, MIT, Rust): enforces 15+ hard validity refusals (SharedRunner, SoftwareGpu, DevBuild, WindowHidden) instead of passing fake speedups; gates PRs on shared runners strictly via deterministic exact counters (--noworse count.items,net.requests,net.bytes,dom.nodes), reserving alternating base/head exact tied Wilcoxon DP + Hodges-Lehmann CIs + Holm step-down + Theil-Sen leak slopes + streaming V8 .heapsnapshot dominator-tree leak analysis for dedicated runners.",
+    "Autonomous UI PBT & Rust DST stack (all MIT/Apache-2.0): antithesishq/bombadil (autonomous web/TUI property fuzzer), tokio-rs/turmoil + s2-streamstore/mad-turmoil, awslabs/shuttle (PCT scheduler), n0-computer/patchbay (Linux-ns realistic network sim), tigerbeetle/tigerbeetle (VOPR), plus finite-N held-out loss bounds (N=299 independent zero-miss faults for <1% 95% upper bound) and exact-locator provenance verification."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT 4-ring determinism, PCT scheduler, HTTP ReplaySwitch & failure_db",
+      "ref": "https://github.com/anomalyco/tear",
+      "type": "url"
+    },
+    {
+      "note": "MIT causal perf referee, 15+ validity refusals & V8 dominator leak analyzer",
+      "ref": "https://github.com/anomalyco/strobe",
+      "type": "url"
+    },
+    {
+      "note": "MIT autonomous UI/TUI property-based fuzzer",
+      "ref": "https://github.com/antithesishq/bombadil",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 PCT concurrency scheduler",
+      "ref": "https://github.com/awslabs/shuttle",
+      "type": "url"
+    },
+    {
+      "note": "MIT deterministic network simulation",
+      "ref": "https://github.com/tokio-rs/turmoil",
+      "type": "url"
+    },
+    {
+      "note": "Every-write-boundary crash injection matrix",
+      "ref": "siso-ecosystem:packages/dst/every-stop.ts",
+      "type": "file"
+    },
+    {
+      "note": "Shrunk seed exploration feeding flywheel/next-work",
+      "ref": "siso-ecosystem:packages/dst/explore.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "dst/simulation-and-perf",
+  "success_criteria": "Failing concurrency/mid-flight race replays deterministically in <1s from a single token; every-stop catches planted partial-write bugs across agent-os lease/lander state machines; strobe refuses SharedRunner/DevBuild timing verdicts and gates PRs on exact counters.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "4-Ring DST (Tear + Every-Stop Crash Matrix), Causal Perf Referee (Strobe) & Autonomous UI PBT (Bombadil)",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Turns nondeterministic concurrency races, mid-flight double-charges, memory leaks, and noisy benchmarks into single-token replayable failures with formal statistical gates and 15+ hard validity refusals.",
+  "wired_in": []
+}

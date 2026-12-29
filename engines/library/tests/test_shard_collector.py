@@ -62,6 +62,24 @@ class Collector(unittest.TestCase):
     def collect(self, *inputs, **options):
         return json.loads(self.cli("collect", "--from", *inputs, "--into", self.dest, "--json", **options))
 
+    def test_frontier_catalog_ledger_and_generated_views(self):
+        shelf = ROOT / "catalogs/frontier-patterns"
+        directory = shelf / "shards"
+        shards.load(directory)  # includes the per-shelf graveyard and lifecycle checks
+        ids = {json.loads(p.read_text())["id"] for p in directory.rglob("*.shard.json")}
+        self.assertEqual(len(ids), json.loads((shelf / "manifest.json").read_text())["entries"])
+        promoted = set()
+        for line in (shelf / "DISTILL-LEDGER.jsonl").read_text().splitlines():
+            entry = json.loads(line)
+            self.assertRegex(entry["rawPath"], r"^intake/[\w.-]+/[\w.-]+\.shard\.json$")
+            self.assertRegex(entry["rawSha256"], r"^[a-f0-9]{64}$")
+            promoted.update(entry["promotedIds"])
+        self.assertEqual(ids, promoted)
+        self.cli("distill", "--shards", directory, "--out", self.root / "index.json",
+                 "--markdown", self.root / "backlog.md")
+        for name in ("index.json", "backlog.md"):
+            self.assertEqual((self.root / name).read_bytes(), (shelf / name).read_bytes(), name)
+
     def test_fan_out_dry_run_and_replay(self):
         put(self.a / "nested", shard())
         put(self.b, shard("second"))
@@ -177,6 +195,29 @@ class Collector(unittest.TestCase):
         self.assertTrue(self.collect(self.a, default_rules=True, ok=False)["rejected"])
         self.assertFalse(self.dest.exists())
 
+    def test_link_local_standard_is_public_but_host_addresses_are_private(self):
+        put(self.a, shard(reasoning=["Block the RFC 3927 range 169.254.0.0/16."]))
+        self.assertEqual(self.collect(self.a)["added_count"], 1)
+        for suffix in ("0.0", "0.0/24", "1.2", "1.2/16"):
+            put(self.b, shard(reasoning=["169.254." + suffix]))
+            self.assertTrue(self.collect(self.b, ok=False)["rejected"])
+
+    def test_logical_intake_refs_follow_argument_order_and_disambiguate_filenames(self):
+        first = put(self.a, shard())
+        second = put(self.b, shard("second"))
+        ledger = self.root / "DISTILL-LEDGER.jsonl"
+        args = ("--ledger", ledger, "--intake-ref", "intake/b")
+        for extra in ((), ("--intake-ref", "../bad"), ("--intake-ref", "intake/b"),
+                      ("--intake-ref", "/absolute"), ("--intake-ref", "blocked123")):
+            self.collect(self.b, self.a, *args, *extra, ok=False)
+            self.assertFalse(ledger.exists())
+            self.assertFalse(self.dest.exists())
+        self.collect(self.b, self.a, *args, "--intake-ref", "intake/a")
+        rows = [json.loads(line) for line in ledger.read_text().splitlines()]
+        self.assertEqual({r["rawPath"]: r["rawSha256"] for r in rows},
+                         {"intake/a/input.shard.json": sha256(first.read_bytes()).hexdigest(),
+                          "intake/b/input.shard.json": sha256(second.read_bytes()).hexdigest()})
+
     def test_bedrock_ledger_hashes_original_bytes_and_only_records_accepted_batches(self):
         raw = put(self.a / "nested", shard())
         raw.write_bytes(raw.read_bytes() + b"\r\n")
@@ -222,6 +263,9 @@ class Collector(unittest.TestCase):
         self.assertEqual([g["unwired"] for g in groups], [["a"], [], ["b"]])
         self.assertIn("Avoid 10x", backlog.read_text())
         self.assertNotIn("`z`", backlog.read_text())
+        put(self.b, shard("early", pillar="great-library", tier=0), "early")
+        self.cli("distill", "--shards", self.a, self.b, "--out", index, "--markdown", backlog)
+        self.assertLess(backlog.read_text().index("`early`"), backlog.read_text().index("`b`"))
         result = self.cli("query", "--shards", self.a, "--shards", self.b, "--pillar", "agent-os",
                           "--unwired", "--search", "CACHE lookup", "--sub-pillar", "routing/models",
                           "--tier", "0", "--kind", "pattern", "--stage", "found", "--format", "json")

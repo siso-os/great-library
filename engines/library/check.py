@@ -23,7 +23,7 @@ ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json"
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
-    "architecture-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas",
+    "architecture-patterns", "frontier-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas",
 }
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
@@ -35,7 +35,7 @@ STAND_IN = {"user", "example", "x", "me"}
 EMAIL = re.compile(r"(?<![\w.%+/-])[\w.%+-]+@((?:[\w-]+\.)+[A-Za-z]{2,})")
 SAFE_MAIL = re.compile(r"(?:^|\.)(?:example(?:\.\w+)?|test|invalid|localhost|users\.noreply\.github\.com)$", re.I)
 NOT_MAIL = {"py", "ts", "js", "json", "md", "sql", "yml", "tsx", "css", "html"}  # a package at a version is not a person
-IP = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])")
+IP = re.compile(r"(?<![\d.])\d{1,3}(?:\.\d{1,3}){3}(?![\d.])(?:/\d+\b)?")
 PHONE = re.compile(r"(?<![\w.+-])\+\d{1,3}[ .-]?\(?\d{2,4}\)?(?:[ .-]?\d{2,4}){2,3}(?![\w-])")
 SECRETS = {
     "private key": r"-----BEGIN (?:[A-Z]+ )?PRIVATE " + r"KEY-----",
@@ -58,8 +58,11 @@ def tracked(root):
 
 
 def private_ip(text):
+    # The complete RFC 3927 range is a public standard. Keep blocking individual hosts.
+    if text == "169.254.0.0/16":
+        return False
     try:
-        ip = ipaddress.ip_address(text)
+        ip = ipaddress.ip_address(text.partition("/")[0])
     except ValueError:
         return False
     shared = ip in ipaddress.ip_network((0x64400000, 10))  # the shared range private networks use

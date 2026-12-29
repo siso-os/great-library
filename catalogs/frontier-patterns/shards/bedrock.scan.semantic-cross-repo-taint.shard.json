@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Misses cross-file wrapper bypasses that single-file ast-grep also misses, or exceeds 15% false-positive rate on clean production repositories.",
+  "id": "bedrock.scan.semantic-cross-repo-taint",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "ast-grep and oxlint excel at single-file AST patterns and siso-leak-scan checks static secret regexes, but none track multi-hop dataflow across helper wrappers, packages, or language boundaries.",
+    "Agent-authored multi-file PRs frequently introduce cross-file sanitizer bypasses where caller A sanitizes input but newly added caller B bypasses the helper into SQL, shell exec, external webhook, log, or DOM sinks.",
+    "Unifying SQL injection (siso-sqlcheck), prompt-injection/egress exfiltration (packages/llm-fence), and secret/PII leaks (siso-leak-scan) inside an incremental tree-sitter call-graph index in crates/siso-seam-xray keeps PR checks under 3 seconds without full CodeQL database rebuilds.",
+    "Emitting exact source-to-sink witness paths gives agents deterministic fix targets and directly generates SCARS.json candidates."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Interprocedural taint tracking semantics and source/sanitizer/sink rules.",
+      "ref": "https://github.com/semgrep/semgrep",
+      "type": "url"
+    },
+    {
+      "note": "Cross-boundary semantic dataflow query model.",
+      "ref": "https://github.com/github/codeql",
+      "type": "url"
+    },
+    {
+      "note": "Incremental polyglot concrete syntax trees for fast Rust indexing.",
+      "ref": "https://github.com/tree-sitter/tree-sitter",
+      "type": "url"
+    },
+    {
+      "note": "Structural AST pattern matching used alongside taint graphs.",
+      "ref": "https://github.com/ast-grep/ast-grep",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "scan/taint-graph",
+  "success_criteria": "Detects 100% of planted 3-hop cross-file taint chains (untrusted HTTP or LLM output -> wrapper -> SQL/shell/egress/DOM sink) with <5% false-positive rate and <3 seconds incremental PR latency on Bedrock-sized repos.",
+  "target_consumers": [
+    "bedrock/packages/scan",
+    "bedrock/crates/siso-seam-xray",
+    "bedrock/packages/boundary-contract",
+    "bedrock/packages/llm-fence"
+  ],
+  "tier": 1,
+  "title": "Cross-Boundary Semantic Dataflow & Taint Graph (SQL, API, UI & Agent Tools)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Catches multi-hop cross-file injection, PII exfiltration, and prompt-injection sink chains invisible to single-file ast-grep/oxlint rules in under 3 seconds per incremental PR, unifying SQL, secret-leak, and LLM-fence scanning under one typed source-sanitizer-sink graph.",
+  "wired_in": []
+}

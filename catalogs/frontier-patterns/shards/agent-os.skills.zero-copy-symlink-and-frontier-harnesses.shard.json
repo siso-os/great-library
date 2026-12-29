@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "A target harness rejects symlinked skills, prose rules drift from CI checks undetected, or cross-box leasing suffers split-brain writes.",
+  "id": "agent-os.skills.zero-copy-symlink-and-frontier-harnesses",
+  "kind": "url_pack",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Zero-copy symlink spell compiler (MGQ-116): project one canonical spells/ directory into Claude Code, Codex, Gemini, and Cursor via symlinks + unified SHA-256 lockfile verification (<100 ms, 0 duplicate tracked skill files). Pair with SWE-Skills-Bench (arXiv:2603.15401: 92/98 published prose skills neutral) — prefer single-file zero-build scripts (Node 22.18+ erasable TS / PEP 723 uv) with --help/--json over prose bloat.",
+    "Compile prose rules into deterministic checks: itsthecsguy/ratchet (MIT, Rust — compiles CLAUDE.md/AGENTS.md/SKILL.md into deterministic rules), agent-sh/agnix (Apache-2.0, Rust — linter/LSP for AGENTS.md/SKILL.md/hooks/MCP), simonw/showboat (Apache-2.0, Go — executable agent proof documents), vercel-labs/opensrc (Apache-2.0 — fetches exact dependency source to ground agents), bearcove/tracey (Apache-2.0 — spec coverage CLI/LSP/MCP).",
+    "Multi-box leasing & E2E harness drivers (all MIT): jlongster/opencode-boxes (boxes.pick/claim, exclusive/read-only leases, heartbeats, load tracking), openclaw/crabbox (Go — warm box, sync diff, run suite), openclaw/acpx (headless ACP client), anomalyco/opencode-drive (Effect v3 script-only E2E driver w/ replay-v1 & video export), adamdotdevin/opencode-peers (concurrent local file-touch discovery).",
+    "Minimalist 2026 reference harnesses to study/benchmark against (all MIT/Apache-2.0): earendil-works/pi (minimal loop powering openclaw), openai/codex & openai/symphony, deepseek-ai/deepseek-harness, google-research/harness2, NousResearch/hermes-agent-self-evolution, garrytan/gstack & g-harness-evals, Hona/openeval, gastownhall/beads, letta-ai/agent-file."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT Rust compiler from AGENTS.md/SKILL.md to deterministic rules",
+      "ref": "https://github.com/itsthecsguy/ratchet",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Rust linter/LSP for skills, hooks & MCP",
+      "ref": "https://github.com/agent-sh/agnix",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 executable agent proof documents",
+      "ref": "https://github.com/simonw/showboat",
+      "type": "url"
+    },
+    {
+      "note": "MIT multi-box lease & heartbeat picker",
+      "ref": "https://github.com/jlongster/opencode-boxes",
+      "type": "url"
+    },
+    {
+      "note": "MIT warm-box diff sync & test runner",
+      "ref": "https://github.com/openclaw/crabbox",
+      "type": "url"
+    },
+    {
+      "note": "MIT script-only E2E agent driver with replay-v1",
+      "ref": "https://github.com/anomalyco/opencode-drive",
+      "type": "url"
+    },
+    {
+      "note": "MIT minimalist reference coding-agent loop",
+      "ref": "https://github.com/earendil-works/pi",
+      "type": "url"
+    },
+    {
+      "note": "SWE-Skills-Bench empirical skill audit",
+      "ref": "https://arxiv.org/abs/2603.15401",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "skills/harness-ecosystem",
+  "success_criteria": "0 duplicate tracked skill files across harnesses; symlink compiler + lock check runs <100 ms; prose guardrails verified by agnix/ratchet in CI; multi-box leases prevent colliding remote writes.",
+  "target_consumers": [
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 1,
+  "title": "Zero-Copy Symlink Spell Compiler, Skill-to-Rule Linters & 2026 Frontier Harness Stack",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates cross-harness skill drift (68 duplicate copies / 4 colliding locks), compiles prose CLAUDE.md/SKILL.md guardrails into deterministic CI rules, and cherry-picks 2026's cleanest MIT/Apache-2.0 multi-box and proof-document primitives.",
+  "wired_in": []
+}

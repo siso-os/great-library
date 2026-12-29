@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any unbalanced transaction commits, any closed-period posting mutates historical balances retroactively, or full journal replay disagrees with cached balances by >=1 minor unit.",
+  "id": "agency-os.finance.bitemporal-double-entry-ledger",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "bos/formal-lean already proves money rounding and split conservation in Lean 4, and treasury-recon/landed-cost use bigint minor units, yet core bos money/books views still lack a unified bi-temporal double-entry journal kernel.",
+    "Tracking both valid_time (business effective date) and transaction_time (system recording timestamp) answers real audit queries ('what did Jan 31 P&L look like as reported on Feb 5 vs after late invoices arrived Feb 18?') with zero retroactive mutation.",
+    "Enforcing immutable balanced multi-leg postings, idempotency keys, FX revaluation entries, and cryptographic period-close locks mirrors TigerBeetle/Formance accounting physics inside Postgres (with optional high-throughput TigerBeetle adapter).",
+    "Every cached account balance becomes a verifiable projection of the immutable journal."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "High-integrity double-entry financial accounting database semantics.",
+      "ref": "https://github.com/tigerbeetle/tigerbeetle",
+      "type": "url"
+    },
+    {
+      "note": "Programmable multi-currency double-entry ledger architecture.",
+      "ref": "https://github.com/formancehq/ledger",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "finance/bitemporal-ledger",
+  "success_criteria": "Every financial mutation commits balanced multi-leg entries (sum(debits) == sum(credits) per currency enforced at DB transaction level); point-in-time replay reproduces historical closed trial balances bit-identically across 100k+ entries including backdated invoices and FX adjustments.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/bos/workspace/src/books",
+    "agency-os/packages/treasury-recon",
+    "agency-os/packages/landed-cost",
+    "agency-os/packages/siso-blocks/bos/formal-lean"
+  ],
+  "tier": 0,
+  "title": "Bi-Temporal Multi-Currency Double-Entry Financial Ledger Kernel",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Eliminates month-end reconciliation drift, retroactive edit corruption, and floating-point money bugs forever by enforcing sum(debits) == sum(credits) per currency at transaction commit time and supporting exact valid-time vs transaction-time historical replay.",
+  "wired_in": []
+}
