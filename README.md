@@ -92,6 +92,9 @@ python3 engines/library/library.py shelves
 python3 engines/library/library.py pull <owner/repo>   # a pinned, licence-checked way to take one
 ```
 
+Search frontier and architecture patterns with `engines/library/bin/siso-library-query --pillar agent-os --tier '<=1' --status unwired --query "prefix stability" --limit 5 --json`.
+Use `--markdown` (default) for a table or `--stats` for counts before the limit. `--permissive-only` is always on. The licence covers the linked shard. Unlicensed background references are counted separately and omitted.
+
 Reading is opt-in. In our blinded test, forcing an agent to search the library first lost 4 to 12 against no library and used 19% more tokens.
 Ask it when it covers your subject.
 
