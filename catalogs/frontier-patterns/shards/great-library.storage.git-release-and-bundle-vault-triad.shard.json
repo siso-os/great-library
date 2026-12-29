@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Any `.bundle`/`.parquet`/`.tar.zst` blob enters Git history, an archive row is written without all 5 restore gates, or cold vault markdown is loaded wholesale at agent boot.",
+  "id": "great-library.storage.git-release-and-bundle-vault-triad",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Pattern 1 — **Bulk-Tier Sorted ZSTD Parquet on Release Assets** (`siso.wg.bulk-tier/1`): store multi-million-row immutable snapshots as `bulk-<tier>-<snapshot>` release assets on private repos (publisher script refuses public repos). Git stores only `MANIFEST.json` (~31 KB) + `SHA256SUMS` (~9 KB); Parquet footer row-group min/max acts as the zone map for HTTP Range pruning.",
+    "Pattern 2 — **Large Research Corpus Release Host**: keep multi-GB datasets (`2.3 GB` YouTube-Commons metadata index, `75 MB` grey-lit papers, `66,316` verified ecosystem records) as Release assets documented by a 3 KB README table — zero Git LFS billing and zero clone bloat.",
+    "Pattern 3 — **Dual-Stored `git bundle --all` Legacy Archive Vault** (`siso.archive-vault/1`): `<1 MiB` Git tree (`README.md`, `INDEX.json`, zero-dependency `verify.mjs`). Bundles + metadata tarballs (`issues/PRs/releases JSON`) are mirrored to BOTH GitHub Release assets AND cold storage drives, strictly excluding client/personal/credential repos.",
+    "Five mandatory pre-row verification gates before writing an archive row: (1) `git bundle verify`, (2) ref set equals `git ls-remote`, (3) test-restore HEAD equals remote HEAD, (4) GitHub asset SHA-256 + byte size match local, (5) cold-drive copy SHA-256 + `git bundle verify` pass.",
+    "Pattern 4 — **Cold Reasoning & Tombstone Vault**: isolate `tombstones.jsonl` and `attempts.jsonl` in a separate private repo NEVER cloned into build worktrees or CI (zero boot rent). Query boundedly (`<=40` lines or `<=20` tombstones); propagate lessons into code strictly as executable router items (`add-lint`, `tighten-type`, `add-assumption`), never raw markdown."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Immutable sorted ZSTD Parquet release-asset tier and 31 KB manifest measurement",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Zero-dependency verifier for siso.archive-vault/1 dual-mirror SHA-256 and bundle gates",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "3 KB Git tree indexing multi-GB research corpora on GitHub Releases",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Cold reasoning/tombstone vault isolation and router-item flow contract",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "storage/release-vault-triad",
+  "success_criteria": "Every metadata Git tree remains <5 MiB, `verify.mjs --remote` and `--dir` pass 100% of SHA-256 and bundle checks, bulk snapshots are immutable, and cold reasoning vaults add 0 B to agent boot context.",
+  "target_consumers": [
+    "data-engineering",
+    "repo-archival",
+    "knowledge-graphs",
+    "agent-memory-ops"
+  ],
+  "tier": 1,
+  "title": "Zero-Bloat Git Metadata + Release-Asset Triad: Bulk Parquet, 5-Gate Bundle Vault & Cold Tombstones",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Keeps every Git tree under 1-5 MiB while durably versioning gigabytes of datasets, legacy repositories, and dead-end tombstones with zero always-on servers and zero boot-context rent.",
+  "wired_in": []
+}

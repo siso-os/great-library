@@ -8,7 +8,9 @@
     "Verified gap: agent-os has no shard-collector runtime (only a prose skill work/kit/skills/siso-deep-shard-audit), causing ad-hoc fan-out sweeps to silently drop shards, stall on slow stragglers, duplicate overlapping findings, and lack distributed OTel GenAI trace trees.",
     "Deterministic shard-collector runtime: typed partitioner hashing repo modules into disjoint shards -> idempotent dispatcher with p95 straggler hedging -> streaming schema-validated reducer with content-hash + AST-anchor deduplication -> mandatory quorum completeness certificate (COMPLETE k/k or exact missing shard IDs; refuses silent partial aggregation) -> W3C/OTel GenAI parent/child spans.",
     "Pair with agent-os fleet-raid (fleet/tools/fleet-raid/cli.ts): caps every scout report at <=2048 UTF-8 bytes at read time (fatal UTF-8 decode before JSON parse) and aggregates disjoint parallel worktree write sets (exit 1 on overlap, exit 2 on invalid report).",
-    "Autonomous SWE-smith task factory (arXiv:2504.21798): continuously applies AST/LLM fault mutations inside sandboxes, retains ONLY mutations that compile AND deterministically fail existing tests (2x fail on C~1, 2x pass on HEAD), permanently solving the 0/40 eval scarcity bottleneck with zero human curation."
+    "Autonomous SWE-smith task factory (arXiv:2504.21798): continuously applies AST/LLM fault mutations inside sandboxes, retains ONLY mutations that compile AND deterministically fail existing tests (2x fail on C~1, 2x pass on HEAD), permanently solving the 0/40 eval scarcity bottleneck with zero human curation.",
+    "Hard-won scatter-gather operational fixes (`SKILL-V2-NOTES.md`): enforce Rule 0 host-load guard before fan-out (cap concurrent workers + browsers + load/swap ceiling), stream/append sweep rows per query with a `.done` resume marker instead of writing once at the end (prevents losing 25-min sweeps on server restart), and credit ALL slices that discover a URL rather than alphabetical first-file attribution.",
+    "Standardize composable adversarial audit prompts from `siso-agent-playbook-public` and `siso-agent-stack`: `nversion-builder` (blind parallel implementations; agreement is evidence to investigate, NOT proof—acceptance comes from the spec), `refuter` (strict `SUPPORTED|REFUTED|UNRESOLVED` where missing evidence != false), and Phase 0-3 deep-shard audit flow (zero-collision recon -> parallel read-only shards -> cross-model sceptic pass -> 4-layer distillation into canonical homes)."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -31,6 +33,26 @@
       "note": "Current prose-only shard audit skill proving runtime gap",
       "ref": "agent-os:work/kit/skills/siso-deep-shard-audit",
       "type": "file"
+    },
+    {
+      "note": "Rule 0 load guard, incremental .done resume, and multi-slice credit attribution",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Blind N-version builder primitive",
+      "ref": "siso-os/siso-agent-playbook-public:prompts/nversion-builder.md",
+      "type": "repo"
+    },
+    {
+      "note": "Three-state refuter primitive",
+      "ref": "siso-os/siso-agent-playbook-public:prompts/refuter.md",
+      "type": "repo"
+    },
+    {
+      "note": "Phase 0-3 fan-out, red-team, distill, clean workflow",
+      "ref": "siso-os/siso-agent-stack:skills/siso-deep-shard-audit/SKILL.md",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -38,12 +60,14 @@
   "success_criteria": "50-shard audit survives 10% simulated worker crashes/hangs with 100% completeness certificate, <1.3x ideal parallel wall time, 0 duplicate findings, full OTel GenAI trace export, and >=200 autonomously verified fault tasks/week.",
   "target_consumers": [
     "agent-os",
-    "bedrock"
+    "bedrock",
+    "audit-orchestrators",
+    "research-fleets"
   ],
   "tier": 1,
   "title": "Deterministic Scatter-Gather Shard-Collector Runtime, Fleet-Raid & SWE-smith Task Factory",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Fills the completely missing shard-collector code package with straggler-hedged map-reduce and quorum completeness certificates (zero silent dropped shards!), bounded 2048B scout reports, and an autonomous SWE-smith mutation factory generating 1,000s of fresh verified eval tasks.",
   "wired_in": []
 }

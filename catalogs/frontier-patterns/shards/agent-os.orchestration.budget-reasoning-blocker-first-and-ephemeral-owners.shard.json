@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If removing relay oversight increases irreversible production regressions beyond what automated gates catch, or if budget-reasoning agents systematically underestimate parallel RAM/token consumption without hard kernel cgroup/memory guards.",
+  "id": "agent-os.orchestration.budget-reasoning-blocker-first-and-ephemeral-owners",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Reason from live budget, never hard-coded sub-agent count caps: static concurrency hooks break legitimate wide fan-outs while failing to stop exhausted-window pile-ups (e.g., 15 sub-agents + 5 background jobs hitting load 32 and swap exhaustion on an already-80%-spent 5h window). Check live quota window, RAM/load headroom, and whether a direct script beats spawning agents before dispatching.",
+    "Enforce Blocker-First autonomy and remove relay layers: placing a translator orchestrator above a domain owner caused ~1.15B tokens over 17 hours polishing around a 10-hour credential block that operators already held. Domain owners own their goal directly, verify held credentials first, and halt or pivot immediately on the real critical-path blocker rather than polishing downstream.",
+    "Audit prose for phantom approval gates: scanning 3 days of transcripts uncovered 72 places where agents paused for human authorization—every single one traced to repo/skill prose, not tool guards. Replace approval checklists with standing authorization bounded by three objective tests: reversibility, external blast radius, and verified DEV proof; bring finished artifacts/URLs instead of asking permission.",
+    "Consolidate human asks into one timestamped drop location (`asks/<project>/`) with explicit `supersedes` pointers so builders pull and batch compatible tickets in a single pass instead of thrashing on scattered messages.",
+    "Use Ephemeral Owners, never idle Resident Owners: resident idle owners were measured at ~$591/day burn. Execute owners as `brief -> verifiable done -> handoff -> exit` with zero 'are you done?' polling loops, backed by an explicit BUILD-VS-NOT table listing existing parts, minimal build, and explicit refusals.",
+    "Use non-forced advisory context-size pings rather than mid-reasoning forced auto-compaction: emit a gentle heads-up at ~35% window, a compact suggestion +100k tokens later, and repeat every +50k tokens while deferred—letting the agent compact at a clean task boundary while leaving only the harness's high watermark (~95%) as the emergency net."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Budget-reasoning replacing hard sub-agent caps",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Single timestamped ask queue with supersession for batching",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "1.15B-token blocker-first and no-relay empirical lesson",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "72 prose-induced approval stops eliminated",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "$591/day idle resident owner measurement and ephemeral owner contract",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Non-forced advisory context pings (~35%, +100k, +50k) vs forced mid-turn compaction",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "orchestration",
+  "success_criteria": "Zero idle resident owner sessions, zero multi-hour loops polishing behind an unresolved critical-path blocker, and dramatic drop in redundant human-approval interruptions on reversible DEV work.",
+  "target_consumers": [
+    "agent-os",
+    "multi-agent-orchestrators",
+    "fleet-operators"
+  ],
+  "tier": 1,
+  "title": "Budget-Reasoned Fan-Out, Blocker-First Autonomy, Ephemeral Owners & Non-Forced Context Pings",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates three measured multi-agent cash furnaces: idle resident owners ($591/day observed), relay-layer polishing around blocked prerequisites (1.15B tokens over 10h waiting on existing credentials), and prose-induced permission stalls (72 unnecessary stops traced to docs, not tools).",
+  "wired_in": []
+}

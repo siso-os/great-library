@@ -10,7 +10,9 @@
     "Fixed self-improvement budget ('the tithe'): NO product or paper found tests a fixed 10% share of budget on self-improvement. Successful systems spend big separate budgets: Darwin Godel Machine took SWE-bench 20.0% -> 50.0% at ~2 weeks/run; SICA reports 17% -> 53% on a subset; Letta sleep-time compute trades idle compute for ~5x less test-time compute. Critically, a token-fair study found archive-based evolution trailed plain best-of-N at 600k tokens. Treat 10% as a ceiling to test against a token-matched baseline, not a known optimum.",
     "Two strongest gated harness-evolution blueprints: (1) MOSS (arxiv:2605.22794) rewrites an agent's own source by delegating edits to a pluggable external coding CLI, replays real failure batches, and promotes only with consent + health-probe rollback (OpenClaw grader 0.25 -> 0.61 in one cycle); (2) GSME (hf:2607.13683) evolves a frozen model's harness via gated git commits (+9 to +15.5 pp on 6 of 7 domains; SWE-bench +5.1 pp, not statistically significant).",
     "Why existing self-improvers fail unattended: Hermes Agent's skill/memory reviews fire on nudge counters and are explicitly SKIPPED for cron runs and delegated children (agent/review_signals.py); updates are manual (hermes update). hermes-agent-self-evolution (DSPy + GEPA) has the right gate shape (size/growth/retention limits + held-out p<0.05 + PR branch, ~$2-10/run) but only diagnostic synthetic evidence (local 3B model 2/12 -> 6/12). Anthropic PR Steward already babysits open PRs (review feedback, failing checks, merge conflicts) in cloud sessions — don't rebuild it.",
-    "Best pre-wired maintenance objective catalogs to borrow rather than invent: githubnext/agentics (gh-aw, ~54 templates including Daily Test Improver, Daily Perf Improver, Daily Efficiency Improver, Repository Quality Improver, Repo Assist, Daily Documentation Updater, Issue Triage, CI Doctor, CI Coach, Code Simplifier, Duplicate Code Detector, Large File Simplifier, PR Fix, Grumpy Reviewer, PR Nitpick Reviewer, Link Checker, Documentation Unbloat, Daily Accessibility Review, Daily Malicious Code Scan, VEX Generator, Daily Repo Status, Weekly Repo Map, Q - Workflow Optimizer) and Factory automations (Code Health, Test Coverage, Docs Refresh, PR Babysitter, Security Audit, Error Triage, Ticket to PR, CI Failure Triage, Code Walkthrough, AutoWiki, QA, CI Steward). Recommended cap: 180k-280k tokens/agent, pause at 85%, 8-iteration cap, 3-5 PRs in flight."
+    "Best pre-wired maintenance objective catalogs to borrow rather than invent: githubnext/agentics (gh-aw, ~54 templates including Daily Test Improver, Daily Perf Improver, Daily Efficiency Improver, Repository Quality Improver, Repo Assist, Daily Documentation Updater, Issue Triage, CI Doctor, CI Coach, Code Simplifier, Duplicate Code Detector, Large File Simplifier, PR Fix, Grumpy Reviewer, PR Nitpick Reviewer, Link Checker, Documentation Unbloat, Daily Accessibility Review, Daily Malicious Code Scan, VEX Generator, Daily Repo Status, Weekly Repo Map, Q - Workflow Optimizer) and Factory automations (Code Health, Test Coverage, Docs Refresh, PR Babysitter, Security Audit, Error Triage, Ticket to PR, CI Failure Triage, Code Walkthrough, AutoWiki, QA, CI Steward). Recommended cap: 180k-280k tokens/agent, pause at 85%, 8-iteration cap, 3-5 PRs in flight.",
+    "Anchor multi-agent and self-improvement safety to additional 2025-2026 arXiv baselines recovered from Harness Lab: MAST classifies 14 multi-agent failure modes (kappa 0.88, arXiv:2503.13657) showing failures are predominantly system-design rather than model failures; step-count reliability drives geometric decay worsened by blanket context capping (arXiv:2609.01660).",
+    "Add harness ablation deltas (arXiv:2609.00006: long-term memory +5.6 pp, tools +3.3 pp, middleware +2.2 pp, bare system prompt -2.3 pp) alongside prompt/context-evolution baselines: DGM archive-based self-rewrite (20% -> 50% SWE-bench, arXiv:2505.22954), ACE delta-update playbooks avoiding context collapse (+10.6% agents, +8.6% finance, arXiv:2510.04618), and GEPA language reflection beating GRPO by up to 20% with 35x fewer rollouts (arXiv:2507.19457)."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -83,6 +85,26 @@
       "note": "E3-19:",
       "ref": "https://arxiv.org/pdf/2605.27366",
       "type": "url"
+    },
+    {
+      "note": "Grouped 2025-2026 arXiv evaluation & self-improvement research digest",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "MAST 14-mode multi-agent failure taxonomy (kappa 0.88)",
+      "ref": "arXiv:2503.13657",
+      "type": "paper"
+    },
+    {
+      "note": "GEPA language reflection vs GRPO (+20%, 35x fewer rollouts)",
+      "ref": "arXiv:2507.19457",
+      "type": "paper"
+    },
+    {
+      "note": "ACE delta playbooks (+10.6% agents, +8.6% finance)",
+      "ref": "arXiv:2510.04618",
+      "type": "paper"
     }
   ],
   "stage": "reasoned",
@@ -91,12 +113,14 @@
   "success_criteria": "No self-generated skill, prompt, or harness edit promotes without (1) held-out p<0.05 improvement over token-matched best-of-N baseline, (2) safety filter blocking unsafe skill patterns, (3) cross-vendor judge + size cap, and (4) expiry + automatic rollback on health-probe failure.",
   "target_consumers": [
     "agent-os",
-    "bedrock"
+    "bedrock",
+    "eval-engineers",
+    "prompt-optimizers"
   ],
   "tier": 0,
   "title": "Empirical Self-Improvement Safety: Skill Misevolution (21/21), SkillsBench (-11.5 pp Self-Gen), MOSS, GSME & Objective Catalogs",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Stops autonomous agents from silently poisoning their own skills and prompts — empirical evidence shows ungated self-generated skills lose -8.1 to -11.5 pp and 21/21 evolution loops emit unsafe skills without a safety filter.",
   "wired_in": []
 }

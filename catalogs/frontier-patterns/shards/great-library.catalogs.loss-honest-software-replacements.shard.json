@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Catalog entries list vague trade-offs, equate single-user OSS tools with enterprise team products, or expose self-host recipes on `0.0.0.0` by default.",
+  "id": "great-library.catalogs.loss-honest-software-replacements",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Scale & empirical base rate: across `5,700+` paid software products organized by job-category TSV files (`answers/<category>.tsv`), roughly **1 in 7 (~14%)** currently have an open-source replacement a typical paying team can switch to without losing core workflows.",
+    "Strict 5-column honesty contract: `id | answer (yes|part|no) | replacement | you lose | you keep`. Requires naming concrete missing capabilities (explicitly forbids vague filler like 'advanced features') and penalizes solo-only tools masquerading as team systems.",
+    "Self-hostable recipe derivation: convert Apache-2.0 upstream deployment specs (e.g., Coolify Compose YAMLs) into standalone recipes bound strictly to `127.0.0.1` by default, with explicit init-container key generation, service healthchecks, and an opt-in HTTPS reverse-proxy note.",
+    "Low-friction community maintenance: structured GitHub Issue Forms (`fix.yml`, `add.yml`) route corrections and missing products straight into `missing.tsv` and automated PRs with contributor attribution and minute-level site rebuilds."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public TSV catalog (5,700+ products), Issue-Form workflows, and Apache-2.0 derived Compose recipes",
+      "ref": "https://github.com/sisodias/software-killers",
+      "type": "url"
+    },
+    {
+      "note": "Public lookup frontend generated directly from the TSV repository",
+      "ref": "https://software.sisolabs.space",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "catalogs/software-replacements",
+  "success_criteria": "Every 'yes' replacement specifies concrete `you lose` and `you keep` items, ships a loopback-safe reproducible recipe where applicable, and accepts verified community corrections via PR without editing UI code.",
+  "target_consumers": [
+    "procurement",
+    "build-vs-buy",
+    "self-hosting-agents",
+    "agency-stack-selection"
+  ],
+  "tier": 2,
+  "title": "Loss-Honest SaaS-to-OSS Replacement Catalog (5,700+ Products, ~1/7 Switchable) & Recipe Schema",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Cuts through OSS hype with a flat, diffable TSV ledger where ~1 in 7 of 5,700+ paid products are empirically drop-in replaceable today, forcing concrete 'you lose / you keep' trade-offs and loopback-safe self-hosted Docker Compose recipes.",
+  "wired_in": []
+}

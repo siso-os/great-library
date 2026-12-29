@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If small decision-model precision/recall on completion or progress checks trails a simple deterministic heuristic (e.g., git-diff + exit-code + file-count check) once cost and latency are counted.",
+  "id": "agent-os.evals.typed-decision-model-second-opinion",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Deploy a small non-generative text decision model strictly as an optional conservative second opinion at uncertain handoffs or costly navigation choices—never as a mandatory per-turn call or autonomous executor.",
+    "Expose six narrow bounded-state checks: `intent` (request + constraints + proposed plan -> scope drift/missing requirement), `complete` (request + requirement receipts + open items -> premature done claims), `progress` (2-8 chronological action/observation pairs -> stuck/no-new-evidence detection), `route` (eligible candidate list -> model/skill/tool pick), `browser` (bounded navigation choice), and `context` (shadow context relevance).",
+    "Batch independent typed questions (parallel Noul queries) inside one request over bounded explicit candidate lists, reducing round-trip latency and preventing cross-question contamination.",
+    "Keep execution, task state, permissions, worker spawning, and hook installation strictly in caller code—the decision module holds zero daemons, zero background schedulers, and zero persistent memory stores.",
+    "Mandate explicit fallback outcomes and treat default probability thresholds as uncalibrated starting points requiring local evaluation before gating automated actions.",
+    "Enforce the anti-hype structural truth invariant: typed output constrains schema/format, NOT factual truth—a high confidence score never constitutes proof or action authorization."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "6 bounded decision checks and zero-authority caller contract (v1.3.0, MIT)",
+      "ref": "siso-os/jev-agent-skills:SKILL.md",
+      "type": "repo"
+    },
+    {
+      "note": "Parallel Noul questions, calibration caveats, and typed-output != truth rule",
+      "ref": "siso-os/jev-agent-skills:references/research.md",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "evals",
+  "success_criteria": "Second-opinion checks operate via stdlib HTTP with explicit fallbacks, lower false completion claims and stuck-loop waste on blinded evals, and introduce zero silent side effects or uncalibrated auto-blocks.",
+  "target_consumers": [
+    "agent-os",
+    "coding-harnesses",
+    "browser-agents",
+    "router-builders"
+  ],
+  "tier": 1,
+  "title": "Typed Decision-Model Second Opinion (Jev Pattern): Bounded-State Parallel Checks & Code-Owned Execution",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces slow, expensive frontier self-critique loops on ambiguous handoffs with fast, parallelized, bounded-state typed classification questions—while keeping execution authority strictly in deterministic caller code.",
+  "wired_in": []
+}

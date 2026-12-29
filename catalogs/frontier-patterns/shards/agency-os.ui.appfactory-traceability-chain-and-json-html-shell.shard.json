@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If a cut feature's ID is reused/deleted, if a reused capture session produces a 1440px JPEG saved as @390.jpg passing checks, or if safeHref accepts a protocol-relative or backslash-obfuscated URL.",
+  "id": "agency-os.ui.appfactory-traceability-chain-and-json-html-shell",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Immutable-ID traceability chain (.appfactory/): app.md (verbatim dated goals/non-goals) -> F01 features (planned|built|cut) -> W-* widgets (data source + loading/empty/error/ready states) -> P-* pages -> C-* components (source namespace + matching // uihub: <id> comment) -> ui/shots/<page>@390.jpg and @1440.jpg; verified automatically by schema + link + shot-shape checks.",
+    "Cold-agent orientation benchmark (GQ-001): test standard revisions by running identical UI build tasks with two cold small-model agents (with vs without .appfactory/) measuring turn count and defect count.",
+    "Browser-capture session-isolation scar: reusing headless browser sessions across widths leaked 1440x900 viewport dimensions into 390px captures and persisted localStorage state; always open a fresh session per viewport width, clear app storage keys on first-visit captures, and assert exact image dimensions in CI.",
+    "Schema-driven JSON -> HTML report shell (siso-shell): 25+ numbered page families (U0..U24: report reader, project one-pager, catalogue, activity, decision, entity page), each pairing template.html + schema.json + example.json; --inline bundles shell CSS/JS/icons into one portable HTML file.",
+    "Navigation safety and stability invariants: safeHref enforces strict relative/hash/http(s) URL regex rejecting control chars, backslashes, and protocol-relative // links; nav groups are non-folding <h2> headings (only the per-page TOC folds) so persistent navigation landmarks stay predictable.",
+    "Baseline provenance drift gate (legacy UI hub inventory/): nightly census fingerprints apps against baseline.json and fails CI when new component files appear without a provenance mark (// uihub: <id>)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "factory/standard/APPFACTORY.md, factory/RECIPE.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "inventory/README.md, inventory/checks.json",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "README.md, shell.mjs, v2/v2.mjs, v2/gallery.mjs",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui/scaffolding",
+  "success_criteria": "appfactory check exits 0 with zero broken links or mismatched screenshot aspect ratios; cold agents complete orientation in fewer turns; safeHref blocks javascript:, data:, //evil, and control-char URLs.",
+  "target_consumers": [
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "In-Repo .appfactory/ Traceability Chain, Session-Isolated Capture & Schema-Driven JSON-to-HTML Agent Report Shell",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Makes every pixel traceable back to a dated verbatim user goal inside the project repo so cold agents orient faster with fewer defects, while turning structured agent JSON outputs into safe, self-contained, single-file HTML reports across 25+ reusable page families.",
+  "wired_in": []
+}

@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If outbound long-poll latency adds unacceptable tail lag (>500ms per tool call) vs WireGuard/Tailscale SSH tunneling, or if multi-tenant delegation requires replacing the single-owner OAuth/PKCE design.",
+  "id": "agent-os.security.outbound-poll-mcp-fleet-gateway",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Invert network reachability for remote MCP execution: a single HTTPS gateway terminates authenticated Streamable HTTP MCP traffic (single-owner OAuth/PKCE, revocation, SQLite token persistence), while separately enrolled Python worker nodes poll `/fleet/poll/:node` outbound over HTTPS and listen on zero network ports.",
+    "Enforce strict credential-direction separation: each enrolled node holds a unique credential scoped solely to reporting/polling its own `node` ID—it can neither authorize incoming MCP calls nor spoof sibling nodes. Only the operator's enrollment file defines node IDs, aliases, and allowed filesystem roots.",
+    "Gate mode separation via explicit config: when `SISO_FLEET_CONFIG` is set, register ONLY the scoped fleet tools (`nodes_list`, `node_metrics`, `fs_*`, `shell_*`, `workspace_help`) and suppress implicit local-workspace tools completely.",
+    "Pair runtime gateways with a shadow-mode Context Firewall before enabling mutating prompt compression: bind loopback-only, forward request/response entity bodies, auth/cache headers, and SSE event octets byte-for-byte unchanged, and project theoretical filter savings out-of-band.",
+    "Enforce zero-content telemetry inside the firewall ledger: persist ONLY numeric measurements and closed-enum buckets (allowlisted `model_bucket` / `model_family`, defaulting unknowns to `unknown`)—never persisting prompt text, tool output text, or raw request-supplied model strings.",
+    "Explicitly reject WebSocket upgrades at the HTTP shadow-proxy stage rather than silently corrupting or buffering bidirectional streaming frames."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Zero-inbound-port outbound-poll MCP gateway with per-node credential isolation",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Byte-exact shadow-mode loopback context firewall and closed-enum numeric ledger",
+      "ref": "siso-os/siso-agent-integrations:packages/context-firewall/README.md",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "security",
+  "success_criteria": "Remote nodes pass nmap/ss check showing zero listening TCP ports, compromised node tokens fail both MCP invocation and sibling-node spoofing tests, and shadow firewall achieves bit-identical request/SSE hashes while emitting zero string leaks.",
+  "target_consumers": [
+    "agent-os",
+    "mcp-gateways",
+    "security-engineers",
+    "remote-fleet-ops"
+  ],
+  "tier": 1,
+  "title": "Zero-Inbound-Port Outbound-Poll MCP Fleet Gateway & Byte-Exact Shadow Context Firewall",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Exposes file, shell, and metric tools across remote developer boxes and home servers to MCP clients with zero open inbound ports on target nodes—paired with a byte-exact shadow measurement rail that quantifies context-filter savings without leaking a single prompt byte.",
+  "wired_in": []
+}

@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If model-side prompt caching or native context pricing drops sharply enough that output-shrinker overhead never pays back, or if newer models achieve <1% MCPTox attack success without external sandboxing.",
+  "id": "agent-os.skills.skill-registry-disenchantment-and-shrinker-audit",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Distrust vendor-claimed output-shrinker savings until tested end-to-end on task cost + accuracy: `rtk` claims 60-90% token reduction, yet the independent Quesma run (1,740 Terminal-Bench 2.1 attempts, >$1,500) found savings did NOT lower cost (DeepSeek +17% total cost); `codebase-memory-mcp` claims 99.2% reduction, yet a 31-repo arXiv study measured 10x fewer tokens with answer quality dropping 92% -> 83%; `token-savior` (8 tasks x 3 passes, Haiku 4.5) cut cost -45% and new tokens -59% but added +40% wall time.",
+    "Treat marketplace skills and MCP tool descriptions as untrusted executable code: 26.1% of 31,132 marketplace skills carried a vulnerability, with script-bundling skills 2.12x as likely (arXiv:2601.10338); marketplace scanners false-positived up to 46.8% malicious, which repo-context analysis cut to 0.52% (arXiv:2603.16572); MCPTox (arXiv:2508.14925) achieved 72.8% tool-poisoning success on o1-mini with <3% refusal.",
+    "MCP registry hygiene and retrieval dominate tool failures at scale: >50% of listed MCP projects are invalid or low value (arXiv:2509.25292); random registry draws had 48.8% initialize success vs 66.7% curated (arXiv:2609.10962); retrieval errors drove nearly half of LiveMCPBench failures (arXiv:2508.01780).",
+    "Prune skills strictly by measured pass-rate delta: curated skills gave +16.2 pp on SkillsBench while self-written skills yielded ~0 (arXiv:2602.12670); 39 of 49 SWE skills produced zero gain and some inflated token cost up to +451% (arXiv:2603.15401).",
+    "Real-world skill catalog entropy audit (`siso-skills-hub`, 3,647 transcripts / 8.38 GB): 1,326 installed locations mapped to 463 unique names, 359 of which had ZERO observed invocations, alongside 191 exact-dup groups and 54 divergent same-name groups.",
+    "Apply aggressive Disenchantment Triage (`siso-agent-stack`): auditing 327 registry skills (31,264 lines) yielded 19 keep-and-seal (1,066 lines, 94.2% reduction), 170 merge-into-existing-spell, and 138 archive/retire—isolating 8 high-alpha unported primitives (`blast-radius`, `arena`, `adversary`, `benchmark-checklist`, `verifiable-frontend`, `council-loop`, `cli-for-agents`, `show-me-your-work`)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Independent cost/accuracy benchmarks for rtk, codebase-memory-mcp, context-mode, token-savior",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "arXiv-cited empirical studies on skills, MCP security, and LiveMCPBench retrieval",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "26.1% vulnerable marketplace skills (31,132 scanned); 2.12x for script-bundling",
+      "ref": "arXiv:2601.10338",
+      "type": "paper"
+    },
+    {
+      "note": "MCPTox tool poisoning 72.8% attack success on o1-mini, <3% refusal",
+      "ref": "arXiv:2508.14925",
+      "type": "paper"
+    },
+    {
+      "note": "39/49 SWE skills zero-gain, up to +451% token cost",
+      "ref": "arXiv:2603.15401",
+      "type": "paper"
+    },
+    {
+      "note": "1,326 locations / 463 unique names / 359 zero-observed across 3,647 transcripts",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "94.2% reduction: 327 skills (31,264 lines) -> 19 kept (1,066 lines)",
+      "ref": "siso-os/siso-agent-stack:manifests/hub-disenchantment-triage.json",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "skills",
+  "success_criteria": "Every admitted output shrinker passes a local task-level cost + accuracy + wall-time A/B gate, zero-invocation skills are periodically pruned, and curated MCP/skill registries maintain >90% line-efficiency vs raw sprawl.",
+  "target_consumers": [
+    "agent-os",
+    "harness-engineers",
+    "security-teams",
+    "skill-curators"
+  ],
+  "tier": 1,
+  "title": "Empirical Output-Shrinker Skepticism, MCP/Skill Security Telemetry & 94.2% Registry Disenchantment",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Saves teams from installing popular token 'shrinkers' and bloated skill catalogs that actually raise total cost, degrade accuracy (92%->83%), or introduce supply-chain vulnerabilities—cutting skill registry surface by 94.2% (31,264 -> 1,066 lines).",
+  "wired_in": []
+}

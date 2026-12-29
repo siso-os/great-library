@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Two renders of identical `(t, seed, state)` differ between cold jump and sequential play, OR an asset module leaks canvas transform/composite state into siblings.",
+  "id": "agency-os.rendering.pure-time-procedural-canvas-with-painted-overlay",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Pure-time rendering contract: zero mutable frame-to-frame simulation state. Every asset's `draw(ctx, o)` is a deterministic pure function of `(t, p, state, seed, L, lit)` using seeded `rng(seed)` — never `Math.random()`. Any moment can be jumped to directly for timeline scrubbing, deterministic headless screenshot regression checks, or cross-machine playback.",
+    "Code-underneath / painting-over hybrid architecture: every asset ships as a standalone Canvas 2D / WebGL2 procedural module first (rendering immediately before images load, with `?art=0`, and inside visual checks). Raster paintings (`art/map.json`) layer over code per look, state, and light condition (day/dusk/night); `fx` entries overlay dynamic procedural effects on top of painted bodies (`o.body === false`).",
+    "Composable multi-agent spatial contract: assets draw at origin anchored at bottom-center (`y` downward, sea level `y = 0`), normalized to scale `1`, facing right, inside a `1080`-unit vertical world view. Assets never apply atmospheric haze themselves — the engine applies depth parallax and haze uniformly from `z in (0, 1.5]` — and every `draw` must restore `ctx` transform, alpha, and composite state.",
+    "Generated asset registry preventing agent amnesia: `node tools/index.mjs` generates `ASSETS.md` and the interactive breakdown gallery directly from `src/assets/` metadata (`id`, `family`, `states`, `loop`, `once`, `variants`, `ref`). Running `--check` in CI fails whenever an asset changes without updating the catalogue."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public MIT procedural Canvas 2D + WebGL2 scene engine",
+      "ref": "https://github.com/siso-os/siso-background",
+      "type": "url"
+    },
+    {
+      "note": "CONTRACT.md, ASSETS.md, README.md, src/core/, src/engine/, tools/index.mjs",
+      "ref": "siso-os/siso-background",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "rendering",
+  "success_criteria": "Rendering any timestamp `t` after a cold jump produces pixel-identical output to sequential playback to `t`; `?art=0` cleanly renders all 81 procedural fallback assets; `tools/index.mjs --check` passes in CI.",
+  "target_consumers": [
+    "agency-os",
+    "ui-kit",
+    "showcase-sites"
+  ],
+  "tier": 2,
+  "title": "Time-Is-The-Only-State Procedural Canvas/WebGL Engine with Painted Overlay & Auto-Indexed Asset Gallery",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates frame-accumulation bugs, non-reproducible visual glitches, and agent amnesia across multi-agent creative builds by making every frame a pure function of `(t, seed, state, L)` and automatically compiling an interactive asset catalog with CI freshness checks.",
+  "wired_in": []
+}

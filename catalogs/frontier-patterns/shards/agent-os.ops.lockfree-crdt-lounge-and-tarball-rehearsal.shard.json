@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If concurrent cross-host writes overwrite or drop entries, if a rebuild corrupts the live SQLite index mid-swap, or if a live host installer fails halfway after leaving instruction files rewritten without a tested tarball rehearsal.",
+  "id": "agent-os.ops.lockfree-crdt-lounge-and-tarball-rehearsal",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "One immutable file per entry CRDT vault: each agent writes atomic JSON to `entries/<timestamp>-<agent>-<slug>-<rand4>.json` via temp-file `os.replace`, delivering zero lock contention across concurrent writers on multiple machines.",
+    "Commutative, idempotent cross-host sync: because filenames embed timestamp + agent + slug + 4 random hex bytes, syncing two hosts reduces to bidirectional `rsync -a` set union followed by an atomic local index rebuild — no central DB server, no git rebase conflicts, no lock daemon.",
+    "Atomic SQLite FTS5 derived index: rebuild atomically swaps `lounge.sqlite` (`porter unicode61` tokenizer, BM25 ranking), flat `index.jsonl`, and summary JSON; measured <1 ms cold query latency and 69.07 ms full rebuild across 182 entries (474,400 captured tokens), with strict host normalization and non-empty `evidence` required on every `status: live` entry.",
+    "Live-tarball dry-run rehearsal before mutating remote agent hosts: tar the target host's real instruction files, symlink trees, hooks, and lockfiles into an isolated scratch directory; run the full installer, `doctor`, and rollback verification against that exact snapshot before touching live state (caught a fatal mid-install crash caused by an unexpected agent file before a single live file was rewritten).",
+    "Zero-secret dual-OS handoff pattern: when two OS environments share hardware without cross-mounting disks, coordinate through a lightweight git message-board (`FOR-<OS>-AGENT.md` + newest-first `STATUS.md`) with one-shot next-boot switching and a hard rule keeping secrets, transcripts, and bulk data out of git."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Lock-free CRDT vault spec and measured 69.07 ms FTS5 rebuild / <1 ms query envelope",
+      "ref": "archived-ecosystem:docs/adr/ADR-006-ideas-lounge-crdt-sync-and-rail-law.md",
+      "type": "repo"
+    },
+    {
+      "note": "Tarball rehearsal against real host symlinks/configs catching mid-install failure before live deploy",
+      "ref": "archived-laptop-bridge:reports/2026-11-20-mini-stack-plan.md",
+      "type": "repo"
+    },
+    {
+      "note": "Dual-OS message-board handoff and one-shot next-boot switching protocol",
+      "ref": "archived-laptop-bridge:README.md",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ops",
+  "success_criteria": "Two hosts concurrently writing entries merge cleanly via `rsync -a` with zero lost records and <100 ms FTS5 rebuild at ~200 entries; every remote agent-stack upgrade passes scratch-tarball install + doctor + byte-for-byte rollback before running live.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 2,
+  "title": "Lock-Free One-File CRDT Knowledge Vault & Live-Tarball Host Rehearsal Before Stack Installs",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates multi-host write locks/merge conflicts on shared agent idea vaults with <1 ms cold BM25 search AND prevents half-applied live config corruption during agent-stack upgrades by rehearsing against a tarball snapshot of real host state first.",
+  "wired_in": []
+}

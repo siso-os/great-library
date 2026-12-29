@@ -11,7 +11,9 @@
     "Sharing one canonical Arrow/SQLite identity artifact across all knowledge repos eliminates cross-repo identity drift.",
     "Measured graph-audit evidence (snapshot atlas-f43748a9..., 2,315,350 entities / 4,589,727 edges / 4,318,239 idents / 267,524 claims / 559,194 claim_about / 8,284 sources): 31,173 null-kind DOI work rows; 30,428 distinct unclassified entities with BOTH DOI and OpenAlex (699 held for identity review, 29,729 discovery candidates).",
     "Organisation dual-ID gap: 317 orgs total, 48 with both IDs, 39 with one of each ID. Model/product seed-only kinds: 172 models (172 seed-only), 122 products (122 seed-only). NumPy directional paper->repo and downstream edges both 0 in both directions.",
-    "Reader vs shadow systematic sample (n=100 present + n=100 synthetic absent): current reader scored 0/100 title hits (100 no-match), while shadow projection scored 100/100 exact with dated DOI edge, 0 wrong IDs, and 100/100 abstentions on synthetic absent titles."
+    "Reader vs shadow systematic sample (n=100 present + n=100 synthetic absent): current reader scored 0/100 title hits (100 no-match), while shadow projection scored 100/100 exact with dated DOI edge, 0 wrong IDs, and 100/100 abstentions on synthetic absent titles.",
+    "Adopt People Graph v3's strict rebuildable layered separation: `Source+snapshot (terms/rights/digest)` -> `Immutable observations (source-native IDs)` -> `Evidence` -> `Opaque canonical actors/works + explicit reversible identity decisions` -> `Claims/contradictions` -> `Projections`—replacing fragile source-shaped IDs and string-embedded works.",
+    "Separate public metadata control plane (`great-library-of-siso` ADR-0001..0005: Works, Assemblies, Source Inventories, immutable Releases) from mutable graph storage and enforce standing-agent drift auditing (`siso-librarian`): re-derive headline counts directly from primary sources (`audit:numbers`) and compute ledger drift from git history rather than trusting asserted timestamps."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -34,6 +36,21 @@
       "note": "NumPy Nature paper (audited linkage test entity)",
       "ref": "https://doi.org/10.1038/s41586-020-2649-2",
       "type": "url"
+    },
+    {
+      "note": "Rebuildable evidence-ontology layered pipeline beside v2",
+      "ref": "siso-os/siso-people-graph:docs/architecture/people-graph-v3.md",
+      "type": "repo"
+    },
+    {
+      "note": "Metadata control plane vs mutable graph DB responsibility matrix",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Catalog-not-warehouse boundary and standing-agent audit principles",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -43,12 +60,14 @@
   "target_consumers": [
     "great-library/engines/people-graph/identity_v3",
     "great-library/engines/atlas-check/identity.py",
-    "world-graph/packages/identity"
+    "world-graph/packages/identity",
+    "great-library",
+    "knowledge-graph-engineers"
   ],
   "tier": 1,
   "title": "Deterministic Bi-Temporal Entity Resolution & Identity Evolution Ledger",
   "ttl_days": 60,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Replaces fragmented per-repo alias tables and fragile name-only matching with one deterministic Fellegi-Sunter + hard-key bi-temporal identity ledger supporting full merge/split reversibility and historical time-travel across People Graph, World Graph, and Atlas.",
   "wired_in": []
 }

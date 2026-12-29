@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Inline dedupe degrades Git/DB write latency >1.5x, any cleanup path signals raw integer PIDs, or an orphaned job leaks disk past lease exit after SIGKILL.",
+  "id": "bedrock.disk.lifecycle-scoped-pidfd-and-doctor",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Immutable dependency layers: build `node_modules` and toolchains once per lockfile+ABI digest as a read-only SquashFS-zstd lower image, bind-mounted with a private OverlayFS upper per job (`100,000 -> <=100` loose file creations; `8 GiB -> 8 MiB` marginal writes; modeled `38.5x-78.8x` total bytes at 32-40 concurrent jobs).",
+    "Anti-VDO empirical law: inline whole-disk block dedupe/compression (VDO) delivered ~2x capacity at the cost of `~3x` slower writes and Git snapshots — strictly keep compression/dedupe off hot DB and build volumes.",
+    "Separate three independent lifetimes inside an unprivileged per-account broker (`PREPARING -> ACTIVE -> DRAINING -> PROVING -> RELEASED|HELD|QUARANTINED`): (1) session socket, (2) compute `flock` FD passed via `SCM_RIGHTS` to a guardian, and (3) file disposition.",
+    "Event-driven process reaping: watch cgroup v2 `cgroup.events` via `EPOLLPRI` and signal strictly through `pidfd` (or kqueue/`proc_pidinfo` on Darwin) — NEVER kill by raw recycled integer PID.",
+    "Critical Linux quota fact: cgroup v2 has NO `DiskQuota=` controller; enforce hard per-job byte caps via XFS project quotas (`PRJQUOTA`) or Btrfs qgroups, isolating DB logical volumes from scratch exhaustion.",
+    "Agentless zero-install doctor: run read-only diagnostics piped over SSH stdin so half-built or broken hosts can be inspected before installing any agent, paired with crash-safe deletion evidence ledgers across hostile shells."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Reference single-user lifecycle patterns (SquashFS-zstd layers, cgroup slices, storage.sh, docs/why.md Anti-VDO note)",
+      "ref": "https://github.com/pingdotgg/t3os",
+      "type": "url"
+    },
+    {
+      "note": "Synthesis of 5 dossiers translating single-user lifecycle physics to multi-tenant safety",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "3-lifetime state machine, pidfd/EPOLLPRI design, and XFS PRJQUOTA enforcement",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Zero-install SSH-stdin doctor and crash-safe deletion ledgers",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "disk/lifecycle",
+  "success_criteria": "Warm job creation spawns <=100 loose files, orphan workspaces drain within <1 s of socket/pidfd close without polling sweeps, hard byte quotas block runaway jobs without touching DB volumes, and agentless doctor completes read-only on blank hosts.",
+  "target_consumers": [
+    "sandbox-runners",
+    "ci-fleet",
+    "multi-agent-hosts",
+    "disk-governance"
+  ],
+  "tier": 1,
+  "title": "Pre-Write Ephemeral Disk Lifecycle: SquashFS Lower, 3-Lifetime pidfd Broker, Anti-VDO & Agentless Doctor",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces post-hoc garbage collection with pre-write OS lifecycle ownership: immutable SquashFS-zstd+OverlayFS cuts loose file creation up to 1,000x (100k -> <=100) and marginal writes from 8 GiB -> 8 MiB, while socket/flock/pidfd binding drops cleanup dispatch from ~450 s polling to ~450 ms event-driven.",
+  "wired_in": []
+}

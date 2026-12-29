@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If an idle seat triggers repeated back-to-back `/compact` turns without new user input, if compaction interrupts a running/queued turn, or if per-thread window settings are dropped by model option whitelisting.",
+  "id": "agent-os.context.per-thread-and-idle-autocompact",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "CLI idle compaction does not run under SDK hosting: terminal-UI idle auto-compact features are inactive when an orchestrator drives provider CLIs programmatically, leaving idle seats sitting on bloated context windows until the next turn pays full re-read cost.",
+    "Per-thread autoCompactWindow model option: carry an explicit integer token threshold (validated range 100,000 to 1,000,000) inside each thread's model selection options so it overrides the instance-wide default and reopens the provider query cleanly on the next turn.",
+    "Tiered safe defaults by model class: default lightweight/fast models (e.g. Haiku-class) to 100,000 tokens and frontier reasoning models (Opus/Sonnet-class) to 250,000 tokens whenever no explicit per-thread or login override is set.",
+    "Safe server-side idle /compact sweep criteria: fire a native `/compact` maintenance turn only when all five hold — (1) seat's latest run ended > IDLE_FOR ago, (2) zero running or queued turns, (3) last reported context >= MIN_TOKENS, (4) thread not opted out (e.g. human-managed root coordinator), and (5) once per idle spell (the compact run itself becomes the latest run until real traffic resumes).",
+    "UI read-state preservation invariant: maintenance `/compact` runs would falsely flag quiet seats as unread in org trees/sidebars, so record prior read state and mark previously read seats back to read once compaction completes."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Per-thread autoCompactWindow option schema (100k-1M), 100k fast / 250k frontier defaults",
+      "ref": "archived-t3-fork:apps/server/src/siso/autoCompact.ts",
+      "type": "repo"
+    },
+    {
+      "note": "Server-side idle /compact sweep with once-per-spell gating and read-state preservation",
+      "ref": "archived-t3-fork:apps/server/src/siso/idleCompact.ts",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "context",
+  "success_criteria": "An idle SDK-hosted seat above MIN_TOKENS compacts exactly once per idle spell without flipping its unread indicator, and lightweight threads default to 100k while frontier threads default to 250k.",
+  "target_consumers": [
+    "agent-os",
+    "t3-control-plane"
+  ],
+  "tier": 1,
+  "title": "Per-Thread Auto-Compact Windows & Server-Side Idle Compaction for SDK Agent Seats",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents silent quadratic context bloat on long-lived SDK-driven agent seats (where CLI-only idle compaction never triggers) and lets lightweight worker models compact aggressively while frontier seats keep larger working windows.",
+  "wired_in": []
+}

@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Agents repeatedly re-test already-disproved approaches without citing the graveyard receipt, or high-value ideas are deleted without citing an unfixable false green or security flaw.",
+  "id": "agent-os.epistemics.revisit-ledger-and-anti-kill-law",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Core epistemic law: ONLY an unfixable false green (calling broken code good) or dishonest security claim permanently retires an approach (`RETIRED`). Any rejection based on `too small`, `too early`, `under 3x`, or `under 25%` MUST be stored as deferred fuel rather than discarded.",
+    "Separate two ledgers: (1) `REVISIT-LEDGER` (`393` live entries) for promising deferred/pre-alpha/blocked tools with `{id, name, url, license, verdict_today, why_deferred, flip_trigger}`, and (2) `leverage-graveyard` (`38` items) for empirically disproved runs with `{id, mechanism, killed_reason, resurrect_if}`.",
+    "Circular-Kill pathology (9 real cases excavated across 11 frontier-model runs, `$1,449` list / `15,162` calls): Idea A was killed waiting on Idea B's metric while Idea B was killed waiting on Idea A (e.g., deterministic verdict kernel killed at 5% vs 40% threshold awaiting sandbox PID isolation that landed 4.8 hours later, lifting coverage to 47-54%).",
+    "Always evaluate compounding chains jointly against the unblocked ceiling rather than killing each brick independently against an arbitrary single-stage cutoff (`3x`, `25%`, `33%`, `40%`).",
+    "Explicit disambiguation sidecar (`disambiguations.json`) prevents agents from conflating homonymous libraries, stale forks, or deprecated vs active implementations across revisit cycles.",
+    "Concrete measured entry preserved with `resurrect_if`: SGLang structured JSON grammar decoding measured `472 tok/s` vs `3,599 tok/s` unconstrained (`7.6x` slowdown); `resurrect_if` = grammar engine reaches `>=90%` parity at concurrency 128."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "393-item structured revisit ledger with policy and flip-trigger schema",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Excavation of 44 dismissed fuel items and 9 circular kills",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "38 measured negative results with explicit resurrect_if predicates",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "epistemics/revisit-ledger",
+  "success_criteria": "Zero rejected R&D ideas vanish without a structured ledger row; every deferred row has a falsifiable `flip_trigger` or `resurrect_if`; periodic sweeps automatically surface items whose prerequisite landed.",
+  "target_consumers": [
+    "autonomous-research-agents",
+    "architecture-review",
+    "rd-governance",
+    "model-routing"
+  ],
+  "tier": 0,
+  "title": "Revisit Ledger with Flip Triggers, Circular-Kill Prevention & Anti-Kill Epistemic Law",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents multi-agent R&D from destroying compounding 100x levers via premature local thresholds or circular dependencies: only an unfixable false green permanently retires an idea; every other deferral carries a machine-readable flip trigger.",
+  "wired_in": []
+}

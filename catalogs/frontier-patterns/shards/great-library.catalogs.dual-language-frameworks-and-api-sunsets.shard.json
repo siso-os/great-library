@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Schema collapses engine and API languages into a single `language` string, or ingestion silently caches frozen/410 upstream endpoints as live data.",
+  "id": "great-library.catalogs.dual-language-frameworks-and-api-sunsets",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "Dual-language relational invariant: store `implementation_languages[]` separately from `host_user_languages[]` (e.g., Vite+ = Rust core + TS API; React Native = C++/ObjC/Kotlin engine + JS/TS API), eliminating blind spots where native-engine JS toolchains are misclassified solely as TypeScript.",
+    "Discriminate languages cleanly via `kind_tag` (programming, markup, data, query, IR, proof, esoteric, effect/capability) and cross-link frameworks through `compiler_repo` and `execution_targets[]` rather than flattening languages, compilers, and frameworks into one tag list.",
+    "Layer as a relational join index *above* existing repo/package/UI catalogs (`3.36M` repos, `217k` programs, `121k` UI parts) — zero duplicate blob copying.",
+    "Two verified upstream feed breakages caught live (`2026-12-25`): `OSSInsight API` returned **HTTP 410 sunset (`2026-12-04`)**, and the `Best of JS` legacy static API was **frozen at `2024-08-10`** — proving catalog pipelines need automated freshness + HTTP-status probes."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Canonical language entity schema and kind_tag taxonomy",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Dual implementation/host language schema and verified Dec 2026 API sunset detections",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "catalogs/frameworks-schema",
+  "success_criteria": "Every framework/runtime entry declares both `implementation_languages[]` and `host_user_languages[]`, links to canonical language IDs, and fails freshness checks when any upstream feed returns 410 or stalls >90 days.",
+  "target_consumers": [
+    "great-library",
+    "stack-selection",
+    "oss-radar",
+    "research-agents"
+  ],
+  "tier": 2,
+  "title": "Implementation-vs-Host Language Separation for Framework Indexes & Dec 2026 OSS Feed Sunset Alerts",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Fixes a systemic modeling error across developer-ecosystem indexes by separating native implementation languages from user-facing host APIs (e.g., Rust-core TS toolchains), while catching dead upstream feeds via live HTTP probes.",
+  "wired_in": []
+}

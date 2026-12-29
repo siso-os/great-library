@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If a federated server binds to 0.0.0.0, if primary server relays worker RPC traffic, or if a failed upstream sync leaves `main` half-merged or swaps out the running production build.",
+  "id": "agent-os.control-plane.tailnet-federated-environments-and-fork-seams",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Direct browser-to-environment federation instead of RPC proxying: each worker host runs an identical server bound exclusively to its tailnet IP (never 0.0.0.0); the client pairs once via a one-time link storing each bearer token in IndexedDB and merges sidebars addressed by `(environmentId, threadId)` with zero laptop proxy bottleneck.",
+    "Reject SSH-wrapped remote provider spawning: wrapping remote CLIs over SSH breaks local process-group/adapter seams and keeps git checkpoint disk contention on the coordinator host; running a peer server colocates checkpoints and provider CLIs on worker NVMe.",
+    "Git-only state convergence: worker hosts hold blobless clones at matching workspace layout and return code exclusively through Git branches and PRs — no live directory syncing across hosts, while thread histories remain cleanly scoped to their owning environment.",
+    "Minimal-diff fork seam rule: place 100% of custom UI/server features inside dedicated isolated directories (e.g. `apps/web/src/<ns>/`, `apps/server/src/<ns>/`) and `/<ns>/*` routes, leaving only single-line annotated mount comments (`// <ns>:`) in upstream files so upstream rebases/merges stay trivial.",
+    "Safe halt-on-conflict nightly sync (`sync-upstream.sh`): fetch upstream onto a timestamped candidate branch, verify clean working tree and `HEAD == origin/main`, build, and publish production artifact only on green; on merge conflict or build failure, abort cleanly, leave the running build untouched, and append one alert line to coordinator inbox.",
+    "CI duration sharding via checked-in `shardWeights.json`: weight individual integration/unit test files by measured seconds rather than file count so parallel CI shards finish evenly."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT upstream multi-environment control plane base supporting direct client pairing",
+      "ref": "https://github.com/pingdotgg/t3code",
+      "type": "url"
+    },
+    {
+      "note": "Tailnet-federated environment ADR (measured p95 26 s send contention motivating offload)",
+      "ref": "archived-t3-fork:.agents/adr/0001-seats-on-the-mini.md",
+      "type": "repo"
+    },
+    {
+      "note": "Isolated directory and single-line mount seam convention",
+      "ref": "archived-t3-fork:siso/PORT-MAP.md",
+      "type": "repo"
+    },
+    {
+      "note": "Nightly candidate-branch upstream merge with halt-on-conflict release safety",
+      "ref": "archived-t3-fork:siso/sync-upstream.sh",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "control-plane",
+  "success_criteria": "A second tailnet host pairs in one link and runs parallel seats with zero proxy hops through the primary laptop; nightly upstream sync merges cleanly without modifying the running build when a conflict or build failure occurs.",
+  "target_consumers": [
+    "agent-os",
+    "t3-control-plane",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Tailnet-Federated Multi-Host Control Plane & Minimal-Diff Upstream Fork Seams",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates single-host CPU/checkpoint bottlenecks (observed p95 26 s send latency under concurrent CLI spawns) by federating peer control-plane servers directly over a private mesh while keeping upstream OSS forks merge-clean via single-line mount seams and halt-on-conflict nightly sync.",
+  "wired_in": []
+}

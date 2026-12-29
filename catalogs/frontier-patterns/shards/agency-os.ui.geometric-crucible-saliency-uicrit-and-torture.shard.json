@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If a planted <36px button, 100-CPL prose wall, mobile overflow hidden by zoom-out, or 90-char Unicode overflow passes the crucible receipt without flagging.",
+  "id": "agency-os.ui.geometric-crucible-saliency-uicrit-and-torture",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "64x64 first-viewport attention physics grid (saliency.core.ts): computes per-element importance from sqrt(visibleArea / viewportArea) * (0.25 + |APCA Lc|/108) * sqrt(clamp(fontPx/16, 0.5, 4)) * (0.6 + 0.4*min(gap,48)/48) * topLeftBias, smoothed with a 3x3 box filter; asserts hero heading and primary CTA sit fully above the fold inside the top-quartile attention region (k = max(3, ceil(n/4))).",
+    "Four pure rectangle-in/findings-out UICrit probes (uicrit.core.ts): UIC-01 flags non-inline targets <36px or neighbour gaps <6px; UIC-02 enforces primary emphasis >= secondary (and >=1.25x area tie-break when equal); UIC-03 checks action rails align within +/-2px; UIC-04 flags unscannable prose exceeding 90 CPL (Bringhurst measure) or >12 unbroken lines (>=200 chars).",
+    "Anchored vertical-rail drift detector (craft.core.ts): sorts x-offsets and anchors each rail at its first edge (x - anchor > 2px) so chains of 1.5px drifts cannot merge into one false rail; pairs with 64x64 ink-ratio/quadrant-balance metrics and a deterministic microcopy anti-slop linter.",
+    "5-state typed EDG torture generator (torture.core.ts): deterministically compiles raw entity schemas into populated, empty, loading, error, and torture-overflow datasets (90-char multi-diacritic Unicode strings, 999_999_999_999n BigInt minor-unit money, 64-char emails) so truncation, wrapping, and BigInt formatting break before production.",
+    "Anti-zoom-out horizontal overflow formula: horizontalOverflow = max(scrollWidth - innerWidth, scrollWidth - viewportWidth), defeating mobile browsers that zoom out to fit overflowing content and report a widened innerWidth.",
+    "Advisory vs blocking separation: records uicritFailures and saliencyFailures in canonical SHA-256-sealed receipts while keeping hard blocking gates focused on zero console/page errors, overflow, clipping, missing AXTree names, and contrast misses."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "packages/crucible/{crucible,saliency,uicrit,torture,craft}.core.ts",
+      "ref": "siso-os/siso-ui-bank",
+      "type": "repo"
+    },
+    {
+      "note": "Target size and contrast baseline standards",
+      "ref": "https://www.w3.org/TR/WCAG22/",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui/verification",
+  "success_criteria": "All 5 EDG torture states and 3 viewports (390/768/1440) across light/dark polarity run deterministically, catching planted crowding, weak hierarchy, overflow, diacritic clipping, and zoom-out masking with 0 false passes.",
+  "target_consumers": [
+    "agency-os",
+    "bedrock",
+    "ui-crucible"
+  ],
+  "tier": 0,
+  "title": "Deterministic UI Crucible: 64x64 Visual Saliency Grid, UICrit Geometry Probes, 5-State EDG Torture Fixtures & Anti-Zoom Overflow Check",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Catches real visual hierarchy, crowding, clipping, text-wall, overflow, and localization defects deterministically in milliseconds with zero LLM calls and zero flaky pixel-diff noise — replacing subjective eyeball checks and catching mobile zoom-out masking that naive scrollWidth checks miss.",
+  "wired_in": []
+}

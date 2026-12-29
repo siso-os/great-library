@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If an expired/revoked host cookie still authorizes ShareDB WebSocket updates, if HTTP redirects are followed during session validation, if `EMBED_ORIGINS` unset allows framing, or if plain unqualified donor table names stop resolving to their per-base schema.",
+  "id": "agency-os.ui.host-session-oss-embed-bridge",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Fail-closed host-session verifier across BOTH HTTP and realtime transports: add one tiny helper (`resolveHostUser`) forwarding only the incoming Cookie header to `HOST_SESSION_URL` with `redirect: 'error'`, `AbortSignal.timeout(3_000)`, strict `http:`/`https:` protocol allowlist, mandatory non-empty `user.id`, and explicit `expiresAt` check — returning `undefined` on any missing/expired/rejected/errored response.",
+    "Wire the same verifier into both REST Passport session strategy AND WebSocket/ShareDB auth middleware so realtime collaborative subscriptions cannot bypass host logout or expiry.",
+    "Coordinated CSP `frame-ancestors` override gated on explicit env allowlist: when `EMBED_ORIGINS` is set, disable `X-Frame-Options` (`frameguard: false`) and emit `frameAncestors: [\"'self'\", ...origins]` identically in BOTH the backend Helmet middleware and the Next.js `next-secure-headers` config; when unset, keep strict `DENY` default.",
+    "Optional schema-qualified Postgres relation bridge: relax `dbTableName` validation from `^[a-z]\\w{0,62}$` to `^[a-z]\\w{0,62}(\\.[a-z]\\w{0,62})?$` and short-circuit `generateDbTableName` when `name.includes('.')`, allowing host canonical schemas to mount directly while keeping upstream per-base schema isolation completely untouched for plain table names.",
+    "Host-shell account surface extraction: isolate trimmed `/settings` and `/notifications` surface pages behind a minimal `SurfaceLayout` component and strip embedded account/share/footer chrome so the user perceives one coherent product rather than nested SaaS frames.",
+    "Unit-test fail-closed edges explicitly: absent cookie, HTTP 401, expired `expiresAt`, redirect response, and network timeout must all resolve strictly to `undefined`."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public fork (5 commits ahead of teableio/teable): f25a9b14 (host auth), 774a7359 (CSP + schema bridge), 08051f76 (shell surfaces), b245a987 (footer strip)",
+      "ref": "https://github.com/sisodias/teable",
+      "type": "url"
+    },
+    {
+      "note": "Upstream collaborative Postgres spreadsheet base (note AGPL/EE licensing boundary for redistribution)",
+      "ref": "https://github.com/teableio/teable",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui",
+  "success_criteria": "A logged-in host user opens the embedded app with zero second login and receives live ShareDB updates; logging out of the host invalidates both REST and WebSocket auth within 3 s; canonical host tables render directly without copying rows; framing from any non-allowlisted origin is blocked by CSP `frame-ancestors`.",
+  "target_consumers": [
+    "agency-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Four-Layer Fail-Closed Host-Session & Schema Bridge for Embedding Collaborative OSS Apps",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Embeds a full collaborative database/spreadsheet OSS app (HTTP API + WebSocket/ShareDB realtime + Postgres) inside a unified host SaaS shell in ~260 net lines across four minimal seams, eliminating duplicate logins, double account chrome, and schema-copying ETL while staying cleanly rebasable on upstream.",
+  "wired_in": []
+}

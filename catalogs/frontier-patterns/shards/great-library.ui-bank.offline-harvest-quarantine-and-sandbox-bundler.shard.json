@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If --source-only queries return records lacking a readable file, if HTTP-200 soft-404 HTML bodies enter the index as live components, or if one missing brand icon crashes bundling of otherwise valid TSX components.",
+  "id": "great-library.ui-bank.offline-harvest-quarantine-and-sandbox-bundler",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Soft-404 and gated-payload harvesting physics: detect deleted Next.js pages served as HTTP 200 via NEXT_HTTP_ERROR_FALLBACK;404 or content=\"noindex\" body checks; recover real source from public compiled CDN bundle_html_url artifacts when inline flight \"code\" fields are gated empty strings; union sitemap URLs with author profile sweeps.",
+    "3.3x preview compression at ingest: route preview fetches through responsive image-transform parameters (fit=scale-down,width=640,quality=75,format=auto) to cut offline bank weight 3.3x without losing visual-browsing fidelity.",
+    "Non-destructive stale-code quarantine: never delete mismatched code files or leave them in the canonical source tree; move records whose source-meta outcome disagrees with retrieved status into source-quarantine/ with a SHA-256 manifest (e.g., 407 preserved files: 215 parse-failure, 124 gated-404, 68 page-soft404).",
+    "Index-flag integrity verification: never trust boolean flags like has_source:true without checking that a concrete retrievable path exists (real audit found 1,002 false-positive has_source:true rows lacking paths).",
+    "Offline esbuild sandbox bundler (render-bundle.mjs): resolves @/ imports by local path then last-2/last-1 tail segments, maps renamed packages (@base-ui-components/react -> @base-ui/react) and bare cn imports, strips Tailwind @import rules from per-part CSS, wraps CJS icon libraries in a Proxy falling back to CircleHelp for removed brand icons, and serves React-safe SKIP-set Proxy stubs for missing @/ modules (use* -> [], Capital -> null, others -> \"\").",
+    "Multi-pass missing-package tallying + mtime thumbnails: record unresolved package names per failed bundle so subsequent passes bulk-install the highest-leverage missing packages first, and skip Playwright thumbnail regeneration whenever preview.png is newer than registry-item.json."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "harvest.mjs, find.mjs, source-quarantine/stale-code-{manifest,review}.json",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "rendering/bin/render-bundle.mjs",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "ARCHITECTURE.md, docs/thumbnails.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui-bank/harvesting",
+  "success_criteria": "Zero HTTP-200 soft-404 pollution in index.jsonl, 0 false-positive --source-only hits, recoverable orphaned artifacts preserved with SHA-256 manifests, and high batch-render yield with ranked missing-package logs.",
+  "target_consumers": [
+    "great-library",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "Offline Component-Bank Harvesting Physics, Stale-Code Quarantine & esbuild Sandbox Bundler with Proxy Shims",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Turns thousands of fragile, heterogenous third-party TSX components into a reliable offline searchable bank — avoiding HTTP-200 soft-404s, gated-code traps, 3.3x bloated previews, false boolean index flags, and brittle missing-import crashes during batch rendering.",
+  "wired_in": []
+}

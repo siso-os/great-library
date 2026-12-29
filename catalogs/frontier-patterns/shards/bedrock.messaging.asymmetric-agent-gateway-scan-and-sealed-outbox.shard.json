@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "A client-side bypass (direct curl with agent token) delivers a cross-chat reply, a ZWSP-split secret, or an unqueued proactive message during quiet hours.",
+  "id": "bedrock.messaging.asymmetric-agent-gateway-scan-and-sealed-outbox",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Asymmetric server-enforced `proactive` vs `reply` gate (`gate.go`): client-side checks are never authoritative. `proactive` sends require a stable idempotency key, tiered rune/line caps (`500/6` default exec, `1500/20` team, `2500/30` ops), and 24h key+fingerprint dedup. `reply` sends (`<= 700` runes) require a real inbound human message in the exact same group chat within 30 min — blocking DM-to-group leakage (`reply_chat_not_allowed`) — and honor per-chat `'stop the bot'` pause until explicit owner unpause.",
+    "Three-purpose agent breaker (`breaker.go`): separates (1) human attention (default 4 proactive/24h per chat returning `429 + retryAfterMs`, replies exempt), (2) loop protection (burst cap 8 sends/10 min + 60s content fingerprint dedup returning `409` with first send ID), and (3) absence lock (pause after consecutive unanswered agent messages).",
+    "Cross-language parity scan corpus with Unicode `Cf` stripping (`scan.go` + `cli/scan-vectors.mjs`): strip invisible Unicode format chars (`ZWSP \\u200b`, `ZWNJ`, `ZWJ`, `RLO \\u202e`, soft hyphen, BOM) before regex scanning so zero-width characters cannot split secrets or URLs past scanners. Generate `testdata/scan-vectors.json` from JS and assert identical verdicts in the Go gateway so CLI pre-check and server gate never drift.",
+    "Sealed quiet-hours outbox (`outbox.go`): proactive posts during recipient local quiet hours return `202 {qid, notBefore}` and are stored AES-GCM encrypted until the window opens, drained through the same breaker/pace as live sends, zeroed immediately after send, and retained on pause/breaker trip (expiring only at 72h or 5 failed tries — surfaced in `/health`, never silently dropped).",
+    "Chaos-verified stuck-state watchdog (`main.go` + `soak/chaos.sh`): restart when RSS > 600 MB or disconnected > 5 min regardless of stale `loggedIn` boolean (regression-replaying a real 165-minute stuck-connecting incident), while refusing to restart human-action states (`logged_out`, `banned`, `needs_qr`, `pairing`, `outdated`).",
+    "Immutable CLI install outside git worktrees: install the agent CLI binary/script outside every ephemeral git lane so deleting a worktree never breaks running fleet message notifications."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public MIT Go messaging gateway repo",
+      "ref": "https://github.com/siso-os/siso-whatsapp-link",
+      "type": "url"
+    },
+    {
+      "note": "gate.go, breaker.go, scan.go, outbox.go, cli/scan-vectors.mjs, soak/results/chaos.jsonl, AGENTS.md",
+      "ref": "siso-os/siso-whatsapp-link",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "messaging",
+  "success_criteria": "Both JS CLI and Go gateway produce 100% identical outputs on testdata/scan-vectors.json (including ZWSP-obfuscated secrets/URLs); chaos suite recovers kill9/restart/stall/netdrop cleanly; quiet-hours messages return 202 and drain once after window end with plaintext zeroed.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Asymmetric Agent Messaging Gateway: Proactive/Reply Gate, Parity Scan Vectors, Sealed Outbox & Stuck-State Watchdog",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Makes autonomous agent messaging safe for real human chats by moving every safety invariant server-side (preventing prompt-injected spam, cross-chat DM leaks, Unicode-obfuscated secret exfiltration, 02:36 AM wakeups, and silent 165-minute stuck disconnects).",
+  "wired_in": []
+}

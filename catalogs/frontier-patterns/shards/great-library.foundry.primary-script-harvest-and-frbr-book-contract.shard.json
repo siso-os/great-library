@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If primary APIs/sitemaps lock behind strict anti-bot walls with no public bulk snapshots, reducing script-only recall sharply below manual/LLM-assisted browsing.",
+  "id": "great-library.foundry.primary-script-harvest-and-frbr-book-contract",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "Enforce strict division of labor between deterministic code and LLMs (measured across 12,437 records / 166 leads): small LLMs asked to find facts invented 140/150 YouTube IDs and 108 GitHub repos. Use scripts against primary sources (APIs, embedded JSON, sitemaps, CSVs, yt-dlp metadata) + a live HTTP existence probe gate (caught 108/108 fakes) for discovery; reserve LLMs strictly for batch judgment on pre-fetched rows (4 curators judged 1,377 repos in ~2.5 min each with 0% hallucinated IDs).",
+    "Harvest curated human lists first (awesome lists, galleries, award archives, directories), fill gaps via search APIs, and type every deferred lead—free-form helper leads wasted >50% of effort (of 181 leads: 48 generic, 41 duplicate, only 77 actionable).",
+    "Follow Foundry's 4 foundational laws across a 5-stage pipeline (`incoming -> raw -> canonical identity -> staging -> curated`): (1) identity != location, (2) observations are append-only, (3) Git holds code/schemas/manifests while external data plane holds large mutable payloads, (4) one local SQLite writer with read-only readers (never concurrent writes over NFS).",
+    "Apply FRBR-aligned Work/Expression/Artifact separation to book/media corpora: never equate a distributor item ID with an abstract Work; preserve raw catalog assertions, record `source_observed_at`/`retrieved_at`/`terms_revision`/`rights_state`/`rights_basis`/`payload_sha256`, support BCE dates, model subjects as relations (not folder hierarchies), and gate OCR/text quality before downstream extraction.",
+    "Rank open-source reuse candidates by `fame_gap` (real dependency centrality vs GitHub star count) over a frozen 3-level taxonomy with explicit positive/negative placement rules (23,778 rated repos / 32,137 liftability-ranked distilled from a 1.36M-repo identity DB)—surfacing critical unhyped infrastructure libraries.",
+    "Isolate the downstream evidence core as zero-network, deterministic engines (Knowledge, Principles, Ideas) taking explicit JSON inputs and sharing 8 primitives: source identity, quote grounding, provenance, adversarial gates, jury aggregation, deterministic scoring, status transitions, and JSON export, with explicit `split_when` graduation criteria."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Empirical 140/150 YouTube & 108 GitHub hallucination rates, probe gate, 1,377-repo batch judgment, and lead-waste stats",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "4-rule corpus-foundry laws and 5-stage data state pipeline",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "FRBR Work/Expression/Artifact contract, BCE dates, relations-not-folders, text-quality gate",
+      "ref": "siso-os/siso-book-library:docs/first-principles-audit-2026-08-06.md",
+      "type": "repo"
+    },
+    {
+      "note": "14-field snapshot/rights/hash source contract",
+      "ref": "siso-os/siso-book-library:manifests/schemas/book-source-1.schema.json",
+      "type": "repo"
+    },
+    {
+      "note": "fame_gap metric and 264-category frozen taxonomy over 23,778 rated repos",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "3 deterministic zero-network engines sharing 8 primitives",
+      "ref": "siso-os/siso-evidence-engines:registry/engines.json",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "foundry",
+  "success_criteria": "0% hallucinated entity IDs pass into curated registries, 100% of external records carry probe-verified receipts + SPDX/rights state, and deterministic evidence engines replay byte-identically offline from JSON inputs.",
+  "target_consumers": [
+    "great-library",
+    "research-foundry",
+    "oss-discovery",
+    "rag-pipelines"
+  ],
+  "tier": 1,
+  "title": "Primary-API Script Harvesting, FRBR Book Ontology, Deterministic Evidence Core & Fame-Gap Reuse Bank",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates the 93% hallucination rate measured when small LLMs 'discover' URLs/IDs directly (140/150 invented YouTube IDs, 108 invented repos), turning corpus building into a repeatable, probe-verified, license-tracked, zero-hallucination factory.",
+  "wired_in": []
+}

@@ -145,7 +145,7 @@
   "tier": 1,
   "title": "Whole-Job OSS Replacements Catalog (Unmodified Service Pattern) & 12 Verified License/Archive Traps (Dec 2026)",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Replaces hand-built protocol-heavy jobs with unmodified, sha256-pinned OSS services behind thin REST clients & contract tests — and flags 12 exact SSPL/BSL/noncommercial/archived traps before adoption.",
   "wired_in": []
 }

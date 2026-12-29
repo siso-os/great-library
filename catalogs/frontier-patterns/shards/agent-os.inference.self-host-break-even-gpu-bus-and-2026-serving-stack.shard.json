@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "An L4/G4 self-hosted batch route beats cheap API pricing at <1,644 tok/s without uncensored/privacy/expiring-CU constraints, OR QUOTE_LOCATED matches achieve zero false accepts on clean-control files without an executable oracle.",
+  "id": "agent-os.inference.self-host-break-even-gpu-bus-and-2026-serving-stack",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Amdahl verification ceiling: `1 / (f + (1-f)*(1-h)*k)`. If fixed verification, review, and integration share is `f = 5%`, end-to-end speedup caps at `20x` regardless of raw token speed. Crossing `100x` requires eliminating inference via deterministic bypasses, exact verified caching, and automated executable oracles.",
+    "Self-host break-even vs cheap MoE API: at OpenRouter ordinary `qwen/qwen4-35b-a3b` pricing (`$0.024/1M` input, `$0.144/1M` output -> `$0.240/1M` output at 4:1 input:output mix), a paid Cloud Run L4 at `$1.42/h` requires `>1,644` completed output tok/s across billed time to break even. Self-hosting only wins for (a) uncensored/abliterated weights, (b) privacy-fenced workloads, (c) saturated Blackwell SM120 (`~$0.043/1M` derived at 5,581 tok/s), or (d) expiring prepaid compute units.",
+    "Measured Colab MoE receipts (`R-0001..R-0014`, 2026-12-10/11): T4 `llama.cpp` IQ2 C=8 = `65.3 tok/s` (`R-0004`); L4 `llama.cpp` Q3 C=4 = `99.79 tok/s` agg with `187.2s` cold start (`86.6%` of single-job wall clock, `R-0001`); G4 RTX PRO 6000 Blackwell `llama.cpp` Q4XL C=128 = `1,382.5 tok/s` (`R-0006`); G4 DFlash2 = `357.9 tok/s` single-stream / `1,432.7 tok/s` agg (`R-0007`); G4 SGLang NVFP4 = `4,913.8 tok/s` (`R-0012`, C=256/280 concurrent, `82s` boot) and `5,271.6 tok/s` across `1,048,576` output tokens (`R-0013`, `74s` boot).",
+    "Hybrid linear-attention state-pool trap (`S-022`): Qwen4 reserves `33 MB` recurrent state per request across 30 linear-attention layers; default SGLang flags allocated 5 slots/request inside 47% of pool memory, silently capping `max_running_requests` at `115-116` while `96%` of KV cache sat empty — losing `24%` throughput (`3,750` vs `4,914 tok/s`). Always read effective engine concurrency cap from server logs, never client request count.",
+    "Cold-start kernel autotune cache trap (`S-023`): ephemeral GPU VMs spent `272s` of a `415s` SGLang boot re-autotuning FlashInfer kernels because the cache key hashed the model path. Persisting and restoring the kernel cache tarball across sessions dropped cold boot to `74-90s` (saving `~0.9 CU/session` at `12.35 CU/h`).",
+    "Batched speculative decoding reversal (`S-015`): MTP speculative decoding cut batched L4 throughput by `32%` (`113` vs `166 tok/s`) and OOMed G4 at 64 slots. Disable MTP under high batch concurrency; reserve block-diffusion drafting (DFlash2) or prompt-lookup/suffix decoding (`--spec-type ngram-mod`) for appropriate regimes.",
+    "VRAM headroom & deduplication stack: GSQ-RCO `IQ3_XXS` (`14.03 GB` at `100.2%` BF16 avg) + TurboQuant 3-bit KV (`turbo3`, `4.6x` smaller; `turbo2`, `6.4x` smaller, ICLR 2026) unlock high concurrency on 24 GB GPUs; single-flight in-flight request coalescing + 7-day persistent `ExactVerifiedCache` eliminate duplicate swarm bursts.",
+    "Verification & bus safety walls (`S-004`, `S-005`, `S-009`, `S-021`): quote matching (`QUOTE_LOCATED`) proves file offset only and must NEVER return `VERIFIED` (measured planted audit precision `45.5%`, recall `58.6%` in `R-0002`); loopback GPU bus binds strictly to `127.0.0.1`, blocks secrets/cookies with HTTP 400, injects `NO_TOOLS_GUARD` when `tools` is absent, and forbids promoting an engine/alias using receipts from a different engine."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "GOALS/INTENT.md, ledger/RECEIPTS.jsonl (R-0001..R-0016), catalog/breakthroughs.json (BT-01..BT-25), ledger/SCARS.json (S-001..S-023), packages/token-factory/oracle.core.ts & guard.core.ts",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Baseline API pricing verified 2026-12-10 ($0.024/1M in, $0.144/1M out for qwen/qwen4-35b-a3b)",
+      "ref": "https://openrouter.ai/api/v1/models",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "inference",
+  "success_criteria": "Every batch GPU run records real-hardware receipt with server-logged concurrency cap, cold-start time, integer micro-USD/milli-CU cost, and independent executable-oracle score; pilot routes beat cheapest eligible API baseline by >=10x accepted outcomes/$ with zero extra false accepts.",
+  "target_consumers": [
+    "agent-os",
+    "token-factory",
+    "siso-gpu",
+    "evals"
+  ],
+  "tier": 1,
+  "title": "Self-Host vs API Break-Even Math, Blackwell MoE Serving Receipts & Hybrid-State Gotchas (2026)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces guesswork GPU spend with an exact Amdahl + API break-even formula and measured 2026 Blackwell NVFP4/SGLang receipts (99.79 tok/s L4 -> 5,271.6 tok/s G4 = 52.8x throughput), while preventing silent 24% state-pool caps, 272s autotune boots, and false-verified quote matches.",
+  "wired_in": []
+}

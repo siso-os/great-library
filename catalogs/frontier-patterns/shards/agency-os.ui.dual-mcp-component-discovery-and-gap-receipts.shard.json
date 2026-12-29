@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If custom UI ships without either a matching organ/pick or a logged GapReceipt, if aborted streaming chat requests leak open MCP connections, or if an unverified/Commons-Clause library leaks into a shipped product bundle.",
+  "id": "agency-os.ui.dual-mcp-component-discovery-and-gap-receipts",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Organ-compiler MCP surface (siso-ui-bank packages/mcp): exposes minimal JSON-RPC 2.0 stdio tools — ui_bank_query (returns matching organ + <=180-token starter screen.spec.json), ui_bank_validate_spec (runs real compiler before codegen), and ui_bank_log_gap (appends sealed GapReceipt to .siso/ui-bank-gaps.jsonl recording blockedOrgan and customLocWritten).",
+    "Visual-picker MCP surface (siso-design-system mcp): exposes siso_query (strict/loose faceted search over categories/styles/industries/complexity), siso_pick (opens a local browser grid returning the human's single/multi visual click with timeout), and siso_add (installs the picked component via shadcn CLI).",
+    "Streaming MCP-to-UI widget cleanup pattern (siso-chat-widget): normalize uploaded browser data: URLs with convertWidgetMessagesToModelMessages before LLM invocation, and disconnect per-request MCPClientManager servers symmetrically in onFinish, onAbort, and onError hooks to prevent leaked sessions.",
+    "Third-party mirror licence hygiene (siso-ui-catalogue): real inventory of 47 third-party UI libraries (12,075 files, 10,334 parts) showed only 3 had verified permissive MIT licences (diceui, kibo-ui, magicui), 30 required terms review (including MIT + Commons Clause restrictions), and 14 had no recorded licence — justifying strictly private reference-only storage separated from writable hub code."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "packages/mcp/protocol.core.ts",
+      "ref": "siso-os/siso-ui-bank",
+      "type": "repo"
+    },
+    {
+      "note": "mcp/src/index.ts",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "README.md, docs/agent-with-mcp.mdx",
+      "ref": "sisodias/siso-chat-widget",
+      "type": "repo"
+    },
+    {
+      "note": "README.md, SOURCES.json",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui/agent-interface",
+  "success_criteria": "Agents query the UI MCP before writing custom screens, validate specs with the real compiler, log sealed GapReceipts whenever custom LOC is written, disconnect MCP clients on abort/error, and block unverified-licence reference libraries from commercial builds.",
+  "target_consumers": [
+    "agency-os",
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 2,
+  "title": "Dual-Surface UI MCP Pattern (Organ-Compiler + Visual-Picker), Sealed Gap Receipts & Third-Party Licence Reality",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents agents from hallucinating bespoke UI by putting a <=180-token organ-first MCP gate in front of codegen, logging every missing organ as a sealed GapReceipt that drives roadmap evolution, and delegating ambiguous aesthetic choices to an interactive browser visual picker.",
+  "wired_in": []
+}

@@ -1,13 +1,9 @@
 {
-  "schema": "siso.shard/1",
+  "created_at": "2026-12-28T14:36:00Z",
+  "falsifier": "The main view works but a worker still calls the original origin.",
   "id": "agency-os.ui.spa-seams",
-  "title": "Five seams for donor SPA assimilation",
   "kind": "pattern",
   "pillar": "agency-os",
-  "sub_pillar": "ui/embedded-apps",
-  "tier": 2,
-  "stage": "reasoned",
-  "why_10x": "A five-part checklist catches worker and route failures before integrating each new app.",
   "reasoning": [
     "Adapt the built artifact.",
     "(1) Set asset base and publicPath.",
@@ -15,22 +11,52 @@
     "(3) Install a Web Worker prelude because workers bypass window.fetch.",
     "(4) Keep global navigation with the host and contextual routes with the guest.",
     "(5) Prewarm cold assets.",
-    "Bind identity by immutable host ID."
+    "Bind identity by immutable host ID.",
+    "Add the concrete zero-iframe, same-DOM co-tenancy module contract proven on collaborative knowledge-workspace integration (`module-manifest.json`): host owns global navigation rail, route (`/knowledge` configurable base path), single session, and design tokens; mounted module owns contextual navigation and domain capabilities via peer dependencies (`react`, `react-dom`, `react-router-dom`).",
+    "Enforce 4 strict co-tenant data-plane isolation boundaries when sharing one backend cluster: dedicated Postgres schema, dedicated Redis namespace, dedicated Yjs document namespace, and dedicated Blob storage namespace.",
+    "Validate identity exclusively via a host-signed request header (`x-siso-request-context`) failing closed on `expired`, `client-mismatch`, `workspace-mismatch`, or `capability-denied`, and pin donor frontend/backend commits in a fetch-only `upstream-manifest.json` preserving source history without mutable tracking.",
+    "Verified production proof from the 5-commit Teable embedding fork (sisodias/teable): a ~260-line minimal diff achieves seamless embedding via (1) fail-closed resolveHostUser wired into BOTH HTTP Passport session auth and ShareDB WebSocket auth (redirect: 'error', 3 s timeout, http/https scheme allowlist, expiresAt check), (2) coordinated Helmet + Next.js CSP frame-ancestors gated on EMBED_ORIGINS, (3) optional schema-qualified Postgres relation regex preserving per-base schema isolation, and (4) extracted /settings and /notifications shell pages stripping embedded account footers.",
+    "Explicit licensing caveat: upstream teableio/teable uses AGPL/EE licensing, so reuse the 4-layer embedding pattern cleanly while keeping license boundaries isolated."
   ],
+  "schema": "siso.shard/1",
   "sources": [
     {
-      "type": "url",
+      "note": "Worker-specific fetch API. Background reference only.",
       "ref": "https://developer.mozilla.org/en-US/docs/Web/API/WorkerGlobalScope/fetch",
-      "note": "Worker-specific fetch API. Background reference only."
+      "type": "url"
+    },
+    {
+      "note": "Same-DOM host-module manifest and fail-closed identity/data boundaries",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "4-namespace Postgres/Redis/Yjs/Blob co-tenancy contract",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Fetch-only pinned donor history policy",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Public fork commits f25a9b14, 774a7359, 08051f76, b245a987 demonstrating 4-layer HTTP+ShareDB+CSP+schema embedding",
+      "ref": "https://github.com/sisodias/teable",
+      "type": "url"
     }
   ],
+  "stage": "reasoned",
+  "sub_pillar": "ui/embedded-apps",
   "success_criteria": "Cold-load a nested route. Both window and worker requests use the intended base. Unmount preserves a newer bridge installed by another owner.",
-  "falsifier": "The main view works but a worker still calls the original origin.",
   "target_consumers": [
-    "agency-os"
+    "agency-os",
+    "embedded-spa-integrators"
   ],
-  "wired_in": [],
-  "created_at": "2026-12-28T14:36:00Z",
-  "updated_at": "2026-12-28T14:36:00Z",
-  "ttl_days": 30
+  "tier": 2,
+  "title": "Five seams for donor SPA assimilation",
+  "ttl_days": 30,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "A five-part checklist catches worker and route failures before integrating each new app.",
+  "wired_in": []
 }

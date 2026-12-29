@@ -224,6 +224,7 @@
         "docs"
       ],
       "changed": [
+        "The 2026-12-29 sweep across 135 repositories added 44 public frontier shards and merged 19 frontier and 4 architecture inputs. The two DISTILL-LEDGER.jsonl files pin all 67 inputs by SHA-256. The collector retained 815 existing reasoning bullets and added 294. Only public summaries and references were collected.",
         "The 2026-12-29 public legacy harvest added 56 frontier shards and enriched 25 frontier shards and the architecture VOID contract. Each shelf's DISTILL-LEDGER.jsonl records the original SHA-256 hashes. The collector retained distinct reasoning and evidence, and the shelf indexes and backlog were regenerated.",
         "Original public frontier pattern summaries from two 2026-12-28 sweeps. DISTILL-LEDGER.jsonl pins each input by SHA-256. The collector canonicalized JSON and generated the index and unwired backlog.",
         "Original offline market atlas, quote verification and report engines with synthetic examples and tests.",

@@ -1,0 +1,44 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "A client runtime breaks when Agent OS or Great Library is switched off, OR a SCARS.json guard still passes when its `plant` mutation is applied.",
+  "id": "bedrock.governance.two-kernel-three-artifact-non-stack-architecture",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "One-question switch-off placement test (non-stack architecture): switch the component off — if a client business stops operating, it belongs in `Bedrock` or `Agency OS`; if only build/coding agents slow down, it belongs in `Agent OS`; if only discovery/reference lookup degrades, it belongs in `Great Library`. Neither Agent OS nor Great Library may ever sit on a client production runtime path.",
+    "Two kernels, three release artifacts: keep the TypeScript code kernel (`bedrock-parts` + `bedrock-check`) in one repo (`siso-os/bedrock`) to eliminate cross-repo version-bump churn, while isolating `bedrock-machine` (host, disk, backup, DB-aware release receiver) so infra safety fixes ship on their own cadence with strictly zero coding-agent code.",
+    "Strict 6-folder zero-violation DAG (`layers.json`): enforce `maxTopLevelFolders: 6` and `maxLegacyViolations: 0` in CI — `parts/` (L0, 0 runtime deps, ships to clients) -> `check/` (L1) -> `ship/` (L2) -> `lab/` (L3, never imported by shipping code), plus `docs/` and import-forbidden `_archive/`.",
+    "GitHub Actions `uses:` coexistence invariant: renaming a GitHub repo redirects git clones, but does NOT redirect GitHub Actions `uses:` workflow calls. Coexist old and new repositories cleanly until every external workflow caller migrates.",
+    "Self-planted `SCARS.json` (`38/38` guarded, `38/38` planted): every scar entry carries an executable `plant: {file, search, replace}` mutation repro so CI can mechanically inject the exact historical bug and confirm the guard actually fails — zero decorative tests.",
+    "Compiled formal cores with mutant tables (`parts/formal/` & `check/formal/`): safety-critical cores (`shard-core`, `external-write-core`, `money-core`, `policy-rls-core`, `egress-relay-core`, `agent-lease-core`, `approvals-core`, `backoff-core`, `cache-invalidation-core`, `secret-egress-core`) ship compiled WASM + `linux-x64` artifacts paired with `mistakes.txt` mutant catalogs verifying every invariant catches real off-by-one/transition bugs.",
+    "Zero-dep Node 22.18+ native TypeScript execution: `bedrock-bench.ts` and `parts/` run directly with zero build step and zero runtime npm dependencies (`9` devDeps only), producing machine-readable `site-facts.json` and 7-dimension scorecard (`87.12/100 B+`, `1,633` static test cases)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public MIT Bedrock Code Kernel repo",
+      "ref": "https://github.com/siso-os/bedrock",
+      "type": "url"
+    },
+    {
+      "note": "docs/adr/ADR-012-bedrock-two-kernels-three-artifacts.md, layers.json, SCARS.json, site-facts.json, docs/receipts/bedrock-bench.json, parts/formal/*/mistakes.txt, check/formal/*/mistakes.txt",
+      "ref": "siso-os/bedrock",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "governance",
+  "success_criteria": "check-repo.py reports 0 layer violations, <=6 top-level folders, 0 runtime deps, 100% SCARS.json entries carrying working planted repros, and client apps pass smoke tests with Agent OS and Great Library completely offline.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 0,
+  "title": "ADR-012 Non-Stack Four-Pillar Switch-Off Test, Two-Kernel Split & Self-Planted SCARS/Formal Cores",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Guarantees client production apps keep running with zero agent/library runtime coupling, collapses code-kernel release churn into one 6-folder zero-violation DAG, and guarantees every listed scar guard and formal core is mutation-verified rather than prose.",
+  "wired_in": []
+}

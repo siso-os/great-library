@@ -1,34 +1,42 @@
 {
-  "schema": "siso.shard/1",
+  "created_at": "2026-12-28T14:36:00Z",
+  "falsifier": "A successful build compensates for missing rights evidence.",
   "id": "bedrock.code-kernel.minimum-evidence",
-  "title": "Nine-family minimum evidence gate",
   "kind": "contract",
   "pillar": "bedrock",
-  "sub_pillar": "code-kernel/qualification",
-  "tier": 2,
-  "stage": "reasoned",
-  "why_10x": "One missing family stops a weak assembly before downstream teams repeat its tests.",
   "reasoning": [
     "Pin artifact and environment.",
     "Grade rights, tenancy, security, adaptation, workflow, incident, upgrade, fit and instrumentability separately.",
     "Take the minimum required tier.",
     "A missing required family yields UNDERDETERMINED.",
-    "A tenancy or security failure overrides the score with NO_SHIP."
+    "A tenancy or security failure overrides the score with NO_SHIP.",
+    "Real-world funnel receipt from archived actionist-appsdk snapshot (2026-08-29): 3,010 discovered -> 695 triaged -> 103 rated -> 2 forked -> 2 built -> 0 qualified -> 0 admitted. Both built blocks stayed at T0 until bound to a named host and tenant (workspace block 1/9 families evidenced, data-grid block 4/9 families evidenced).",
+    "Allowlist-read admission invariant: read `qualified` and `admitted` strictly by allowlist so absent or unrecognized statuses can never pass, and explicitly exclude stars, tags, age, and README claims as evidence."
   ],
+  "schema": "siso.shard/1",
   "sources": [
     {
-      "type": "url",
+      "note": "Assurance levels for supply chains. Background reference only.",
       "ref": "https://slsa.dev/spec/v1.0/levels",
-      "note": "Assurance levels for supply chains. Background reference only."
+      "type": "url"
+    },
+    {
+      "note": "Measured 9-family admission funnel (3,010->0 admitted) and allowlist-read qualification rule",
+      "ref": "archived-actionist-appsdk:state.json",
+      "type": "repo"
     }
   ],
+  "stage": "reasoned",
+  "sub_pillar": "code-kernel/qualification",
   "success_criteria": "Eight tiers of 4 and one of 1 yield 1. Remove rights evidence and the decision becomes unknown. Fail tenancy and shipping stops.",
-  "falsifier": "A successful build compensates for missing rights evidence.",
   "target_consumers": [
-    "bedrock"
+    "bedrock",
+    "agency-os"
   ],
-  "wired_in": [],
-  "created_at": "2026-12-28T14:36:00Z",
-  "updated_at": "2026-12-28T14:36:00Z",
-  "ttl_days": 30
+  "tier": 2,
+  "title": "Nine-family minimum evidence gate",
+  "ttl_days": 30,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "One missing family stops a weak assembly before downstream teams repeat its tests.",
+  "wired_in": []
 }

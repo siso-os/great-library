@@ -10,7 +10,8 @@
     "Wire dormant bedrock engines: packages/shadow (794 LOC, 3 tests — learns baseline noise from A vs B while refusing to mask sacred money/auth/status leaves + alpha-equivalence ID bijection + oasdiff/Schemathesis API parity), packages/code-grader (4,893 LOC, 10 tests — deterministic 100-signal zero-AI/zero-network grader emitting --agent NDJSON top-5 punch lists), and siso HEAD platform gems (siso-kernel SHA-256 --require-expect tamper guard, siso-isolate, client-wall-core 576-digit proved RLS table, siso-qa-walker).",
     "Cryptographic Merkle Reality Ledger (MGQ-231): every deploy, migration, invoice, backup restore, and scan emits an offline-verifiable (<50 ms) SHA-256 Merkle-chained receipt with explicit expiry and tombstone revocation (closing SLSA's revocation gap).",
     "Verified OSS chaos/load/replay companion licenses: Shopify/toxiproxy (MIT, HTTP API), grafana/k6 (AGPL, HTTP + real-browser load), keploy/keploy (Apache-2.0, eBPF API+Postgres record/replay). Dead ends: diffy (CC BY-NC-ND), GoReplay (last release 2021, Pro commercial).",
-    "Three subtle operational-check invariants: (1) two-step quarantine-before-delete (modeled on git's 2-week unreachable-object prune grace window); (2) capped sweeps require a wrap-around bookmark (otherwise taking the first N items leaves stalled tail forever); (3) silent background jobs require an alarm-on-silence (GitLab 2017 backup-failure outage precedent)."
+    "Three subtle operational-check invariants: (1) two-step quarantine-before-delete (modeled on git's 2-week unreachable-object prune grace window); (2) capped sweeps require a wrap-around bookmark (otherwise taking the first N items leaves stalled tail forever); (3) silent background jobs require an alarm-on-silence (GitLab 2017 backup-failure outage precedent).",
+    "`siso-os/bedrock` `check/code-grader` DROP-IN pack ships `100` deterministic zero-AI signals across `7` layers with `5` high-precision hard ceilings, `100` planted repros, terminal/JSON/HTML outputs, and an `--agent` NDJSON punch list (Node 22 stdlib only, zero deps). Integrated inside the unified 7-dimension `bedrock-bench.ts` scorecard (`87.12/100 B+`, `mode=fast`)."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -63,6 +64,11 @@
       "note": "keploy/keploy (Apache-2.0)",
       "ref": "https://github.com/keploy/keploy",
       "type": "url"
+    },
+    {
+      "note": "check/code-grader/DROP-IN-MANIFEST.json, docs/receipts/bedrock-bench.json",
+      "ref": "siso-os/bedrock",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -72,12 +78,13 @@
   "target_consumers": [
     "bedrock",
     "agency-os",
-    "agent-os"
+    "agent-os",
+    "code-grader"
   ],
   "tier": 0,
   "title": "'We Try the Doors' 10 Portable Behavior Checks, 3-Way Shadow Wire Diff, Code-Grader & Merkle Ledger",
   "ttl_days": 30,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Propagates every paid-for production bug as a tiny portable behavior check (1 check x 1,000 adopting repos = 1,000x leverage), kills empty-green illusions, eliminates rewrite regressions via 3-way shadow diffing, and proves operational integrity offline in <50 ms.",
   "wired_in": []
 }

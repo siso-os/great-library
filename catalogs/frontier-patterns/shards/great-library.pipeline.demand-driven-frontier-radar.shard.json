@@ -15,7 +15,8 @@
     "[measured-metric] ui_curated_pct",
     "[measured-metric] min_loc_deleted_admission",
     "[measured-metric] min_speedup_admission",
-    "[measured-metric] lookup_p95_ms_target"
+    "[measured-metric] lookup_p95_ms_target",
+    "Concrete $0 public-feed radar recipe (`cross-device strategy desk` `idea-radar/radar.py`): polls Show HN (100+ pts), GitHub (1k+ breakouts plus rising `lean4`/`formal-verification`/`llm-eval`/`synthetic-data`/`free-api` repos from 25+ stars), HuggingFace trending datasets & daily papers, live open-problem swarms (`lefttosolve.com`, `lefttoask.com`), Trendshift last 5 weeks, and TrustMRR — explicitly excluding Product Hunt search and There's An AI For That due to ToS restrictions. Deduplicates via committed `found.jsonl`."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -48,6 +49,11 @@
       "note": "Local OLAP aggregation over JSONL usage and miss logs (MIT).",
       "ref": "https://github.com/duckdb/duckdb",
       "type": "url"
+    },
+    {
+      "note": "idea-radar/README.md, idea-radar/radar.py",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -60,12 +66,14 @@
     "great-library/catalogs/architecture-patterns/shards",
     "world-graph/packages/papers",
     "world-graph/packages/cli",
-    "bedrock/packages/compound/distill.ts"
+    "bedrock/packages/compound/distill.ts",
+    "great-library",
+    "radar"
   ],
   "tier": 0,
   "title": "Demand-Driven Continuous Upstream Radar, Query-Miss Telemetry & GQ-010 Admission Controller",
   "ttl_days": 60,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Replaces ad-hoc manual research sweeps and speculative catalog bloat with one closed-loop pipeline: agent search misses and open God Question cliffs steer daily arXiv/OpenAlex/GitHub radar ingestion into Bedrock's compound distiller -> schema-valid siso.shard/1 PRs, while auto-quarantining stale or unused holdings.",
   "wired_in": []
 }

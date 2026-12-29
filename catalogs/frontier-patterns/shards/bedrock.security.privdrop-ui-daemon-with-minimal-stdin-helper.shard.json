@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "An unprivileged parent compromise can write an arbitrary file outside the two self-discovered sysfs paths or execute audio commands as uid 0.",
+  "id": "bedrock.security.privdrop-ui-daemon-with-minimal-stdin-helper",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Split privilege boundary before `privdrop`: a root hardware UI daemon opens DRM/uinput/libinput descriptors, spawns a minimal self-exec `--helper` child BEFORE dropping the main rendering/event loop to `nobody`, and talks over a constrained stdin/stdout line protocol (`bl <0..1>`, `kbd <0..1>`, `vol <0..1>`, `mute`, `getvol`).",
+    "Self-discovered target allowlist & uid drop: the privileged `--helper` refuses arbitrary file paths from the unprivileged parent, writing only the two sysfs backlight paths it discovered itself (`/sys/class/backlight/*`, `/sys/class/leds/*`), and spawns `wpctl` under the configured audio uid — never as root.",
+    "Coalescing high-frequency drag updates: rapid touch-slider drags coalesce pending commands so fast gestures never queue a backlog of subprocess spawns.",
+    "Read-only observability & headless preview: companion status daemon reads live agent state SQLite strictly with `mode=ro` (never mutating app DBs), and `--preview out.png --state <state>` renders every UI screen offline without touching DRM hardware."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "src/controls.rs, src/status.rs, AGENTS.md, README.md (fork of tiny-dfr 0.3.8, MIT AND Apache-2.0)",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "security",
+  "success_criteria": "Main UI loop runs with uid=nobody after startup; helper rejects arbitrary path writes and runs wpctl as audio uid; `--preview` produces inspectable PNGs for all states without hardware access.",
+  "target_consumers": [
+    "bedrock",
+    "linux-daemons",
+    "omarchy"
+  ],
+  "tier": 3,
+  "title": "Privilege-Dropped Hardware UI Daemon with Minimal Pre-Drop Stdin Helper & Headless Preview Mode",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Keeps complex rendering/input parsing (Cairo, librsvg, libinput, JSON status) unprivileged as `nobody` while exposing only a tiny fixed-command sysfs/audio surface, and makes hardware UI changes testable off-device via deterministic `--preview` PNG rendering.",
+  "wired_in": []
+}

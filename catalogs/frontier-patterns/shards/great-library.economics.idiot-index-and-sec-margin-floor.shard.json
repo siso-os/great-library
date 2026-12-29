@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Predicted cost-floor ratios miss real-world procurement quotes with `median |ln Q| > ln 2` or conflate list price with transacted ACV without mix disclosure.",
+  "id": "great-library.economics.idiot-index-and-sec-margin-floor",
+  "kind": "research",
+  "pillar": "great-library",
+  "reasoning": [
+    "Idiot Index formula: `(Market Paid Price for outcome) / (AI-Native Cost Floor: tokens at list + compute + payment/infra fees + human review minutes)`, adjusted by non-code moats (distribution, regulatory lock, proprietary network data).",
+    "Measured SEC EDGAR CY2023 baseline (`4,130` total filers; `3,840` revenue >=$10M totaling `$22.59T`; `410` software filers / `1,062` filer-years): **SIC 7372** (`n=203`) shows median gross margin `69.6%`, median **`I_serve = 3.28x`** (P25 `2.14x`, P75 `4.77x`, rev-weighted `3.76x`, pooled `3.18x`), median R&D `22.7%`, S&M `30.5%`, SBC `10.6%`, op margin `-9.5%` — double the all-sector median `I_serve` of `1.62x` (GM `38.5%`).",
+    "Four open data pillars for the numerator/denominator: (1) **Paid transaction prices**: public procurement feeds (USAspending API/bulk, UK Contracts Finder & Find a Tender OCDS OGL v3, AusTender OCDS) are the ONLY open transaction-grain source (private spend trackers Vendr/Vertice/Zylo publish gated aggregates only; Vendr reported median new-purchase ACV fell ~43% in 2025).",
+    "(2) **Open SaaS list prices**: CC BY 4.0 / CC0 datasets on Kaggle/HF/GitHub now track 300-700 SaaS tools with dated price changes; (3) **Cost floor**: cloud pricing APIs (AWS/Azure/GCP) + OpenRouter/LiteLLM token prices + Epoch CC BY data (~`13x/yr` price decline at fixed capability, though flagship tiers diverge from one curve).",
+    "(4) **AI labor & macro comparators**: SWE-Lancer (`$453,800` over `463` public tasks with pass/fail grading) + OpenHands Index USD/task; BLS PPI software publishers (`99.486` in Nov 2026, flat since 1997), Census QSS, BTOS, Eurostat.",
+    "World-standard index governance (BLS PPI, OWID ETL, IOSCO Benchmarks): publish versioned methodology, rank inputs `paid > contract > list > estimate` with mix disclosure, report `n` per cell, hash input snapshots, maintain open errata, and score estimates with `median |ln Q| <= ln 2` launch floor (`P90 <= 4x`, tail share `<= 17%`)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Gold data source census, SWE-Lancer/Epoch/OCDS metrics, and IOSCO-style governance rubric",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "CY2023 SEC EDGAR computed SIC-7372 and all-filer margin/I_serve distributions",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "No-auth US federal procurement transaction-grain awards API",
+      "ref": "https://api.usaspending.gov/",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "economics/idiot-index",
+  "success_criteria": "Every software build-vs-buy or vertical-targeting score cites source tier (`paid/contract/list/estimate`), cell `n`, snapshot SHA-256, and achieves `median |ln Q| <= ln 2` against held-out transacted quotes.",
+  "target_consumers": [
+    "product-strategy",
+    "vertical-selection",
+    "pricing-engines",
+    "research-analysts"
+  ],
+  "tier": 1,
+  "title": "Software Idiot Index, SEC EDGAR SIC-7372 Baseline (I_serve 3.28x) & Open Transaction-Price Pillars",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Quantifies exactly which software markets have the largest gap between incumbent paid price and AI-native cost floor (I_serve 3.28x median for SIC 7372 vs 1.62x all-market), using open government award feeds, SEC EDGAR filings, and auditable benchmark governance.",
+  "wired_in": []
+}

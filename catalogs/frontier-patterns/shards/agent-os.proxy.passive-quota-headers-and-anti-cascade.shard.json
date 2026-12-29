@@ -9,7 +9,8 @@
     "Monotonic within-window merging (cc-switch, MIT) & stale-feedback fence (CLIProxyAPI, MIT): out-of-order concurrent SSE replies keep max(prev.usedPct, next.usedPct) within |dReset|<=60s; ignore late 429s where requestStartedAt <= seat.quotaResetAt so pre-reset failures never re-bench freshly reset accounts.",
     "Cross-account x-codex-turn-state echo guard (OmniRoute, MIT) + warmChats affinity (claude-code-router, MIT): track turnStateOrigins only on committed response headers and strip x-codex-turn-state on cross-account failover; extend affinity TTL 5m -> 60m when extended-cache-ttl or ttl:'1h' is active.",
     "Anti-cascade protection (clean-room protocol patterns): one bare 429 (no details/Retry-After/reset) may cool AT MOST 1 account per request; split credential-wide blocks (401, global 5h/7d) from (seat, modelScope) blocks; stage up to 64 KB of pre-first-output SSE preamble so HTTP-200 immediate SSE errors fail over transparently; allow only 1 concurrent HalfOpen probe per cooling seat with finally release.",
-    "Cache-preserving auto-drain ordering & unconditional tenant isolation: filter tenant/house boundaries BEFORE ranking (even when headroom is null or pinned), never evict warm chats for auto-drain, and forbid synthetic active probes on idle accounts (cpa-plugin-codex-turn-state, MIT). Irreversible credit redemption requires per-account lock, persisted UUID idempotency key, durable org fence, and 3x post-reset verification."
+    "Cache-preserving auto-drain ordering & unconditional tenant isolation: filter tenant/house boundaries BEFORE ranking (even when headroom is null or pinned), never evict warm chats for auto-drain, and forbid synthetic active probes on idle accounts (cpa-plugin-codex-turn-state, MIT). Irreversible credit redemption requires per-account lock, persisted UUID idempotency key, durable org fence, and 3x post-reset verification.",
+    "Measured gateway `cache_control` stripping silent-tax trap (`multi-submodule workspace umbrella` mailbox 2026-08-04): identical request and credential yielded `2,944 / 3,033` prompt tokens cached (`~97%`) via `go-llm-proxy:8789` vs `0` cached via `Bifrost:8080`, driving a `3.4x` spread in output tokens per 1k billed input (`85.86` vs `25.09`). Every proxy hop MUST pass a synthetic cache-hit assertion verifying non-zero cached prompt tokens after deploy."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -37,18 +38,25 @@
       "note": "MIT passive-only account safety rule",
       "ref": "https://github.com/arden-aaai/cpa-plugin-codex-turn-state",
       "type": "url"
+    },
+    {
+      "note": ".agents/mailbox/to-main/2026-08-04T0508-librarian-five-decisions.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
   "sub_pillar": "routing/inference-proxy",
   "success_criteria": "Zero cross-tenant request leakage under null/pinned/draining failover tests; 0 pool-wide bare-429 outages; 0 regressed usedPct values from out-of-order SSE completions; warm chats remain pinned during auto-drain.",
   "target_consumers": [
-    "agent-os"
+    "agent-os",
+    "llm-proxy",
+    "token-factory"
   ],
   "tier": 1,
   "title": "Zero-Polling Passive Quota Header Proxy, Turn-State Failover Guard & Anti-Cascade Cooldowns",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Eliminates ~50% polling-429 blindness with zero extra upstream requests, stops a single poisoned 2 MB request from cascading and benching an entire account pool, and eliminates cross-account turn-state contradictions on failover.",
   "wired_in": []
 }

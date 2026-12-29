@@ -1,0 +1,74 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If a restart leaves two live provider CLIs writing the same session id, if a pendingBackgroundTasks session is detached before task completion, if ENOSPC terminates the server process, or if a scheduled task stacks >1 queued pending tick on a blocked thread.",
+  "id": "agent-os.runtime.provider-lifecycle-and-orphan-guards",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Process-group PID ledger on restart (providerChildren): isolate detached provider CLIs in their own process group, record {pid, session} while alive, and on server startup verify argv and send SIGTERM to the group (100 ms polling up to 5 s grace, then SIGKILL) before opening any session — eliminates split-brain dual-CLI writes to one agent session after crash or redeploy.",
+    "Never detach sessions with pending background work (settleKeepsWake): on turn settle, exempt any provider session whose pendingBackgroundTasks length > 0; otherwise async completion notifications arrive to a detached session and vanish silently (observed 47 lost wakes in 2 days when settle detached 4.6 s after turn end).",
+    "Zero-grace MCP teardown + close-wait retry (codexLifecycle): when the orchestrator already owns the idle unsubscribe timer (e.g. 30 min), launch Codex app-server with `-c thread_unload_delay_secs=0` (verified on 0.156.1 and 0.159.3, overriding the 60 s default) to release idle MCP child RAM immediately, paired with a pre-registered Deferred waiter on `thread/closed` that retries resume once after the close race completes.",
+    "Queue-preserving quiet-run watchdog (stuckRunWatchdog): interrupt any run marked `running` with zero new turn items for QUIET_FOR (10 min), zero in-flight child/tool items, and zero pending user questions, using a Stop variant that does NOT set the queue hold so queued messages promote automatically (cleared a 52-min hung run blocking queued input).",
+    "Coalesce duplicate scheduled ticks (scheduledTickBacklog): before enqueuing a scheduled task message, check for any queued run sharing the prefix `scheduled-task-message:<taskId>:`; skip enqueuing if one is already waiting (prevented 28 stale 'continue' ticks from stacking behind a single multi-hour turn).",
+    "Full-disk SyncWriteStream survival guard (fullDisk): under launchd/systemd where stdout/stderr are synchronous file streams, Node turns failed writes into uncaught stream errors that crash the server (observed 5 crashes in 8 min at 0 bytes free); catch ENOSPC/EDQUOT/EFBIG/EPIPE, count dropped lines, keep the stream open, and emit a recovery banner stating drop count once space returns.",
+    "Bounded active-thread shell cap (threadCap): archive oldest non-pinned, non-seat, non-running threads beyond THREAD_CAP = 1,000 in batches of PER_SWEEP = 200 to prevent event-log storms and unbounded client snapshot loads (loading 1,000+ active thread shells had degraded to 4 minutes).",
+    "Bounded post-crash resume sweep (crashResume): after upstream restart continuation runs, sweep protected seats for `failed` turns within a 15-min cut window with no successor run, deduplicated by message id and capped at 3 consecutive attempts so a crash-inducing turn cannot loop infinitely."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Codex thread_unload_delay_secs=0 and pre-registered thread/closed retry (verified 0.156.1 & 0.159.3)",
+      "ref": "archived-t3-fork:apps/server/src/siso/codexLifecycle.ts",
+      "type": "repo"
+    },
+    {
+      "note": "PID-file ledger and process-group SIGTERM/SIGKILL cleanup before resuming sessions",
+      "ref": "archived-t3-fork:apps/server/src/siso/providerChildren.ts",
+      "type": "repo"
+    },
+    {
+      "note": "Exempt pendingBackgroundTasks from detach on settle (47 lost wakes eliminated)",
+      "ref": "archived-t3-fork:apps/server/src/siso/settleKeepsWake.ts",
+      "type": "repo"
+    },
+    {
+      "note": "10-min quiet-run interrupt without queue hold (52-min hang eliminated)",
+      "ref": "archived-t3-fork:apps/server/src/siso/stuckRunWatchdog.ts",
+      "type": "repo"
+    },
+    {
+      "note": "Prefix-based queued-tick deduplication (28 stacked ticks eliminated)",
+      "ref": "archived-t3-fork:apps/server/src/siso/scheduledTickBacklog.ts",
+      "type": "repo"
+    },
+    {
+      "note": "SyncWriteStream ENOSPC/EDQUOT/EFBIG/EPIPE drop-and-recover guard",
+      "ref": "archived-t3-fork:apps/server/src/siso/fullDisk.ts",
+      "type": "repo"
+    },
+    {
+      "note": "1,000-thread shell cap with 200/sweep archival (4-min load eliminated)",
+      "ref": "archived-t3-fork:apps/server/src/siso/threadCap.ts",
+      "type": "repo"
+    },
+    {
+      "note": "15-min cut window, 3-retry cap post-crash seat sweep",
+      "ref": "archived-t3-fork:apps/server/src/siso/crashResume.ts",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "runtime",
+  "success_criteria": "All eight runtime guards ship with unit tests exercising planted faults: killed-parent orphan PID reaped within 5.5 s, background task notification delivered after turn settle, resume succeeds across concurrent thread/closed race, 10-min quiet run auto-promotes queued message, duplicate tick skipped, ENOSPC does not terminate PID, thread snapshot stays bounded at <=1,000 active threads, and crash loop halts after 3 retries.",
+  "target_consumers": [
+    "agent-os",
+    "t3-control-plane",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Eight Incident-Born Runtime Guards for Multi-Agent Provider Orchestrators",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates the eight silent operational failure modes that stall, split-brain, or crash long-running multi-CLI agent orchestrators using small deterministic runtime guards (zero LLM tokens), preventing days of lost background wakes, 52-minute queue deadlocks, and restart-induced duplicate session writers.",
+  "wired_in": []
+}
