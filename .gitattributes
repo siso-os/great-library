@@ -3,5 +3,8 @@
 #                      git config merge.mergiraf.driver 'mergiraf merge --git %O %A %B -s %S -x %X -y %Y -p %P -l %L'
 # Without the driver installed git falls back to the normal line merge, so this is safe to ship.
 *.json  merge=mergiraf
+*.md    merge=mergiraf
 *.yml   merge=mergiraf
+*.yaml  merge=mergiraf
 *.py    merge=mergiraf
+*.mjs   merge=mergiraf

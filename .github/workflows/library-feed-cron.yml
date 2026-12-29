@@ -1,0 +1,171 @@
+name: library-feed-cron
+
+# Free GitHub Actions (ubuntu-latest) scheduled public health, radar, drift,
+# and OS-coverage-map audit cycle for siso-os/great-library.
+#
+# Architectural boundary:
+#   The private People Graph / X-embed / Data OS collector scripts
+#   (feed_harvest.py, feed_recovery.py, feed.py) live in the private
+#   sisodias/siso repository under ops/data/indexes/ because they handle
+#   private observations, consent suppressions, and SSH pipes to the builder.
+#   Per AGENTS.md and check.py, private data and credentials never enter this
+#   public repository. This workflow offloads all public-safe feed health and
+#   audit work to free GitHub Actions runners with least-privilege permissions.
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Run public health checks only and skip optional external sync hook'
+        required: false
+        type: boolean
+        default: true
+      max_age_days:
+        description: 'Maximum pin age in days before graft-drift emits STALE_PIN'
+        required: false
+        type: string
+        default: '180'
+      top_briefs:
+        description: 'Maximum ranked frontier-radar research briefs to emit'
+        required: false
+        type: string
+        default: '20'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: library-feed-cron-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TZ: UTC
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  public-feed-health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Verify repository invariants (layout, layers, licences, sources, entries, privacy, links)
+        run: python3 -B engines/library/check.py
+
+      - name: Run public radar, graft-drift, OS-map audit, and benchmark suite
+        id: feed
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_DRY_RUN: ${{ inputs.dry_run }}
+          INPUT_MAX_AGE_DAYS: ${{ inputs.max_age_days }}
+          INPUT_TOP_BRIEFS: ${{ inputs.top_briefs }}
+        run: |
+          set -euo pipefail
+          OUT_DIR="${RUNNER_TEMP}/library-feed-out"
+          mkdir -p "${OUT_DIR}"
+
+          DRY_RUN="${INPUT_DRY_RUN:-true}"
+          if [ "${EVENT_NAME}" = "schedule" ]; then
+            DRY_RUN="true"
+          fi
+          MAX_AGE_DAYS="${INPUT_MAX_AGE_DAYS:-180}"
+          TOP_BRIEFS="${INPUT_TOP_BRIEFS:-20}"
+          if ! [[ "${MAX_AGE_DAYS}" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Invalid max_age_days (expected positive integer)"
+            exit 2
+          fi
+          if ! [[ "${TOP_BRIEFS}" =~ ^[1-9][0-9]*$ ]]; then
+            echo "::error::Invalid top_briefs (expected positive integer)"
+            exit 2
+          fi
+
+          AS_OF="$(date -u +%Y-%m-%d)"
+          run_check() {
+            local name="$1"
+            shift
+            local rc=0
+            "$@" || rc=$?
+            echo "${name}_rc=${rc}" >> "${GITHUB_OUTPUT}"
+            echo "${name}: exit ${rc}" >&2
+            return "${rc}"
+          }
+
+          overall=0
+          run_check radar_json python3 -B engines/library/library.py radar --from-os-map --top "${TOP_BRIEFS}" --json > "${OUT_DIR}/frontier-radar.json" || overall=1
+          run_check radar_md python3 -B engines/library/library.py radar --from-os-map --top "${TOP_BRIEFS}" --markdown > "${OUT_DIR}/frontier-radar.md" || overall=1
+          run_check drift_json python3 -B engines/library/library.py drift --as-of "${AS_OF}" --max-age-days "${MAX_AGE_DAYS}" --json > "${OUT_DIR}/graft-drift.json" || overall=1
+          run_check drift_md python3 -B engines/library/library.py drift --as-of "${AS_OF}" --max-age-days "${MAX_AGE_DAYS}" --markdown > "${OUT_DIR}/graft-drift.md" || overall=1
+          run_check audit_json python3 -B engines/library/library.py audit-map --snapshot catalogs/os-coverage-map/evidence-snapshot.json --json > "${OUT_DIR}/os-map-audit.json" || overall=1
+          run_check audit_md python3 -B engines/library/library.py audit-map --snapshot catalogs/os-coverage-map/evidence-snapshot.json --markdown > "${OUT_DIR}/os-map-audit.md" || overall=1
+          run_check bench_json python3 -B engines/library/library.py bench --json > "${OUT_DIR}/library-bench.json" || overall=1
+
+          {
+            echo "as_of=${AS_OF}"
+            echo "dry_run=${DRY_RUN}"
+            echo "overall_rc=${overall}"
+          } >> "${GITHUB_OUTPUT}"
+
+      - name: Optional external feed hook (soft-skip when token absent or dry_run=true)
+        env:
+          DRY_RUN: ${{ steps.feed.outputs.dry_run }}
+          LIBRARY_FEED_TOKEN: ${{ secrets.LIBRARY_FEED_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [ "${DRY_RUN}" = "true" ]; then
+            echo "dry_run=true: skipping optional external feed hook."
+            exit 0
+          fi
+          if [ -z "${LIBRARY_FEED_TOKEN:-}" ]; then
+            echo "::notice::Optional LIBRARY_FEED_TOKEN secret is not configured; soft-skipping external feed hook."
+            exit 0
+          fi
+          echo "::notice::LIBRARY_FEED_TOKEN is configured; private feed_harvest/feed_recovery remain owned by sisodias/siso (ops/data/indexes/)."
+
+      - name: Write job summary
+        if: always()
+        env:
+          AS_OF: ${{ steps.feed.outputs.as_of }}
+          DRY_RUN: ${{ steps.feed.outputs.dry_run }}
+          OVERALL_RC: ${{ steps.feed.outputs.overall_rc }}
+        run: |
+          set -euo pipefail
+          OUT_DIR="${RUNNER_TEMP}/library-feed-out"
+          {
+            echo "## Great Library Public Feed Health (\`${AS_OF:-unknown}\`)"
+            echo ""
+            echo "- Mode: \`dry_run=${DRY_RUN:-true}\`"
+            echo "- Overall exit status: \`${OVERALL_RC:-unknown}\`"
+            echo "- Private collectors (\`feed_harvest.py\`, \`feed_recovery.py\`, \`feed.py\`) remain in private \`sisodias/siso\` (\`ops/data/indexes/\`)."
+            echo ""
+            for doc in "${OUT_DIR}/frontier-radar.md" "${OUT_DIR}/graft-drift.md" "${OUT_DIR}/os-map-audit.md"; do
+              if [ -s "${doc}" ]; then
+                cat "${doc}"
+                echo ""
+              fi
+            done
+          } >> "${GITHUB_STEP_SUMMARY}"
+
+      - name: Upload public feed health artifacts
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: library-feed-health
+          path: ${{ runner.temp }}/library-feed-out/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Enforce public feed health exit status
+        env:
+          OVERALL_RC: ${{ steps.feed.outputs.overall_rc }}
+        run: |
+          set -euo pipefail
+          if [ "${OVERALL_RC:-1}" != "0" ]; then
+            echo "::error::One or more public library feed health checks failed (exit ${OVERALL_RC:-1}). See library-feed-health artifact and job summary."
+            exit 1
+          fi
