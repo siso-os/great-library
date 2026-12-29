@@ -107,7 +107,7 @@ class SiteFactsGate(unittest.TestCase):
         self.assertEqual(facts["catalogs"]["god_questions"]["total_held_here"], 809)
         self.assertEqual(facts["catalogs"]["ui_hub"]["looks_held_here"], 133)
         self.assertEqual(facts["catalogs"]["books"]["published_index_books"], 79071)
-        self.assertEqual(facts["catalogs"]["declassified"]["total_entries"], 67)
+        self.assertEqual(facts["catalogs"]["declassified"]["total_entries"], 80)
         self.assertEqual(facts["catalogs"]["people_graph"]["people_held_here"], 0)
         self.assertTrue(facts["benchmark"]["passed_gate"])
 

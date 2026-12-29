@@ -51,7 +51,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 |---|---|
 | Verified active shards | **212** permissive shards (1 wired, 211 unwired, 0 licence-excluded, 0 cut) |
 | Distilled reasoning bullets | **1,269** bullets across active permissive shards |
-| Licence-checked reusable catalog modules | **877** entries across 9 curated source shelves (0 excluded) |
+| Licence-checked reusable catalog modules | **879** entries across 9 curated source shelves (0 excluded) |
 | Background shard references | **0** permissive references; **1,070** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
 | Collections (shelves) | **24** shelves (21 held-here, 2 pointer, 1 template) |
 | Offline engines | **10** engines: [arena](engines/arena/README.md), [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [clean-room-compiler](engines/clean-room-compiler/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
@@ -63,7 +63,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | [AST & Code Gates](catalogs/ast-gates/README.md) | `held-here` | `MIT` | 6 licence-checked modules |
 | [Books](catalogs/books/README.md) | `held-here` | `MIT` | 3 manifest schemas held here (index pointer in manifest) |
 | [Compliance & Privacy OS](catalogs/compliance-privacy-os/README.md) | `held-here` | `MIT` | 40 entries (18 licence-checked repos, 10 standards/papers, 6 thinkers, 6 blueprints) |
-| [Declassified Records](catalogs/declassified/README.md) | `held-here` | `MIT` | 67 records (30 collections, 37 sources, 32 official) |
+| [Declassified Records](catalogs/declassified/README.md) | `held-here` | `MIT` | 80 records (34 collections, 46 sources, 41 official) |
 | [DST, CI & Sandboxing](catalogs/dst-ci-sandbox/README.md) | `held-here` | `MIT` | 25 licence-checked modules |
 | [FinOps & Money OS](catalogs/finops-money-os/README.md) | `held-here` | `MIT` | 43 entries (21 licence-checked repos, 10 standards/papers, 6 thinkers, 6 blueprints) |
 | [Formal Verification](catalogs/formal-verif/README.md) | `held-here` | `MIT` | 8 licence-checked modules |
@@ -73,7 +73,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | [Ideas](catalogs/ideas/README.md) | `template` | `MIT` | 0 entries (schema template only) |
 | [Identity & Auth OS](catalogs/identity-auth-os/README.md) | `held-here` | `MIT` | 48 entries (26 licence-checked repos, 10 standards/papers, 6 thinkers, 6 blueprints) |
 | [Merge & VCS](catalogs/merge-vcs/README.md) | `held-here` | `MIT` | 4 licence-checked modules |
-| [Observability and SRE OS](catalogs/observability-sre-os/README.md) | `held-here` | `MIT` | 11 active shards, 75 reasoning bullets, 45 licence-checked modules |
+| [Observability and SRE OS](catalogs/observability-sre-os/README.md) | `held-here` | `MIT` | 11 active shards, 75 reasoning bullets, 47 licence-checked modules |
 | [Master OS coverage map](catalogs/os-coverage-map/README.md) | `held-here` | `MIT` | 13 operating systems (107 subdomains) |
 | [People Graph](catalogs/people-graph/README.md) | `held-here` | `MIT` | 0 real people (schema & synthetic fixtures only: 9 DDL, 4 samples) |
 | [Rust DB, Security & Media](catalogs/rust-db-media/README.md) | `held-here` | `MIT` | 9 licence-checked modules |

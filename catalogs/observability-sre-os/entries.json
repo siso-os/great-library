@@ -86,6 +86,22 @@
       }
     },
     {
+      "id": "observability-sre-os/dastergon/postmortem-templates",
+      "shelf": "observability-sre-os",
+      "title": "dastergon/postmortem-templates",
+      "summary": "Public-domain collection of structured incident postmortem templates for blameless root-cause review and action-item tracking.",
+      "tags": [
+        "domain:incident-learning",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/dastergon/postmortem-templates",
+        "retrieved_at": "2026-12-29",
+        "licence": "CC0-1.0",
+        "commit": "ebdaf8f122cf1d9f5c2983b37861be038c9acc89"
+      }
+    },
+    {
       "id": "observability-sre-os/envoyproxy/envoy",
       "shelf": "observability-sre-os",
       "title": "envoyproxy/envoy",
@@ -444,6 +460,23 @@
         "retrieved_at": "2026-12-29",
         "licence": "Apache-2.0",
         "commit": "e0259752f252276485cfa2708dac2db00c2f3464"
+      }
+    },
+    {
+      "id": "observability-sre-os/pagerduty/incident-response-docs",
+      "shelf": "observability-sre-os",
+      "title": "PagerDuty/incident-response-docs",
+      "summary": "Open-source incident commander, severity classification, communications, and postmortem operational handbook.",
+      "tags": [
+        "domain:incident-learning",
+        "domain:release-safety",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/PagerDuty/incident-response-docs",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "464fc9d3e47e19e9d8da17cec1a41dc09624e95a"
       }
     },
     {
