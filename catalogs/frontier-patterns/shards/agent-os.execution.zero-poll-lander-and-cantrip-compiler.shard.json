@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Compiled cantrip misses a planted shell-injection/traversal payload, silently exits 0 on nested test-context leaks, diverges from original trace parity, or lander fails to cut polling below 5 calls/PR.",
+  "id": "agent-os.execution.zero-poll-lander-and-cantrip-compiler",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Transcript forensics across 700 runs (219,630 model calls) proved 51.8% of weighted agent spend went to verify/land/wait and 18.4% (~76 calls/PR) was pure GitHub CI/PR polling. Replacing agent polling loops with a deterministic zero-LLM lander (work/lander: ship -> exit, metrics.jsonl hard cap failure_packet_lines <= 40) targets <=3 polling calls/land and median 8 min submit-to-main.",
+    "Two-Rail Execution Law (lounge COMBO-05): cheap execution rails run $0 compiled T0-cantrips + <=40-line pointers only (prose spells caused regressions/timeouts on cheap models); frontier prose meta-spells load exclusively on frontier models for irreversible architectural forks.",
+    "LCS trace-to-cantrip compiler (237 LOC, 0 deps) aligns >=3 passing TraceStep runs by command shape (bin#arity:flags), unifies matching value tuples into {{pN}}, emits standalone Node 22+ ESM using execFileSync only (zero sh -c), enforces a fail-closed security membrane rejecting shell metacharacters, .. traversal, and secret paths (.env, *.pem, .git/config), and auto-generates a planted-defect negative control before registration.",
+    "Wire existing dormant siso-ecosystem:packages/trace-compile (1,367 LOC, 2 test suites, currently 0 refs in agent-os): def-use.ts mines def/use DAGs + Effect levels (none|reversible|irreversible), compiler.ts verifies BranchCoverage against an independent workflow contract, and trace-lock.ts (siso.trace-lock/1) enforces fail-closed secret scans, path-glob containment, and SHA-256 input-tree digests.",
+    "Standardize all compiled cantrips on V8-style Cast ABI (siso.cast-abi/1: --schema, --json, --dry-run, --self-test, exit 75 structured deopt bailout packet to T1/T2 when input falls outside the compiled fast path) — cutting spell line count -65.2% (877 -> 305) and catalog bloat -94.2% (327 -> 19)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Polling tracker and worker context ceiling",
+      "ref": "agent-os:work/lander/lander/budget.py",
+      "type": "file"
+    },
+    {
+      "note": "700-transcript forensic breakdown (51.8% land/wait, 18.4% polling)",
+      "ref": "agent-os:README.md",
+      "type": "file"
+    },
+    {
+      "note": "Dormant siso.trace-lock/1 deterministic zero-token spell compiler",
+      "ref": "siso-ecosystem:packages/trace-compile/trace-lock.ts",
+      "type": "file"
+    },
+    {
+      "note": "Def/use DAG and effect classification",
+      "ref": "siso-ecosystem:packages/trace-compile/def-use.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "execution/zero-token",
+  "success_criteria": "Top 10 repeated multi-step agent tool workflows compile into siso.trace-lock/1 cantrips executing <100 ms at 0 tokens with 100% planted-defect + injection tests passing; lander keeps polling_calls_per_land <=3 and failure_packet_lines <=40.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Zero-Poll Deterministic Lander & 566x Trace-to-Cantrip Zero-Token Spell Compiler",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates the 18.4% pure GitHub CI polling tax (74,392 model calls across 700 transcripts; 51.8% spend on verify/land/wait) and compiles any >=3-run deterministic tool trace into a 0-token executable in 1.352 ms (49,869 ms -> 88.06 ms = 566.3x speedup, break-even at cast #4).",
+  "wired_in": []
+}

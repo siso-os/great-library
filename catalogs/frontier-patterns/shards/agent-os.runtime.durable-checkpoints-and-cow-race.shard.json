@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any injected crash produces a duplicate external side effect or fails to resume within 10s, or CoW racing exceeds 2.5x single-shot cost without beating pass rate by >=10 percentage points.",
+  "id": "agent-os.runtime.durable-checkpoints-and-cow-race",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Today runtime/hooks/hooks/checkpoint.mjs writes only a pre-compaction metadata file and control_plane/receiver_recovery.py has zero callers, so OOM kills, sleep, gateway 500s, or server restarts lose in-flight tool DAGs and risk duplicate side effects.",
+    "Journaling every side-effecting tool call with an idempotency key in an append-only crash-tested WAL (Temporal/Restate/DBOS discipline paired with bedrock-machine CutDisk durability) replays completed steps from storage with 0 duplicate pushes/PRs/messages and 0 re-paid LLM turns.",
+    "Step-level WAL checkpoints unlock deterministic fork-from-step-K debugging ('rewind before the bad refactor and try model B').",
+    "Pairing step-K forks with work/kit/src/savescum/savescum-race.ts (clonefile/reflink zero-copy universes + zero-checkout git merge-tree) enables budget-gated speculative parallel races across diverse model families on hard or failed-once jobs.",
+    "A purely deterministic arbiter (hidden/mutation tests passed, zero lint/type regressions, minimal AST churn, zero security findings) picks the winning branch and immediately cancels losing workers, feeding failed trajectories into the failure-to-gate compiler."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Durable workflow event-history replay and idempotent activity semantics.",
+      "ref": "https://github.com/temporalio/temporal",
+      "type": "url"
+    },
+    {
+      "note": "Lightweight durable execution journal for distributed RPC/handlers.",
+      "ref": "https://github.com/restatedev/restate",
+      "type": "url"
+    },
+    {
+      "note": "Database-backed durable step checkpointing for Python workflows.",
+      "ref": "https://github.com/dbos-inc/dbos-transact-py",
+      "type": "url"
+    },
+    {
+      "note": "Checkpoint-based stateful agent graph persistence and time-travel.",
+      "ref": "https://github.com/langchain-ai/langgraph",
+      "type": "url"
+    },
+    {
+      "note": "Large Language Monkeys: scaling test-time compute via repeated/parallel sampling.",
+      "ref": "https://arxiv.org/abs/2407.21787",
+      "type": "url"
+    },
+    {
+      "note": "Multi-trajectory coding agent evaluation and selection harness.",
+      "ref": "https://github.com/SWE-agent/SWE-agent",
+      "type": "url"
+    },
+    {
+      "note": "Linux CoW reflink syscall for instant zero-copy workspace cloning.",
+      "ref": "https://man7.org/linux/man-pages/man2/ioctl_ficlonerange.2.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "runtime/durable-execution",
+  "success_criteria": "SIGKILL injected at random step boundaries across 20 runs resumes cleanly in <2s with 0 duplicate external mutations; on hard/failed-once eval jobs, 3-way CoW race lifts pass rate by >=15 percentage points at <1.8x median cost and <50ms clone overhead.",
+  "target_consumers": [
+    "agent-os/runtime/hooks",
+    "agent-os/work/lander",
+    "agent-os/work/kit/src/savescum/savescum-race.ts",
+    "agent-os/fleet/tools/poteto/pass-k.mjs",
+    "bedrock-machine/core/disk_os/release_receiver"
+  ],
+  "tier": 0,
+  "title": "Durable Crash-Proof Agent Checkpointing & Speculative CoW Fork-Racing",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Turns brittle process-bound agent sessions into crash-proof, idempotent, time-travel replayable workflows with zero-copy APFS/btrfs step-K forking — eliminating lost multi-hour work on OOM/restarts AND converting serial retries on hard tasks into parallel multi-family races that cancel losers on first verified green.",
+  "wired_in": []
+}

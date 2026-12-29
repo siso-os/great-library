@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Replay diverges across repeated runs, or capture overhead on passing PRs exceeds 10% wall-clock latency.",
+  "id": "bedrock.testloop.deterministic-rr-replay",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "packages/dst controls only simulated JS loops and packages/proved-skip/recorder.c hashes only file reads; neither captures rare OS-level races in real Node/Rust/Postgres test runs.",
+    "Linux CI runners support ptrace/perf hardware counters or userspace syscall interception (rr / seccomp-unotify), making opt-in failure recording cheap (~1.2-2x overhead only on failing retries or nightly stress runs).",
+    "Recording strictly in record-on-failure mode keeps normal passing PR fast clocks untouched while capturing every rare non-deterministic crash.",
+    "Pairing captured traces with packages/ci/bisect.ts yields both the exact culprit commit SHA and a deterministic backwards-debuggable trace artifact without requiring a full hypervisor VM."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Lightweight userspace deterministic record-and-replay debugger for Linux.",
+      "ref": "https://github.com/rr-debugger/rr",
+      "type": "url"
+    },
+    {
+      "note": "Omniscient time-travel debugging built atop rr recordings.",
+      "ref": "https://pernos.co/",
+      "type": "url"
+    },
+    {
+      "note": "Engineering record and replay for deployability (rr paper).",
+      "ref": "https://arxiv.org/abs/1705.05937",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "testloop/rr-replay",
+  "success_criteria": "A planted non-deterministic race or signal failure occurring in <5% of runs is captured once on Linux CI and replayed identically 20/20 times offline with zero source changes; passing PR wall-clock overhead stays <=2%.",
+  "target_consumers": [
+    "bedrock/packages/testloop",
+    "bedrock/packages/proved-skip",
+    "bedrock/crates/siso-sandbox",
+    "bedrock/packages/ci/bisect.ts"
+  ],
+  "tier": 1,
+  "title": "OS-Level Deterministic Record & Time-Travel Replay for CI Failures",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Eliminates irreproducible CI flakes across real Node, Rust, and Postgres test runs by capturing exact syscalls, signals, futex orderings, and entropy on retry failures and shipping a 100%-deterministic offline time-travel replay bundle.",
+  "wired_in": []
+}

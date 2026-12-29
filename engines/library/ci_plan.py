@@ -68,6 +68,7 @@ SAFE_CORE_PREFIXES = (
     "catalogs/merge-vcs/",
     "catalogs/formal-verif/",
     "catalogs/architecture-patterns/",
+    "catalogs/frontier-patterns/",
     "catalogs/ast-gates/",
     "catalogs/dst-ci-sandbox/",
     "catalogs/rust-db-media/",

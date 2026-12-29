@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Any changed kill verdict vs isolated run, cross-worker mutant state leak, non-assertion crash counted as kill, or weakened lint rule passing workflow-and-lint-lock.",
+  "id": "bedrock.mutation.exact-dag-schemata-and-teeth-anti-forge",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Blanket cache poisoning eliminated: auditing 438 planted scars + 862 mutants proved global allSha/nonTsSha/UTC-day keys invalidated hundreds of guards on a single .md edit (pushing touched runs past 285s). Exact BLAKE3 transitive dependency-DAG keys cut unaffected replays from 285s to ~250 ms (~1,140x).",
+    "Switched-bundle schemata (MGQ-035 + warm batcher): compile all mutants into one runtime-switched schemata bundle + Oxc affected-test pruning + isolate-local mutant ID selection (NEVER shared mutable process.env; APFS clonefile / Linux reflink for FS/SQL guards; fail-closed fallback on timeout/crash) — measured 8,448.7 ms -> 867.1 ms (9.74x, 0 verdict diffs) on batcher and targets <2.5s for 152 mutants.",
+    "Strict mutation accounting: separate timeout-as-error semantics cleanly, assert sabotage actually applied before trusting red negative controls, never credit import crashes/regex-token matches/missed hooks as kills, and use sourcefrog/cargo-mutants (MIT, --in-diff) + Lean-4-verified modular-permutation mixed-radix Gray bijective CI sharding.",
+    "Wire mature siso-ecosystem:packages/teeth (7,233 LOC, 24 test suites — currently only 3 metadata refs in agent-os): prove-anti-forge.ts (binds covered inputs, command, TAP names, counts & planted failures into one witness), mutant-wall.ts & mutant-ceiling.ts (containment + fork-bomb stop), strict-test-assert.ts (bans skip/todo/empty tests), workflow-and-lint-lock.ts, and supply-lock.ts (SHA-256 external tool digests)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT --in-diff Rust mutation testing",
+      "ref": "https://github.com/sourcefrog/cargo-mutants",
+      "type": "url"
+    },
+    {
+      "note": "Anti-forge test/TAP/planted-failure witness",
+      "ref": "siso-ecosystem:packages/teeth/prove-anti-forge.ts",
+      "type": "file"
+    },
+    {
+      "note": "Contained diff-mutant runner",
+      "ref": "siso-ecosystem:packages/teeth/diff-mutants.ts",
+      "type": "file"
+    },
+    {
+      "note": "Mutant containment wall & fork-bomb ceiling",
+      "ref": "siso-ecosystem:packages/teeth/mutant-wall.ts",
+      "type": "file"
+    },
+    {
+      "note": "Enforcement-plane lock blocking rule weakening",
+      "ref": "siso-ecosystem:packages/teeth/workflow-and-lint-lock.ts",
+      "type": "file"
+    },
+    {
+      "note": "MGQ-035 sub-3s switched-bundle mutation testing",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "verification/mutation-and-teeth",
+  "success_criteria": ">=90% mutation cache reuse on unrelated edits; 100% kill-verdict parity vs isolated clone ground truth; 152-mutant schemata run <2.5s; 0 skipped/zero-assertion tests or weakened lint rules pass teeth locks.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Exact BLAKE3 Dependency-DAG Mutation, Switched-Bundle Schemata (<2.5s) & Teeth Anti-Forge Walls",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Accelerates unaffected mutation/scar replay ~1,140x (285s -> ~250ms) and switched-bundle mutation >105x (263.5s -> <2.5s), while teeth anti-forge witnesses make skipped tests, weakened lint rules, and forged receipts impossible.",
+  "wired_in": []
+}

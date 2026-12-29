@@ -206,20 +206,31 @@ def catalog(directory, now, patterns):
     return rows, paths
 
 
-def batch(roots, receipt, directory=None, ledger=None):
+def batch(roots, receipt, directory=None, ledger=None, intake_refs=None):
     now = dt.datetime.now(dt.timezone.utc)
     patterns = deny_patterns()
+    roots = [root.resolve() for root in roots]
+    prefixes = {}
+    if intake_refs:
+        if not ledger or len(intake_refs) != len(roots) or len(set(intake_refs)) != len(roots):
+            raise ValueError("use one distinct --intake-ref per input directory with --ledger")
+        if any(not re.fullmatch(r"[\w-][\w.-]*(?:/[\w-][\w.-]*)*", ref) for ref in intake_refs):
+            raise ValueError("expected relative intake references")
+        if any(a.is_relative_to(b) for i, a in enumerate(roots) for j, b in enumerate(roots) if i != j):
+            raise ValueError("intake references require non-overlapping directories")
+        prefixes = dict(zip(roots, intake_refs))
     original, paths = catalog(directory, now, patterns)
     rows = original.copy()
     rejected = receipt["rejected"]
     candidates, sources = [], []
-    roots = sorted({root.resolve() for root in roots})
+    roots = sorted(set(roots))
     for number, path in enumerate(discover(roots), 1):
         try:
             row, raw = read_shard(path, now, patterns)
             if ledger:
                 root = next(root for root in roots if path.is_relative_to(root))
-                sources.append((path.relative_to(root).as_posix(), sha256(raw).hexdigest(), row["id"]))
+                name = Path(prefixes.get(root, "")) / path.relative_to(root)
+                sources.append((name.as_posix(), sha256(raw).hexdigest(), row["id"]))
             candidates.append((shards.timestamp(row["updated_at"]), STAGES.index(row["stage"]), number, row))
         except ValueError as error:
             rejected.append({"input": number, "reason": str(error)})
@@ -264,19 +275,23 @@ def distill(rows, args):
             path.name.endswith(".shard.json") or path.name == "graveyard.jsonl" for path in paths):
         raise ValueError("choose separate index and backlog outputs outside shard files")
     groups = []
-    lines = ["# Unwired shards", ""]
+    backlog = []
     for values, records in groupby(rows, key=lambda r: tuple(r[field] for field in GROUP)):
         entries = list(records)
         unwired = [r for r in entries if not r["wired_in"]]
         groups.append({**dict(zip(GROUP, values)), "entries": entries, "unwired": [r["id"] for r in unwired]})
         if unwired:
+            backlog.append((values, unwired))
+    outputs = {args.out: render({"groups": groups})}
+    if args.markdown:
+        lines = ["# Unwired shards", ""]
+        # Stable sorting keeps catalog order within each tier across pillars.
+        for values, unwired in sorted(backlog, key=lambda item: item[0][GROUP.index("tier")]):
             lines.extend(["## {} / {} / tier {} / {}".format(*values), ""])
             for row in unwired:
                 description = " ".join((row["title"] + " — " + row["why_10x"]).split())
                 lines.append(f'- `{row["id"]}` {description}')
             lines.append("")
-    outputs = {args.out: render({"groups": groups})}
-    if args.markdown:
         outputs[args.markdown] = "\n".join(lines)
     write_files(outputs)
 
@@ -309,6 +324,7 @@ def main(argv=None):
     collect.add_argument("--from", dest="roots", type=Path, nargs="+", action="extend", required=True)
     collect.add_argument("--into", type=Path, required=True)
     collect.add_argument("--ledger", type=Path, help="record raw input hashes in Bedrock DISTILL-LEDGER.jsonl")
+    collect.add_argument("--intake-ref", action="append", help="logical ledger prefix per directory, in --from order")
     collect.add_argument("--dry-run", action="store_true")
     collect.add_argument("--json", action="store_true")
     index = commands.add_parser("distill", help="group contracts and list unwired ideas")
@@ -326,7 +342,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     receipt = dict(added_count=0, merged_count=0, unchanged_count=0, rejected=[])
     try:
-        rows, outputs = batch(args.roots, receipt, getattr(args, "into", None), getattr(args, "ledger", None))
+        rows, outputs = batch(args.roots, receipt, getattr(args, "into", None), getattr(args, "ledger", None),
+                              getattr(args, "intake_ref", None))
         if not receipt["rejected"]:
             if args.command == "distill":
                 distill(rows, args)

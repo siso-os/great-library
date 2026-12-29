@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any shard conformance pack passes when its paired planted mutant is applied, or exhibits >1% flake rate across 100 repeated runs.",
+  "id": "great-library.conformance.executable-shard-packs",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "Today siso.shard/1 stores success_criteria and falsifier strictly as prose strings; CI validates schema shape and pin drift, never behavioral truth.",
+    "Attaching an optional conformance_pack descriptor (entry, planted_fault_case, benchmark_metric, max_ms, runtime) binds every contract and benchmark shard to a deterministic runnable test.",
+    "Re-running conformance packs on dependency or pin bumps catches silent pattern regressions immediately.",
+    "Keeping conformance packs dependency-free and sandboxed prevents bit-rot and bounds CI runtime to seconds per shard."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Property-based falsifier testing (MIT).",
+      "ref": "https://github.com/dubzzz/fast-check",
+      "type": "url"
+    },
+    {
+      "note": "Statistical CLI micro-benchmarking (MIT/Apache-2.0).",
+      "ref": "https://github.com/sharkdp/hyperfine",
+      "type": "url"
+    },
+    {
+      "note": "JSON Schema 2020-12 contract specification.",
+      "ref": "https://github.com/json-schema-org/json-schema-spec",
+      "type": "url"
+    },
+    {
+      "note": "Signed execution provenance predicates (Apache-2.0).",
+      "ref": "https://github.com/in-toto/attestation",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "conformance/executable-shards",
+  "success_criteria": "100% of kind='contract' and kind='benchmark' shards ship an executable conformance pack that fails closed on >=1 planted mutant and passes deterministically across 3 clean runs.",
+  "target_consumers": [
+    "great-library/schemas/shard.schema.json",
+    "great-library/engines/library/shards.py",
+    "great-library/catalogs/architecture-patterns/shards"
+  ],
+  "tier": 0,
+  "title": "Executable Pattern Conformance Packs (Runnable Micro-Benchmark & Planted-Fault Falsifier per Shard)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Transforms passive JSON architecture advice shards into self-proving executable contracts: an agent cannot mark a pattern wired or proven until the shard's own falsifier fails on a planted defect and passes on the real implementation.",
+  "wired_in": []
+}

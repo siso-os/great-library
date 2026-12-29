@@ -1,0 +1,75 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Capability smuggling across BIR/closure boundary, weakened contract passing rattle-guard, unseeded map DoS on untrusted keys, or wrong skip on tampered file.",
+  "id": "bedrock.formal.four-engine-stack-and-blood-capability-cages",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "4-Engine Formal Stack (all MIT/Apache-2.0/BSD-3): (1) Rattle (v0.1.0-preview.3, 4.1s->2.0s first proof; keep proofs on Linux x64) + Krshs90/rattle-guard (v0.13.0, 0-dep: verify, cheat --rattle, scan --prove RG040, RG043 CI-diff + agent contract-weakening hook!) + Rattle-proved proved-skip (32,987ms -> 5,153ms = 6.4x-11.1x, 0 wrong skips under same-size tamper); (2) Lean 4 (v4.38 grind SMT + kernel-verified bv_decide LRAT; 26 pure Lean kernel theorems shipped with 0 sorry/admit/axioms + google/anneal & AeneasVerif/aeneas Rust->Lean 4 + cedar-policy/cedar-spec SymCC); (3) Kani + camshaft/bolero (single spec = libFuzzer + #[kani::proof]); (4) Verus inductive proofs + Quint executable TLA+ + kixel-ai/klaw BFS checker.",
+    "anomalyco/blood (v0.0.25, MIT) compile-time capability isolation: caps: [] zero-unsafe engines (pkg/mcp, pkg/regex/teddy SlimTeddy/FatTeddy SIMD, std/simd, std/hot ABI v10 64-bit generational hot-swap handles, sans-I/O pkg/quic, built-in std/sim SimHost + single std.Tape, resident blood daemon w/ WorktreeSlot LRU & RSS governor).",
+    "Pure-Blood ecosystem primitives: build-on-blood/blood-cages (MIT zero-cap .so sub-us policy guards), build-on-blood/blood-factory (MIT negative leak-control CI gate proving caps: [] never acquires Fs/Net/Env), blood-oath (BIR dependent-type verifier), anomalyco/bpack (MIT caps: [] daemonless OCI packing 3.43ms vs Docker 288.81ms = 84x faster), WASM-cached Blood tools (4.24ms -> 0.91ms = 4.67x, 0 B growth/5,000 calls).",
+    "Honest safety fence on pre-alpha Blood: std.crypto, pkg/tls, and pkg/jwt are explicitly unaudited (NEVER use in production crypto), and std.Map is unseeded by default (use std.SecureMap for untrusted keys)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Apache-2.0 contract-proved language",
+      "ref": "https://github.com/rattle-foundation/rattle",
+      "type": "url"
+    },
+    {
+      "note": "MIT v0.13 anti-cheat & agent contract-weakening hook",
+      "ref": "https://github.com/Krshs90/rattle-guard",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Lean 4 with grind & bv_decide LRAT",
+      "ref": "https://github.com/leanprover/lean4",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Rust-to-Lean 4 verification bridge",
+      "ref": "https://github.com/google/anneal",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Lean SymCC symbolic policy verification",
+      "ref": "https://github.com/cedar-policy/cedar-spec",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Rust bounded model checker",
+      "ref": "https://github.com/model-checking/kani",
+      "type": "url"
+    },
+    {
+      "note": "MIT v0.0.25 algebraic effects & caps: [] sandboxes",
+      "ref": "https://github.com/anomalyco/blood",
+      "type": "url"
+    },
+    {
+      "note": "MIT 84x faster daemonless OCI packer",
+      "ref": "https://github.com/anomalyco/bpack",
+      "type": "url"
+    },
+    {
+      "note": "Existing 4,027 LOC formal verification package",
+      "ref": "siso-ecosystem:packages/formal/index.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "formal/proofs-and-blood",
+  "success_criteria": "0 sorry/admit/custom axioms in Lean CI; rattle-guard blocks every contract-weakening PR; negative leak-control gate rejects any caps: [] engine requesting Fs/Net/Env; proved-skip has 0 wrong skips on same-size tamper; 0 unaudited Blood crypto in production.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os",
+    "great-library"
+  ],
+  "tier": 0,
+  "title": "4-Engine Formal Verification Stack (Rattle/Lean4/Kani/Verus) & Blood v0.0.25 Zero-Cap Capability Cages",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Replaces probabilistic tests on safety-critical state machines, SIMD kernels, and skip-caches with machine-checked mathematical proofs (0 sorry/admit), anti-contract-weakening hooks, and compile-time caps: [] non-exfiltration cages.",
+  "wired_in": []
+}

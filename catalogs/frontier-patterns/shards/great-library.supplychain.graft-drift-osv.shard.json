@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "A seeded CVE or simulated MIT-to-AGPL upstream relicensing event passes the weekly drift gate without emitting a blocking finding.",
+  "id": "great-library.supplychain.graft-drift-osv",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "upstream.graft-lock/1 tracks SHA-256 hashes for vendored files and license_split_scan.mjs checks MIT/AGPL splits, but nothing monitors upstream API drift, relicensing (MIT -> BSL/AGPL), or newly published CVEs in grafted donors.",
+    "World Graph already runs live osv-package-vulns, deps-dependencies, and github-releases engines; piping them into a deterministic lock-checker turns passive lookup engines into automated drift PRs and graveyard tombstones.",
+    "Recording SPDX 3.0 license expressions and CycloneDX SBOMs alongside every graft blocks legal contamination before code crosses repository boundaries.",
+    "Propagating critical unpatched CVE and relicense tombstones straight into great-library/catalogs/architecture-patterns/shards/graveyard.jsonl stops future agents from adopting compromised donors."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Open Source Vulnerabilities database (Apache-2.0).",
+      "ref": "https://github.com/google/osv.dev",
+      "type": "url"
+    },
+    {
+      "note": "Automated OSV vulnerability scanner (Apache-2.0).",
+      "ref": "https://github.com/google/osv-scanner",
+      "type": "url"
+    },
+    {
+      "note": "GitHub Security Advisory database.",
+      "ref": "https://github.com/github/advisory-database",
+      "type": "url"
+    },
+    {
+      "note": "SPDX 3.0.1 license and provenance specification.",
+      "ref": "https://spdx.github.io/spdx-spec/v3.0.1/",
+      "type": "url"
+    },
+    {
+      "note": "CycloneDX SBOM standard (Apache-2.0).",
+      "ref": "https://github.com/CycloneDX/specification",
+      "type": "url"
+    },
+    {
+      "note": "Google Open Source Insights dependency metadata API.",
+      "ref": "https://docs.deps.dev/",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "supplychain/graft-drift",
+  "success_criteria": "Every grafted module resolves an SPDX expression, emits a valid CycloneDX SBOM, flags simulated OSV vulnerability hits and license-change commits within 24h, and auto-emits a tombstoned graveyard entry on critical unpatched advisories.",
+  "target_consumers": [
+    "great-library/engines/library/license_split_scan.mjs",
+    "great-library/engines/ui-hub",
+    "great-library/catalogs/architecture-patterns/shards",
+    "world-graph/packages/engines",
+    "bedrock/packages/radar"
+  ],
+  "tier": 0,
+  "title": "License-Verified Donor Grafting, Upstream API Drift & OSV/CVE Tombstone Propagation",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Eliminates silent vendored-code staleness, accidental copyleft/BSL relicensing leaks, and unpatched donor CVEs by binding every upstream.graft-lock/1 entry directly to SPDX 3.0 checks, OSV advisories, CycloneDX SBOMs, and automatic graveyard.jsonl tombstones.",
+  "wired_in": []
+}

@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Harnesses time out (>10 min) on bounded packet parsers, or miss any of 5 planted boundary-value or panic/overflow divergences between TS and Rust/WASM engines.",
+  "id": "bedrock.formal.native-mir-and-ts-equiv",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Bedrock ships dual implementations across TS and Rust/WASM (siso-fast-gates, siso-sqlcheck, siso-leak-scan, blood-tools, brc/OXC vs tsc), yet currently relies on hand-written example tests and 3 abstract Lean files rather than verifying actual Rust MIR or proving cross-language equivalence.",
+    "Kani proves panic-freedom, bounds-safety, and integer-overflow freedom directly on production Rust MIR; Verus scales to unbounded functional proofs for wire-protocol parsers (siso-pg-proxy, siso-sqlcheck); Miri catches UB/FD aliasing inside syscall wrappers (siso-sandbox).",
+    "Feeding grammar and stateful property-based generators (Hypothesis-style shrinking + coverage feedback) into packages/equiv/merkle-ddmin.ts turns every TS-vs-Rust/WASM pair into a continuous differential fuzzer over UTF-8/UTF-16 surrogates, integer wraps, null/NaN, symlink races, and regex edges.",
+    "For pure bit-vector, parser, and policy cores compiled to WASM, Alive2/Z3-style SMT translation validation exhaustively proves equivalence instead of sampling.",
+    "A single shared equivalence + MIR verification receipt gates promotion in rust-crates-release.yml and blood-tools.yml, killing silent green/red drift between local TS and CI native engines."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Bit-precise bounded model checker operating directly on Rust MIR.",
+      "ref": "https://github.com/model-checking/kani",
+      "type": "url"
+    },
+    {
+      "note": "SMT-backed deductive verification for low-level Rust code.",
+      "ref": "https://github.com/verus-lang/verus",
+      "type": "url"
+    },
+    {
+      "note": "Rust Mid-level IR interpreter for undefined behavior and aliasing checks.",
+      "ref": "https://github.com/rust-lang/miri",
+      "type": "url"
+    },
+    {
+      "note": "SMT solver for exhaustive translation validation and equivalence proofs.",
+      "ref": "https://github.com/Z3Prover/z3",
+      "type": "url"
+    },
+    {
+      "note": "Bounded translation validation architecture for compiler/lowering equivalence.",
+      "ref": "https://github.com/AliveToolkit/alive2",
+      "type": "url"
+    },
+    {
+      "note": "Deterministic WASM runtime for differential core execution.",
+      "ref": "https://github.com/bytecodealliance/wasmtime",
+      "type": "url"
+    },
+    {
+      "note": "Integrated shrinking property-based test generation.",
+      "ref": "https://github.com/hypothesisworks/hypothesis",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "formal/native-equivalence",
+  "success_criteria": "Kani/Miri harnesses prove panic-freedom and memory-safety on core parser/framing entrypoints of siso-pg-proxy, siso-sqlcheck, and siso-fast-cas; differential+SMT verifier detects 100% of 5 seeded boundary divergences (UTF-16 surrogates, signed/unsigned wrap, empty input, trailing newline, overflow) and shrinks each counterexample automatically.",
+  "target_consumers": [
+    "bedrock/crates",
+    "bedrock/packages/equiv",
+    "bedrock/packages/blood-tools",
+    "bedrock/packages/formal",
+    "bedrock/packages/formal-lean",
+    "bedrock/packages/compiler"
+  ],
+  "tier": 0,
+  "title": "Native Rust MIR Formal Verification (Kani/Verus/Miri) & Automated TS-to-Rust/WASM Semantic Equivalence Prover",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Mathematically verifies the actual shipped Rust/WASM native fast paths (all 8 crates/* and blood-tools/*) for panic-freedom, zero UB, and exact input-output semantic equivalence against their TypeScript reference implementations before any native fast path is trusted.",
+  "wired_in": []
+}

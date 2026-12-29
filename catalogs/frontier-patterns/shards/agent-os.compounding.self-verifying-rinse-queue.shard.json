@@ -1,0 +1,70 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Backfill PRs incur higher human review/revert cost than value gained, >10% of killed mutants are equivalent/tautological, or an agent weakens an oracle to pass.",
+  "id": "agent-os.compounding.self-verifying-rinse-queue",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Five mandatory admission gates (else REJECT): (1) immutable oracle outside agent write glob (read-only sandbox mount); (2) monotone ratchet or FAIL->PASS proof-of-vulnerability; (3) deterministic noise/equivalent/reachability pre-filter; (4) zero human review tax on failure (silent revert + tombstone); (5) hard isolation walls + 1 writer per codebase + off-laptop execution.",
+    "Top 10 ranked self-verifying harnesses matched to model-family strength: (1) Mutation-guided test hardening (Meta ACH arXiv:2501.12862, 0.95P/0.96R equiv filter + stryker-js/cargo-mutants/mutmut); (2) Time-boxed immutable-oracle perf optimization (karpathy/autoresearch, SakanaAI/ShinkaEvolve island novelty rejection, openevolve); (3) Property-based API fuzzing + shrunk repro patches (schemathesis + Hypothesis, forbidding OpenAPI weakening); (4) Whole-graph dead-code/bundle pruning (knip/vulture/size-limit, forbidding ignore-glob cheating); (5) Git-history Fail-to-Pass eval harvesting (SWE-smith, R2E-Gym, harbor: C~1 FAIL x2, HEAD PASS x2).",
+    "Harnesses 6-10: (6) Trace-driven Pareto skill/prompt optimization (gepa-ai/gepa + inspect_ai + promptfoo optimizing pass^, prompt_tokens v, trajectory_tokens v on locked splits); (7) AIxCC PoV -> verified security patch (trailofbits/buttercup); (8) Static-analysis verified autofix + scar rule synthesis (semgrep/codeql/ast-grep forbidding new suppression comments); (9) CPU-simulated zero-noise hot-path ratchets (codspeed/bencher/hyperfine Welch p<0.01 >=10%); (10) Coverage-delta branch closer paired with 1-mutant sanity check (qodo-cover, google/oss-fuzz-gen FalseCrashReducer).",
+    "Explicit Goodhart ban list: NEVER admit 'raise line coverage %', 'audit repo & write report', 'clean up messy files', 'optimize without locked bench', or 'improve prompts without locked evals'.",
+    "EASY Backfill & Abstention discipline (marcus/nightshift MIT; sleepytoken MIT; claude-overnight MIT): pull ONLY pre-approved, off-cooldown, lease-free tasks while shadow-reserving 20% 5h interactive capacity; returning nil abstention when no approved job exists is logged as SUCCESS (prevents slop manufacturing)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Meta ACH mutation-guided test hardening (73% acceptance)",
+      "ref": "https://arxiv.org/abs/2501.12862",
+      "type": "url"
+    },
+    {
+      "note": "Time-boxed immutable-oracle optimization loop",
+      "ref": "https://github.com/karpathy/autoresearch",
+      "type": "url"
+    },
+    {
+      "note": "Island novelty-rejecting evolution loop",
+      "ref": "https://github.com/SakanaAI/ShinkaEvolve",
+      "type": "url"
+    },
+    {
+      "note": "Property-based API/contract fuzzer",
+      "ref": "https://github.com/schemathesis/schemathesis",
+      "type": "url"
+    },
+    {
+      "note": "Trace-driven Pareto prompt/skill optimizer",
+      "ref": "https://github.com/gepa-ai/gepa",
+      "type": "url"
+    },
+    {
+      "note": "DARPA AIxCC PoV->verified security patcher",
+      "ref": "https://github.com/trailofbits/buttercup",
+      "type": "url"
+    },
+    {
+      "note": "Automated fuzz harness generator with FalseCrashReducer",
+      "ref": "https://github.com/google/oss-fuzz-gen",
+      "type": "url"
+    },
+    {
+      "note": "MIT overnight spare-token runner with reserve guards",
+      "ref": "https://github.com/erkamyaman/sleepytoken",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "compounding/rinse-queue",
+  "success_criteria": "100% of overflow jobs pass all 5 admission gates; 0 PRs opened on non-improving runs; every merged PR shows verified ratchet delta or FAIL->PASS PoV; nil abstention logged cleanly when queue is empty.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Self-Verifying Overflow 'Rinse Queue' & 5-Gate Anti-Goodhart Admission Contract",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Converts expiring subscription quota that would otherwise be wiped into zero-review-tax compounding codebase improvements (Meta ACH 73% engineer acceptance across 10,795 classes; oss-fuzz-gen +35% coverage; failed runs silently git reset --hard).",
+  "wired_in": []
+}

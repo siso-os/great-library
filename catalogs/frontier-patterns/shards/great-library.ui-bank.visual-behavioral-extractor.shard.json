@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": ">10% of auto-promoted components fail a manual keyboard/screen-reader usability audit or emit console/overflow errors in fresh Chrome.",
+  "id": "great-library.ui-bank.visual-behavioral-extractor",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Existing GQ-010 measurements showed only 13 of 30 UI reconstructions were strictly usable despite visual resemblance, proving pixel diffs alone fail badly.",
+    "Running automated headless Chrome probes (out-of-process axe-core WCAG 2.2 AA rules, keyboard tab-trap checks, 390/768/1440 responsive overflow across light/dark polarity, JS byte budgets, and INP/CLS proxies) filters unusable components before admission.",
+    "Emitting behavioral state-machine signatures plus SPDX-verified shadcn registry.json artifacts bridges great-library/engines/ui-hub's promote.py directly with the siso-ui CLI.",
+    "Running non-MIT inspection verifiers strictly out-of-process in CI keeps every shipped registry artifact strictly MIT-clean."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT component registry schema and CLI install convention.",
+      "ref": "https://github.com/shadcn-ui/ui",
+      "type": "url"
+    },
+    {
+      "note": "Cross-viewport headless browser behavioral and ARIA testing (Apache-2.0).",
+      "ref": "https://github.com/microsoft/playwright",
+      "type": "url"
+    },
+    {
+      "note": "WCAG automated accessibility ruleset (out-of-process CI verifier only, MPL-2.0).",
+      "ref": "https://github.com/dequelabs/axe-core",
+      "type": "url"
+    },
+    {
+      "note": "Web performance and accessibility scoring architecture (Apache-2.0).",
+      "ref": "https://github.com/GoogleChrome/lighthouse",
+      "type": "url"
+    },
+    {
+      "note": "Core Web Vitals INP/CLS/LCP measurement specification.",
+      "ref": "https://github.com/WICG/web-vitals",
+      "type": "url"
+    },
+    {
+      "note": "W3C WCAG 2.2 accessibility standards.",
+      "ref": "https://github.com/w3c/wcag",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "ui-bank/behavioral-extractor",
+  "success_criteria": "Automated pipeline scores 100% of promoted registry items on WCAG AA, keyboard reachability, 3-viewport x 2-theme overflow, and JS bundle size, raising strict usability yield from 43% (13/30) to >=85% with reproducible sealed Chrome receipts.",
+  "target_consumers": [
+    "great-library/engines/ui-hub",
+    "siso-ui-bank/packages/cli",
+    "agency-os/packages/siso-blocks/ui"
+  ],
+  "tier": 1,
+  "title": "Automated Visual/Behavioral UI Component Extractor, A11y/Perf Scorer & MIT Registry Compiler",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Upgrades static metadata scraping into a verified UI component factory that renders MIT candidates in headless Chrome, extracts ARIA/keyboard state machines and Design DNA tokens, scores WCAG 2.2 AA and Core Web Vitals, and compiles only strictly usable components into registry.json — lifting usable yield from 43% to >=85%.",
+  "wired_in": []
+}

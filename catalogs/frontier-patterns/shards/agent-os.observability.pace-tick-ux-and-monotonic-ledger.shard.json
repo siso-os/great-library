@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Operators misread early-reset or stale status in 5-second comprehension tests, forked rollouts double-count totals, or local trace collector emits cloud egress.",
+  "id": "agent-os.observability.pace-tick-ux-and-monotonic-ledger",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Single zero-dep HTML/SVG/CLI/Waybar ViewModel (quotio, CodexBar, ccburn, Pyrra, agtrace — MIT/Apache-2.0): renders a 12px pace-tick SVG bar (actual fill, overhanging ideal-pace tick, ghosted projected_end_pct, early-reset cutoff, nested 5h micro-pill, striped grey STALE_UNKNOWN never 0%), time-aligned [now..+168h] Reset Gantt breaking lines on >2h unobserved gaps, OLS slope gated by min_points=3 & min_span=min(10%,6h), and per-(house, kind) uncertainty-whisker waste ledgers.",
+    "Scale session charts by active tokens (input + output + cache_creation, excluding cache_read per ccusage MIT) and render wide TTY, <80-col compact, NO_COLOR ASCII, and always-exit-0 Waybar JSON from one source.",
+    "Lifetime monotonic token ledger (siso-os/siso-token-lifetime, MIT / agent-os:work/token-meter): one UTC day row per (day, machine, provider, account, source, model) that is NEVER lowered when CLIs rotate/archive 92-day local transcripts (keptHigher / belowLedger guards), enforcing input + cachedInput + cacheWrite + output === tokens and fail-closed privacy rollups.",
+    "Local zero-cloud distributed tracing (kitlangton/motel, MIT): SQLite-backed local OTLP/HTTP collector with TUI, web UI, and agent query surface linking user prompt -> GenAI spans -> tool calls -> PR -> 7-day surviving commit without cloud telemetry egress."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT pace-tick quota visualization",
+      "ref": "https://github.com/nguyenphutrong/quotio",
+      "type": "url"
+    },
+    {
+      "note": "MIT burn-up Gantt & OLS slope guards",
+      "ref": "https://github.com/JuanjoFuchs/ccburn",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 unobserved-gap line breaks",
+      "ref": "https://github.com/prometheus-community/pyrra",
+      "type": "url"
+    },
+    {
+      "note": "MIT active-token session indicators",
+      "ref": "https://github.com/ccusage/ccusage",
+      "type": "url"
+    },
+    {
+      "note": "MIT local SQLite OTLP collector for agents",
+      "ref": "https://github.com/kitlangton/motel",
+      "type": "url"
+    },
+    {
+      "note": "Monotonic multi-machine token ledger",
+      "ref": "agent-os:work/token-meter/src/ledger.mjs",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "observability/metering",
+  "success_criteria": "Zero external charting/DB daemons; 100% ViewModel parity across web/CLI/Waybar; 0 renders of 0% on stale/expired windows; deleted transcripts never decrease ledger totals; unreadable rollup config fails closed.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 2,
+  "title": "Zero-Bloat Quota Observability ViewModel, Lifetime Monotonic Ledger & Local OTLP SQLite",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Replaces heavy multi-daemon Grafana/Prometheus/ClickHouse/Langfuse stacks (whose OTel token totals correlate at |r| < 0.3 with real subscription quotas!) with a single zero-dep ViewModel, an exact-sum multi-machine token ledger, and local zero-cloud OTLP tracing.",
+  "wired_in": []
+}

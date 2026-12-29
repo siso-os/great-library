@@ -1,0 +1,51 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Closed-loop bandit underperforms static siso-route policy on cost per passed job or drops pass count on the frozen 40-job work/evals suite.",
+  "id": "agent-os.routing.signed-outcome-bandit-router",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Today siso-route uses static policy floors and runtime/outcomes/receipt.py has 0 production callers, lacks tamper-evident signatures, and diverges from an incompatible fleet-update receipt dict.",
+    "Unifying all delivery, CI, lander, and eval outcomes into one Ed25519-signed, hash-chained OutcomeReceipt stream (reusing control_plane/prove-sign.mjs) extends existing a30/p15 contracts into an online closed-loop optimizer.",
+    "Tracking verified cost_per_accepted_change per (task_class, repo_shape, model_family, effort) automatically demotes models or prompts experiencing silent degradation, gateway 500 loops, or elevated revert rates within minutes.",
+    "Reserving a bounded exploration slice (e.g., 5% shadow/canary traffic) lets newly released cheap open-weight or flash models earn promotion via verified pass-rate receipts rather than manual benchmarks."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Preference-driven dynamic routing between strong and weak LLMs.",
+      "ref": "https://github.com/lm-sys/RouteLLM",
+      "type": "url"
+    },
+    {
+      "note": "RouteLLM paper on cost-quality Pareto routing.",
+      "ref": "https://arxiv.org/abs/2406.18665",
+      "type": "url"
+    },
+    {
+      "note": "Low-latency semantic request routing architecture.",
+      "ref": "https://github.com/vllm-project/semantic-router",
+      "type": "url"
+    },
+    {
+      "note": "Tutorial on Thompson Sampling for online contextual bandits.",
+      "ref": "https://arxiv.org/abs/1707.02038",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "routing/outcome-bandit",
+  "success_criteria": ">=95% of landed PRs emit a verified Ed25519-signed OutcomeReceipt; router shifts >=40% of eligible task classes to lower-cost tiers with 0 drop in 7-day merge-survival rate and >=25% lower cost per accepted change over 100 jobs.",
+  "target_consumers": [
+    "agent-os/runtime/outcomes",
+    "agent-os/fleet/tools/control_plane/route.py",
+    "agent-os/fleet/tools/control_plane/prove-sign.mjs",
+    "token-factory/cascade"
+  ],
+  "tier": 0,
+  "title": "Closed-Loop Contextual Bandit Routing from Ed25519-Signed OutcomeReceipts",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces static rule-table model selection with empirical cost-per-accepted-change Thompson/contextual bandit routing over signed OutcomeReceipts — cutting frontier-model overspend 3x-8x on routine jobs while routing hard tasks to proven winners without retry burn.",
+  "wired_in": []
+}

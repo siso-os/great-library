@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Offline reconciliation produces >0 divergent ledger or stock totals vs authoritative PG16 state, or p95 local query latency exceeds 50ms on 50k SKUs.",
+  "id": "agency-os.sync.offline-pos-engine",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "packages/siso-blocks/bos currently has zero local-sync or CRDT runtime dependencies and hydrates full workspace slices into the browser.",
+    "Current pg-store cursor paging and writer_epoch fencing handle online servers well, but cannot serve disconnected POS checkouts, warehouse scans, or partial mobile replicas.",
+    "Pairing a self-hosted Postgres logical-replication sync engine (PowerSync/Electric/Zero model) with embedded WASM SQLite/PGlite on device gives sub-10ms local reads over 50k+ SKUs.",
+    "Using explicit deterministic command-queue replay (never naive last-write-wins for money or inventory!) preserves strict stock-reservation and bigint ledger invariants when offline terminals reconnect alongside online registers."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Postgres-to-SQLite offline-first sync service.",
+      "ref": "https://github.com/powersync-ja/powersync-service",
+      "type": "url"
+    },
+    {
+      "note": "Postgres logical-replication HTTP sync engine.",
+      "ref": "https://github.com/electric-sql/electric",
+      "type": "url"
+    },
+    {
+      "note": "WASM Postgres running in-browser and edge runtimes.",
+      "ref": "https://github.com/electric-sql/pglite",
+      "type": "url"
+    },
+    {
+      "note": "Zero/Replicache local-first sync and server-authoritative mutation replay.",
+      "ref": "https://github.com/rocicorp/mono",
+      "type": "url"
+    },
+    {
+      "note": "High-performance CRDTs for non-transactional collaborative fields (notes/docs).",
+      "ref": "https://github.com/loro-dev/loro",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sync/offline-pos",
+  "success_criteria": "Browser/POS cold boot transfers <=16 KB gzipped; 1,000 offline sales queued while disconnected reconcile cleanly on reconnect with 0 duplicate postings, 0 negative stock balances under concurrent online checkout, and p95 local query latency <=50ms on 50k SKUs / 100k orders.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/bos/workspace/src/base",
+    "agency-os/packages/siso-blocks/bos/workspace/src/server/pg-store",
+    "agency-os/packages/orders-pos",
+    "agency-os/packages/inventory"
+  ],
+  "tier": 0,
+  "title": "Offline-First Local-Sync & Conflict-Safe POS/Mobile Engine",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Eliminates full-database browser hydration (100x smaller cold boot: <=16 KB vs full dump) and turns flaky retail/warehouse/field networks into sub-10ms local reads and writes with zero lost counter sales and zero negative-stock races on reconnect.",
+  "wired_in": []
+}

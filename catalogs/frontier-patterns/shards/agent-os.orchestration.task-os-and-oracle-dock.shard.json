@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "An action executes without oracle-dock.confirm capability, accepts executable template content, exposes veiled fields, or replays a consumed details_hash JWT.",
+  "id": "agent-os.orchestration.task-os-and-oracle-dock",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Task OS (agent-os:work/task-os, 77 files, 26 test suites): unifies work across chats, GitHub PRs, and plans with bearer-token (>=32 chars) single-house isolation (401/403/404 fencing), fleet lease matching, and Ed25519-signed portable client bundles (release-manifest.json + SHA256SUMS.sig). Needs direct ingestion from flywheel/siso-next-work and code-grader --agent NDJSON punch lists.",
+    "Oracle Dock (siso:packages/oracle-dock, hidden by sparse checkout — 0 integration in agent-os): reusable operator confirm/undo tray (888L OracleDockController state machine, 5m confirm / 2m undo windows, maxPerTurn=5, append-only audit log), ORACLE_DOCK_CAPABILITIES (read|propose|confirm|undo|audit), field-veil policy sealing, and strict rejection of executable strings (import|eval|javascript:|<script>).",
+    "Business-grade HITL approval primitives (extracted patterns from bellhop/nightmail/t3code/opencode-mobile + R44VC0RP/sidetone MIT webhook-to-iPhone Live Activities): (1) BEFORE INSERT DB trigger holding outbound replies when thread is suggest/escalated; (2) single-use Ed25519 JWT bound to canonical details_hash of sorted scalar params (409 details_changed on drift, atomic /consume jti); (3) stateless E2EE push relay returning 410 only on explicit dead-token codes (never 404); (4) webhook burst coalescing via coalesce_key."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT webhook-to-iPhone interactive agent approvals",
+      "ref": "https://github.com/R44VC0RP/sidetone",
+      "type": "url"
+    },
+    {
+      "note": "MIT pre-send DoH hygiene & outbound safety",
+      "ref": "https://github.com/anomalyco/nightmail",
+      "type": "url"
+    },
+    {
+      "note": "MIT webhook burst coalescing & 3-way key-rotation verdict",
+      "ref": "https://github.com/pingdotgg/t3code",
+      "type": "url"
+    },
+    {
+      "note": "Multi-source lost-work engine with Ed25519 client bundles",
+      "ref": "agent-os:work/task-os/README.md",
+      "type": "file"
+    },
+    {
+      "note": "Capability-gated confirm/undo state machine",
+      "ref": "siso:packages/oracle-dock/src/controller.ts",
+      "type": "file"
+    },
+    {
+      "note": "Field-veil sealing & XSS/executable rejection",
+      "ref": "siso:packages/oracle-dock/src/registration.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "orchestration/hitl",
+  "success_criteria": "Zero unapproved outbound writes on escalated threads; zero replayed action JWTs; foreign house selector returns 403/404 with zero leaked task IDs; Task OS ingests next-work & code-grader punch lists automatically.",
+  "target_consumers": [
+    "agent-os",
+    "agency-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Task OS Lost-Work Engine, Oracle Dock Confirm/Undo Tray & Cryptographic HITL Approvals",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Captures dropped work across chats, PRs, and plans inside house-isolated SQLite with Ed25519 client bundles, while wrapping every external/mutating AI proposal in a capability-gated, field-veiled, single-use-JWT confirm/undo operator surface.",
+  "wired_in": []
+}

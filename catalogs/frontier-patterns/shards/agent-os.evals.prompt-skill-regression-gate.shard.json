@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Eval variance prevents distinguishing a planted degraded skill from baseline within 5 replicates, or gate compute spend exceeds saved tokens over 30 days.",
+  "id": "agent-os.evals.prompt-skill-regression-gate",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Today work/evals stands at 0/40 unproven runs and skill-ablation harnesses sit unexecuted, allowing prompt/skill/hook edits to merge on prose review alone while steadily inflating Turn-0 context tax.",
+    "Running neutral-arm blinded evaluations with a cross-family judge, stratified task slice, paired bootstrap confidence intervals, and a hard token-budget ceiling turns prompt iteration into reproducible engineering.",
+    "Caching baseline arm scores per base SHA makes PR delta runs affordable and fast.",
+    "Automatically proposing deletion of any skill whose no-skill ablation delta is <=0 lets deterministic code walls carry quality at zero prompt-token cost."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Declarative prompt and agent A/B matrix evaluation framework.",
+      "ref": "https://github.com/promptfoo/promptfoo",
+      "type": "url"
+    },
+    {
+      "note": "Structured blinded LLM/agent evaluation harness.",
+      "ref": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "type": "url"
+    },
+    {
+      "note": "Metric-driven systematic prompt optimization and ablation discipline.",
+      "ref": "https://github.com/stanfordnlp/dspy",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "evals/skill-ab-gate",
+  "success_criteria": "Runs automatically on PRs touching runtime/hooks, runtime/skills, or AGENTS.md using cached baselines; catches 100% of planted degraded-skill fixtures (p < 0.05 or >15% token inflation) and trims >=25% of Turn-0 prompt bytes with zero pass-rate loss.",
+  "target_consumers": [
+    "agent-os/work/evals",
+    "agent-os/runtime/skills",
+    "agent-os/runtime/hooks"
+  ],
+  "tier": 1,
+  "title": "Automated Blinded Prompt, Skill & Hook A/B Regression Gate",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Stops Turn-0 prompt bloat, placebo edits, and silent skill regressions by gating every AGENTS.md, SKILL.md, system-prompt, and hook PR behind a blinded, paired-bootstrap A/B eval against origin/main — automatically pruning skills whose ablation delta is <=0.",
+  "wired_in": []
+}

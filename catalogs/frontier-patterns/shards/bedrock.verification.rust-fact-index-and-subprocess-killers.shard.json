@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Single missed finding, stale cache hit on renamed/deleted/SQL file, equal-hash blank screen passing green, or symlink write leaking into source tree.",
+  "id": "bedrock.verification.rust-fact-index-and-subprocess-killers",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Measured zero-dep Rust hot-path workers on 12,808-file / 99.75 MB monorepo (0 diffs vs TS references): siso-fact-index 336.7 ms -> 173.2 ms cold / 12.4 ms warm (27.1x); siso-leak-scan 13,205.9 ms -> 9.52 ms warm (1,387x) & git history 6.78 ms warm (2,765x); siso-git-guard 1,478.9 ms -> 399.7 ms warm (3.70x); siso-seam-xray 1,822.9 ms -> 219.7 ms (8.3x); resident live-types daemon 5,389 ms cold -> 125 ms warm (43.1x). Cache keys MUST be length-prefixed & domain-separated across parser, resolver, lockfile, policy, baseline, platform, and toolchain.",
+    "OSS Rust foundation (all MIT/Apache-2.0/CC0): oxc-project/oxc (oxlint 50-100x), oxc-project/tsrs, salsa-rs/salsa (incremental demand DAG), rkyv/rkyv (ns zero-copy mmap caches), BLAKE3, mongodb/kingfisher (Vectorscan 1,000+ secret rules), dmtrKovalenko/fff (Rust agent file search).",
+    "Subprocess-storm elimination: siso-pixel-diff (1920x1080 identical 3.46 ms = 54x, changed 9.57 ms = 20x; CRITICAL: always run blank-screen/console-error/AX checks even on equal hashes — caught 5/58 equal-hash failures!); pre-encoded GOP synthetic RTMP (peak RSS 50.8 -> 1.9 MiB = 26.9x); read-only symlink overlay replacing cpSync of 3,059 files (381.7 -> 12.8 ms = 29.8x); prebuilt Git seed template (49.7s -> 15.6s = 3.1x); causal completion barriers replacing 60ms sleeps; 1 resident media worker returning 36 peak records instead of 36,000 UTF-8 RMS lines (1,000x boundary cut). Use BSD-2 fast-ssim2 (kills AGPL dssim), fast_image_resize, and MIT odiff.",
+    "Observation-to-trusted HMAC-SHA256 CI proof planner (agent-os:bin/ci-proof-plan.py): binds reuse receipts via canonical JSON to commit OID, tree OID, workflow digest, policy inputs, and suite digests — failing closed on any 1-byte drift or unverified runner image."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT 50-100x JS/TS parser & linter",
+      "ref": "https://github.com/oxc-project/oxc",
+      "type": "url"
+    },
+    {
+      "note": "MIT demand-driven incremental computation DAG",
+      "ref": "https://github.com/salsa-rs/salsa",
+      "type": "url"
+    },
+    {
+      "note": "MIT zero-copy mmap cache serialization",
+      "ref": "https://github.com/rkyv/rkyv",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Vectorscan secret scanner",
+      "ref": "https://github.com/mongodb/kingfisher",
+      "type": "url"
+    },
+    {
+      "note": "BSD-2 AVX2 SSIMULACRA2 replacing AGPL dssim",
+      "ref": "https://github.com/imazen/fast-ssim2",
+      "type": "url"
+    },
+    {
+      "note": "MIT SIMD image diff",
+      "ref": "https://github.com/dmtrKovalenko/odiff",
+      "type": "url"
+    },
+    {
+      "note": "Fail-closed HMAC-SHA256 CI reuse planner",
+      "ref": "agent-os:bin/ci-proof-plan.py",
+      "type": "file"
+    },
+    {
+      "note": "3.1x prebuilt Git fixture template",
+      "ref": "siso-ecosystem:packages/testloop/fast-git-template.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "verification/rust-hot-paths",
+  "success_criteria": "Cold all-static parse+index p95 <1s on ~70 MB JS; warm single-edit delta <15 ms with 0 diffs vs reference; vacuity/health/AX checks never skipped on equal pixel hashes; 1-byte workflow/tree drift invalidates CI proof receipts.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Single-Pass Rust Fact Index, Resident Verify Daemon, HMAC Proof Plans & Subprocess-Storm Killers",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates 99%+ of file opens on warm edits (24,048 -> ~24 reads; 1,387x-2,765x leak-scan warm speedup; 43.1x warm type daemon) and kills 120x-1,000x subprocess/boundary storms across pixel diff, synthetic media, symlink overlays, and Git fixtures.",
+  "wired_in": []
+}

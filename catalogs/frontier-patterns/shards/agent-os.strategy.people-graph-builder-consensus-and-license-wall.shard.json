@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "A blocked-license dependency enters a permissive repo, a rejected anti-pattern is rebuilt without >=10x measured proof, or any of the 8 corrected audit facts regresses into stale docs.",
+  "id": "agent-os.strategy.people-graph-builder-consensus-and-license-wall",
+  "kind": "research",
+  "pillar": "agent-os",
+  "reasoning": [
+    "7/7 cross-builder consensus across 177 practices (poteto, Theo Browne, Alex Hormozi, AI Engineer speakers, David Ondrej, IndyDevDan, Boris Cherny, Armin Ronacher): (1) isolated cloud sandboxes + proxy-only secret injection; (2) real production incidents -> eval sets + multi-trial pass^k + cross-family calibrated judges; (3) verification harness & typed constraints beat AGENTS.md prose (audit & delete stale scaffolding every model release — Eugene Yan cut discovery prompt ~50%/release); (4) measure total cost per completed task, not per-token list price, and default effort to high/medium (avoid xhigh); (5) build 'pit of success' frameworks/libraries where shortest path = best path; (6) protect infinite-game compounding by working only on the single biggest constraint (Hormozi) and cutting time delay/effort; (7) named human sign-off on prod with agent-assembled intent+trade-off evidence (never 2,000-line raw diffs).",
+    "Hard License & Closed-Source Reject Wall (NEVER copy code into MIT repos): CLOSED daytonaio/daytona (use gondolin/smolvm/arcbox/microsandbox); FSL-1.1 convex-backend, crush, Ataraxy-Labs/inspect (sem & weave ARE Apache-2.0!), nativelink, gitbutler; BSL-1.1/SSPL/ELv2/RSALv2 restatedev/restate, inngest, mksglu/context-mode (use headroom/caveman), redis 7.4+ (use Valkey); Commercial remotion (use fframes/html-video/bloodshot), tldraw, semgrep-rules; AGPL-3.0 midday, plane, twenty, firecrawl (anydoc/pdf-inspector ARE MIT!), dssim (use fast-ssim2), lightpanda (external smoke pilot only); GPL-3.0 baku (pattern/CLI only), mergiraf (use weave), hakoniwa; LGPL sub2api; UNLICENSED (idea-only) bellhop, radiant, casket, thorn, fiend.",
+    "Do-Not-Build Rejections (44/65 top-labs finds already covered or broken): reject Grafana/ClickHouse/Langfuse for quota dashboards (|r|<0.3), LLMLingua on code/SHAs, PGlite for PG16 parity, raw cp of SQLite WAL (use VACUUM INTO), batching unproven PRs, early-stop on first red check, and writing a 9th unwired Rust spike before wiring existing ones.",
+    "8 Prior-Audit Factual Corrections preserved: (1) anomalyco/rift IS MIT (Cargo.toml:7); (2) anomalyco/terminal-control ships prebuilt libghostty-vt npm binaries (no Zig build needed); (3) anomalyco/deadbolt exposes 10 real hardening gaps including live /v1-admin bypass; (4) anomalyco/psychoscript solves VM confinement + restart durability that node:vm cannot; (5) anomalyco/strobe adds 15+ validity refusals + V8 dominator leak analysis beyond median(15); (6) anomalyco/tear DbGates is pluggable beyond MySQL + ELF vdso + tpbt2_ tokens; (7) anomalyco/browse rewrote to Rust+QuickJS + Firefox --webext + #701/#961 fixes; (8) always verify live PR merge state before rebuilding Wave 1-4 primitives."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Lauren Tan (poteto): cross-family judges & verification as 100x-1000x infra",
+      "ref": "https://www.youtube.com/watch?v=Zc07HI9Ppxk&t=1440s",
+      "type": "url"
+    },
+    {
+      "note": "Theo Browne: total cost per completed task over token list price",
+      "ref": "https://www.youtube.com/watch?v=KSV-7ywHxeU&t=531s",
+      "type": "url"
+    },
+    {
+      "note": "AI Engineer: stateless brain vs sandbox hands & proxy secret injection",
+      "ref": "https://www.youtube.com/watch?v=9QebvrrY3KY&t=261s",
+      "type": "url"
+    },
+    {
+      "note": "Alex Hormozi: single biggest constraint & infinite-game compounding",
+      "ref": "https://www.youtube.com/watch?v=HKbFUWJwEG0&t=3762s",
+      "type": "url"
+    },
+    {
+      "note": "Armin Ronacher: start factories small & respect budget physics",
+      "ref": "https://www.youtube.com/watch?v=dgJTsBdvgkg",
+      "type": "url"
+    },
+    {
+      "note": "219 verified permissive repos + 62 verified license traps",
+      "ref": "https://github.com/siso-os/great-library",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "strategy/consensus-and-traps",
+  "success_criteria": "0 AGPL/GPL/BSL/FSL/ELv2/unlicensed verbatim copies merged; 0 redundant unwired engines created before wiring existing tested packages; every major harness release runs a deletion/scaffolding audit.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock",
+    "great-library",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "Cross-Builder People Graph Consensus (217 Builders), Verified OSS License Wall & Prior-Audit Corrections",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Distills 94,000+ timestamped practitioner claims into the 7/7 consensus laws of agent engineering AND saves weeks of legal/engineering rework by codifying 62 verified license/closed-source traps, 44 rejected top-labs ideas, and 8 corrected prior-audit mistakes.",
+  "wired_in": []
+}

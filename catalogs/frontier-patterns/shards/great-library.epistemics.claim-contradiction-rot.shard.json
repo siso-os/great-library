@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "False-positive contradiction rate exceeds 10% on non-conflicting paraphrases, or a revoked DOI remains uncited-as-clean in search outputs.",
+  "id": "great-library.epistemics.claim-contradiction-rot",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "World Graph tracks paper tombstones, People Graph verifies speaker quotes and stance history, and Declassified enforces 4-truth labels — yet contradictions across these graphs (e.g., a shard citing a retracted DOI or a speaker reversing an earlier 2024 stance) go undetected.",
+    "Normalizing claims into structured tuples (subject, predicate, object, polarity, date, source_sha256, truth_level) enables deterministic detection of direct conflicts, temporal supersession, and retraction propagation with zero LLM hallucination.",
+    "Pairing HTTP link checks with Wayback CDX lookup and WARC/WACZ pinning preserves evidence before external sources rot.",
+    "Surfacing unresolved epistemic conflicts directly inside search responses keeps downstream agents grounded in current truth."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "W3C Web Annotation data model for anchored claims.",
+      "ref": "https://www.w3.org/TR/annotation-model/",
+      "type": "url"
+    },
+    {
+      "note": "WARC web archive preservation standard.",
+      "ref": "https://iipc.github.io/warc-specifications/",
+      "type": "url"
+    },
+    {
+      "note": "Web Archive Collection Zipped immutable snapshot format (Apache-2.0).",
+      "ref": "https://github.com/webrecorder/wacz-format",
+      "type": "url"
+    },
+    {
+      "note": "Crossref retraction and correction metadata API (MIT).",
+      "ref": "https://github.com/crossref/rest-api-doc",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "epistemics/contradiction-rot",
+  "success_criteria": "Flags 100% of seeded retracted-DOI citations, 100% of 404/gone canonical URLs (resolving archived snapshots where available), and >=90% precision on temporal stance reversals across a 100-claim gold set.",
+  "target_consumers": [
+    "world-graph/packages/compiler/standing.core.ts",
+    "world-graph/packages/graph/graph.evidence.ts",
+    "people-graph/positions",
+    "great-library/catalogs/declassified",
+    "great-library/catalogs/architecture-patterns/shards"
+  ],
+  "tier": 1,
+  "title": "Cross-Graph Claim Verification, Citation-Rot Watcher & Temporal Contradiction Detector",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Stops agents from citing retracted papers, dead URLs, reversed speaker stances, or mutually contradictory shards by continuously auditing normalized claim triples and archive snapshots across World Graph, People Graph, Declassified records, and Great Library shards.",
+  "wired_in": []
+}

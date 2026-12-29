@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any published arena win fails to reproduce within +-10% on a clean runner from the pinned corpus hash, or contenders execute under unequal hardware/input budgets.",
+  "id": "great-library.bench.oss-arena-harness",
+  "kind": "benchmark",
+  "pillar": "great-library",
+  "reasoning": [
+    "library-bench currently measures only self-retrieval and does not race SISO components against top permissive OSS tools (Tantivy, DuckDB, sqlite-vec, shadcn registries, inspect_ai) on identical frozen corpora and budgets.",
+    "A declarative arena manifest (task, corpus_sha256, contenders[] with pinned OSS commit + SPDX license, metrics[], resource_caps) enforces apples-to-apples comparisons.",
+    "Separating measurement from grading via frozen read-only evaluation sets eliminates benchmark gaming and Goodhart drift.",
+    "Publishing SHA-256-sealed arena receipts links every competitive claim directly to replayable bytes and triggers regression alerts at >5% slowdown or >1% accuracy drop."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Reproducible evaluation harness architecture (MIT).",
+      "ref": "https://github.com/UKGovernmentBEIS/inspect_ai",
+      "type": "url"
+    },
+    {
+      "note": "Side-by-side evaluation matrix model (MIT).",
+      "ref": "https://github.com/promptfoo/promptfoo",
+      "type": "url"
+    },
+    {
+      "note": "Statistically rigorous micro-benchmarking (Apache-2.0/MIT).",
+      "ref": "https://github.com/bheisler/criterion.rs",
+      "type": "url"
+    },
+    {
+      "note": "Deterministic CI performance ratchets (MIT).",
+      "ref": "https://github.com/codspeedhq/codspeed-node",
+      "type": "url"
+    },
+    {
+      "note": "High-performance analytical benchmark baseline (MIT).",
+      "ref": "https://github.com/duckdb/duckdb",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "bench/oss-arena",
+  "success_criteria": ">=3 core categories (search/retrieval, UI component verification, entity resolution) run reproducible side-by-side arenas against >=5 pinned OSS contenders with SHA-256-sealed receipts and automatic alerts at >5% latency regression or >1% accuracy drop.",
+  "target_consumers": [
+    "great-library/engines/library",
+    "great-library/schemas/benchmark.schema.json",
+    "world-graph/packages/evalgate",
+    "world-graph/packages/parity"
+  ],
+  "tier": 1,
+  "title": "Reproducible Head-to-Head OSS Benchmark Arena & Regression Ratchet",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces unverified 'faster/better' claims with containerized, hardware-recorded side-by-side arena runs proving SISO components beat top-10 permissive OSS contenders on latency, memory, accuracy, token cost, and license cleanliness — ratcheted on every commit.",
+  "wired_in": []
+}

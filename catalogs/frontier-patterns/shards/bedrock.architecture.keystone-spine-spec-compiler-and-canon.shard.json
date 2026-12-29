@@ -1,0 +1,56 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Faster verification fails to cut GQ-023 accepted-change cost, >25% of spec-compiled screens require manual src/ edits, or any Canon rule exists without a killing machine fixture.",
+  "id": "bedrock.architecture.keystone-spine-spec-compiler-and-canon",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Master Keystone (MGQ-260): spreading focus across 20 additive projects yields 0 escape velocity; making tamper-proof out-of-band reality verification run in <2s at $0 simultaneously unlocks 1,000x compute search, 50-variant UI tournaments, automated spell ranking, and zero-review-cliff autonomous merges.",
+    "Spec-as-Source Compiler (MGQ-001/004/007/020/200/259): compile <500-line declarative Entity Dependency Graph (EDG v2, existing 3,942 LOC packages/edg) + Cedar symbolic auth proofs + screen specs into disposable generated SQL/TS/UI; store immutable Intent Commits + Verification Receipts in git (killing the +441.5% diff review cliff & 49% churn); apply quarterly 100x-Model Stress Tests deleting Model-Substitutes (dV/dM < 0) and compounding Model-Complements (dV/dM > 0).",
+    "12 Executable Canon Pillars (siso-ecosystem:corpus/CANON-PILLARS.json — prose without a machine hook is deleted): ExO 2.0 (CP01), Musk 5-Step & Physical Floors (CP02), Simple Made Easy pure *.core.ts cores (CP03), Inverse Constraint Pyramid (CP04), TigerStyle bounded loops & DST (CP05), DDIA idempotency/outbox/integer money (CP06), Deep Modules & Slice Doors (CP07), Goldratt Theory of Constraints (CP08), CD/Accelerate zero skips (CP09), Meadows feedback loops & 90d doc GC (CP10), Antifragile scar vaccines (CP11), Helmer 7 Powers sovereign counter-positioning (CP12).",
+    "Living Problem Taxonomy (62 nodes across 12 L1 domains) & God Questions Doctrine (5 hard rules): NEVER store derived score/status/grade in registries — recompute live from HEAD-bound receipts (stale = failed, UNWIRED = failed); ban unmeasured multipliers; measure everything against L0 North Star GQ-023 (cost per 14-day-unreverted accepted change reaching DEV); every question ends in a 3-code falsifier (0 survives, 1 falsified, 2 unmeasurable)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MGQ-260 keystone, MGQ-001 spec compiler, MGQ-200/259 100x-model stress test",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+      "type": "file"
+    },
+    {
+      "note": "5 hard rules & 3-code falsifier discipline",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/DOCTRINE.md",
+      "type": "file"
+    },
+    {
+      "note": "12 Canon Pillars mapped to machine hooks",
+      "ref": "siso-ecosystem:corpus/CANON-PILLARS.json",
+      "type": "file"
+    },
+    {
+      "note": "62-node L0-L3 Problem Taxonomy graph",
+      "ref": "siso-ecosystem:packages/think/fixtures/seed-problem-taxonomy.json",
+      "type": "file"
+    },
+    {
+      "note": "Existing 3,942 LOC Entity Dependency Graph compiler",
+      "ref": "siso-ecosystem:packages/edg/index.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "architecture/first-principles",
+  "success_criteria": "Verification latency tau_v <2s; GQ-023 cost per 14-day-unreverted accepted change falls >=3x in 30d; >=90% of new endpoints/screens compile from spec-only commits; 0 stored/stale status grades in registries.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os",
+    "agency-os",
+    "great-library"
+  ],
+  "tier": 0,
+  "title": "Master Keystone Verification Spine, Spec-as-Source Compiler, 12 Canon Pillars & GQ-023 Problem Graph",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Unifies 20 competing moonshots into ONE multiplicative keystone (<2s CoW + out-of-band oracles + stigmergic spells + GQ-023 cost meter) and invests exclusively in Model-Complements (dV/dM > 0: specs, oracles, verified datasets) whose value compounds as models improve 100x.",
+  "wired_in": []
+}
