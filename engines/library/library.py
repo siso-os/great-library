@@ -149,9 +149,12 @@ def opened(where, root=ROOT):
 
 
 def inputs_sha256(root=ROOT):
-    """Deterministic SHA-256 over the benchmark spec, AGENTS.md, this engine, and every indexed record."""
+    """Deterministic SHA-256 over the benchmark spec, this engine, and every indexed record.
+
+    AGENTS.md is generated, so it is not an input. The replay still counts its tokens.
+    """
     h = hashlib.sha256()
-    for rel_path in ("AGENTS.md", "schemas/discovery-benchmark.json", "engines/library/library.py"):
+    for rel_path in ("schemas/discovery-benchmark.json", "engines/library/library.py"):
         h.update(rel_path.encode("utf-8") + b"\0")
         h.update((root / rel_path).read_bytes() + b"\0")
     for where, title, text in records(root):
