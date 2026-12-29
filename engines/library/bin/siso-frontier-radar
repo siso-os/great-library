@@ -1,0 +1,3 @@
+#!/bin/sh
+# Demand-Driven Frontier Radar: rank unmet search gaps into siso.shard/1 briefs offline.
+exec python3 -B "$(dirname "$0")/../frontier_radar.py" "$@"

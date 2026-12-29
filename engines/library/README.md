@@ -17,3 +17,14 @@ For each ID the catalog comes first, followed by inputs ordered by update time, 
 To distinguish batches with the same filenames, pass one distinct, relative `--intake-ref` per input directory in argument order. For example, `--from scratch/a scratch/b --intake-ref intake/a --intake-ref intake/b` prefixes each ledger path with the matching reference. The backlog ranks unwired records by ascending tier, preserving catalog order within each tier.
 
 The optional ledger records one entry per new raw file hash with its intake-relative path, UTC collection time and shard ID. [Bedrock's distiller](https://github.com/siso-os/siso-ecosystem/blob/0994ba8267f9dfbfe2aa50d52ba77b9a51a16cda/packages/compound/distill.ts) reads these hashes and owns cross-mapping and promotion decisions. Here, `distill` groups records by pillar, sub-pillar, tier and stage. The backlog includes every record with no callers. `query` accepts multiple directories, exact field filters and case-insensitive search terms that must all match.
+
+## Demand-Driven Frontier Radar
+
+Rank unmet search telemetry (or Day-0 coverage gaps directly from [os-map.json](../../catalogs/os-coverage-map/os-map.json)) into deterministic `siso.frontier-radar/1` reports containing `siso.shard/1`-compatible research briefs:
+
+```sh
+engines/library/bin/siso-frontier-radar --from-os-map --top 20 --json --strict
+engines/library/bin/siso-frontier-radar --telemetry scratch/misses.jsonl --min-misses 2 --markdown --out scratch/radar.md
+```
+
+Use `engines.library.frontier_radar.record_query_miss()` to atomically append scrubbed query-miss telemetry (fails closed on home paths, emails, tokens, private IPs, or deny-listed names). Exit codes: `0` valid report, `1` strict policy/schema failure, `2` invalid input or CLI error.
