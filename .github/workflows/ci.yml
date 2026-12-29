@@ -108,13 +108,23 @@ jobs:
         run: |
           python3 -B engines/library/emit_site_facts.py --check
           python3 -B web/build.py --check
+      - name: Cache pinned public inspection contract
+        id: inspection-contract-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/inspection-contract
+          key: inspection-v1-a65bd4dbdca0090bd9d0215bd09d92c666ebe12c-6a27611e36cac4554d9745c4a74534bf3f4bdd85768a8fba18b4499ce702dfdb
       - name: Validate both documents against the pinned public inspection contract
         env:
           REVISION: a65bd4dbdca0090bd9d0215bd09d92c666ebe12c
           SHA256: 6a27611e36cac4554d9745c4a74534bf3f4bdd85768a8fba18b4499ce702dfdb
+          CACHE_HIT: ${{ steps.inspection-contract-cache.outputs.cache-hit }}
         run: |
-          contract="$RUNNER_TEMP/inspection-v1.json"
-          curl -fsSL "https://raw.githubusercontent.com/siso-os/agent-os/$REVISION/docs/inspection-v1.json" -o "$contract"
+          contract="$RUNNER_TEMP/inspection-contract/inspection-v1.json"
+          if [ "$CACHE_HIT" != "true" ] || [ ! -f "$contract" ]; then
+            mkdir -p "$RUNNER_TEMP/inspection-contract"
+            curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors "https://raw.githubusercontent.com/siso-os/agent-os/$REVISION/docs/inspection-v1.json" -o "$contract"
+          fi
           echo "$SHA256  $contract" | sha256sum -c -
           python3 -B engines/library/tests/test_site_facts.py --contract "$contract"
       - name: Declassified shelf
@@ -126,15 +136,27 @@ jobs:
       - name: Books
         if: needs.plan.outputs.run_books == 'true'
         run: cd engines/books && python3 -m unittest discover -s tests
+      - name: Cache gitleaks
+        id: gitleaks-cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/tools
+          key: gitleaks-${{ runner.os }}-${{ runner.arch }}-8.30.1-551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
       - name: Secrets, in every commit
         env:
           VERSION: 8.30.1
           SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          CACHE_HIT: ${{ steps.gitleaks-cache.outputs.cache-hit }}
         run: |
-          curl -fsSL -o /tmp/gitleaks.tgz "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
-          echo "${SHA256}  /tmp/gitleaks.tgz" | sha256sum -c -
-          tar -xzf /tmp/gitleaks.tgz -C /tmp gitleaks
-          /tmp/gitleaks git --redact --no-banner .
+          if [ "$CACHE_HIT" != "true" ] || [ ! -x "$RUNNER_TEMP/tools/gitleaks" ]; then
+            curl -fsSL --retry 3 --retry-delay 2 --retry-all-errors -o "$RUNNER_TEMP/gitleaks.tgz" "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+            echo "${SHA256}  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+            mkdir -p "$RUNNER_TEMP/tools"
+            tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP/tools" gitleaks
+            rm -f "$RUNNER_TEMP/gitleaks.tgz"
+          fi
+          test -x "$RUNNER_TEMP/tools/gitleaks"
+          "$RUNNER_TEMP/tools/gitleaks" git --redact --no-banner .
   people-graph:
     needs: plan
     if: needs.plan.outputs.run_people_graph == 'true'
