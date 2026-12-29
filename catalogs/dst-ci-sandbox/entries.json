@@ -239,6 +239,315 @@
         "commit": "20320c6fdfe3ca25572a6bdd67509079f6df5150",
         "locator": "branch:main"
       }
+    },
+    {
+      "id": "dst-ci-sandbox/hyperfine",
+      "shelf": "dst-ci-sandbox",
+      "title": "sharkdp/hyperfine",
+      "summary": "Compare command wall times with warmups, preparation commands, and JSON or Markdown reports. Hyperfine measures the whole command without attributing time to internal steps.",
+      "tags": [
+        "ci",
+        "benchmarking",
+        "cli",
+        "statistics",
+        "wall-time",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/sharkdp/hyperfine",
+        "retrieved_at": "2026-12-28",
+        "licence": "Apache-2.0",
+        "commit": "c5161524980522320c7d3425e714cc0965a869a5",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/codspeed",
+      "shelf": "dst-ci-sandbox",
+      "title": "CodSpeedHQ/codspeed",
+      "summary": "Detect CI performance regressions in benchmarks and executables with CPU simulation or wall-time measurements. Workflow dependencies and cache misses need separate tracing.",
+      "tags": [
+        "ci",
+        "benchmarking",
+        "cpu",
+        "simulation",
+        "performance",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/CodSpeedHQ/codspeed",
+        "retrieved_at": "2026-12-28",
+        "licence": "Apache-2.0",
+        "commit": "cea0bd52f99cdc89e0f2128e7f6f0c3c68988651",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/actions-timeline",
+      "shelf": "dst-ci-sandbox",
+      "title": "Kesin11/actions-timeline",
+      "summary": "Plot GitHub Actions jobs and steps on a Gantt timeline and follow the critical path through job dependencies. API rate limits apply and individual test hooks need separate instrumentation.",
+      "tags": [
+        "ci",
+        "github-actions",
+        "critical-path",
+        "tracing",
+        "gantt",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Kesin11/actions-timeline",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "df06d195b6a36dd2bc899b686446a5adb7b8dd89",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/otel-cicd-action",
+      "shelf": "dst-ci-sandbox",
+      "title": "dash0hq/otel-cicd-action",
+      "summary": "Export GitHub Actions workflow, job, and step spans using OpenTelemetry CI/CD conventions. Run after workflow completion for a full trace and investigate bottlenecks manually.",
+      "tags": [
+        "ci",
+        "github-actions",
+        "opentelemetry",
+        "tracing",
+        "cicd",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/dash0hq/otel-cicd-action",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "e8088d0dee80779822edddc6c7c4932e26949e2c",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/github-actions-profiler",
+      "shelf": "dst-ci-sandbox",
+      "title": "utgwkk/github-actions-profiler",
+      "summary": "Compare historical GitHub Actions step durations across runs of a job at P50, P90, P95, and P99. API timings alone cannot explain individual test or cache delays.",
+      "tags": [
+        "ci",
+        "github-actions",
+        "profiling",
+        "percentiles",
+        "duration",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/utgwkk/github-actions-profiler",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "938ffd4d44064a3a39160e8d8a161bd35b652e41",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/pytest-durations",
+      "shelf": "dst-ci-sandbox",
+      "title": "blake-r/pytest-durations",
+      "summary": "Separate pytest fixture costs from test setup, call, and teardown durations. Use it to locate slow Python tests within a job, leaving workflow dependencies and caching to other tools.",
+      "tags": [
+        "ci",
+        "python",
+        "pytest",
+        "profiling",
+        "fixtures",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/blake-r/pytest-durations",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "4350c759a77a6c0801f3347c7156a38d80899a9f",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/pytest-split",
+      "shelf": "dst-ci-sandbox",
+      "title": "jerry-git/pytest-split",
+      "summary": "Balance pytest shards by historical test duration to shorten the slowest CI job. Persist and refresh .test_durations so the split reflects the current suite.",
+      "tags": [
+        "ci",
+        "python",
+        "pytest",
+        "sharding",
+        "test-balancing",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jerry-git/pytest-split",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "19abca7cc357247632cf033e0f38314339a63fb3",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/flakemetry",
+      "shelf": "dst-ci-sandbox",
+      "title": "AKogut/flakemetry",
+      "summary": "Track flaky tests across runs with OpenTelemetry spans and use trace history to investigate intermittent failures. Build and cache steps need their own instrumentation.",
+      "tags": [
+        "ci",
+        "flaky-tests",
+        "flake-intelligence",
+        "opentelemetry",
+        "tracing",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/AKogut/flakemetry",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "07e3f53dfc4d2bd88328010ee79ae88d2a759e97",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/typescript-go",
+      "shelf": "dst-ci-sandbox",
+      "title": "microsoft/typescript-go",
+      "summary": "Speed up TypeScript type checking with the native Go compiler port, tsgo. Verify compiler flag support and diagnostic parity against tsc before switching CI.",
+      "tags": [
+        "ci",
+        "typescript",
+        "go",
+        "tsgo",
+        "type-checking",
+        "native",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/microsoft/typescript-go",
+        "retrieved_at": "2026-12-28",
+        "licence": "Apache-2.0",
+        "commit": "89d5d5b2849a0db0957065889ca58536fa6d2e4a",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/sccache",
+      "shelf": "dst-ci-sandbox",
+      "title": "mozilla/sccache",
+      "summary": "Reuse Rust, C, and C++ compiler outputs across CI runs with local storage, S3, GCS, or GitHub Actions cache storage. Linking and test scheduling remain separate.",
+      "tags": [
+        "ci",
+        "rust",
+        "c",
+        "cpp",
+        "compiler-cache",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/mozilla/sccache",
+        "retrieved_at": "2026-12-28",
+        "licence": "Apache-2.0",
+        "commit": "ea0e1662be94f741dbeed4447428269e08d8d7a3",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/mold",
+      "shelf": "dst-ci-sandbox",
+      "title": "rui314/mold",
+      "summary": "Reduce Linux build time with a parallel ELF linker for native binaries. Mach-O targets on macOS require a different linker.",
+      "tags": [
+        "ci",
+        "linker",
+        "elf",
+        "linux",
+        "native",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rui314/mold",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "b5a9409eb9a5c79c5fa41b4a104cef07bf2e6284",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/moon",
+      "shelf": "dst-ci-sandbox",
+      "title": "moonrepo/moon",
+      "summary": "Run only affected tasks in a polyglot monorepo and reuse cached outputs across CI workers. Projects must describe tasks and dependencies in moon configuration.",
+      "tags": [
+        "ci",
+        "monorepo",
+        "task-runner",
+        "caching",
+        "affected",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/moonrepo/moon",
+        "retrieved_at": "2026-12-28",
+        "licence": "MIT",
+        "commit": "5da9848112aa0557fa2894a62b245858d24e3094",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/buck2",
+      "shelf": "dst-ci-sandbox",
+      "title": "meta/buck2",
+      "summary": "Use Buck2 for incremental builds with asynchronous dependency evaluation, remote execution, and shared caching. Migrating an existing build requires translating targets and rules.",
+      "tags": [
+        "ci",
+        "rust",
+        "build-system",
+        "remote-execution",
+        "caching",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/meta/buck2",
+        "retrieved_at": "2026-12-28",
+        "licence": "Apache-2.0",
+        "commit": "3a416eeb623b56081b9015b53660bb1e2245d4c0",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "dst-ci-sandbox/swe-ci",
+      "shelf": "dst-ci-sandbox",
+      "title": "SKYLENAGE-AI/SWE-CI",
+      "summary": "Evaluate coding agents on repeated software maintenance tasks with CI feedback across code revisions. SWE-CI measures agent performance in a benchmark suite outside production workflows.",
+      "tags": [
+        "ci",
+        "benchmarking",
+        "agents",
+        "maintenance",
+        "evaluation",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/SKYLENAGE-AI/SWE-CI",
+        "retrieved_at": "2026-12-28",
+        "licence": "Apache-2.0",
+        "commit": "b2a0620f0168a5a89681be7919a98d9a49ab22af",
+        "locator": "branch:main"
+      }
     }
   ]
 }
