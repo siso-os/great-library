@@ -21,6 +21,7 @@ Portable, standard-library-only Atlas verification, atom collectors, identity re
 Every path comes from CLI flags or environment variables with neutral defaults (`$XDG_DATA_HOME/atlas` or `~/.local/share/atlas`):
 
 - `ATLAS_HOME`: base directory for `atoms/`, `raw/`, `stage/`, `atlas.sqlite`, `rebuild.lock`, and logs
+- `--builder PATH` overrides `ATLAS_BUILDER`. Supply a Python script that writes the new SQLite index to the path passed via `--out`. By default the runner looks for `build.py` beside `rebuild.py`. This checkout does not include that script. A missing builder records a failure in `status.jsonl` and exits 1 with the live index intact.
 - `ATLAS_DOMAINS_DIR`: base directory for external SQLite domain stores (`books/books.sqlite`, `people/people_v2.sqlite`, `github/identity/identity.sqlite`)
 - `ATLAS_BOOKS_DB`, `ATLAS_PASSAGES_DB`, `ATLAS_PEOPLE_DB`, `ATLAS_CARDS_DB`: explicit SQLite paths
 - `ATLAS_REPO`, `ATLAS_KNOWLEDGE_DIR`: local repository and transcript directories for `identity.py`, `graph_import.py`, `doctor.py`, and `rebuild.py`
@@ -31,5 +32,6 @@ Every path comes from CLI flags or environment variables with neutral defaults (
 ```bash
 python3 engines/atlas-check/many.py 100 8 python3 -m unittest engines/atlas-check/tests/test_many.py
 python3 engines/atlas-check/doctor.py --db /path/to/atlas.sqlite --json
+python3 engines/atlas-check/rebuild.py --builder /path/to/build.py --collect none
 python3 -m unittest discover -s engines/atlas-check/tests
 ```
