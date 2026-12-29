@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "A planted outage spends 2% of a 30-day budget in an hour with no page, or a stopped exporter reads as healthy.",
+  "id": "observability-sre-os.slo.multiwindow-burn-rate-from-one-objective",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "An SLI is good events divided by valid events, measured as close to the user as possible. Host load is a cause to investigate, not a promise to a user.",
+    "For a 99.9% objective over 30 days, the SRE Workbook's starting point pages at 14.4x burn over 1 hour (2% of budget) and 6x over 6 hours (5%), and opens a ticket at 1x over 3 days (10%).",
+    "Each long window is joined with a short window about one twelfth as long. The long one gives significance and the short one makes the alert stop soon after recovery.",
+    "Generate the rules from the objective and test them with synthetic series. Test a fast burn, a slow burn, a recovered incident and no traffic.",
+    "Low-traffic services break ratio alerts because one failure can look like total loss. Add synthetic requests, pool related services or state a minimum event count.",
+    "No data is not success. A missing SLI series raises its own alert.",
+    "A budget policy agreed beforehand states what stops when the budget is spent. Without that consequence, the SLO is only a chart."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://sre.google/workbook/alerting-on-slos/",
+      "note": "Multiwindow, multi-burn-rate alerts."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/workbook/error-budget-policy/",
+      "note": "Example budget policy."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/service-level-objectives/",
+      "note": "SLI and SLO definitions."
+    },
+    {
+      "type": "url",
+      "ref": "https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/",
+      "note": "Rule unit tests."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/slok/sloth",
+      "note": "Apache-2.0 SLO rule generator."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/OpenSLO/OpenSLO",
+      "note": "Apache-2.0 objective format."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/slo",
+  "success_criteria": "Synthetic series for fast burn, slow burn, recovery and missing data each produce exactly the expected page, ticket, reset and no-data alert, and the generated rules match the reviewed objective.",
+  "target_consumers": [
+    "bedrock-machine/ops",
+    "bedrock/packages/truth"
+  ],
+  "tier": 1,
+  "title": "Multiwindow burn-rate alerts compiled from one objective file",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Alert on how fast users are losing the promised service. One reviewed objective replaces scattered threshold alerts and says when to page, ticket or do nothing.",
+  "wired_in": []
+}

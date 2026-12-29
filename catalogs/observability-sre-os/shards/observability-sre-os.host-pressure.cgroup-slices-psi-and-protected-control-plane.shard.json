@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The batch job causes an OOM kill or missed probe in the serving or control slice, or its own OOM kill is reported as a generic exit.",
+  "id": "observability-sre-os.host-pressure.cgroup-slices-psi-and-protected-control-plane",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Put serving, control and batch work in separate cgroup v2 slices. Limits apply to the whole subtree, so child processes cannot escape them.",
+    "memory.high throttles and reclaims, memory.max is the hard limit that can invoke the OOM killer. Set high below max to leave room to react.",
+    "Protect the database and remote access with memory.low or memory.min. Protection must also be granted by every ancestor or it has no effect.",
+    "Use pressure stall information, not only free memory. PSI shows time lost waiting, while a full page cache is normal.",
+    "systemd-oomd acts on cgroup pressure or swap before the kernel does. Without swap a machine can livelock before it reacts, as its manual warns. Opt batch slices in and keep critical slices out.",
+    "Set memory.oom.group when a half-killed service is worse than a restarted one.",
+    "Read memory.events after a run. An OOM kill of a child often appears to the parent only as an unexplained failure.",
+    "Bound process count, file descriptors, CPU weight and I/O too. Fork and disk storms bypass a memory limit."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "note": "Memory controller and protection semantics."
+    },
+    {
+      "type": "url",
+      "ref": "https://docs.kernel.org/accounting/psi.html",
+      "note": "Pressure stall information."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html",
+      "note": "systemd-oomd requirements, including swap."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html",
+      "note": "Unit resource settings."
+    },
+    {
+      "type": "url",
+      "ref": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+      "note": "Mixing priority classes on shared machines."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/facebookincubator/below",
+      "note": "Apache-2.0 cgroup-aware resource history."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/host-pressure",
+  "success_criteria": "A planted memory hog, fork storm and disk-heavy job in the batch slice are contained while the database answers its probe inside its latency bound and remote login still works.",
+  "target_consumers": [
+    "bedrock-machine/core/disk_os/cgroup_walls.py",
+    "bedrock-machine/core/disk_os/cgroup_swap_guard.py"
+  ],
+  "tier": 0,
+  "title": "Workload slices with pressure-based shedding and a protected control plane",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "On a shared host one runaway job can kill the database or the login service. Explicit slices decide in advance who gives way.",
+  "wired_in": []
+}

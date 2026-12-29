@@ -1,0 +1,531 @@
+{
+  "schema": "great-library.bibliography/1",
+  "shelf": "observability-sre-os",
+  "retrieved_at": "2026-12-29",
+  "rights": "Titles, dates and links identify the originals. Invariants are our own short restatements. No source text is copied.",
+  "entries": [
+    {
+      "id": "observability-sre-os/reading/sre-book",
+      "type": "paper",
+      "title": "Site Reliability Engineering: How Google Runs Production Systems",
+      "year": 2016,
+      "publisher": "Google and O'Reilly",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "domains": [
+        "slo",
+        "incident-learning"
+      ],
+      "invariants": [
+        "Reliability has a target below 100%, and the difference is a budget that can be spent.",
+        "Toil is measured and capped."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/sre-golden-signals",
+      "type": "paper",
+      "title": "Monitoring Distributed Systems (SRE Book, chapter 6)",
+      "year": 2016,
+      "publisher": "Google",
+      "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "domains": [
+        "alerting",
+        "telemetry"
+      ],
+      "invariants": [
+        "User-facing services measure latency, traffic, errors and saturation.",
+        "A page is urgent, actionable and about a user-visible condition."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/sre-workbook-alerting",
+      "type": "paper",
+      "title": "Alerting on SLOs (SRE Workbook, chapter 5)",
+      "year": 2018,
+      "publisher": "Google",
+      "url": "https://sre.google/workbook/alerting-on-slos/",
+      "domains": [
+        "slo",
+        "alerting"
+      ],
+      "invariants": [
+        "A 99.9% objective over 30 days pages at 14.4x over 1 hour and 6x over 6 hours, each joined with a short window.",
+        "A 1x burn over 3 days opens a ticket."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/sre-error-budget-policy",
+      "type": "paper",
+      "title": "Example Error Budget Policy (SRE Workbook, appendix B)",
+      "year": 2018,
+      "publisher": "Google",
+      "url": "https://sre.google/workbook/error-budget-policy/",
+      "domains": [
+        "slo"
+      ],
+      "invariants": [
+        "When the budget is exhausted, releases stop except for urgent fixes and security.",
+        "The policy is agreed before the incident."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/sre-canarying",
+      "type": "paper",
+      "title": "Canarying Releases (SRE Workbook, chapter 16)",
+      "year": 2018,
+      "publisher": "Google",
+      "url": "https://sre.google/workbook/canarying-releases/",
+      "domains": [
+        "release-safety"
+      ],
+      "invariants": [
+        "Canary and control run at the same time on comparable traffic.",
+        "The exposed share and duration bound the budget a bad release can spend."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/sre-cascading",
+      "type": "paper",
+      "title": "Addressing Cascading Failures (SRE Book, chapter 22)",
+      "year": 2016,
+      "publisher": "Google",
+      "url": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "domains": [
+        "overload"
+      ],
+      "invariants": [
+        "Retries happen at one layer with a budget.",
+        "Servers reject work early and cheaply when overloaded."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/sre-data-integrity",
+      "type": "paper",
+      "title": "Data Integrity: What You Read Is What You Wrote (SRE Book, chapter 26)",
+      "year": 2016,
+      "publisher": "Google",
+      "url": "https://sre.google/sre-book/data-integrity/",
+      "domains": [
+        "resilience",
+        "capacity"
+      ],
+      "invariants": [
+        "Restores are tested continuously. Backups alone prove nothing.",
+        "Deletion has layers: soft delete, backups and early detection."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/dapper",
+      "type": "paper",
+      "title": "Dapper, a Large-Scale Distributed Systems Tracing Infrastructure",
+      "year": 2010,
+      "publisher": "Google",
+      "url": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+      "domains": [
+        "telemetry"
+      ],
+      "invariants": [
+        "Trace context propagates through common libraries without application changes.",
+        "Low overhead comes from sampling."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/hindsight",
+      "type": "paper",
+      "title": "The Benefit of Hindsight: Tracing Edge-Cases in Distributed Systems",
+      "year": 2023,
+      "publisher": "USENIX NSDI",
+      "url": "https://www.usenix.org/conference/nsdi23/presentation/zhang-lei",
+      "domains": [
+        "telemetry"
+      ],
+      "invariants": [
+        "Trace data can be generated always and collected only after a symptom appears.",
+        "Head sampling misses rare cases by design."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/tail-at-scale",
+      "type": "paper",
+      "title": "The Tail at Scale",
+      "year": 2013,
+      "publisher": "Communications of the ACM",
+      "url": "https://research.google/pubs/the-tail-at-scale/",
+      "domains": [
+        "overload"
+      ],
+      "invariants": [
+        "With fan-out, a rare slow server becomes a common slow request.",
+        "Hedged requests wait for a high latency percentile and are cancelled when one answers."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/simple-testing",
+      "type": "paper",
+      "title": "Simple Testing Can Prevent Most Critical Failures",
+      "year": 2014,
+      "publisher": "USENIX OSDI",
+      "url": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan",
+      "domains": [
+        "gray-failure",
+        "resilience"
+      ],
+      "invariants": [
+        "Error handling code is tested as directly as the main path.",
+        "No caught error is ignored, only logged or left as a TODO."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/gray-failure",
+      "type": "paper",
+      "title": "Gray Failure: The Achilles' Heel of Cloud-Scale Systems",
+      "year": 2017,
+      "publisher": "HotOS",
+      "url": "https://www.microsoft.com/en-us/research/publication/gray-failure-achilles-heel-cloud-scale-systems/",
+      "domains": [
+        "gray-failure"
+      ],
+      "invariants": [
+        "Health is judged from what the application observes, not only from the component's own report.",
+        "A difference between the two views is itself an alert."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/metastable-failures",
+      "type": "paper",
+      "title": "Metastable Failures in Distributed Systems",
+      "year": 2021,
+      "publisher": "HotOS",
+      "url": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf",
+      "domains": [
+        "overload"
+      ],
+      "invariants": [
+        "Removing the trigger must be enough for recovery.",
+        "The sustaining loop is identified and bounded, not only the trigger."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/metastable-wild",
+      "type": "paper",
+      "title": "Metastable Failures in the Wild",
+      "year": 2022,
+      "publisher": "USENIX OSDI",
+      "url": "https://www.usenix.org/conference/osdi22/presentation/huang-lexiang",
+      "domains": [
+        "overload"
+      ],
+      "invariants": [
+        "Load tests continue after the peak and measure return to baseline.",
+        "Load and trigger size together decide whether the system enters the bad state."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/gorilla",
+      "type": "paper",
+      "title": "Gorilla: A Fast, Scalable, In-Memory Time Series Database",
+      "year": 2015,
+      "publisher": "VLDB",
+      "url": "https://www.vldb.org/pvldb/vol8/p1816-teller.pdf",
+      "domains": [
+        "telemetry-hygiene",
+        "telemetry"
+      ],
+      "invariants": [
+        "Recent monitoring data stays queryable through failures, and a few lost points are acceptable.",
+        "Timestamps and values compress well when neighbours are similar."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/monarch",
+      "type": "paper",
+      "title": "Monarch: Google's Planet-Scale In-Memory Time Series Database",
+      "year": 2020,
+      "publisher": "VLDB",
+      "url": "https://research.google/pubs/monarch-googles-planet-scale-in-memory-time-series-database/",
+      "domains": [
+        "telemetry",
+        "alerting"
+      ],
+      "invariants": [
+        "The monitoring system has few dependencies on systems it monitors.",
+        "Alert evaluation stays close to the data."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/clickhouse-paper",
+      "type": "paper",
+      "title": "ClickHouse - Lightning Fast Analytics for Everyone",
+      "year": 2024,
+      "publisher": "VLDB",
+      "url": "https://www.vldb.org/pvldb/vol17/p3731-schulze.pdf",
+      "domains": [
+        "telemetry",
+        "telemetry-hygiene"
+      ],
+      "invariants": [
+        "Sorted, compressed column parts let queries skip data they do not need.",
+        "Batch inserts. Many tiny inserts create merge pressure."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/borg",
+      "type": "paper",
+      "title": "Large-scale cluster management at Google with Borg",
+      "year": 2015,
+      "publisher": "EuroSys",
+      "url": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+      "domains": [
+        "host-pressure",
+        "capacity"
+      ],
+      "invariants": [
+        "Production work can reclaim resources from batch work, never the reverse.",
+        "Admission is decided before a task runs."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/microreboot",
+      "type": "paper",
+      "title": "Microreboot - A Technique for Cheap Recovery",
+      "year": 2004,
+      "publisher": "USENIX OSDI",
+      "url": "https://www.usenix.org/legacy/event/osdi04/tech/full_papers/candea/candea.pdf",
+      "domains": [
+        "release-safety",
+        "resilience"
+      ],
+      "invariants": [
+        "Small components restart without losing important state.",
+        "State lives outside the component that restarts."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/complex-systems-fail",
+      "type": "paper",
+      "title": "How Complex Systems Fail",
+      "year": 1998,
+      "publisher": "Richard I. Cook, University of Chicago",
+      "url": "https://how.complexsystems.fail/",
+      "domains": [
+        "incident-learning",
+        "resilience"
+      ],
+      "invariants": [
+        "A major failure needs several contributing conditions.",
+        "Reviews look for the conditions still present."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/chaos-principles",
+      "type": "standard",
+      "title": "Principles of Chaos Engineering",
+      "year": 2019,
+      "publisher": "Principles of Chaos community",
+      "url": "https://principlesofchaos.org/",
+      "domains": [
+        "resilience"
+      ],
+      "invariants": [
+        "The hypothesis is about a measurable steady state.",
+        "The experiment limits its blast radius and can stop automatically."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/trace-context",
+      "type": "standard",
+      "title": "Trace Context",
+      "year": 2021,
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/trace-context/",
+      "domains": [
+        "telemetry"
+      ],
+      "invariants": [
+        "Every participant forwards traceparent, including across queues.",
+        "An invalid header starts a new trace rather than failing the request."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/otel-spec",
+      "type": "standard",
+      "title": "OpenTelemetry Specification",
+      "year": 2026,
+      "publisher": "OpenTelemetry",
+      "url": "https://opentelemetry.io/docs/specs/otel/",
+      "domains": [
+        "telemetry"
+      ],
+      "invariants": [
+        "Libraries depend on the API only. The application chooses the SDK.",
+        "Telemetry errors never become application errors."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/otel-semconv",
+      "type": "standard",
+      "title": "OpenTelemetry Semantic Conventions",
+      "year": 2026,
+      "publisher": "OpenTelemetry",
+      "url": "https://opentelemetry.io/docs/specs/semconv/",
+      "domains": [
+        "telemetry"
+      ],
+      "invariants": [
+        "Attribute names come from the pinned convention version.",
+        "Unstable conventions are marked where they are used."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/prometheus-alerting",
+      "type": "standard",
+      "title": "Prometheus: Alerting practices",
+      "year": 2026,
+      "publisher": "Prometheus",
+      "url": "https://prometheus.io/docs/practices/alerting/",
+      "domains": [
+        "alerting"
+      ],
+      "invariants": [
+        "Alert on symptoms near the user and link to a place to find the cause.",
+        "The monitoring path is itself monitored end to end."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/openslo-spec",
+      "type": "standard",
+      "title": "OpenSLO Specification",
+      "year": 2021,
+      "publisher": "OpenSLO",
+      "url": "https://openslo.com/",
+      "domains": [
+        "slo"
+      ],
+      "invariants": [
+        "Objectives are versioned files that are reviewed like code.",
+        "Generated alert rules match their source objective."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/cgroup-v2",
+      "type": "standard",
+      "title": "Control Group v2",
+      "year": 2015,
+      "publisher": "Linux kernel documentation",
+      "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "domains": [
+        "host-pressure"
+      ],
+      "invariants": [
+        "memory.high throttles, memory.max is the hard limit.",
+        "Protection applies only as far as every ancestor grants it."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/psi",
+      "type": "standard",
+      "title": "PSI - Pressure Stall Information",
+      "year": 2018,
+      "publisher": "Linux kernel documentation",
+      "url": "https://docs.kernel.org/accounting/psi.html",
+      "domains": [
+        "host-pressure"
+      ],
+      "invariants": [
+        "'some' means at least one task stalled, 'full' means all non-idle tasks stalled together.",
+        "Shedding starts on stall time before memory is gone."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/tmpfs",
+      "type": "standard",
+      "title": "Tmpfs",
+      "year": 2002,
+      "publisher": "Linux kernel documentation",
+      "url": "https://docs.kernel.org/filesystems/tmpfs.html",
+      "domains": [
+        "capacity"
+      ],
+      "invariants": [
+        "The default size is half of physical RAM for each mount, so sizes are set explicitly.",
+        "The sum of tmpfs limits and process memory fits the machine."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/systemd-oomd",
+      "type": "standard",
+      "title": "systemd-oomd.service",
+      "year": 2020,
+      "publisher": "systemd",
+      "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html",
+      "domains": [
+        "host-pressure"
+      ],
+      "invariants": [
+        "It acts at cgroup level and needs cgroup v2 and PSI.",
+        "Swap is strongly recommended so that it has time to act."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/rfc-5424",
+      "type": "standard",
+      "title": "RFC 5424: The Syslog Protocol",
+      "year": 2009,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc5424/",
+      "domains": [
+        "telemetry-hygiene"
+      ],
+      "invariants": [
+        "A log record has a defined severity, timestamp, host and application.",
+        "Receivers bound message size and mark truncation."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/dora-metrics",
+      "type": "standard",
+      "title": "DORA software delivery performance metrics",
+      "year": 2026,
+      "publisher": "DORA",
+      "url": "https://dora.dev/guides/dora-metrics/",
+      "domains": [
+        "release-safety",
+        "incident-learning"
+      ],
+      "invariants": [
+        "Throughput and instability are reported together.",
+        "Metrics describe a service over time, not a person."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/use-method",
+      "type": "paper",
+      "title": "The USE Method",
+      "year": 2012,
+      "publisher": "Brendan Gregg",
+      "url": "https://www.brendangregg.com/usemethod.html",
+      "domains": [
+        "host-pressure",
+        "capacity"
+      ],
+      "invariants": [
+        "For every resource check utilization, saturation and errors.",
+        "List the resources first, so an unmonitored one is visible."
+      ]
+    },
+    {
+      "id": "observability-sre-os/reading/backoff-jitter",
+      "type": "paper",
+      "title": "Timeouts, retries, and backoff with jitter",
+      "year": 2019,
+      "publisher": "Amazon Builders' Library",
+      "url": "https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter",
+      "domains": [
+        "overload"
+      ],
+      "invariants": [
+        "Every remote call has a timeout.",
+        "Retries have jitter and a budget, and only repeat safe calls."
+      ]
+    }
+  ]
+}

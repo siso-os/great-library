@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "Any of those four plants merges, or a validly signed artifact from the wrong builder is accepted.",
+  "id": "security-os.supply-chain.provenance-pinned-and-reachable-dependencies",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Every third-party workflow action is pinned to a full commit SHA. A tag is a mutable pointer owned by someone else.",
+    "Workflow tokens default to read-only. A workflow that runs untrusted pull request code never holds secrets or a writable token. Untrusted titles, branch names and bodies are never expanded inside a shell step.",
+    "Installs come from a lockfile with hashes and with install scripts off by default. The build fails if the lockfile would change.",
+    "New versions wait out a minimum age before adoption, with an explicit override for a fix to an actively exploited hole. This trades freshness for time in which others detect a hostile release.",
+    "SLSA v1.0 Build L3 asks for provenance that the build's own steps cannot forge. Consumers must verify it: check signer identity, source repository and digest, not merely that a signature exists.",
+    "Rank findings by known exploitation, then reachability, then probability. KEV says it is being exploited, call-graph reachability says whether the code can run, EPSS estimates exploitation in the next 30 days. A CVSS base score alone says none of these.",
+    "An SBOM is evidence only if it is generated from the built artifact and tied to that artifact's digest."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://slsa.dev/spec/v1.0/",
+      "note": "SLSA v1.0 levels and provenance."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+      "note": "in-toto."
+    },
+    {
+      "type": "url",
+      "ref": "https://docs.sigstore.dev/about/overview/",
+      "note": "Keyless signing and transparency log."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "note": "KEV."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.first.org/epss/",
+      "note": "EPSS."
+    },
+    {
+      "type": "url",
+      "ref": "https://ossf.github.io/osv-schema/",
+      "note": "OSV schema."
+    },
+    {
+      "type": "url",
+      "ref": "https://words.filippo.io/compromise-survey/",
+      "note": "Root causes across recent open-source compromises."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/zizmorcore/zizmor",
+      "note": "MIT workflow static analysis."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/supply-chain",
+  "success_criteria": "A tag-pinned action, a widened token, a changed lockfile hash and a too-new release are each refused by a named rule, and release verification refuses an artifact whose provenance names another repository.",
+  "target_consumers": [
+    "bedrock/packages/security-os",
+    "bedrock/packages/teeth",
+    "bedrock/packages/ci"
+  ],
+  "tier": 0,
+  "title": "Provenance-verified builds with pinned, aged and reachable-ranked dependencies",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "One compromised action or package can bypass every application control. Pinning, provenance and a cooling-off period are cheap file checks that cut that path before code runs.",
+  "wired_in": []
+}

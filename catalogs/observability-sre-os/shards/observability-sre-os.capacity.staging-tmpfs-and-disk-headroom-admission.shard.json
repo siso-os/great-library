@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "Two individually acceptable jobs together fill the disk or memory, or a cleanup removes files still in use.",
+  "id": "observability-sre-os.capacity.staging-tmpfs-and-disk-headroom-admission",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Admission checks peak bytes and inodes before work starts: current use, reservations by running jobs, this job's peak and a reserve that never gets spent.",
+    "Peak is larger than final size. Extraction, database rewrites and atomic replacement can hold the old and new copies together.",
+    "tmpfs pages live in memory or swap and are charged to a memory cgroup. The kernel default size is half of physical RAM per mount, so several mounts can together promise more than exists.",
+    "The kernel documentation warns that oversized tmpfs instances can deadlock the machine because the OOM handler cannot free that memory. Give each mount an explicit size and inode limit.",
+    "Staging sits on the same filesystem as its destination if the final step must be an atomic rename. A cross-device move is a copy that can stop halfway.",
+    "Set staging location explicitly. Inheriting a temporary directory can silently move a large build from disk into memory.",
+    "Alert on predicted time to full as well as percent used. Copy-on-write filesystems need their own allocation report since ordinary free-space output can mislead.",
+    "Cleanup proves ownership, age and absence of open handles before removal. A cleaner that guesses becomes the outage."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://docs.kernel.org/filesystems/tmpfs.html",
+      "note": "Size, inode limits, swap and the deadlock warning."
+    },
+    {
+      "type": "url",
+      "ref": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+      "note": "Memory charging."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/data-integrity/",
+      "note": "Defence in depth for stored data."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/prometheus/node_exporter",
+      "note": "Apache-2.0 filesystem and inode metrics."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/capacity",
+  "success_criteria": "With a planted small filesystem, a job whose peak cannot fit is refused before writing, concurrent reservations never exceed the reserve, and an interrupted stage leaves the old version serving.",
+  "target_consumers": [
+    "bedrock-machine/core/disk_os/capacity.py",
+    "bedrock-machine/core/disk_os/release_receiver"
+  ],
+  "tier": 0,
+  "title": "Admission control for staging, tmpfs and disk headroom",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Full disks break databases, deploys and logs at once, and tmpfs turns a file problem into a memory problem. Refusing a job that cannot fit is cheaper than recovering from it.",
+  "wired_in": []
+}

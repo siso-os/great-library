@@ -108,7 +108,7 @@ class Licences(unittest.TestCase):
 class CatalogCLI(unittest.TestCase):
     def test_stats_and_ids_match_every_active_shard(self):
         rows = {}
-        for shelf in ("frontier-patterns", "architecture-patterns"):
+        for shelf in ("frontier-patterns", "architecture-patterns", "security-os", "observability-sre-os"):
             for path in (ROOT / "catalogs" / shelf / "shards").rglob("*.shard.json"):
                 row = json.loads(path.read_bytes())
                 if row["stage"] != "cut":

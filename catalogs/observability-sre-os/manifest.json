@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "observability-sre-os",
+  "title": "Observability and SRE OS",
+  "what": "Reliability across 11 domains: 11 testable contracts, 45 licence-checked repositories and 34 standards and papers.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 45,
+  "unit": "repositories",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

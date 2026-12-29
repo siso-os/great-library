@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The same incident class returns with no check failing first, or an action closes with only a document change.",
+  "id": "observability-sre-os.incident-learning.incident-to-executable-check",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Declare early, name one commander and keep a timestamped record of observations and actions. Mitigate users' harm before searching for cause.",
+    "The review is blameless and looks for several contributing conditions. A single root cause usually hides the ones still present.",
+    "Each corrective action is a check, drill, limit or removal with an owner and date. 'Be more careful' is not an action.",
+    "The new check must fail on the pre-fix state and pass afterwards. Otherwise it has not been shown to detect the incident.",
+    "Measure detection time separately from repair time. A slow detection needs a monitor, not a faster repair.",
+    "Track toil and pages per shift. A noisy rota predicts missed alerts."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/postmortem-culture/",
+      "note": "Blameless postmortems."
+    },
+    {
+      "type": "url",
+      "ref": "https://how.complexsystems.fail/",
+      "note": "Why one root cause is rarely enough."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/eliminating-toil/",
+      "note": "Toil limits."
+    },
+    {
+      "type": "url",
+      "ref": "https://dora.dev/guides/dora-metrics-four-keys/",
+      "note": "Recovery measures."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/incident-learning",
+  "success_criteria": "Every closed incident links to a check shown failing on the incident state and passing on the fix, and its detection and repair times are recorded separately.",
+  "target_consumers": [
+    "agent-os/work/evals",
+    "bedrock/packages/scar-promote",
+    "bedrock/packages/flywheel"
+  ],
+  "tier": 1,
+  "title": "Incidents that end in an executable check",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "An incident review that ends in advice relies on memory. One that ends in a failing-then-passing check prevents the same class again.",
+  "wired_in": []
+}

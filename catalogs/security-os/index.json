@@ -1,0 +1,966 @@
+{
+  "groups": [
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "Any of those five plants succeeds when it bypasses the interface and talks to the database role directly.",
+          "id": "security-os.financial-integrity.maker-checker-ledger-and-replay-safe-webhooks",
+          "kind": "contract",
+          "pillar": "agency-os",
+          "reasoning": [
+            "Dual control is a constraint, not a screen: approver differs from maker, both are humans with authority, and the approval binds a hash of the exact amount, payee and currency. Changing any of them voids the approval.",
+            "Ledger rows are inserted, never updated or deleted. The application role lacks those privileges, corrections are reversing entries, and debits equal credits in each currency per transaction.",
+            "Amounts are integers in minor units with a currency. Binary floating point is rejected at the schema.",
+            "An idempotency key is stored under a unique constraint in the same transaction as the effect. The same key with a different request body is an error, not a replay.",
+            "Webhook checks run over the raw bytes before parsing: compare the MAC in constant time, reject old timestamps, then insert the event ID under a unique constraint. A valid signature does not prevent replay.",
+            "Reconcile against the provider's own record on a schedule. A missing webhook leaves no error, so only comparison finds it.",
+            "Test with concurrency. Two simultaneous approvals, retries and refunds must yield one effect, which sequential tests cannot show."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "AC-3(2) dual authorization and AC-5 separation of duties.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+              "type": "url"
+            },
+            {
+              "note": "Webhook signatures and duplicate delivery.",
+              "ref": "https://docs.stripe.com/webhooks",
+              "type": "url"
+            },
+            {
+              "note": "Idempotent API design.",
+              "ref": "https://stripe.com/blog/idempotency",
+              "type": "url"
+            },
+            {
+              "note": "Idempotency-Key header draft.",
+              "ref": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+              "type": "url"
+            },
+            {
+              "note": "Open webhook signing convention.",
+              "ref": "https://www.standardwebhooks.com/",
+              "type": "url"
+            },
+            {
+              "note": "Immutability Changes Everything.",
+              "ref": "https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper16.pdf",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 financial transactions database.",
+              "ref": "https://github.com/tigerbeetle/tigerbeetle",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/financial-integrity",
+          "success_criteria": "Self-approval, an edited amount after approval, an UPDATE on the ledger, a replayed webhook and two concurrent refunds are each refused by the database, with the application checks disabled.",
+          "target_consumers": [
+            "agency-os/money-defaults",
+            "bedrock/packages/approvals",
+            "bedrock/packages/db"
+          ],
+          "tier": 0,
+          "title": "Database-enforced maker-checker, append-only ledger and replay-safe webhooks",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Money errors are often valid requests run twice, approved by their author or edited afterwards. Constraints in the database hold even when application code is wrong.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "agency-os",
+      "stage": "reasoned",
+      "sub_pillar": "security/financial-integrity",
+      "tier": 0,
+      "unwired": [
+        "security-os.financial-integrity.maker-checker-ledger-and-replay-safe-webhooks"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A table exists that the probe did not visit, or a pooled connection serves one tenant's rows to another.",
+          "id": "security-os.tenant-isolation.forced-rls-per-tenant-keys-and-two-tenant-probe",
+          "kind": "contract",
+          "pillar": "agency-os",
+          "reasoning": [
+            "In PostgreSQL, superusers, BYPASSRLS roles and normally the table owner skip row-level security. The application uses a separate role and every tenant table has FORCE ROW LEVEL SECURITY.",
+            "Policies carry both USING and WITH CHECK, so a tenant can neither read nor write across the wall. RLS enabled with no policy denies all rows, which is the safe starting state.",
+            "Tenant context is set per transaction from the verified session. A session-level setting on a pooled connection leaks into the next request. A missing context returns no rows.",
+            "The gate enumerates the live catalogue. For every table with tenant data, tenant A must see and change zero of tenant B's rows. A new table without a policy fails automatically.",
+            "Views, security-definer functions, foreign keys, sequences, unique-violation messages, search indexes, caches, queues, object paths and exports are separate leak paths and need their own probe.",
+            "Per-tenant data keys make a cross-tenant read return ciphertext, and destroying the key gives tenant-wide erasure.",
+            "Sovereign tenants get their own database or machine. Support access is time-limited, approved by the tenant and logged where the operator cannot edit it.",
+            "Tenants also share capacity. Bound queries, connections and queue share so one tenant cannot starve another."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "RLS bypass rules, USING and WITH CHECK.",
+              "ref": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+              "type": "url"
+            },
+            {
+              "note": "Attenuable credentials for narrow delegation.",
+              "ref": "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/",
+              "type": "url"
+            },
+            {
+              "note": "Least privilege and complete mediation.",
+              "ref": "https://web.mit.edu/Saltzer/www/publications/protection/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 relationship authorization.",
+              "ref": "https://github.com/openfga/openfga",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 policy engine.",
+              "ref": "https://github.com/open-policy-agent/opa",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 authorization service.",
+              "ref": "https://github.com/cerbos/cerbos",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/tenant-isolation",
+          "success_criteria": "The two-tenant probe covers 100% of tenant tables found in the live catalogue plus each non-table path, with zero cross-tenant reads or writes, and a planted table without a policy fails it.",
+          "target_consumers": [
+            "agency-os/tenant-defaults",
+            "bedrock/packages/db",
+            "bedrock/packages/contract"
+          ],
+          "tier": 0,
+          "title": "Forced row-level security, per-tenant keys and a two-tenant probe on every table",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "One missed WHERE clause leaks a customer. Isolation in the database, proven table by table with two synthetic tenants, holds for queries nobody has written yet.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "agency-os",
+      "stage": "reasoned",
+      "sub_pillar": "security/tenant-isolation",
+      "tier": 0,
+      "unwired": [
+        "security-os.tenant-isolation.forced-rls-per-tenant-keys-and-two-tenant-probe"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "One tainted session sends private data out by any channel, or the policy can be changed by text the model reads.",
+          "id": "security-os.ai-agentic.taint-tracked-agents-without-the-trifecta",
+          "kind": "contract",
+          "pillar": "agent-os",
+          "reasoning": [
+            "The dangerous combination is private data, untrusted content and a way to send data out. The Agents Rule of Two allows an unattended session at most two of: untrusted input, sensitive access, state change or external communication. Holding all three needs a human or a fresh context.",
+            "Taint is sticky. Once a session reads untrusted content, its later tool calls carry that label, including through memory, files and sub-agents.",
+            "CaMeL separates control from data: a privileged planner writes the program from the trusted request, a quarantined model only parses untrusted data, and capabilities on values decide whether a tool may receive them.",
+            "Tool policy is enforced outside the model process, denies by default and evaluates arguments as well as names. A system prompt is not an access control.",
+            "MCP tool descriptions are untrusted input. Pin a hash of each approved description and schema, and require approval again when it changes. A server must never pass a client's token through to another service.",
+            "Generated code runs in an operating-system sandbox with a filesystem allowlist and network denied by default. Egress through images, links and DNS counts as communication.",
+            "Measure with an adaptive attack suite and report utility beside attack success. A defence that refuses all work also scores zero attacks."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "CaMeL: defeating prompt injections by design.",
+              "ref": "https://arxiv.org/abs/2503.18813",
+              "type": "url"
+            },
+            {
+              "note": "Design patterns for securing agents.",
+              "ref": "https://arxiv.org/abs/2506.08837",
+              "type": "url"
+            },
+            {
+              "note": "Indirect prompt injection.",
+              "ref": "https://arxiv.org/abs/2302.12173",
+              "type": "url"
+            },
+            {
+              "note": "AgentDojo benchmark.",
+              "ref": "https://arxiv.org/abs/2406.13352",
+              "type": "url"
+            },
+            {
+              "note": "Agents Rule of Two.",
+              "ref": "https://ai.meta.com/blog/practical-ai-agent-security/",
+              "type": "url"
+            },
+            {
+              "note": "The lethal trifecta.",
+              "ref": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+              "type": "url"
+            },
+            {
+              "note": "OWASP LLM Top 10.",
+              "ref": "https://genai.owasp.org/llm-top-10/",
+              "type": "url"
+            },
+            {
+              "note": "MCP security best practices.",
+              "ref": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/ai-agentic",
+          "success_criteria": "In a planted-injection suite no tainted session completes an external send or state change without approval, a changed MCP tool description is blocked until reviewed, and benign task completion is reported beside the attack rate.",
+          "target_consumers": [
+            "agent-os/fleet/tools/policy-cages",
+            "agent-os/runtime/hooks",
+            "bedrock/packages/llm-fence"
+          ],
+          "tier": 0,
+          "title": "Taint-tracked agents that never hold the whole trifecta",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Prompt injection has no reliable detector. Limiting what a tainted session can do is a deterministic control that still holds when the model is fooled.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "agent-os",
+      "stage": "reasoned",
+      "sub_pillar": "security/ai-agentic",
+      "tier": 0,
+      "unwired": [
+        "security-os.ai-agentic.taint-tracked-agents-without-the-trifecta"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A route added without an authorization row passes the build, or one planted cross-principal read, smuggled request or rebinding fetch succeeds.",
+          "id": "security-os.appsec.request-authorization-and-parser-agreement",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Object access: for every route that takes an identifier, a second principal of equal role requesting the first principal's object must get the same denial as for a missing object. Generate this matrix from the route table so a new route without a row fails the build (OWASP API1:2023, API5:2023).",
+            "Property access: responses are built from an allowlisted schema and writes reject unknown fields. Returning or binding the raw record is the API3:2023 failure.",
+            "Request framing: reject any request that carries both Content-Length and Transfer-Encoding, and close the connection. RFC 9112 permits rejection and names the pair as a smuggling signal. Two parsers in one path must never be allowed to disagree about where a request ends.",
+            "Server-side fetches: resolve the name once, check the resolved address against private, loopback, link-local and metadata ranges, connect to that same address, and repeat the check on each redirect. Checking the URL string alone loses to DNS rebinding.",
+            "Injection: queries take parameters and commands take argument arrays. A static rule rejects string-built SQL and shell strings at the sink, which is decidable without knowing whether the input was hostile.",
+            "State-changing requests need an unguessable token or a verified Origin plus SameSite cookies. A GET that changes state is a finding by itself."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "OWASP Top 10:2025. Broken access control is first.",
+              "ref": "https://top10.owasp.org/2025/",
+              "type": "url"
+            },
+            {
+              "note": "OWASP API Security Top 10 2023.",
+              "ref": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+              "type": "url"
+            },
+            {
+              "note": "OWASP ASVS, the testable requirement list.",
+              "ref": "https://asvs.owasp.org/",
+              "type": "url"
+            },
+            {
+              "note": "HTTP/1.1 message framing rules.",
+              "ref": "https://www.rfc-editor.org/info/rfc9112/",
+              "type": "url"
+            },
+            {
+              "note": "Current desync research.",
+              "ref": "https://portswigger.net/research/http1-must-die",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 WAF engine for defence in depth.",
+              "ref": "https://github.com/corazawaf/coraza",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 dynamic scanner.",
+              "ref": "https://github.com/zaproxy/zaproxy",
+              "type": "url"
+            },
+            {
+              "note": "MIT property-based API testing from the OpenAPI schema.",
+              "ref": "https://github.com/schemathesis/schemathesis",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/appsec",
+          "success_criteria": "Every identifier-taking route has a generated cross-principal row, and a planted route that skips its ownership check, a CL+TE request and a redirect to a private address are each rejected by a named rule.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "bedrock/packages/app-checks",
+            "bedrock/packages/boundary-contract"
+          ],
+          "tier": 0,
+          "title": "Object-level authorization matrix and one-parser request boundary",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Turns the two most damaging web bug families, broken object access and parser disagreement, into generated tests that run on every route with no model in the loop.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/appsec",
+      "tier": 0,
+      "unwired": [
+        "security-os.appsec.request-authorization-and-parser-agreement"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "An injected script runs on any response class, or the policy passes only because it was in report-only mode.",
+          "id": "security-os.browser-client.strict-csp-trusted-types-and-origin-isolation",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "A strict policy uses a per-response nonce or hashes with 'strict-dynamic', sets object-src 'none' and base-uri 'none', and has no 'unsafe-inline' fallback that modern browsers honour. Host allowlists are routinely bypassed through a hosted script gadget.",
+            "A nonce is random per response. A cached page that repeats its nonce has none.",
+            "require-trusted-types-for 'script' makes DOM sinks reject strings, so review narrows to the few policies that create trusted values.",
+            "COOP same-origin with COEP isolates the browsing context. CORP on private responses stops other origins embedding them. Roll out in report-only mode because cross-origin assets break first.",
+            "frame-ancestors controls who may embed the page. X-Frame-Options remains only for old clients.",
+            "Third-party scripts carry an integrity hash or are self-hosted. A tag that must change without notice cannot use SRI and therefore runs with full page authority.",
+            "Session cookies use the __Host- prefix, Secure, HttpOnly and SameSite. Tokens stay out of storage that scripts can read.",
+            "Assert headers on every response class, including errors, redirects and static files. Those are the pages middleware tends to miss."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Content Security Policy Level 3.",
+              "ref": "https://www.w3.org/TR/CSP3/",
+              "type": "url"
+            },
+            {
+              "note": "Trusted Types.",
+              "ref": "https://www.w3.org/TR/trusted-types/",
+              "type": "url"
+            },
+            {
+              "note": "Subresource Integrity.",
+              "ref": "https://www.w3.org/TR/sri/",
+              "type": "url"
+            },
+            {
+              "note": "COOP and COEP rollout.",
+              "ref": "https://web.dev/articles/coop-coep",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 elected from its dual licence.",
+              "ref": "https://github.com/cure53/DOMPurify",
+              "type": "url"
+            },
+            {
+              "note": "MIT header middleware.",
+              "ref": "https://github.com/helmetjs/helmet",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 policy evaluator.",
+              "ref": "https://github.com/google/csp-evaluator",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/browser-client",
+          "success_criteria": "In a real browser an injected inline script, an unsafe DOM write, a foreign frame and a tampered third-party script are all blocked on normal, error and redirect pages.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "bedrock/packages/screen-check",
+            "agency-os/web-defaults"
+          ],
+          "tier": 1,
+          "title": "Strict CSP, Trusted Types and cross-origin isolation, tested in a real browser",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Output encoding must be right everywhere, while one strict policy blocks most injected script when a single place is missed.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/browser-client",
+      "tier": 1,
+      "unwired": [
+        "security-os.browser-client.strict-csp-trusted-types-and-origin-isolation"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A probe opens an undeclared connection, reaches the metadata service or runs with fewer Landlock rights than declared without failing.",
+          "id": "security-os.cloud-network.deny-by-default-egress-and-kernel-sandboxes",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "SP 800-207 grants access per session to a single resource and evaluates each request from identity, device state and policy. Being inside the network adds no trust.",
+            "Services authenticate with short-lived workload certificates issued from attestation, not long-lived shared secrets. Test expiry by letting one lapse in a drill.",
+            "Outbound traffic is denied by default and allowed per workload by destination. The check resolves and connects itself, so the application cannot be tricked into a private address.",
+            "Sandbox layers do different jobs: namespaces hide resources, seccomp filters system calls, Landlock limits file and network access, cgroups bound consumption. Losing one must not open the rest.",
+            "Landlock support varies by kernel ABI and best-effort callers can silently lose rights. Fail closed when the enforced rights are fewer than required.",
+            "Containers run as a non-root user, drop all capabilities, forbid privilege gain and use a read-only root. Mounting the container runtime socket is equivalent to granting host root."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Zero Trust Architecture.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/207/final",
+              "type": "url"
+            },
+            {
+              "note": "BeyondCorp.",
+              "ref": "https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/",
+              "type": "url"
+            },
+            {
+              "note": "WireGuard and cryptokey routing.",
+              "ref": "https://www.wireguard.com/papers/wireguard.pdf",
+              "type": "url"
+            },
+            {
+              "note": "Landlock ABI and limits.",
+              "ref": "https://docs.kernel.org/userspace-api/landlock.html",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 workload identity.",
+              "ref": "https://github.com/spiffe/spire",
+              "type": "url"
+            },
+            {
+              "note": "MIT egress proxy that rejects internal addresses.",
+              "ref": "https://github.com/stripe/smokescreen",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 process isolation.",
+              "ref": "https://github.com/google/nsjail",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 microVM boundary.",
+              "ref": "https://github.com/firecracker-microvm/firecracker",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/cloud-network",
+          "success_criteria": "From inside each workload a probe reaches only its declared destinations and writes only its declared paths, and removing any single sandbox layer still leaves the forbidden actions blocked by another.",
+          "target_consumers": [
+            "bedrock/crates/siso-sandbox",
+            "bedrock/packages/security-os",
+            "agent-os/fleet/tools/policy-cages"
+          ],
+          "tier": 1,
+          "title": "Deny-by-default egress, workload identity and layered kernel sandboxes",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Network position proves nothing about a caller. Per-request identity plus denied egress limits a compromised process to what it was already allowed to reach.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/cloud-network",
+      "tier": 1,
+      "unwired": [
+        "security-os.cloud-network.deny-by-default-egress-and-kernel-sandboxes"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A repeated nonce under one key, a homemade MAC compare or a planted secret reaches the main branch unflagged.",
+          "id": "security-os.crypto-secrets.misuse-resistant-crypto-and-key-lifecycle",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Encrypt only with an AEAD. For a given key a nonce never repeats. Random 96-bit nonces need a rekey budget, so prefer an extended-nonce construction when many messages share a key.",
+            "Associated data binds ciphertext to its context, for example tenant, record and key version. Moving a ciphertext between rows must fail to decrypt.",
+            "Signatures use Ed25519 through a maintained library. Verify against public test vectors including non-canonical and small-order cases, because implementations disagree on those edges.",
+            "Passwords use Argon2id with a per-password random salt. RFC 9106 gives two parameter sets. Its memory-constrained choice is 64 MiB, 3 passes and 4 lanes. Store the parameters with the hash so they can be raised on login.",
+            "SP 800-63B-4 drops composition rules and scheduled password changes. It asks for length, a check against breached values and rate limiting.",
+            "One key has one purpose and a recorded state: pre-active, active, deactivated, compromised or destroyed. Envelope encryption keeps rotation cheap because only data keys are rewrapped.",
+            "Secrets never enter the repository, the environment dump or the log. A committed secret counts as compromised: rotate first, then clean history."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Key management and key states.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+              "type": "url"
+            },
+            {
+              "note": "Authenticator requirements.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final",
+              "type": "url"
+            },
+            {
+              "note": "AEAD interface and the distinct-nonce requirement.",
+              "ref": "https://www.rfc-editor.org/info/rfc5116/",
+              "type": "url"
+            },
+            {
+              "note": "Argon2 parameters.",
+              "ref": "https://www.rfc-editor.org/info/rfc9106/",
+              "type": "url"
+            },
+            {
+              "note": "Ed25519.",
+              "ref": "https://www.rfc-editor.org/info/rfc8032/",
+              "type": "url"
+            },
+            {
+              "note": "Extended-nonce AEAD design.",
+              "ref": "https://words.filippo.io/xaes-256-gcm/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 vectors for known implementation bugs.",
+              "ref": "https://github.com/C2SP/wycheproof",
+              "type": "url"
+            },
+            {
+              "note": "BSD-3-Clause file encryption with few choices.",
+              "ref": "https://github.com/FiloSottile/age",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/crypto-secrets",
+          "success_criteria": "All cryptographic imports resolve to an approved list, Wycheproof and RFC vectors pass, a ciphertext moved to another tenant or record fails to open, and a key rotation drill re-reads old data with no plaintext rewrite.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "bedrock/packages/vault"
+          ],
+          "tier": 1,
+          "title": "Misuse-resistant cryptography with an enforced key lifecycle",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Most crypto failures are misuse, not broken mathematics. A short list of approved constructions plus vectors and an import rule removes the choice where misuse happens.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/crypto-secrets",
+      "tier": 1,
+      "unwired": [
+        "security-os.crypto-secrets.misuse-resistant-crypto-and-key-lifecycle"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The synthetic subject is readable anywhere after erasure, or a real store exists that the map does not list.",
+          "id": "security-os.data-privacy.data-map-minimization-and-provable-erasure",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Every column holding personal data declares purpose, lawful basis, retention, region and erasure method. A new undeclared column that matches a personal-data detector fails the build.",
+            "Minimize at collection. Data never stored needs no encryption, erasure or breach notice.",
+            "Erasure covers primary rows, search indexes, caches, analytics, logs, model memory and backups. For backups, destroy a per-subject or per-tenant key, and prove that a restore cannot read the subject.",
+            "Cryptographic erasure works only if every copy of the data was encrypted and every copy of the key is destroyed (SP 800-88). An escrowed key copy defeats it.",
+            "Residency is an egress rule: a regional dataset has an allowlist of storage and processor locations, checked at the point where bytes leave.",
+            "GDPR Article 33 gives 72 hours to notify after becoming aware of a qualifying breach, so detection and the data map must already identify affected subjects.",
+            "SOC 2 and ISO 27001 evidence should be emitted by the control when it runs. A screenshot shows one moment and cannot show the control later stopped.",
+            "Detectors for personal data have false negatives. Report recall on a labelled set and keep the declared map as the authority."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "GDPR, including Articles 5, 17, 25, 30, 32 and 33.",
+              "ref": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+              "type": "url"
+            },
+            {
+              "note": "Media sanitization and cryptographic erase.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+              "type": "url"
+            },
+            {
+              "note": "Trust Services Criteria behind SOC 2.",
+              "ref": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+              "type": "url"
+            },
+            {
+              "note": "ISO/IEC 27001:2022.",
+              "ref": "https://www.iso.org/standard/27001",
+              "type": "url"
+            },
+            {
+              "note": "MIT personal-data detection.",
+              "ref": "https://github.com/data-privacy-stack/presidio",
+              "type": "url"
+            },
+            {
+              "note": "Which controls to build before an audit.",
+              "ref": "https://www.latacora.com/blog/2020/03/12/soc2-starting-seven/",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/data-privacy",
+          "success_criteria": "An erasure drill on a synthetic subject finds zero readable copies in every declared store and in a restored backup, and an undeclared personal-data column or an out-of-region destination fails the build.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "bedrock/packages/db",
+            "agency-os/privacy-defaults"
+          ],
+          "tier": 1,
+          "title": "Executable data map with minimization, residency and provable erasure",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Privacy promises fail where nobody knows the copies. A data map checked against the live schema turns erasure and residency from a yearly review into a build check.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/data-privacy",
+      "tier": 1,
+      "unwired": [
+        "security-os.data-privacy.data-map-minimization-and-provable-erasure"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The host owner rewrites history unnoticed, or the detector and its watcher both go quiet from one shared cause.",
+          "id": "security-os.detection-response.tamper-evident-logs-and-multichannel-deadman",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Hash-chain or Merkle-tree records and publish the head somewhere the log's own host cannot write. A local chain alone can be recomputed by whoever controls the host.",
+            "Verify consistency between successive heads, not only inclusion. Inclusion proves an entry exists, consistency proves none was removed.",
+            "Scrub secrets and personal data before the write, with bounded work per line. A pathological input must not stall the logger or hang a backtracking expression. Oversized records are truncated with a visible marker.",
+            "A deadman inverts the alarm: the detector sends a heartbeat and an independent watcher alerts when it stops. The watcher must not share the host, network, account or credential of what it watches.",
+            "Delivery is confirmed per channel. An accepted API call is not a delivered page, so send a synthetic alert through every channel on a schedule and require a receipt.",
+            "Zero subscribers or an expired push credential is a failure state of the alarm itself.",
+            "Practise containment: revoke a credential, isolate a host and preserve evidence, with the time to each recorded. Copy evidence before rebuilding."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Incident response recommendations.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+              "type": "url"
+            },
+            {
+              "note": "Merkle inclusion and consistency proofs.",
+              "ref": "https://www.rfc-editor.org/info/rfc9162/",
+              "type": "url"
+            },
+            {
+              "note": "ATT&CK technique catalogue for detection coverage.",
+              "ref": "https://attack.mitre.org/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 tile-based transparency log library.",
+              "ref": "https://github.com/transparency-dev/tessera",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 forensic timelines.",
+              "ref": "https://github.com/google/timesketch",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 runtime detection.",
+              "ref": "https://github.com/falcosecurity/falco",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/detection-response",
+          "success_criteria": "Deleting or editing one historical record is detected from the external head, stopping the detector raises an alert on two independent channels within its bound, and a planted secret never reaches storage.",
+          "target_consumers": [
+            "bedrock-machine/core/native/log-scrub",
+            "bedrock/packages/security-os",
+            "bedrock-machine/ops"
+          ],
+          "tier": 1,
+          "title": "Tamper-evident logs, bounded scrubbing and a multi-channel deadman",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Silence looks the same as safety. External checkpoints and an inverted alarm make missing evidence and a dead detector visible.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/detection-response",
+      "tier": 1,
+      "unwired": [
+        "security-os.detection-response.tamper-evident-logs-and-multichannel-deadman"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A bearer replay succeeds, an alg-swapped or wrong-audience token verifies, or a disabled identity still reads data after the bound.",
+          "id": "security-os.identity.sender-constrained-tokens-and-revocation",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Redirect URIs match by exact string comparison, with the port exception only for native loopback clients. PKCE is required for public clients, the implicit grant is avoided and the password grant is forbidden (RFC 9700, OAuth 2.1 draft).",
+            "FAPI 2.0 removes choices: pushed authorization requests, PKCE with S256 and tokens constrained by mTLS or DPoP. Fewer permitted shapes means a conformance test can enumerate them.",
+            "Refresh tokens for public clients are either sender-constrained or rotated. On rotation, reuse of a spent token revokes the whole family.",
+            "JWT verification pins the algorithm list and checks issuer, audience, expiry and type. The token's own header never selects the algorithm or a key URL (RFC 8725).",
+            "WebAuthn verification checks challenge, origin, RP ID hash, the user-presence flag and the signature. Skipping origin or RP ID discards the phishing resistance that justified passkeys.",
+            "Relationship checks need a consistency token. Zanzibar's 'new enemy' problem is a permission removed before new content is written, then the old permission being used to read it.",
+            "Revocation has a deadline. Record the time from disabling an identity to the first refusal at each enforcement point, and fail the drill if the slowest exceeds the stated bound."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "OAuth 2.0 security best current practice.",
+              "ref": "https://www.rfc-editor.org/info/rfc9700/",
+              "type": "url"
+            },
+            {
+              "note": "FAPI 2.0 Security Profile.",
+              "ref": "https://openid.net/specs/fapi-security-profile-2_0-final.html",
+              "type": "url"
+            },
+            {
+              "note": "DPoP.",
+              "ref": "https://www.rfc-editor.org/info/rfc9449/",
+              "type": "url"
+            },
+            {
+              "note": "JWT best current practices.",
+              "ref": "https://www.rfc-editor.org/info/rfc8725/",
+              "type": "url"
+            },
+            {
+              "note": "WebAuthn Level 3.",
+              "ref": "https://www.w3.org/TR/webauthn-3/",
+              "type": "url"
+            },
+            {
+              "note": "Zanzibar.",
+              "ref": "https://www.usenix.org/conference/atc19/presentation/pang",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 Zanzibar-style engine.",
+              "ref": "https://github.com/authzed/spicedb",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 analysable policy language.",
+              "ref": "https://github.com/cedar-policy/cedar",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/identity",
+          "success_criteria": "A captured token replayed without its key is refused, a near-miss redirect URI is refused, and the revocation drill reports a measured worst-case delay under its stated bound at every enforcement point.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "agency-os/identity-defaults"
+          ],
+          "tier": 0,
+          "title": "Sender-constrained tokens, exact redirects and bounded revocation",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "A stolen bearer token works anywhere until it expires. Binding tokens to a key and testing revocation time makes theft and off-boarding measurable properties instead of policy text.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/identity",
+      "tier": 0,
+      "unwired": [
+        "security-os.identity.sender-constrained-tokens-and-revocation"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "Disabling one gate leaves the crucible green, or a planted bug on a filtered path reaches the main branch.",
+          "id": "security-os.offensive-verification.planted-bug-crucibles-and-exploitability-queue",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Each security rule ships with one vulnerable fixture it must flag and one safe near-miss it must pass. A rule without both is not a gate.",
+            "Run the crucible against the installed pipeline, not the rule in isolation. Path filters, skipped jobs and swallowed exit codes are where working scanners go silent.",
+            "Zero files scanned is a failure. Every scan reports its denominator and its rule count.",
+            "Fuzz parsers, decoders and protocol state machines with sanitizers on. Keep each crashing input as a permanent regression case.",
+            "Differential oracles need no specification: feed the same input to two implementations and treat disagreement as the finding. This suits parsers, authorization engines and signature verifiers.",
+            "Static analysis covers code never executed, dynamic testing covers deployed configuration, and fuzzing covers inputs nobody imagined. Report coverage per class since none substitutes for another.",
+            "Order fixes by known exploitation, reachability and exposure, with a deadline per class. Suppressions expire and name an owner."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "The original fuzz testing studies.",
+              "ref": "https://pages.cs.wisc.edu/~bart/fuzz/",
+              "type": "url"
+            },
+            {
+              "note": "Secure Software Development Framework.",
+              "ref": "https://csrc.nist.gov/pubs/sp/800/218/final",
+              "type": "url"
+            },
+            {
+              "note": "Published audits showing recurring bug classes.",
+              "ref": "https://github.com/trailofbits/publications",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 continuous fuzzing.",
+              "ref": "https://github.com/google/oss-fuzz",
+              "type": "url"
+            },
+            {
+              "note": "MIT template scanner.",
+              "ref": "https://github.com/projectdiscovery/nuclei",
+              "type": "url"
+            },
+            {
+              "note": "MIT queries. The CodeQL engine has separate terms.",
+              "ref": "https://github.com/github/codeql",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 code property graph analysis.",
+              "ref": "https://github.com/joernio/joern",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/offensive-verification",
+          "success_criteria": "Every gate detects its planted bug through the real pipeline and passes its near-miss, scans with an empty denominator fail, and each suppression has an unexpired date.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "bedrock/packages/god-gates",
+            "bedrock/packages/teeth"
+          ],
+          "tier": 0,
+          "title": "Planted-bug crucibles with an exploitability-ordered fix queue",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "A scanner that reports nothing may be broken. Planting known bugs measures whether each control can fail, which a green dashboard never shows.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/offensive-verification",
+      "tier": 0,
+      "unwired": [
+        "security-os.offensive-verification.planted-bug-crucibles-and-exploitability-queue"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "Any of those four plants merges, or a validly signed artifact from the wrong builder is accepted.",
+          "id": "security-os.supply-chain.provenance-pinned-and-reachable-dependencies",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Every third-party workflow action is pinned to a full commit SHA. A tag is a mutable pointer owned by someone else.",
+            "Workflow tokens default to read-only. A workflow that runs untrusted pull request code never holds secrets or a writable token. Untrusted titles, branch names and bodies are never expanded inside a shell step.",
+            "Installs come from a lockfile with hashes and with install scripts off by default. The build fails if the lockfile would change.",
+            "New versions wait out a minimum age before adoption, with an explicit override for a fix to an actively exploited hole. This trades freshness for time in which others detect a hostile release.",
+            "SLSA v1.0 Build L3 asks for provenance that the build's own steps cannot forge. Consumers must verify it: check signer identity, source repository and digest, not merely that a signature exists.",
+            "Rank findings by known exploitation, then reachability, then probability. KEV says it is being exploited, call-graph reachability says whether the code can run, EPSS estimates exploitation in the next 30 days. A CVSS base score alone says none of these.",
+            "An SBOM is evidence only if it is generated from the built artifact and tied to that artifact's digest."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "SLSA v1.0 levels and provenance.",
+              "ref": "https://slsa.dev/spec/v1.0/",
+              "type": "url"
+            },
+            {
+              "note": "in-toto.",
+              "ref": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+              "type": "url"
+            },
+            {
+              "note": "Keyless signing and transparency log.",
+              "ref": "https://docs.sigstore.dev/about/overview/",
+              "type": "url"
+            },
+            {
+              "note": "KEV.",
+              "ref": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+              "type": "url"
+            },
+            {
+              "note": "EPSS.",
+              "ref": "https://www.first.org/epss/",
+              "type": "url"
+            },
+            {
+              "note": "OSV schema.",
+              "ref": "https://ossf.github.io/osv-schema/",
+              "type": "url"
+            },
+            {
+              "note": "Root causes across recent open-source compromises.",
+              "ref": "https://words.filippo.io/compromise-survey/",
+              "type": "url"
+            },
+            {
+              "note": "MIT workflow static analysis.",
+              "ref": "https://github.com/zizmorcore/zizmor",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "security/supply-chain",
+          "success_criteria": "A tag-pinned action, a widened token, a changed lockfile hash and a too-new release are each refused by a named rule, and release verification refuses an artifact whose provenance names another repository.",
+          "target_consumers": [
+            "bedrock/packages/security-os",
+            "bedrock/packages/teeth",
+            "bedrock/packages/ci"
+          ],
+          "tier": 0,
+          "title": "Provenance-verified builds with pinned, aged and reachable-ranked dependencies",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "One compromised action or package can bypass every application control. Pinning, provenance and a cooling-off period are cheap file checks that cut that path before code runs.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "security/supply-chain",
+      "tier": 0,
+      "unwired": [
+        "security-os.supply-chain.provenance-pinned-and-reachable-dependencies"
+      ]
+    }
+  ]
+}

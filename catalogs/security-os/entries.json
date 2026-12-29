@@ -1,0 +1,1641 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "security-os",
+  "retrieved_at": "2026-12-29",
+  "entries": [
+    {
+      "id": "security-os/anchore/grype",
+      "shelf": "security-os",
+      "title": "anchore/grype",
+      "summary": "Matches a container image or Syft SBOM against vulnerability data, with KEV and EPSS information for ranking.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/anchore/grype",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "be23f5f7a99846ce3ac8e3f2b9b7707e98da4e81"
+      }
+    },
+    {
+      "id": "security-os/anchore/syft",
+      "shelf": "security-os",
+      "title": "anchore/syft",
+      "summary": "Generates CycloneDX and SPDX software bills of materials from container images and filesystems.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/anchore/syft",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "27ab970e6e46037d4802438d82b2a22d2e7d594b"
+      }
+    },
+    {
+      "id": "security-os/ankane/blind_index",
+      "shelf": "security-os",
+      "title": "ankane/blind_index",
+      "summary": "Lets Ruby applications search encrypted fields through keyed blind indexes.",
+      "tags": [
+        "domain:data-privacy",
+        "domain:crypto-secrets",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ankane/blind_index",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "61eeb4ab4727f4b8f1ffcd37d50ffe7ea5042b61"
+      }
+    },
+    {
+      "id": "security-os/anthropics/sandbox-runtime",
+      "shelf": "security-os",
+      "title": "anthropics/sandbox-runtime",
+      "summary": "Restricts filesystem and network access for agent processes using operating-system sandboxing. Its Linux path calls bubblewrap, which is LGPL and stays a separate program.",
+      "tags": [
+        "domain:ai-agentic",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/anthropics/sandbox-runtime",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "47408b1994099a3c42dbb849e95d225dbfabaf2b"
+      }
+    },
+    {
+      "id": "security-os/apache/casbin",
+      "shelf": "security-os",
+      "title": "apache/casbin",
+      "summary": "Embeddable authorization library supporting access-control lists, roles and attributes from a model file.",
+      "tags": [
+        "domain:identity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/apache/casbin",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "a357acb2b90c28092a797ab776247e6148b7a19d"
+      }
+    },
+    {
+      "id": "security-os/aquasecurity/kube-bench",
+      "shelf": "security-os",
+      "title": "aquasecurity/kube-bench",
+      "summary": "Checks a Kubernetes node or cluster against the CIS benchmark.",
+      "tags": [
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/aquasecurity/kube-bench",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "acf34ecbf184fdb9e68be176d9e2e4435bb44f1e"
+      }
+    },
+    {
+      "id": "security-os/aquasecurity/trivy",
+      "shelf": "security-os",
+      "title": "aquasecurity/trivy",
+      "summary": "Scans images, filesystems, repositories and infrastructure code for vulnerabilities, misconfiguration, secrets and licences, and writes SBOMs.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/aquasecurity/trivy",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "cbbf59b48a33dac5147ceee24c446b283a94d08c"
+      }
+    },
+    {
+      "id": "security-os/authzed/spicedb",
+      "shelf": "security-os",
+      "title": "authzed/spicedb",
+      "summary": "Zanzibar-style relationship authorization with consistency tokens that address the new-enemy problem.",
+      "tags": [
+        "domain:identity",
+        "domain:tenant-isolation",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/authzed/spicedb",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "66f8a10e4a56b7a85c7ede764a61b015c7f5bc2a"
+      }
+    },
+    {
+      "id": "security-os/bridgecrewio/checkov",
+      "shelf": "security-os",
+      "title": "bridgecrewio/checkov",
+      "summary": "Static analysis for Terraform, Kubernetes, container and workflow configuration.",
+      "tags": [
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/bridgecrewio/checkov",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "3def99d2922cfd020760ef446dd5c346b03944a9"
+      }
+    },
+    {
+      "id": "security-os/c2sp/wycheproof",
+      "shelf": "security-os",
+      "title": "C2SP/wycheproof",
+      "summary": "Test vectors that catch known implementation bugs in signatures, key agreement and authenticated encryption.",
+      "tags": [
+        "domain:crypto-secrets",
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/C2SP/wycheproof",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "cb2308fa39a7451e03405ef4796d62dc9924d82d"
+      }
+    },
+    {
+      "id": "security-os/caddyserver/caddy",
+      "shelf": "security-os",
+      "title": "caddyserver/caddy",
+      "summary": "Web server with automatic HTTPS and safe TLS defaults.",
+      "tags": [
+        "domain:appsec",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/caddyserver/caddy",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "63fe2f3ccfdd6c49650e3b7feb8528291bdd6023"
+      }
+    },
+    {
+      "id": "security-os/cdxgen/cdxgen",
+      "shelf": "security-os",
+      "title": "cdxgen/cdxgen",
+      "summary": "Creates CycloneDX bills of materials across many languages and package managers.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cdxgen/cdxgen",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "24423a4e4075d9e34bc5b7d8214469f35be99898"
+      }
+    },
+    {
+      "id": "security-os/cerbos/cerbos",
+      "shelf": "security-os",
+      "title": "cerbos/cerbos",
+      "summary": "Stateless authorization service with policies in version control and a test runner.",
+      "tags": [
+        "domain:identity",
+        "domain:tenant-isolation",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cerbos/cerbos",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "e4a7c3adfdb4db3bbe6b78c2113ba9e576dbf73f"
+      }
+    },
+    {
+      "id": "security-os/chainguard-dev/apko",
+      "shelf": "security-os",
+      "title": "chainguard-dev/apko",
+      "summary": "Builds small, reproducible container images declaratively from apk packages, with an SBOM.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/chainguard-dev/apko",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d1c60e39db56f0e9e71f9f7793c7412fb6d44a01"
+      }
+    },
+    {
+      "id": "security-os/chainguard-dev/malcontent",
+      "shelf": "security-os",
+      "title": "chainguard-dev/malcontent",
+      "summary": "Compares binaries and packages for new risky capabilities between versions using YARA rules.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:detection-response",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/chainguard-dev/malcontent",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "005bea168c61b699f24ba51e0eb0543442384c40"
+      }
+    },
+    {
+      "id": "security-os/cilium/tetragon",
+      "shelf": "security-os",
+      "title": "cilium/tetragon",
+      "summary": "Kernel-level process, file and network observation with optional enforcement.",
+      "tags": [
+        "domain:detection-response",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cilium/tetragon",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "11f38283acd2a9373674e7630f40ef57dc9ec37c"
+      }
+    },
+    {
+      "id": "security-os/cloudflare/circl",
+      "shelf": "security-os",
+      "title": "cloudflare/circl",
+      "summary": "Go library of elliptic-curve and post-quantum primitives. Its authors call it experimental, so check their guidance before production use.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/cloudflare/circl",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-3-Clause",
+        "commit": "db2e483979aa7c9861462a632d94f7a5da6a38c9",
+        "locator": "LICENSE read directly, GitHub could not classify it"
+      }
+    },
+    {
+      "id": "security-os/corazawaf/coraza",
+      "shelf": "security-os",
+      "title": "corazawaf/coraza",
+      "summary": "OWASP web application firewall library in Go, compatible with ModSecurity rule syntax.",
+      "tags": [
+        "domain:appsec",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/corazawaf/coraza",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "c2d25b483ce63d7162c4798600bf3eccb8003272"
+      }
+    },
+    {
+      "id": "security-os/coreruleset/coreruleset",
+      "shelf": "security-os",
+      "title": "coreruleset/coreruleset",
+      "summary": "OWASP Core Rule Set of generic attack detections for compatible firewalls, tuned by paranoia level.",
+      "tags": [
+        "domain:appsec",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/coreruleset/coreruleset",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "b8531dd5b73cff9adf30bc3f05cc393c25cbd3f2"
+      }
+    },
+    {
+      "id": "security-os/cure53/dompurify",
+      "shelf": "security-os",
+      "title": "cure53/DOMPurify",
+      "summary": "HTML, SVG and MathML sanitizer that can return Trusted Types values.",
+      "tags": [
+        "domain:browser-client",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cure53/DOMPurify",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "8b44c20a7e9528e582573bd37273857ae5edc08a",
+        "locator": "Offered under Apache-2.0 or MPL-2.0. Apache-2.0 elected"
+      }
+    },
+    {
+      "id": "security-os/cyclonedx/cyclonedx-cli",
+      "shelf": "security-os",
+      "title": "CycloneDX/cyclonedx-cli",
+      "summary": "Validates, converts, merges and diffs CycloneDX bills of materials.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/CycloneDX/cyclonedx-cli",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "b3cfa4b0edc356dad07e0b6e7ab6da0a94af0246"
+      }
+    },
+    {
+      "id": "security-os/data-privacy-stack/presidio",
+      "shelf": "security-os",
+      "title": "data-privacy-stack/presidio",
+      "summary": "Detects and masks personal data in text, images and structured data. Measure recall for your own languages.",
+      "tags": [
+        "domain:data-privacy",
+        "domain:ai-agentic",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/data-privacy-stack/presidio",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "a4ed7289a0c0d2b5d5042951af1cb8c55681d6dd"
+      }
+    },
+    {
+      "id": "security-os/dependencytrack/dependency-track",
+      "shelf": "security-os",
+      "title": "DependencyTrack/dependency-track",
+      "summary": "OWASP platform that ingests CycloneDX SBOMs and tracks component risk across a portfolio over time.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/DependencyTrack/dependency-track",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "f1f870cf74524b276a677c8300a9b7dbf4a11e4b"
+      }
+    },
+    {
+      "id": "security-os/dexidp/dex",
+      "shelf": "security-os",
+      "title": "dexidp/dex",
+      "summary": "Small OpenID Connect provider that federates to upstream identity systems.",
+      "tags": [
+        "domain:identity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/dexidp/dex",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "0b6846ae1e8049d00bd580b31f7d84d94a10de92"
+      }
+    },
+    {
+      "id": "security-os/dolthub/dolt",
+      "shelf": "security-os",
+      "title": "dolthub/dolt",
+      "summary": "SQL database with Git-style history, diffs and branches, useful for auditable data changes.",
+      "tags": [
+        "domain:financial-integrity",
+        "domain:data-privacy",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/dolthub/dolt",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "39526cf074049ec873d94c307fcd28c34ae2c3f0"
+      }
+    },
+    {
+      "id": "security-os/ethz-spylab/agentdojo",
+      "shelf": "security-os",
+      "title": "ethz-spylab/agentdojo",
+      "summary": "Benchmark that measures agent utility and prompt-injection success together.",
+      "tags": [
+        "domain:ai-agentic",
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ethz-spylab/agentdojo",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "089ed468cf3ed0322acc66b0211f26d9d90dbf60"
+      }
+    },
+    {
+      "id": "security-os/external-secrets/external-secrets",
+      "shelf": "security-os",
+      "title": "external-secrets/external-secrets",
+      "summary": "Synchronizes secrets from external managers into Kubernetes.",
+      "tags": [
+        "domain:crypto-secrets",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/external-secrets/external-secrets",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "90545f0cff0faed18047ed4dafcd62054bd03f78"
+      }
+    },
+    {
+      "id": "security-os/falcosecurity/falco",
+      "shelf": "security-os",
+      "title": "falcosecurity/falco",
+      "summary": "Runtime threat detection from system calls and event sources with a rule language.",
+      "tags": [
+        "domain:detection-response",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/falcosecurity/falco",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "7b0da58d853ca24d1a0284d18ec8e5941dc76710"
+      }
+    },
+    {
+      "id": "security-os/ffuf/ffuf",
+      "shelf": "security-os",
+      "title": "ffuf/ffuf",
+      "summary": "Fast web fuzzer for paths, parameters and virtual hosts. Use on authorized targets.",
+      "tags": [
+        "domain:offensive-verification",
+        "domain:appsec",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ffuf/ffuf",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "8d65e0373e5f223530174e5694285af849770078"
+      }
+    },
+    {
+      "id": "security-os/filosottile/age",
+      "shelf": "security-os",
+      "title": "FiloSottile/age",
+      "summary": "File encryption tool and format with small explicit keys and almost no configuration.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/FiloSottile/age",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-3-Clause",
+        "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb"
+      }
+    },
+    {
+      "id": "security-os/github/codeql",
+      "shelf": "security-os",
+      "title": "github/codeql",
+      "summary": "Query packs for CodeQL. The queries are MIT, while the CodeQL engine has separate terms that restrict some uses.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/github/codeql",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "6afd16cfdb1dc09ad37c1da20e5490c6b6b08f2b"
+      }
+    },
+    {
+      "id": "security-os/github/secure_headers",
+      "shelf": "security-os",
+      "title": "github/secure_headers",
+      "summary": "Ruby library for CSP and other security headers with per-action overrides.",
+      "tags": [
+        "domain:browser-client",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/github/secure_headers",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "46abbd14d894c6f122360ada82559f0411be0072"
+      }
+    },
+    {
+      "id": "security-os/gitleaks/gitleaks",
+      "shelf": "security-os",
+      "title": "gitleaks/gitleaks",
+      "summary": "Detects committed secrets in Git history, directories and standard input with configurable rules and a baseline file.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/gitleaks/gitleaks",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "5f6ec56cfa6f8c67648d863582c7ae2f206d5c1c"
+      }
+    },
+    {
+      "id": "security-os/go-webauthn/webauthn",
+      "shelf": "security-os",
+      "title": "go-webauthn/webauthn",
+      "summary": "WebAuthn relying-party library for Go.",
+      "tags": [
+        "domain:identity",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/go-webauthn/webauthn",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-3-Clause",
+        "commit": "f06c7601321ee9f51f766f736cdf695031bd0c94"
+      }
+    },
+    {
+      "id": "security-os/google-research/camel-prompt-injection",
+      "shelf": "security-os",
+      "title": "google-research/camel-prompt-injection",
+      "summary": "Research code for CaMeL, which separates control flow from untrusted data and tracks capabilities. A paper artifact, not a maintained product.",
+      "tags": [
+        "domain:ai-agentic",
+        "spdx:apache-2.0",
+        "status:research"
+      ],
+      "citation": {
+        "url": "https://github.com/google-research/camel-prompt-injection",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "f083b6b396399d3b3c7f2ddaf613a5945eaf32d8"
+      }
+    },
+    {
+      "id": "security-os/google/capslock",
+      "shelf": "security-os",
+      "title": "google/capslock",
+      "summary": "Reports which privileged capabilities, such as network or exec, a Go package can reach through its dependencies.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:offensive-verification",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/google/capslock",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-3-Clause",
+        "commit": "ceef72d076d06c41e6b74c54a608c7187a25ec46"
+      }
+    },
+    {
+      "id": "security-os/google/csp-evaluator",
+      "shelf": "security-os",
+      "title": "google/csp-evaluator",
+      "summary": "Checks a Content Security Policy for known bypasses and weak directives.",
+      "tags": [
+        "domain:browser-client",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/csp-evaluator",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "ad530f3ae5473f9e03c8bf500ee0ada8d9e9b822"
+      }
+    },
+    {
+      "id": "security-os/google/nsjail",
+      "shelf": "security-os",
+      "title": "google/nsjail",
+      "summary": "Process isolation using Linux namespaces, cgroups, resource limits and seccomp policies.",
+      "tags": [
+        "domain:cloud-network",
+        "domain:ai-agentic",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/nsjail",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d86985bdfbf28669d56418ca09d99d994df70885"
+      }
+    },
+    {
+      "id": "security-os/google/oss-fuzz",
+      "shelf": "security-os",
+      "title": "google/oss-fuzz",
+      "summary": "Continuous fuzzing infrastructure and build integrations for open-source projects.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/oss-fuzz",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "fde89ca73c820c229af820a2ff6a8d759cfb9e4f"
+      }
+    },
+    {
+      "id": "security-os/google/osv-scanner",
+      "shelf": "security-os",
+      "title": "google/osv-scanner",
+      "summary": "Finds known vulnerabilities in lockfiles, SBOMs, containers and source trees using OSV data. Supports call analysis for some languages and an offline database.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/osv-scanner",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "b59d5a99e5b0ad91bb90e2be071c4b5f66d05da1"
+      }
+    },
+    {
+      "id": "security-os/google/osv.dev",
+      "shelf": "security-os",
+      "title": "google/osv.dev",
+      "summary": "The OSV database service, API and ingestion tooling that aggregates ecosystem advisories in one machine-readable schema.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/osv.dev",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "752a8b85bc09cee7b1f7c4fb36bf09a709e7a76f"
+      }
+    },
+    {
+      "id": "security-os/google/safevalues",
+      "shelf": "security-os",
+      "title": "google/safevalues",
+      "summary": "Creates Trusted Types compatible values and safe DOM writes in TypeScript.",
+      "tags": [
+        "domain:browser-client",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/safevalues",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "35f2c418b80a2bb74fb583873b6ebe5465cd3835"
+      }
+    },
+    {
+      "id": "security-os/google/timesketch",
+      "shelf": "security-os",
+      "title": "google/timesketch",
+      "summary": "Collaborative forensic timeline analysis.",
+      "tags": [
+        "domain:detection-response",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/timesketch",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "857504e1094cf313da28ae70964bcd34e0e62491"
+      }
+    },
+    {
+      "id": "security-os/guacsec/guac",
+      "shelf": "security-os",
+      "title": "guacsec/guac",
+      "summary": "Builds a queryable graph from SBOMs, attestations and advisories to answer what is affected and where.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/guacsec/guac",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "db70f8c13cfb22f5e83a405b9fc6cd9d11db1482"
+      }
+    },
+    {
+      "id": "security-os/gvisor/gvisor",
+      "shelf": "security-os",
+      "title": "gvisor/gvisor",
+      "summary": "Container sandbox that serves system calls from a user-space kernel, reducing host kernel exposure.",
+      "tags": [
+        "domain:cloud-network",
+        "domain:ai-agentic",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/gvisor/gvisor",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "eac20ace5fb1c1b53491b77eb30e9d01e14755dd"
+      }
+    },
+    {
+      "id": "security-os/helmetjs/helmet",
+      "shelf": "security-os",
+      "title": "helmetjs/helmet",
+      "summary": "Sets security response headers for Node applications.",
+      "tags": [
+        "domain:browser-client",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/helmetjs/helmet",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "6a011e7678f6e9f373b0057c57d8f4be880a87a9"
+      }
+    },
+    {
+      "id": "security-os/in-toto/in-toto",
+      "shelf": "security-os",
+      "title": "in-toto/in-toto",
+      "summary": "Defines and verifies the expected steps, actors and artifacts of a software supply chain.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/in-toto/in-toto",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "e352b43ad7cb8915d84c36d791aa61346152a0a3",
+        "locator": "LICENSE notice read directly, GitHub could not classify it"
+      }
+    },
+    {
+      "id": "security-os/jedisct1/libsodium",
+      "shelf": "security-os",
+      "title": "jedisct1/libsodium",
+      "summary": "Portable cryptography library with high-level authenticated encryption, signing and password hashing.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:isc"
+      ],
+      "citation": {
+        "url": "https://github.com/jedisct1/libsodium",
+        "retrieved_at": "2026-12-29",
+        "licence": "ISC",
+        "commit": "0057d1cf87ef9249f609819e87d721abf12a438a",
+        "locator": "LICENSE read directly, GitHub could not classify it"
+      }
+    },
+    {
+      "id": "security-os/joernio/joern",
+      "shelf": "security-os",
+      "title": "joernio/joern",
+      "summary": "Queries code property graphs to trace data flow across several languages.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/joernio/joern",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "e62206ac5f0e7e2e14402125f5aee2bd683159c1"
+      }
+    },
+    {
+      "id": "security-os/keycloak/keycloak",
+      "shelf": "security-os",
+      "title": "keycloak/keycloak",
+      "summary": "Identity provider with OpenID Connect, OAuth, SAML, passkeys and FAPI client profiles.",
+      "tags": [
+        "domain:identity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/keycloak/keycloak",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "850d9030014577f9d2ef55ca6151daaa15a661e4"
+      }
+    },
+    {
+      "id": "security-os/kubescape/kubescape",
+      "shelf": "security-os",
+      "title": "kubescape/kubescape",
+      "summary": "Kubernetes posture, image and configuration scanning for clusters and CI.",
+      "tags": [
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/kubescape/kubescape",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d58b12fe46e90c6e12a7538d0144409a62d9ac16"
+      }
+    },
+    {
+      "id": "security-os/masterkale/simplewebauthn",
+      "shelf": "security-os",
+      "title": "MasterKale/SimpleWebAuthn",
+      "summary": "TypeScript WebAuthn server and browser libraries for passkey registration and login.",
+      "tags": [
+        "domain:identity",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/MasterKale/SimpleWebAuthn",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "f01eb2cc226ca148cdfd1df6dbcee10cea5ec37a"
+      }
+    },
+    {
+      "id": "security-os/meta/infer",
+      "shelf": "security-os",
+      "title": "meta/infer",
+      "summary": "Interprocedural static analyser for memory, null, resource and concurrency bugs.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/meta/infer",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "7ee03f1d0819abb978824de76bd93401db0edc36"
+      }
+    },
+    {
+      "id": "security-os/microsoft/agent-governance-toolkit",
+      "shelf": "security-os",
+      "title": "microsoft/agent-governance-toolkit",
+      "summary": "Runtime policy, identity and audit controls for agent actions.",
+      "tags": [
+        "domain:ai-agentic",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/microsoft/agent-governance-toolkit",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "fff735d1c5ca1b9e8d6b954ff909466e76980f53"
+      }
+    },
+    {
+      "id": "security-os/microsoft/pyrit",
+      "shelf": "security-os",
+      "title": "microsoft/PyRIT",
+      "summary": "Framework for automated risk identification in generative AI systems.",
+      "tags": [
+        "domain:ai-agentic",
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/microsoft/PyRIT",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "95171f8de8ee856a581e195487e17c3418162545"
+      }
+    },
+    {
+      "id": "security-os/microsoft/restler-fuzzer",
+      "shelf": "security-os",
+      "title": "microsoft/restler-fuzzer",
+      "summary": "Stateful REST API fuzzer that infers request dependencies from the OpenAPI definition.",
+      "tags": [
+        "domain:appsec",
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/microsoft/restler-fuzzer",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "6d984deedbc54aad957fa3da0c7e9e5df23a2aee"
+      }
+    },
+    {
+      "id": "security-os/mongodb/kingfisher",
+      "shelf": "security-os",
+      "title": "mongodb/kingfisher",
+      "summary": "Rust secret scanner that can validate whether a found credential is live. Turn live validation off where outbound calls are not allowed.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/mongodb/kingfisher",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "aefdb2cace82bec8d4520c980308496bd0a8951e"
+      }
+    },
+    {
+      "id": "security-os/mozilla/cargo-vet",
+      "shelf": "security-os",
+      "title": "mozilla/cargo-vet",
+      "summary": "Requires every Rust dependency version to have a recorded audit from your team or an organization you trust.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/mozilla/cargo-vet",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "540fa98fcd22e9a4b5af77fc8be75ddaa4408145"
+      }
+    },
+    {
+      "id": "security-os/nvidia/garak",
+      "shelf": "security-os",
+      "title": "NVIDIA/garak",
+      "summary": "Probes language models for injection, leakage and unsafe output.",
+      "tags": [
+        "domain:ai-agentic",
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/NVIDIA/garak",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "c4f36935c6420af192cd3668bb9b785e8284653d"
+      }
+    },
+    {
+      "id": "security-os/oauth2-proxy/oauth2-proxy",
+      "shelf": "security-os",
+      "title": "oauth2-proxy/oauth2-proxy",
+      "summary": "Reverse proxy that puts OpenID Connect or OAuth login in front of an application.",
+      "tags": [
+        "domain:identity",
+        "domain:cloud-network",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/oauth2-proxy/oauth2-proxy",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "b5f2ba9ef4e590d28caa256255647e1d438b49aa"
+      }
+    },
+    {
+      "id": "security-os/open-policy-agent/opa",
+      "shelf": "security-os",
+      "title": "open-policy-agent/opa",
+      "summary": "General policy engine that evaluates Rego over structured input. Test policies and pin bundles like code.",
+      "tags": [
+        "domain:identity",
+        "domain:tenant-isolation",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-policy-agent/opa",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "229de47370d1f7b118a06d6cf7108cccdaef9edf"
+      }
+    },
+    {
+      "id": "security-os/openfga/openfga",
+      "shelf": "security-os",
+      "title": "openfga/openfga",
+      "summary": "Relationship-based authorization server with a modelling language and model tests.",
+      "tags": [
+        "domain:identity",
+        "domain:tenant-isolation",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/openfga/openfga",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "aba82634ceb31e8bde33b9a07c4f176b37290e7d"
+      }
+    },
+    {
+      "id": "security-os/openvex/vexctl",
+      "shelf": "security-os",
+      "title": "openvex/vexctl",
+      "summary": "Creates and applies VEX statements that record why a listed vulnerability does or does not affect a product.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/openvex/vexctl",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "fb21c788cc321be3d5c00cd262e18ca336ffbd94"
+      }
+    },
+    {
+      "id": "security-os/ory/hydra",
+      "shelf": "security-os",
+      "title": "ory/hydra",
+      "summary": "OAuth 2.0 and OpenID Connect server that delegates login and consent to your own application.",
+      "tags": [
+        "domain:identity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/ory/hydra",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "4174065ffb052799890f7480f5360a877a67ffc1"
+      }
+    },
+    {
+      "id": "security-os/ory/kratos",
+      "shelf": "security-os",
+      "title": "ory/kratos",
+      "summary": "Headless identity and user management with self-service flows and multi-factor login.",
+      "tags": [
+        "domain:identity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/ory/kratos",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "b86338da04a040247a07f46100a86dcfb3875909"
+      }
+    },
+    {
+      "id": "security-os/osquery/osquery",
+      "shelf": "security-os",
+      "title": "osquery/osquery",
+      "summary": "Exposes host state as SQL tables for inventory, detection and investigation.",
+      "tags": [
+        "domain:detection-response",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/osquery/osquery",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "daf3dbe7fe86519e144f07bed55bf197e546c68a",
+        "locator": "Offered under Apache-2.0 or GPL-2.0-only. Apache-2.0 elected"
+      }
+    },
+    {
+      "id": "security-os/ossf/scorecard",
+      "shelf": "security-os",
+      "title": "ossf/scorecard",
+      "summary": "Scores a repository on supply-chain practices such as pinned dependencies, token permissions, branch protection and review.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/ossf/scorecard",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "9ecc06bdbb69ec9454adf11e0349db740455ec7a"
+      }
+    },
+    {
+      "id": "security-os/owasp/threat-dragon",
+      "shelf": "security-os",
+      "title": "OWASP/threat-dragon",
+      "summary": "Threat modelling tool that stores diagrams and threats as reviewable JSON.",
+      "tags": [
+        "domain:appsec",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/OWASP/threat-dragon",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "8368466f62fa8d02964729669a11aedb8d76e735"
+      }
+    },
+    {
+      "id": "security-os/panva/jose",
+      "shelf": "security-os",
+      "title": "panva/jose",
+      "summary": "JOSE and JWT implementation for JavaScript runtimes with explicit algorithm and claim checks.",
+      "tags": [
+        "domain:identity",
+        "domain:crypto-secrets",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/panva/jose",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822"
+      }
+    },
+    {
+      "id": "security-os/panva/oauth4webapi",
+      "shelf": "security-os",
+      "title": "panva/oauth4webapi",
+      "summary": "Low-level OAuth 2 and OpenID Connect client for web-standard runtimes, with PKCE, PAR, DPoP and FAPI support.",
+      "tags": [
+        "domain:identity",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/panva/oauth4webapi",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "e3d6890834ca11fc9b6b3e1aee9ba5cc0575c63c"
+      }
+    },
+    {
+      "id": "security-os/pomerium/pomerium",
+      "shelf": "security-os",
+      "title": "pomerium/pomerium",
+      "summary": "Identity-aware access proxy that evaluates policy on every request.",
+      "tags": [
+        "domain:identity",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/pomerium/pomerium",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "3b0b06382f62549551f5b51820a7dad9bbe9e4b4"
+      }
+    },
+    {
+      "id": "security-os/projectdiscovery/nuclei",
+      "shelf": "security-os",
+      "title": "projectdiscovery/nuclei",
+      "summary": "Template-driven scanner for known exposures and misconfiguration. Scan only systems you are authorized to test.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/projectdiscovery/nuclei",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "42800df23b0182ddd646a392fc79439cc5af8a2b"
+      }
+    },
+    {
+      "id": "security-os/promptfoo/promptfoo",
+      "shelf": "security-os",
+      "title": "promptfoo/promptfoo",
+      "summary": "Evaluation and red-team runner for prompts, models and agents with CI assertions.",
+      "tags": [
+        "domain:ai-agentic",
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/promptfoo/promptfoo",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "2e20db7be4b1220906537a7d3b07161aa95502f3"
+      }
+    },
+    {
+      "id": "security-os/prowler-cloud/prowler",
+      "shelf": "security-os",
+      "title": "prowler-cloud/prowler",
+      "summary": "Checks cloud accounts against security and compliance frameworks and exports evidence.",
+      "tags": [
+        "domain:cloud-network",
+        "domain:data-privacy",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prowler-cloud/prowler",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "6ed8922ee598d3bff48baa61d2b95282f92eae20"
+      }
+    },
+    {
+      "id": "security-os/pycqa/bandit",
+      "shelf": "security-os",
+      "title": "PyCQA/bandit",
+      "summary": "Finds common security issues in Python source from its syntax tree.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/PyCQA/bandit",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "ed5626eb6027579df2567aefb35c5f78df13ee45"
+      }
+    },
+    {
+      "id": "security-os/rhysd/actionlint",
+      "shelf": "security-os",
+      "title": "rhysd/actionlint",
+      "summary": "Checks workflow syntax, expression types and embedded shell, including untrusted input used in scripts.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rhysd/actionlint",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "011a6d15e749bb3f2d771eed9c7aa0e7e3e10ee7"
+      }
+    },
+    {
+      "id": "security-os/rust-fuzz/cargo-fuzz",
+      "shelf": "security-os",
+      "title": "rust-fuzz/cargo-fuzz",
+      "summary": "Cargo command for coverage-guided fuzzing of Rust code through libFuzzer.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rust-fuzz/cargo-fuzz",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "987039d068af5c1ec2631fb1946e9ac834a2bf91"
+      }
+    },
+    {
+      "id": "security-os/rustcrypto/password-hashes",
+      "shelf": "security-os",
+      "title": "RustCrypto/password-hashes",
+      "summary": "Pure Rust password hashing including Argon2, scrypt and bcrypt.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/RustCrypto/password-hashes",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "b26f94fc39afe15839caef7d5dd1a505f2d10a4a",
+        "locator": "Offered under Apache-2.0 or MIT per crate, checked in argon2/Cargo.toml. MIT elected"
+      }
+    },
+    {
+      "id": "security-os/rustls/rustls",
+      "shelf": "security-os",
+      "title": "rustls/rustls",
+      "summary": "TLS library in Rust with safe protocol defaults and no legacy versions.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rustls/rustls",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "2ca1df77470bf62c3ea8232de57baabf5a99e7c1",
+        "locator": "Offered under Apache-2.0, ISC or MIT. MIT elected"
+      }
+    },
+    {
+      "id": "security-os/schemathesis/schemathesis",
+      "shelf": "security-os",
+      "title": "schemathesis/schemathesis",
+      "summary": "Generates property-based API tests from OpenAPI and GraphQL schemas.",
+      "tags": [
+        "domain:appsec",
+        "domain:offensive-verification",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/schemathesis/schemathesis",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "fdceb0b035047fe0ed46ba3290b78c8eb2029f7b"
+      }
+    },
+    {
+      "id": "security-os/securego/gosec",
+      "shelf": "security-os",
+      "title": "securego/gosec",
+      "summary": "Static security checks for Go source using its syntax tree and SSA form.",
+      "tags": [
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/securego/gosec",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "c86fdfeb2a5213665d482b0debe0b44d586a8903"
+      }
+    },
+    {
+      "id": "security-os/sigstore/cosign",
+      "shelf": "security-os",
+      "title": "sigstore/cosign",
+      "summary": "Signs and verifies containers and blobs with keys or keyless identities, and verifies attestations. Always verify the expected identity and issuer.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/sigstore/cosign",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "ce4ad9d2a0f54d1b584f66293c445885068b6318"
+      }
+    },
+    {
+      "id": "security-os/sigstore/rekor",
+      "shelf": "security-os",
+      "title": "sigstore/rekor",
+      "summary": "Transparency log that records signing metadata so signatures can be audited later.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:detection-response",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/sigstore/rekor",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "aee3d3ce520dfdebadbc397550ffc88a28370c46"
+      }
+    },
+    {
+      "id": "security-os/slsa-framework/slsa-verifier",
+      "shelf": "security-os",
+      "title": "slsa-framework/slsa-verifier",
+      "summary": "Archived upstream in December 2026. Kept as a reference for provenance checks: builder identity, source repository and artifact digest. Do not start new adoption on it.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0",
+        "status:archived"
+      ],
+      "citation": {
+        "url": "https://github.com/slsa-framework/slsa-verifier",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "a88ca0a4bc9ac1b9ab0e327f627da3df02f472d5"
+      }
+    },
+    {
+      "id": "security-os/smallstep/certificates",
+      "shelf": "security-os",
+      "title": "smallstep/certificates",
+      "summary": "Private certificate authority with ACME, short-lived certificates and SSH support.",
+      "tags": [
+        "domain:identity",
+        "domain:crypto-secrets",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/smallstep/certificates",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "0c0bcbb8b0f72a7dcea588dfb159a9e274c6c72b"
+      }
+    },
+    {
+      "id": "security-os/snyk/agent-scan",
+      "shelf": "security-os",
+      "title": "snyk/agent-scan",
+      "summary": "Scans agent and MCP configuration for tool poisoning and risky servers. Review what it sends to its hosted service before use.",
+      "tags": [
+        "domain:ai-agentic",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/snyk/agent-scan",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "befaaaa56ca868a75f044d7cc05983f33dc884f0"
+      }
+    },
+    {
+      "id": "security-os/socketdev/socket-cli",
+      "shelf": "security-os",
+      "title": "SocketDev/socket-cli",
+      "summary": "Command line for Socket's package risk analysis. The client is open source and the analysis service is hosted.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/SocketDev/socket-cli",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "0cf215153ceb2297e266e274c95aff0e7b79d4cd",
+        "locator": "LICENSE read directly, GitHub could not classify it"
+      }
+    },
+    {
+      "id": "security-os/spiffe/spire",
+      "shelf": "security-os",
+      "title": "spiffe/spire",
+      "summary": "Issues short-lived workload identities from node and process attestation.",
+      "tags": [
+        "domain:identity",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/spiffe/spire",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "8ca8eec8fb481ce5c85da2dd61ac0ef10fef01b0"
+      }
+    },
+    {
+      "id": "security-os/standard-webhooks/standard-webhooks",
+      "shelf": "security-os",
+      "title": "standard-webhooks/standard-webhooks",
+      "summary": "Specification and libraries for signed webhooks with an ID, a timestamp and key rotation.",
+      "tags": [
+        "domain:financial-integrity",
+        "domain:appsec",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/standard-webhooks/standard-webhooks",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "0b7180a233eee5cc91dfaed6bef7d87379fe5ddc"
+      }
+    },
+    {
+      "id": "security-os/step-security/harden-runner",
+      "shelf": "security-os",
+      "title": "step-security/harden-runner",
+      "summary": "Monitors and restricts network egress and file changes on CI runners.",
+      "tags": [
+        "domain:supply-chain",
+        "domain:cloud-network",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/step-security/harden-runner",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "2729a7c62761011636927c1fdd6ae297c79cf96c"
+      }
+    },
+    {
+      "id": "security-os/stripe/smokescreen",
+      "shelf": "security-os",
+      "title": "stripe/smokescreen",
+      "summary": "Outbound HTTP proxy that refuses internal addresses and enforces per-client destination lists.",
+      "tags": [
+        "domain:cloud-network",
+        "domain:appsec",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/stripe/smokescreen",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "05f967da62becd36a3eff60c02af8ffe7383f839"
+      }
+    },
+    {
+      "id": "security-os/theupdateframework/python-tuf",
+      "shelf": "security-os",
+      "title": "theupdateframework/python-tuf",
+      "summary": "Reference implementation of The Update Framework, which limits damage from a compromised repository or signing key.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/theupdateframework/python-tuf",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "312c04d8420327520991d69fb32bd8d70f908db0"
+      }
+    },
+    {
+      "id": "security-os/tigerbeetle/tigerbeetle",
+      "shelf": "security-os",
+      "title": "tigerbeetle/tigerbeetle",
+      "summary": "Double-entry transactions database with fixed-size integer amounts and immutable transfers.",
+      "tags": [
+        "domain:financial-integrity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/tigerbeetle/tigerbeetle",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "aea893f0298328321d57015d84717082358c2d2d"
+      }
+    },
+    {
+      "id": "security-os/tink-crypto/tink-go",
+      "shelf": "security-os",
+      "title": "tink-crypto/tink-go",
+      "summary": "Misuse-resistant cryptographic API with keysets, rotation and KMS envelope encryption.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/tink-crypto/tink-go",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d8ecdaa3be6a4e5ca95b655db41e2c7b532187f4"
+      }
+    },
+    {
+      "id": "security-os/transparency-dev/tessera",
+      "shelf": "security-os",
+      "title": "transparency-dev/tessera",
+      "summary": "Library for building tile-based transparency logs with verifiable append-only history.",
+      "tags": [
+        "domain:detection-response",
+        "domain:supply-chain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/transparency-dev/tessera",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "02a1e3405ce6f682d9a639974b3081c858991714"
+      }
+    },
+    {
+      "id": "security-os/virustotal/yara-x",
+      "shelf": "security-os",
+      "title": "VirusTotal/yara-x",
+      "summary": "Rust rewrite of the YARA pattern-matching engine for files and artifacts.",
+      "tags": [
+        "domain:detection-response",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/VirusTotal/yara-x",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-3-Clause",
+        "commit": "4d30e6e62eae0f9a6892e8d2fdb3bdb5f49080cf"
+      }
+    },
+    {
+      "id": "security-os/yelp/detect-secrets",
+      "shelf": "security-os",
+      "title": "Yelp/detect-secrets",
+      "summary": "Secret detection built around an audited baseline, so an existing repository can block new secrets first.",
+      "tags": [
+        "domain:crypto-secrets",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Yelp/detect-secrets",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "5e141933554a0b74e7341841f318be21e895339c"
+      }
+    },
+    {
+      "id": "security-os/zaproxy/zaproxy",
+      "shelf": "security-os",
+      "title": "zaproxy/zaproxy",
+      "summary": "Intercepting proxy and dynamic web scanner with automation plans for CI.",
+      "tags": [
+        "domain:appsec",
+        "domain:offensive-verification",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/zaproxy/zaproxy",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d80dc8a95205040c2a0bb78f8a8b6b0c99741ddf"
+      }
+    },
+    {
+      "id": "security-os/zizmorcore/zizmor",
+      "shelf": "security-os",
+      "title": "zizmorcore/zizmor",
+      "summary": "Static analysis for GitHub Actions: template injection, excessive permissions, unpinned actions and credential persistence.",
+      "tags": [
+        "domain:supply-chain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/zizmorcore/zizmor",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "f5ced1a65273421fd535a4d5ff03e963f16b0747"
+      }
+    }
+  ]
+}

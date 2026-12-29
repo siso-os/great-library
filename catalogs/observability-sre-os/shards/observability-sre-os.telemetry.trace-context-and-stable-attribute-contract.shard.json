@@ -1,0 +1,62 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The trace splits at the queue, an attribute rename silently empties an alert, or a collector outage breaks user requests.",
+  "id": "observability-sre-os.telemetry.trace-context-and-stable-attribute-contract",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Use the W3C traceparent header across HTTP and carry the same context in job and message metadata. The queue hop is the usual break.",
+    "Attribute names follow OpenTelemetry semantic conventions at a pinned version. Treat a rename as a breaking change for dashboards and alerts.",
+    "Logs carry trace and span IDs, so an alert can lead to one request without guessing by time.",
+    "Send OTLP to a collector you operate. Applications then do not know the storage vendor, and redaction, sampling and routing happen in one place.",
+    "Tail sampling can keep errors and slow traces, but all spans of a trace must reach the same decision point. Count what sampling dropped.",
+    "Incoming trace context is untrusted. Limit its size, never use it for authorization, and avoid forwarding baggage that holds personal data to third parties.",
+    "Telemetry failure must not fail the request. Export runs in the background with bounded queues and counts its drops."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.w3.org/TR/trace-context/",
+      "note": "Trace Context header format."
+    },
+    {
+      "type": "url",
+      "ref": "https://opentelemetry.io/docs/specs/otel/",
+      "note": "OpenTelemetry specification."
+    },
+    {
+      "type": "url",
+      "ref": "https://opentelemetry.io/docs/specs/semconv/",
+      "note": "Semantic conventions."
+    },
+    {
+      "type": "url",
+      "ref": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+      "note": "Dapper."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.usenix.org/conference/nsdi23/presentation/zhang-lei",
+      "note": "Hindsight: retroactive sampling for edge cases."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/open-telemetry/opentelemetry-collector",
+      "note": "Apache-2.0 collector."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/telemetry",
+  "success_criteria": "One synthetic request crosses HTTP, a queue and a worker as a single trace, its error log links to it, and stopping the collector leaves request success and latency within the stated bound.",
+  "target_consumers": [
+    "bedrock/packages/ci",
+    "agency-os/telemetry-defaults"
+  ],
+  "tier": 1,
+  "title": "Trace context and a stable attribute contract across every hop",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "A trace is useful only if it survives queues, retries and vendor changes. Checking the instrumentation contract keeps the evidence there before an incident needs it.",
+  "wired_in": []
+}

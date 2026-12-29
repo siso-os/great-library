@@ -9,7 +9,7 @@ Use this shelf while building. Never import it, call it or ship it from a client
 3. For `path#ID`, search the file for that ID. Never read a whole `tier-1` file.
 4. `python3 engines/library/library.py shelves` describes each shelf and its licence.
 
-## 18 shelves
+## 21 shelves
 
 - architecture-patterns (held-here, MIT)
 - ast-gates (held-here, MIT)
@@ -22,8 +22,11 @@ Use this shelf while building. Never import it, call it or ship it from a client
 - god-questions (held-here, MIT)
 - ideas (template, MIT)
 - merge-vcs (held-here, MIT)
+- observability-sre-os (held-here, MIT)
+- os-coverage-map (held-here, MIT)
 - people-graph (held-here, MIT)
 - rust-db-media (held-here, MIT)
+- security-os (held-here, MIT)
 - sit-on-top-atlas (held-here, MIT)
 - software-hub (pointer, CC-BY-4.0)
 - ui-hub (held-here, MIT)

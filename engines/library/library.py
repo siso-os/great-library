@@ -96,7 +96,9 @@ def records(root=ROOT):
     path = root / "catalogs/ui-hub/looks.json"
     for look in json.loads(path.read_text())["looks"]:
         yield f"{rel(path, root)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
-    for p in matching(root, files, "catalogs/frontier-patterns/shards/**/*.shard.json"):
+    shard_files = [p for shelf in ("frontier-patterns", "security-os", "observability-sre-os")
+                   for p in matching(root, files, f"catalogs/{shelf}/shards/**/*.shard.json")]
+    for p in shard_files:
         shard = json.loads(p.read_text())
         if shard["stage"] != "cut":
             text = " ".join([shard["pillar"], shard["sub_pillar"], shard["why_10x"], *shard["reasoning"]])
@@ -105,6 +107,16 @@ def records(root=ROOT):
         for entry in json.loads(p.read_text())["entries"]:
             tags = " ".join(entry.get("tags", []))
             yield f"{rel(p, root)}#{entry['id']}", entry["title"], f"{entry['shelf']} {entry['title']} {entry['summary']} {tags}"
+    for p in matching(root, files, "catalogs/*/bibliography.json"):
+        for item in json.loads(p.read_text())["entries"]:
+            notes = [*item["domains"], *item.get("invariants", []), *item.get("practices", []), item.get("focus", ""),
+                     item.get("lesson", ""), *(work["title"] for work in item.get("publications", []))]
+            yield f"{rel(p, root)}#{item['id']}", item["title"], " ".join([item["type"], item["title"], *notes])
+    for p in matching(root, files, "catalogs/os-coverage-map/os-map.json"):
+        for system in json.loads(p.read_text())["systems"]:
+            notes = [system["owns"], *(s["name"] for s in system["subdomains"]), *system["blindspots"],
+                     *(t["what"] for t in system["zero_token_compilation_targets"]), *system["next_research_targets"]]
+            yield f"{rel(p, root)}#{system['id']}", system["name"], " ".join([system["name"], *notes])
 
 
 def search_index(root):
@@ -144,7 +156,7 @@ def opened(where, root=ROOT):
     if path.endswith(".jsonl"):
         return next(line for line in text.splitlines() if json.loads(line)["id"] == item)
     data = json.loads(text)
-    rows = data.get("collections") or data.get("looks") or data["entries"]
+    rows = data.get("collections") or data.get("looks") or data.get("systems") or data["entries"]
     return json.dumps(next(r for r in rows if r.get("id", r.get("i")) == item))
 
 

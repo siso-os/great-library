@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "os-coverage-map",
+  "title": "Master OS coverage map",
+  "what": "The 13 operating systems of an agency and its software, 107 subdomains with one owner each, and the gaps, checks and research still missing.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 13,
+  "unit": "operating systems",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

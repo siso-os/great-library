@@ -1,0 +1,1334 @@
+{
+  "schema": "great-library.bibliography/1",
+  "shelf": "security-os",
+  "retrieved_at": "2026-12-29",
+  "rights": "Titles, dates and links identify the originals. Invariants are our own short restatements. No source text is copied.",
+  "entries": [
+    {
+      "id": "security-os/reading/owasp-top-10-2025",
+      "type": "standard",
+      "title": "OWASP Top 10:2025",
+      "year": 2025,
+      "publisher": "OWASP Foundation",
+      "url": "https://top10.owasp.org/2025/",
+      "domains": [
+        "appsec"
+      ],
+      "invariants": [
+        "Access control is denied by default and enforced on the server for every object.",
+        "Exceptional conditions fail closed. An error path never grants what the success path would refuse."
+      ]
+    },
+    {
+      "id": "security-os/reading/owasp-asvs",
+      "type": "standard",
+      "title": "Application Security Verification Standard 5.0",
+      "year": 2025,
+      "publisher": "OWASP Foundation",
+      "url": "https://asvs.owasp.org/",
+      "domains": [
+        "appsec"
+      ],
+      "invariants": [
+        "Every security test names the versioned requirement ID it verifies.",
+        "A requirement with no test or recorded exclusion counts as unverified."
+      ]
+    },
+    {
+      "id": "security-os/reading/owasp-api-top-10-2023",
+      "type": "standard",
+      "title": "OWASP Top 10 API Security Risks - 2023",
+      "year": 2023,
+      "publisher": "OWASP Foundation",
+      "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+      "domains": [
+        "appsec"
+      ],
+      "invariants": [
+        "Any endpoint that accepts an object ID checks the caller's right to that object.",
+        "Responses and writes are limited to allowlisted properties."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-9112",
+      "type": "standard",
+      "title": "RFC 9112: HTTP/1.1",
+      "year": 2022,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9112/",
+      "domains": [
+        "appsec"
+      ],
+      "invariants": [
+        "A sender never sends Content-Length together with Transfer-Encoding.",
+        "A server that sees an invalid message length refuses the request and closes the connection."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-9700",
+      "type": "standard",
+      "title": "RFC 9700: Best Current Practice for OAuth 2.0 Security",
+      "year": 2025,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9700/",
+      "domains": [
+        "identity"
+      ],
+      "invariants": [
+        "Redirect URIs are compared by exact string match, except the port of native loopback clients.",
+        "Public clients use PKCE and the resource-owner password grant is not used."
+      ]
+    },
+    {
+      "id": "security-os/reading/oauth-2-1",
+      "type": "standard",
+      "title": "The OAuth 2.1 Authorization Framework (Internet-Draft)",
+      "year": 2026,
+      "publisher": "IETF OAuth Working Group",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-oauth-v2-1/",
+      "domains": [
+        "identity"
+      ],
+      "invariants": [
+        "The authorization code grant always uses PKCE.",
+        "The implicit and password grants do not exist. This is a draft, so cite the revision used."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-9449",
+      "type": "standard",
+      "title": "RFC 9449: OAuth 2.0 Demonstrating Proof of Possession (DPoP)",
+      "year": 2023,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9449/",
+      "domains": [
+        "identity"
+      ],
+      "invariants": [
+        "A token bound to a key is useless without a fresh proof signed by that key.",
+        "The proof covers the HTTP method, the target URI and a unique ID."
+      ]
+    },
+    {
+      "id": "security-os/reading/fapi-2-0",
+      "type": "standard",
+      "title": "FAPI 2.0 Security Profile",
+      "year": 2025,
+      "publisher": "OpenID Foundation",
+      "url": "https://openid.net/specs/fapi-security-profile-2_0-final.html",
+      "domains": [
+        "identity",
+        "financial-integrity"
+      ],
+      "invariants": [
+        "Authorization requests are pushed, so parameters never travel through the browser unprotected.",
+        "Access tokens are sender-constrained by mTLS or DPoP."
+      ]
+    },
+    {
+      "id": "security-os/reading/openid-connect-core",
+      "type": "standard",
+      "title": "OpenID Connect Core 1.0 incorporating errata set 2",
+      "year": 2023,
+      "publisher": "OpenID Foundation",
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "domains": [
+        "identity"
+      ],
+      "invariants": [
+        "ID tokens are checked for signature, issuer, audience, expiry and nonce when one was sent.",
+        "An account is keyed by issuer plus subject, never by email address."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-8725",
+      "type": "standard",
+      "title": "RFC 8725: JSON Web Token Best Current Practices",
+      "year": 2020,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc8725/",
+      "domains": [
+        "identity",
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "The verifier chooses the permitted algorithms. The token does not.",
+        "Tokens of different kinds use distinct types, audiences or keys so one cannot stand in for another."
+      ]
+    },
+    {
+      "id": "security-os/reading/webauthn-3",
+      "type": "standard",
+      "title": "Web Authentication: An API for accessing Public Key Credentials - Level 3",
+      "year": 2026,
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/webauthn-3/",
+      "domains": [
+        "identity"
+      ],
+      "invariants": [
+        "The relying party verifies challenge, origin, RP ID hash, user presence and signature.",
+        "A credential scoped to one relying party cannot be used by another origin."
+      ]
+    },
+    {
+      "id": "security-os/reading/caep-1-0",
+      "type": "standard",
+      "title": "OpenID Continuous Access Evaluation Profile 1.0",
+      "year": 2025,
+      "publisher": "OpenID Foundation",
+      "url": "https://openid.net/specs/openid-caep-1_0-final.html",
+      "domains": [
+        "identity"
+      ],
+      "invariants": [
+        "A session revocation or credential change is sent to relying parties as a signed event.",
+        "Receivers act on the event without waiting for token expiry."
+      ]
+    },
+    {
+      "id": "security-os/reading/zanzibar",
+      "type": "paper",
+      "title": "Zanzibar: Google's Consistent, Global Authorization System",
+      "year": 2019,
+      "publisher": "USENIX ATC",
+      "url": "https://www.usenix.org/conference/atc19/presentation/pang",
+      "domains": [
+        "identity",
+        "tenant-isolation"
+      ],
+      "invariants": [
+        "Authorization respects the causal order of permission and content changes.",
+        "A check is evaluated at a snapshot at least as fresh as the content's consistency token."
+      ]
+    },
+    {
+      "id": "security-os/reading/macaroons",
+      "type": "paper",
+      "title": "Macaroons: Cookies with Contextual Caveats for Decentralized Authorization in the Cloud",
+      "year": 2014,
+      "publisher": "NDSS",
+      "url": "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/",
+      "domains": [
+        "identity",
+        "tenant-isolation"
+      ],
+      "invariants": [
+        "A holder can add restrictions to a credential but cannot remove them.",
+        "Every caveat must hold for the credential to be valid."
+      ]
+    },
+    {
+      "id": "security-os/reading/saltzer-schroeder",
+      "type": "paper",
+      "title": "The Protection of Information in Computer Systems",
+      "year": 1975,
+      "publisher": "Proceedings of the IEEE",
+      "url": "https://web.mit.edu/Saltzer/www/publications/protection/",
+      "domains": [
+        "tenant-isolation",
+        "identity"
+      ],
+      "invariants": [
+        "Every access to every object is checked for authority.",
+        "Decisions rest on permission rather than exclusion, and each program runs with the least privilege it needs."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-800-63b-4",
+      "type": "standard",
+      "title": "NIST SP 800-63B-4: Authentication and Authenticator Management",
+      "year": 2025,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/63/b/4/final",
+      "domains": [
+        "identity",
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "New passwords are checked against a blocklist of common and breached values.",
+        "Verifiers do not impose composition rules or periodic changes, and do require a change on evidence of compromise."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-800-57-1-r5",
+      "type": "standard",
+      "title": "NIST SP 800-57 Part 1 Rev. 5: Recommendation for Key Management",
+      "year": 2020,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "domains": [
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "A key is used for one purpose and has a bounded cryptoperiod.",
+        "A compromised key is never used again to apply protection."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-5116",
+      "type": "standard",
+      "title": "RFC 5116: An Interface and Algorithms for Authenticated Encryption",
+      "year": 2008,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc5116/",
+      "domains": [
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "For one key, every encryption uses a distinct nonce.",
+        "Decryption returns either the authentic plaintext or a failure with no partial output."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-8032",
+      "type": "standard",
+      "title": "RFC 8032: Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "year": 2017,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc8032/",
+      "domains": [
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "Signing is deterministic and needs no per-signature randomness.",
+        "Verifiers reject a scalar outside the group order."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-9106",
+      "type": "standard",
+      "title": "RFC 9106: Argon2 Memory-Hard Function for Password Hashing and Proof-of-Work Applications",
+      "year": 2021,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9106/",
+      "domains": [
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "Argon2id is the variant to use when the choice is unclear.",
+        "Parameters are stored with each hash, and each password has its own random salt."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-8446",
+      "type": "standard",
+      "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3",
+      "year": 2018,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc8446/",
+      "domains": [
+        "crypto-secrets",
+        "cloud-network"
+      ],
+      "invariants": [
+        "All cipher suites are AEADs and full handshakes give forward secrecy.",
+        "Early data can be replayed, so it never carries a request that changes state."
+      ]
+    },
+    {
+      "id": "security-os/reading/fips-203",
+      "type": "standard",
+      "title": "FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard",
+      "year": 2024,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "domains": [
+        "crypto-secrets"
+      ],
+      "invariants": [
+        "Long-lived confidential traffic uses key agreement that resists recorded-now, decrypted-later attacks.",
+        "Systems record which algorithm protected each item so it can be migrated."
+      ]
+    },
+    {
+      "id": "security-os/reading/slsa-1-0",
+      "type": "standard",
+      "title": "SLSA Specification v1.0",
+      "year": 2023,
+      "publisher": "OpenSSF",
+      "url": "https://slsa.dev/spec/v1.0/",
+      "domains": [
+        "supply-chain"
+      ],
+      "invariants": [
+        "Build L3 provenance cannot be forged by the build's own steps.",
+        "A consumer compares provenance with expected source and builder before use."
+      ]
+    },
+    {
+      "id": "security-os/reading/in-toto-paper",
+      "type": "paper",
+      "title": "in-toto: Providing farm-to-table guarantees for bits and bytes",
+      "year": 2019,
+      "publisher": "USENIX Security",
+      "url": "https://www.usenix.org/conference/usenixsecurity19/presentation/torres-arias",
+      "domains": [
+        "supply-chain"
+      ],
+      "invariants": [
+        "Each step is performed by an authorized party and its outputs match the next step's inputs.",
+        "A missing or reordered step fails verification."
+      ]
+    },
+    {
+      "id": "security-os/reading/cyclonedx",
+      "type": "standard",
+      "title": "CycloneDX Bill of Materials Specification",
+      "year": 2024,
+      "publisher": "OWASP and Ecma International (ECMA-424)",
+      "url": "https://cyclonedx.org/specification/overview/",
+      "domains": [
+        "supply-chain"
+      ],
+      "invariants": [
+        "Every component has a stable identifier such as a package URL and a hash where available.",
+        "The SBOM is tied to the digest of the artifact it describes."
+      ]
+    },
+    {
+      "id": "security-os/reading/spdx-3-0-1",
+      "type": "standard",
+      "title": "SPDX Specification 3.0.1",
+      "year": 2024,
+      "publisher": "Linux Foundation",
+      "url": "https://spdx.github.io/spdx-spec/v3.0.1/",
+      "domains": [
+        "supply-chain"
+      ],
+      "invariants": [
+        "Licences use standard SPDX identifiers and expressions.",
+        "Unknown licence data is recorded as unknown, never as permissive."
+      ]
+    },
+    {
+      "id": "security-os/reading/osv-schema",
+      "type": "standard",
+      "title": "Open Source Vulnerability format",
+      "year": 2021,
+      "publisher": "OpenSSF",
+      "url": "https://ossf.github.io/osv-schema/",
+      "domains": [
+        "supply-chain",
+        "offensive-verification"
+      ],
+      "invariants": [
+        "Affected versions are machine-readable ranges or explicit lists.",
+        "A match is decided from package ecosystem, name and version without reading prose."
+      ]
+    },
+    {
+      "id": "security-os/reading/cisa-kev",
+      "type": "standard",
+      "title": "Known Exploited Vulnerabilities Catalog",
+      "year": 2021,
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "domains": [
+        "offensive-verification",
+        "supply-chain"
+      ],
+      "invariants": [
+        "A reachable vulnerability in the catalogue goes ahead of any severity-only finding.",
+        "Absence from the catalogue is not evidence of safety."
+      ]
+    },
+    {
+      "id": "security-os/reading/epss",
+      "type": "paper",
+      "title": "Exploit Prediction Scoring System (EPSS)",
+      "year": 2019,
+      "publisher": "arXiv and FIRST",
+      "url": "https://arxiv.org/abs/1908.04856",
+      "domains": [
+        "offensive-verification",
+        "supply-chain"
+      ],
+      "invariants": [
+        "The score estimates probability of exploitation in the wild, not impact.",
+        "Scores change daily, so store the date with each value."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-ssdf",
+      "type": "standard",
+      "title": "NIST SP 800-218: Secure Software Development Framework Version 1.1",
+      "year": 2022,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/218/final",
+      "domains": [
+        "supply-chain",
+        "offensive-verification"
+      ],
+      "invariants": [
+        "Each release has archived evidence that lets a consumer verify its integrity.",
+        "Root causes of vulnerabilities feed a check that finds the same class again."
+      ]
+    },
+    {
+      "id": "security-os/reading/owasp-llm-top-10",
+      "type": "standard",
+      "title": "OWASP Top 10 for LLM Applications",
+      "year": 2025,
+      "publisher": "OWASP Gen AI Security Project",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "domains": [
+        "ai-agentic"
+      ],
+      "invariants": [
+        "Model output is untrusted input to whatever consumes it.",
+        "An agent holds only the tools, permissions and autonomy its task needs."
+      ]
+    },
+    {
+      "id": "security-os/reading/indirect-prompt-injection",
+      "type": "paper",
+      "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+      "year": 2023,
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2302.12173",
+      "domains": [
+        "ai-agentic"
+      ],
+      "invariants": [
+        "Retrieved content can carry instructions, so reading it taints the session.",
+        "The user need not be malicious for the request to become hostile."
+      ]
+    },
+    {
+      "id": "security-os/reading/camel",
+      "type": "paper",
+      "title": "Defeating Prompt Injections by Design",
+      "year": 2025,
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2503.18813",
+      "domains": [
+        "ai-agentic"
+      ],
+      "invariants": [
+        "Control flow comes only from the trusted request. Untrusted data never chooses the next tool.",
+        "Each value carries capabilities that are checked before it reaches a tool."
+      ]
+    },
+    {
+      "id": "security-os/reading/agent-design-patterns",
+      "type": "paper",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "year": 2025,
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2506.08837",
+      "domains": [
+        "ai-agentic"
+      ],
+      "invariants": [
+        "After an agent ingests untrusted input, that input cannot trigger a consequential action.",
+        "Security comes from limiting the agent, with the utility cost stated."
+      ]
+    },
+    {
+      "id": "security-os/reading/agentdojo",
+      "type": "paper",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "year": 2024,
+      "publisher": "arXiv",
+      "url": "https://arxiv.org/abs/2406.13352",
+      "domains": [
+        "ai-agentic",
+        "offensive-verification"
+      ],
+      "invariants": [
+        "Report benign utility, utility under attack and attack success together.",
+        "Attacks adapt to the defence. A fixed suite only shows a lower bound on risk."
+      ]
+    },
+    {
+      "id": "security-os/reading/agents-rule-of-two",
+      "type": "paper",
+      "title": "Agents Rule of Two: A Practical Approach to AI Agent Security",
+      "year": 2025,
+      "publisher": "Meta",
+      "url": "https://ai.meta.com/blog/practical-ai-agent-security/",
+      "domains": [
+        "ai-agentic"
+      ],
+      "invariants": [
+        "An unattended session has at most two of: untrusted input, sensitive access, and state change or external communication.",
+        "Needing all three requires supervision or a new context."
+      ],
+      "link_check": "not confirmed: the site refused the automated check"
+    },
+    {
+      "id": "security-os/reading/mcp-security",
+      "type": "standard",
+      "title": "Model Context Protocol: Security Best Practices",
+      "year": 2026,
+      "publisher": "Model Context Protocol",
+      "url": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+      "domains": [
+        "ai-agentic",
+        "identity"
+      ],
+      "invariants": [
+        "A server accepts only tokens issued for itself and never passes a client's token through.",
+        "A session ID is not authentication."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-800-207",
+      "type": "standard",
+      "title": "NIST SP 800-207: Zero Trust Architecture",
+      "year": 2020,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "domains": [
+        "cloud-network"
+      ],
+      "invariants": [
+        "Network location alone grants no trust.",
+        "Access is granted per session to one resource under a dynamic policy."
+      ]
+    },
+    {
+      "id": "security-os/reading/beyondcorp",
+      "type": "paper",
+      "title": "BeyondCorp: A New Approach to Enterprise Security",
+      "year": 2014,
+      "publisher": "USENIX ;login:",
+      "url": "https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/",
+      "domains": [
+        "cloud-network",
+        "identity"
+      ],
+      "invariants": [
+        "Access depends on user and device credentials, whichever network the request came from.",
+        "Every service request passes an access proxy that authenticates, authorizes and encrypts."
+      ]
+    },
+    {
+      "id": "security-os/reading/wireguard",
+      "type": "paper",
+      "title": "WireGuard: Next Generation Kernel Network Tunnel",
+      "year": 2017,
+      "publisher": "NDSS",
+      "url": "https://www.wireguard.com/papers/wireguard.pdf",
+      "domains": [
+        "cloud-network"
+      ],
+      "invariants": [
+        "A packet's inner source address must belong to the peer key that authenticated it.",
+        "One fixed cipher suite leaves nothing to negotiate or downgrade."
+      ]
+    },
+    {
+      "id": "security-os/reading/landlock",
+      "type": "standard",
+      "title": "Landlock: unprivileged access control",
+      "year": 2021,
+      "publisher": "Linux kernel documentation",
+      "url": "https://docs.kernel.org/userspace-api/landlock.html",
+      "domains": [
+        "cloud-network",
+        "ai-agentic"
+      ],
+      "invariants": [
+        "A process can only reduce its own rights, and children inherit the restriction.",
+        "The program checks the supported ABI and fails if a required right cannot be enforced."
+      ]
+    },
+    {
+      "id": "security-os/reading/gdpr",
+      "type": "standard",
+      "title": "Regulation (EU) 2016/679 (General Data Protection Regulation)",
+      "year": 2016,
+      "publisher": "European Union",
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "domains": [
+        "data-privacy"
+      ],
+      "invariants": [
+        "Personal data has a stated purpose, a lawful basis and a retention limit.",
+        "A qualifying breach is notified within 72 hours of awareness where feasible."
+      ]
+    },
+    {
+      "id": "security-os/reading/soc2-tsc",
+      "type": "standard",
+      "title": "2017 Trust Services Criteria (With Revised Points of Focus - 2022)",
+      "year": 2022,
+      "publisher": "AICPA",
+      "url": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "domains": [
+        "data-privacy"
+      ],
+      "invariants": [
+        "A control has an owner, a frequency and evidence covering the whole period.",
+        "A missed run is recorded as an exception."
+      ]
+    },
+    {
+      "id": "security-os/reading/iso-27001",
+      "type": "standard",
+      "title": "ISO/IEC 27001:2022 Information security management systems - Requirements",
+      "year": 2022,
+      "publisher": "ISO and IEC",
+      "url": "https://www.iso.org/standard/27001",
+      "domains": [
+        "data-privacy"
+      ],
+      "invariants": [
+        "Controls follow from a recorded risk assessment.",
+        "The Statement of Applicability justifies every included and excluded control."
+      ],
+      "link_check": "not confirmed: the site refused the automated check"
+    },
+    {
+      "id": "security-os/reading/nist-800-88-r2",
+      "type": "standard",
+      "title": "NIST SP 800-88 Rev. 2: Guidelines for Media Sanitization",
+      "year": 2025,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "domains": [
+        "data-privacy"
+      ],
+      "invariants": [
+        "Cryptographic erase is valid only when all copies of the key are sanitized.",
+        "Sanitization is verified and recorded."
+      ]
+    },
+    {
+      "id": "security-os/reading/postgres-rls",
+      "type": "standard",
+      "title": "PostgreSQL Documentation: Row Security Policies",
+      "year": 2026,
+      "publisher": "PostgreSQL Global Development Group",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "domains": [
+        "tenant-isolation"
+      ],
+      "invariants": [
+        "The application role is not a superuser, has no BYPASSRLS and does not own tenant tables, or FORCE is set.",
+        "RLS enabled without a policy denies every row."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-800-53-r5",
+      "type": "standard",
+      "title": "NIST SP 800-53 Rev. 5: Security and Privacy Controls",
+      "year": 2020,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final",
+      "domains": [
+        "financial-integrity",
+        "data-privacy"
+      ],
+      "invariants": [
+        "Dual authorization needs two authorized individuals for a listed action (AC-3(2)).",
+        "Duties that enable undetected misuse are separated (AC-5)."
+      ]
+    },
+    {
+      "id": "security-os/reading/idempotency-key",
+      "type": "standard",
+      "title": "The Idempotency-Key HTTP Header Field (Internet-Draft)",
+      "year": 2025,
+      "publisher": "IETF HTTPAPI Working Group",
+      "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/",
+      "domains": [
+        "financial-integrity",
+        "appsec"
+      ],
+      "invariants": [
+        "A repeated key with the same payload returns the first outcome without a second effect.",
+        "The same key with another payload is an error."
+      ]
+    },
+    {
+      "id": "security-os/reading/immutability",
+      "type": "paper",
+      "title": "Immutability Changes Everything",
+      "year": 2015,
+      "publisher": "CIDR",
+      "url": "https://www.cidrdb.org/cidr2015/Papers/CIDR15_Paper16.pdf",
+      "domains": [
+        "financial-integrity"
+      ],
+      "invariants": [
+        "Accountants do not use erasers: corrections are new records.",
+        "Derived state can always be rebuilt from the immutable log."
+      ]
+    },
+    {
+      "id": "security-os/reading/standard-webhooks",
+      "type": "standard",
+      "title": "Standard Webhooks",
+      "year": 2023,
+      "publisher": "Standard Webhooks",
+      "url": "https://www.standardwebhooks.com/",
+      "domains": [
+        "financial-integrity",
+        "appsec"
+      ],
+      "invariants": [
+        "The signature covers message ID, timestamp and raw body.",
+        "Receivers reject stale timestamps and repeated IDs."
+      ]
+    },
+    {
+      "id": "security-os/reading/fuzzing-origin",
+      "type": "paper",
+      "title": "An Empirical Study of the Reliability of UNIX Utilities",
+      "year": 1990,
+      "publisher": "Communications of the ACM",
+      "url": "https://pages.cs.wisc.edu/~bart/fuzz/",
+      "domains": [
+        "offensive-verification"
+      ],
+      "invariants": [
+        "No input makes the program crash or hang.",
+        "A crash is a finding even when no specification describes the input."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-800-61-r3",
+      "type": "standard",
+      "title": "NIST SP 800-61 Rev. 3: Incident Response Recommendations and Considerations",
+      "year": 2025,
+      "publisher": "NIST",
+      "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "domains": [
+        "detection-response"
+      ],
+      "invariants": [
+        "Incident response is prepared, exercised and improved as part of risk management.",
+        "Evidence integrity and provenance are preserved."
+      ]
+    },
+    {
+      "id": "security-os/reading/rfc-9162",
+      "type": "standard",
+      "title": "RFC 9162: Certificate Transparency Version 2.0",
+      "year": 2021,
+      "publisher": "IETF",
+      "url": "https://www.rfc-editor.org/info/rfc9162/",
+      "domains": [
+        "detection-response",
+        "supply-chain"
+      ],
+      "invariants": [
+        "A consistency proof shows that a later tree contains the earlier tree unchanged.",
+        "An inclusion proof alone does not show the log is append-only."
+      ]
+    },
+    {
+      "id": "security-os/reading/mitre-attack",
+      "type": "standard",
+      "title": "MITRE ATT&CK",
+      "year": 2015,
+      "publisher": "MITRE",
+      "url": "https://attack.mitre.org/",
+      "domains": [
+        "detection-response"
+      ],
+      "invariants": [
+        "Each detection names the technique it covers and the data source it needs.",
+        "A mapped technique with no tested detection counts as uncovered."
+      ]
+    },
+    {
+      "id": "security-os/reading/csp3",
+      "type": "standard",
+      "title": "Content Security Policy Level 3 (Working Draft)",
+      "year": 2026,
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/CSP3/",
+      "domains": [
+        "browser-client"
+      ],
+      "invariants": [
+        "Scripts run only with a fresh nonce, a listed hash or trust passed on by 'strict-dynamic'.",
+        "Policy is present on every document response, including errors."
+      ]
+    },
+    {
+      "id": "security-os/reading/trusted-types",
+      "type": "standard",
+      "title": "Trusted Types (Working Draft)",
+      "year": 2026,
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/trusted-types/",
+      "domains": [
+        "browser-client"
+      ],
+      "invariants": [
+        "Injection sinks refuse plain strings.",
+        "Only named policies can create trusted values."
+      ]
+    },
+    {
+      "id": "security-os/reading/sri",
+      "type": "standard",
+      "title": "Subresource Integrity (Working Draft)",
+      "year": 2026,
+      "publisher": "W3C",
+      "url": "https://www.w3.org/TR/sri/",
+      "domains": [
+        "browser-client",
+        "supply-chain"
+      ],
+      "invariants": [
+        "A fetched script runs only if its hash matches the page's declaration.",
+        "Cross-origin checks need a CORS-enabled response."
+      ]
+    },
+    {
+      "id": "security-os/people/ross-anderson",
+      "type": "author",
+      "title": "Ross Anderson",
+      "focus": "Security engineering, protocols and the economics of security",
+      "domains": [
+        "crypto-secrets",
+        "financial-integrity"
+      ],
+      "lesson": "Systems fail when those who could protect them do not bear the cost of failure. Ask who is harmed and who can act.",
+      "publications": [
+        {
+          "title": "Security Engineering, third edition",
+          "year": 2020,
+          "url": "https://www.cl.cam.ac.uk/archive/rja14/book.html"
+        },
+        {
+          "title": "Why Information Security is Hard - An Economic Perspective",
+          "year": 2001,
+          "url": "https://www.cl.cam.ac.uk/archive/rja14/Papers/econ.pdf"
+        },
+        {
+          "title": "Why Cryptosystems Fail",
+          "year": 1993,
+          "url": "https://www.cl.cam.ac.uk/archive/rja14/Papers/wcf.pdf"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/bruce-schneier",
+      "type": "author",
+      "title": "Bruce Schneier",
+      "focus": "Applied cryptography, threat analysis and security policy",
+      "domains": [
+        "crypto-secrets",
+        "offensive-verification"
+      ],
+      "lesson": "Model attacks as a tree with a cost on each leaf, then defend the cheapest path.",
+      "publications": [
+        {
+          "title": "Attack Trees",
+          "year": 1999,
+          "url": "https://www.schneier.com/academic/archives/1999/12/attack_trees.html"
+        },
+        {
+          "title": "Cryptography Engineering, with Niels Ferguson and Tadayoshi Kohno",
+          "year": 2010,
+          "url": "https://www.schneier.com/books/cryptography-engineering/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/filippo-valsorda",
+      "type": "author",
+      "title": "Filippo Valsorda",
+      "focus": "Cryptographic engineering, maintained open source and software supply chains",
+      "domains": [
+        "crypto-secrets",
+        "supply-chain"
+      ],
+      "lesson": "Offer few options, publish test vectors and make the safe path the only path.",
+      "publications": [
+        {
+          "title": "age file encryption format",
+          "year": 2019,
+          "url": "https://age-encryption.org/v1"
+        },
+        {
+          "title": "XAES-256-GCM",
+          "year": 2024,
+          "url": "https://words.filippo.io/xaes-256-gcm/"
+        },
+        {
+          "title": "A Retrospective Survey of 2024/2025 Open Source Supply Chain Compromises",
+          "year": 2025,
+          "url": "https://words.filippo.io/compromise-survey/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/thomas-ptacek",
+      "type": "author",
+      "title": "Thomas Ptacek",
+      "focus": "Practical cryptography, vulnerability research and API credentials",
+      "domains": [
+        "crypto-secrets",
+        "identity"
+      ],
+      "lesson": "Choose a credential by how it is attenuated, revoked and verified in operation.",
+      "publications": [
+        {
+          "title": "API Tokens: A Tedious Survey",
+          "year": 2021,
+          "url": "https://fly.io/blog/api-tokens-a-tedious-survey/"
+        },
+        {
+          "title": "Macaroons Escalated Quickly",
+          "year": 2024,
+          "url": "https://fly.io/blog/macaroons-escalated-quickly/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/james-kettle",
+      "type": "author",
+      "title": "James Kettle",
+      "focus": "Web attack research, especially request smuggling",
+      "domains": [
+        "appsec",
+        "offensive-verification"
+      ],
+      "lesson": "Where two systems parse the same bytes, look for the input they read differently.",
+      "publications": [
+        {
+          "title": "HTTP Desync Attacks: Request Smuggling Reborn",
+          "year": 2019,
+          "url": "https://portswigger.net/research/http-desync-attacks-request-smuggling-reborn"
+        },
+        {
+          "title": "HTTP/1.1 must die: the desync endgame",
+          "year": 2025,
+          "url": "https://portswigger.net/research/http1-must-die"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/tavis-ormandy",
+      "type": "author",
+      "title": "Tavis Ormandy",
+      "focus": "Vulnerability research in system software and processors",
+      "domains": [
+        "offensive-verification"
+      ],
+      "lesson": "Privileged code that parses hostile input deserves the first and deepest test.",
+      "publications": [
+        {
+          "title": "Research index",
+          "url": "https://lock.cmpxchg8b.com/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/simon-willison",
+      "type": "author",
+      "title": "Simon Willison",
+      "focus": "Prompt injection and safe use of language-model tools",
+      "domains": [
+        "ai-agentic"
+      ],
+      "lesson": "Remove one leg of the trifecta: private data, untrusted content or external communication.",
+      "publications": [
+        {
+          "title": "Prompt injection attacks against GPT-3",
+          "year": 2022,
+          "url": "https://simonwillison.net/2022/Sep/12/prompt-injection/"
+        },
+        {
+          "title": "The lethal trifecta for AI agents",
+          "year": 2025,
+          "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/adam-shostack",
+      "type": "author",
+      "title": "Adam Shostack",
+      "focus": "Threat modelling",
+      "domains": [
+        "appsec"
+      ],
+      "lesson": "Ask four questions: what are we working on, what can go wrong, what will we do about it, did we do a good job.",
+      "publications": [
+        {
+          "title": "Threat Modeling: Designing for Security in an AI World, 2nd Edition",
+          "url": "https://shostack.org/books/threat-modeling-book-2nd-edition"
+        },
+        {
+          "title": "The Ultimate Beginner's Guide to Threat Modeling",
+          "url": "https://shostack.org/resources/threat-modeling"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/dan-guido",
+      "type": "author",
+      "title": "Dan Guido",
+      "focus": "Security assurance engineering at Trail of Bits",
+      "domains": [
+        "offensive-verification"
+      ],
+      "lesson": "Turn each audit finding into a reusable tool or test.",
+      "publications": [
+        {
+          "title": "Published articles",
+          "url": "https://blog.trailofbits.com/authors/dan-guido/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/scott-helme",
+      "type": "author",
+      "title": "Scott Helme",
+      "focus": "Browser security headers, CSP and certificates",
+      "domains": [
+        "browser-client"
+      ],
+      "lesson": "Scan real responses for the policy they send, then collect violation reports.",
+      "publications": [
+        {
+          "title": "CSP Cheat Sheet",
+          "url": "https://scotthelme.co.uk/csp-cheat-sheet/"
+        },
+        {
+          "title": "Security Headers",
+          "year": 2015,
+          "url": "https://securityheaders.com/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/people/troy-hunt",
+      "type": "author",
+      "title": "Troy Hunt",
+      "focus": "Breach exposure and password guidance",
+      "domains": [
+        "identity",
+        "data-privacy"
+      ],
+      "lesson": "Check a new password against known breaches without sending the password.",
+      "publications": [
+        {
+          "title": "Passwords Evolved: Authentication Guidance for the Modern Era",
+          "year": 2017,
+          "url": "https://www.troyhunt.com/passwords-evolved-authentication-guidance-for-the-modern-era/"
+        },
+        {
+          "title": "Pwned Passwords range API",
+          "year": 2018,
+          "url": "https://haveibeenpwned.com/API/v3"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/trail-of-bits",
+      "type": "organisation",
+      "title": "Trail of Bits",
+      "url": "https://trailofbits.com/",
+      "domains": [
+        "offensive-verification",
+        "ai-agentic"
+      ],
+      "practices": [
+        "Publishes audit reports so recurring bug classes can be studied.",
+        "Builds fuzzers and static analysis alongside manual review."
+      ],
+      "references": [
+        {
+          "title": "Publications",
+          "url": "https://github.com/trailofbits/publications"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/google-project-zero",
+      "type": "organisation",
+      "title": "Google Project Zero",
+      "url": "https://projectzero.google/",
+      "domains": [
+        "offensive-verification"
+      ],
+      "practices": [
+        "Applies a fixed disclosure deadline, which gives vendors a predictable incentive to fix.",
+        "Looks for variants and root causes, not only the reported bug."
+      ],
+      "references": [
+        {
+          "title": "Vulnerability Disclosure Policy",
+          "url": "https://projectzero.google/vulnerability-disclosure-policy.html"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/cloudflare-security",
+      "type": "organisation",
+      "title": "Cloudflare Security",
+      "url": "https://blog.cloudflare.com/tag/security/",
+      "domains": [
+        "cloud-network",
+        "crypto-secrets"
+      ],
+      "practices": [
+        "Deploys post-quantum key agreement broadly and reports its adoption.",
+        "Publishes incident write-ups with timelines and follow-up work."
+      ],
+      "references": [
+        {
+          "title": "State of the post-quantum Internet in 2025",
+          "url": "https://blog.cloudflare.com/pq-2025/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/stripe-security",
+      "type": "organisation",
+      "title": "Stripe Security",
+      "url": "https://docs.stripe.com/webhooks",
+      "domains": [
+        "financial-integrity",
+        "cloud-network"
+      ],
+      "practices": [
+        "Signs webhooks with a timestamp over the raw body.",
+        "Treats idempotency as part of the API contract and routes egress through a filtering proxy."
+      ],
+      "references": [
+        {
+          "title": "Designing robust and predictable APIs with idempotency",
+          "url": "https://stripe.com/blog/idempotency"
+        },
+        {
+          "title": "Smokescreen",
+          "url": "https://github.com/stripe/smokescreen"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/tailscale",
+      "type": "organisation",
+      "title": "Tailscale",
+      "url": "https://tailscale.com/security",
+      "domains": [
+        "cloud-network",
+        "identity"
+      ],
+      "practices": [
+        "Separates the control plane from the encrypted data plane, so private keys stay on the device.",
+        "Ties network policy to identity instead of address."
+      ],
+      "references": [
+        {
+          "title": "How Tailscale works",
+          "url": "https://tailscale.com/blog/how-tailscale-works"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/chainguard",
+      "type": "organisation",
+      "title": "Chainguard",
+      "url": "https://www.chainguard.dev/unchained",
+      "domains": [
+        "supply-chain"
+      ],
+      "practices": [
+        "Ships minimal images with fewer components to patch.",
+        "Rebuilds often and publishes signatures, provenance and SBOMs with each image."
+      ],
+      "references": [
+        {
+          "title": "Container documentation",
+          "url": "https://www.chainguard.dev/docs/chainguard/containers/overview"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/latacora",
+      "type": "organisation",
+      "title": "Latacora",
+      "url": "https://www.latacora.com/blog/",
+      "domains": [
+        "crypto-secrets",
+        "data-privacy"
+      ],
+      "practices": [
+        "Gives one recommended primitive per cryptographic job.",
+        "Tells young companies which controls to build before starting an audit."
+      ],
+      "references": [
+        {
+          "title": "Cryptographic right answers",
+          "url": "https://www.latacora.com/blog/cryptographic-right-answers/"
+        },
+        {
+          "title": "The SOC2 starting seven",
+          "url": "https://www.latacora.com/blog/2020/03/12/soc2-starting-seven/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/ncc-group",
+      "type": "organisation",
+      "title": "NCC Group",
+      "url": "https://www.nccgroup.com/research/",
+      "domains": [
+        "offensive-verification",
+        "crypto-secrets"
+      ],
+      "practices": [
+        "Publishes research, public audit reports and open testing tools.",
+        "Reviews cryptographic implementations as a separate discipline."
+      ],
+      "references": [
+        {
+          "title": "Open-source projects",
+          "url": "https://github.com/nccgroup"
+        }
+      ],
+      "link_check": "not confirmed: the site refused the automated check"
+    },
+    {
+      "id": "security-os/organisations/teleport",
+      "type": "organisation",
+      "title": "Teleport",
+      "url": "https://goteleport.com/docs/reference/architecture/",
+      "domains": [
+        "identity",
+        "cloud-network"
+      ],
+      "practices": [
+        "Replaces standing credentials with short-lived certificates.",
+        "Records access sessions and grants privilege on request."
+      ],
+      "references": [
+        {
+          "title": "Teleport authentication",
+          "url": "https://goteleport.com/docs/reference/architecture/authentication/"
+        }
+      ]
+    },
+    {
+      "id": "security-os/organisations/socket",
+      "type": "organisation",
+      "title": "Socket",
+      "url": "https://socket.dev/blog",
+      "domains": [
+        "supply-chain"
+      ],
+      "practices": [
+        "Examines what a package does, such as network, shell and install-script use, not only its known CVEs.",
+        "Alerts at the pull request, when a dependency changes."
+      ],
+      "references": [
+        {
+          "title": "Command-line client",
+          "url": "https://github.com/SocketDev/socket-cli"
+        }
+      ]
+    }
+  ]
+}

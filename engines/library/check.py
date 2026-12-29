@@ -24,6 +24,7 @@ FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive", "arena"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
     "architecture-patterns", "frontier-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas", "vertical-atlas",
+    "os-coverage-map", "security-os", "observability-sre-os",
 }
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}

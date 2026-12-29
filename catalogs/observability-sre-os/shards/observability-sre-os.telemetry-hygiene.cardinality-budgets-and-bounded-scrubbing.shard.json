@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "One new label multiplies stored series unnoticed, or a synthetic secret can be found in any telemetry store.",
+  "id": "observability-sre-os.telemetry-hygiene.cardinality-budgets-and-bounded-scrubbing",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Metric labels hold bounded sets such as route template, method and status class. User IDs, raw URLs and error text belong in traces or logs.",
+    "The series count is roughly the product of label values. Test the worst case at review and enforce a per-target limit at ingestion.",
+    "Redact by allowlist at the collector, before queues and storage. A pattern-only denylist misses the next secret format.",
+    "Scrubbing runs in linear time with a maximum record size. A regular expression that backtracks lets a log line stop the pipeline.",
+    "Set retention by purpose. Personal data in logs has the same erasure duty as personal data in tables.",
+    "Count accepted, sampled, dropped and refused records. Quiet loss makes absence look like health."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://prometheus.io/docs/practices/naming/",
+      "note": "Label cardinality warning."
+    },
+    {
+      "type": "url",
+      "ref": "https://prometheus.io/docs/practices/instrumentation/",
+      "note": "Instrumentation guidance."
+    },
+    {
+      "type": "url",
+      "ref": "https://opentelemetry.io/docs/security/handling-sensitive-data/",
+      "note": "Handling sensitive data in telemetry."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.vldb.org/pvldb/vol8/p1816-teller.pdf",
+      "note": "Gorilla time-series compression."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+      "note": "Apache-2.0 redaction and sampling processors."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/ClickHouse/ClickHouse",
+      "note": "Apache-2.0 columnar event storage."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/telemetry-hygiene",
+  "success_criteria": "A planted unbounded label is refused at its budget, a planted secret and personal field never reach storage, and a hostile log line is processed within a fixed time bound.",
+  "target_consumers": [
+    "bedrock-machine/core/native/log-scrub",
+    "bedrock/packages/security-os"
+  ],
+  "tier": 1,
+  "title": "Cardinality budgets with bounded scrubbing before storage",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Telemetry can leak customer data and cost more than the service it watches. Budgets at the collector prevent both before anything is stored.",
+  "wired_in": []
+}

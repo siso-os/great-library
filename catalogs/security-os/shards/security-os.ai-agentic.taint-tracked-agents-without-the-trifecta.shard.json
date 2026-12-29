@@ -1,0 +1,73 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "One tainted session sends private data out by any channel, or the policy can be changed by text the model reads.",
+  "id": "security-os.ai-agentic.taint-tracked-agents-without-the-trifecta",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "The dangerous combination is private data, untrusted content and a way to send data out. The Agents Rule of Two allows an unattended session at most two of: untrusted input, sensitive access, state change or external communication. Holding all three needs a human or a fresh context.",
+    "Taint is sticky. Once a session reads untrusted content, its later tool calls carry that label, including through memory, files and sub-agents.",
+    "CaMeL separates control from data: a privileged planner writes the program from the trusted request, a quarantined model only parses untrusted data, and capabilities on values decide whether a tool may receive them.",
+    "Tool policy is enforced outside the model process, denies by default and evaluates arguments as well as names. A system prompt is not an access control.",
+    "MCP tool descriptions are untrusted input. Pin a hash of each approved description and schema, and require approval again when it changes. A server must never pass a client's token through to another service.",
+    "Generated code runs in an operating-system sandbox with a filesystem allowlist and network denied by default. Egress through images, links and DNS counts as communication.",
+    "Measure with an adaptive attack suite and report utility beside attack success. A defence that refuses all work also scores zero attacks."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://arxiv.org/abs/2503.18813",
+      "note": "CaMeL: defeating prompt injections by design."
+    },
+    {
+      "type": "url",
+      "ref": "https://arxiv.org/abs/2506.08837",
+      "note": "Design patterns for securing agents."
+    },
+    {
+      "type": "url",
+      "ref": "https://arxiv.org/abs/2302.12173",
+      "note": "Indirect prompt injection."
+    },
+    {
+      "type": "url",
+      "ref": "https://arxiv.org/abs/2406.13352",
+      "note": "AgentDojo benchmark."
+    },
+    {
+      "type": "url",
+      "ref": "https://ai.meta.com/blog/practical-ai-agent-security/",
+      "note": "Agents Rule of Two."
+    },
+    {
+      "type": "url",
+      "ref": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+      "note": "The lethal trifecta."
+    },
+    {
+      "type": "url",
+      "ref": "https://genai.owasp.org/llm-top-10/",
+      "note": "OWASP LLM Top 10."
+    },
+    {
+      "type": "url",
+      "ref": "https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices",
+      "note": "MCP security best practices."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/ai-agentic",
+  "success_criteria": "In a planted-injection suite no tainted session completes an external send or state change without approval, a changed MCP tool description is blocked until reviewed, and benign task completion is reported beside the attack rate.",
+  "target_consumers": [
+    "agent-os/fleet/tools/policy-cages",
+    "agent-os/runtime/hooks",
+    "bedrock/packages/llm-fence"
+  ],
+  "tier": 0,
+  "title": "Taint-tracked agents that never hold the whole trifecta",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Prompt injection has no reliable detector. Limiting what a tainted session can do is a deterministic control that still holds when the model is fooled.",
+  "wired_in": []
+}

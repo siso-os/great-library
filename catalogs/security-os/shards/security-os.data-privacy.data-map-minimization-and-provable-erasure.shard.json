@@ -1,0 +1,64 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The synthetic subject is readable anywhere after erasure, or a real store exists that the map does not list.",
+  "id": "security-os.data-privacy.data-map-minimization-and-provable-erasure",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Every column holding personal data declares purpose, lawful basis, retention, region and erasure method. A new undeclared column that matches a personal-data detector fails the build.",
+    "Minimize at collection. Data never stored needs no encryption, erasure or breach notice.",
+    "Erasure covers primary rows, search indexes, caches, analytics, logs, model memory and backups. For backups, destroy a per-subject or per-tenant key, and prove that a restore cannot read the subject.",
+    "Cryptographic erasure works only if every copy of the data was encrypted and every copy of the key is destroyed (SP 800-88). An escrowed key copy defeats it.",
+    "Residency is an egress rule: a regional dataset has an allowlist of storage and processor locations, checked at the point where bytes leave.",
+    "GDPR Article 33 gives 72 hours to notify after becoming aware of a qualifying breach, so detection and the data map must already identify affected subjects.",
+    "SOC 2 and ISO 27001 evidence should be emitted by the control when it runs. A screenshot shows one moment and cannot show the control later stopped.",
+    "Detectors for personal data have false negatives. Report recall on a labelled set and keep the declared map as the authority."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "note": "GDPR, including Articles 5, 17, 25, 30, 32 and 33."
+    },
+    {
+      "type": "url",
+      "ref": "https://csrc.nist.gov/pubs/sp/800/88/r2/final",
+      "note": "Media sanitization and cryptographic erase."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.aicpa-cima.com/resources/download/2017-trust-services-criteria-with-revised-points-of-focus-2022",
+      "note": "Trust Services Criteria behind SOC 2."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.iso.org/standard/27001",
+      "note": "ISO/IEC 27001:2022."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/data-privacy-stack/presidio",
+      "note": "MIT personal-data detection."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.latacora.com/blog/2020/03/12/soc2-starting-seven/",
+      "note": "Which controls to build before an audit."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/data-privacy",
+  "success_criteria": "An erasure drill on a synthetic subject finds zero readable copies in every declared store and in a restored backup, and an undeclared personal-data column or an out-of-region destination fails the build.",
+  "target_consumers": [
+    "bedrock/packages/security-os",
+    "bedrock/packages/db",
+    "agency-os/privacy-defaults"
+  ],
+  "tier": 1,
+  "title": "Executable data map with minimization, residency and provable erasure",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Privacy promises fail where nobody knows the copies. A data map checked against the live schema turns erasure and residency from a yearly review into a build check.",
+  "wired_in": []
+}

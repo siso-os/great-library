@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "An injected script runs on any response class, or the policy passes only because it was in report-only mode.",
+  "id": "security-os.browser-client.strict-csp-trusted-types-and-origin-isolation",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "A strict policy uses a per-response nonce or hashes with 'strict-dynamic', sets object-src 'none' and base-uri 'none', and has no 'unsafe-inline' fallback that modern browsers honour. Host allowlists are routinely bypassed through a hosted script gadget.",
+    "A nonce is random per response. A cached page that repeats its nonce has none.",
+    "require-trusted-types-for 'script' makes DOM sinks reject strings, so review narrows to the few policies that create trusted values.",
+    "COOP same-origin with COEP isolates the browsing context. CORP on private responses stops other origins embedding them. Roll out in report-only mode because cross-origin assets break first.",
+    "frame-ancestors controls who may embed the page. X-Frame-Options remains only for old clients.",
+    "Third-party scripts carry an integrity hash or are self-hosted. A tag that must change without notice cannot use SRI and therefore runs with full page authority.",
+    "Session cookies use the __Host- prefix, Secure, HttpOnly and SameSite. Tokens stay out of storage that scripts can read.",
+    "Assert headers on every response class, including errors, redirects and static files. Those are the pages middleware tends to miss."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.w3.org/TR/CSP3/",
+      "note": "Content Security Policy Level 3."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.w3.org/TR/trusted-types/",
+      "note": "Trusted Types."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.w3.org/TR/sri/",
+      "note": "Subresource Integrity."
+    },
+    {
+      "type": "url",
+      "ref": "https://web.dev/articles/coop-coep",
+      "note": "COOP and COEP rollout."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/cure53/DOMPurify",
+      "note": "Apache-2.0 elected from its dual licence."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/helmetjs/helmet",
+      "note": "MIT header middleware."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/google/csp-evaluator",
+      "note": "Apache-2.0 policy evaluator."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/browser-client",
+  "success_criteria": "In a real browser an injected inline script, an unsafe DOM write, a foreign frame and a tampered third-party script are all blocked on normal, error and redirect pages.",
+  "target_consumers": [
+    "bedrock/packages/security-os",
+    "bedrock/packages/screen-check",
+    "agency-os/web-defaults"
+  ],
+  "tier": 1,
+  "title": "Strict CSP, Trusted Types and cross-origin isolation, tested in a real browser",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Output encoding must be right everywhere, while one strict policy blocks most injected script when a single place is missed.",
+  "wired_in": []
+}
