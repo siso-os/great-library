@@ -114,6 +114,10 @@
             "type": "string",
             "pattern": "\\S"
           },
+          "licence": {
+            "type": "string",
+            "pattern": "\\S"
+          },
           "note": {
             "type": "string",
             "pattern": "\\S"

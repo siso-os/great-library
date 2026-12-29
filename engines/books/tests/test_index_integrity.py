@@ -163,6 +163,58 @@ class BookIndexIntegrityTests(unittest.TestCase):
                 )
                 self.assertTrue(overlap["all_reason_list"].endswith("hold_revisit"))
 
+    def test_tier1_core_includes_u_v_k_and_colab_view_enforces_us_pd(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            books, _, _, _ = build_pair(Path(temporary))
+            with contextlib.closing(sqlite3.connect(books)) as connection:
+                connection.row_factory = sqlite3.Row
+                # Insert synthetic U (Military), V (Naval), K (Law) US-PD works plus a restricted U work.
+                sample_rows = [
+                    (2001, "Art of War Fixture", "Sun Tzu", "Text", "not_restricted_us", "U101", "U", "U"),
+                    (2002, "Sea Power Fixture", "Mahan", "Text", "not_restricted_us", "V25", "V", "V"),
+                    (2003, "Common Law Fixture", "Blackstone", "Text", "not_restricted_us", "K230", "K", "K"),
+                    (2004, "Restricted Manual", "Modern Author", "Text", "copyrighted_us", "U102", "U", "U"),
+                ]
+                snapshot_id = connection.execute(
+                    "SELECT snapshot_id FROM source_snapshot LIMIT 1"
+                ).fetchone()[0]
+                for gid, title, authors, media_type, rights, locc, section, bookcase in sample_rows:
+                    connection.execute(
+                        """
+                        INSERT INTO book (
+                          gid, title, authors, language, issued, media_type, text_url,
+                          rights, source, fetched_at, raw, payload_rights_state, snapshot_id,
+                          observed_at, raw_sha256
+                        ) VALUES (
+                          ?, ?, ?, 'en', '2026-01-01', ?, '', ?, 'project_gutenberg_catalog',
+                          '2026-01-01T00:00:00Z', '{}', ?, ?, '2026-01-01T00:00:00Z', ?
+                        )
+                        """,
+                        (gid, title, authors, media_type, rights, rights, snapshot_id, "0" * 64),
+                    )
+                    connection.execute(
+                        "INSERT INTO book_class (gid, locc, section, bookcase) VALUES (?, ?, ?, ?)",
+                        (gid, locc, section, bookcase),
+                    )
+                connection.commit()
+
+                core_gids = {
+                    row["gid"] for row in connection.execute("SELECT gid FROM v_tier1_core")
+                }
+                self.assertTrue({2001, 2002, 2003, 2004}.issubset(core_gids))
+
+                colab_rows = {
+                    row["gid"]: row["payload_rights_state"]
+                    for row in connection.execute(
+                        "SELECT gid, payload_rights_state FROM v_colab_eligible_tier1"
+                    )
+                }
+                self.assertIn(2001, colab_rows)
+                self.assertIn(2002, colab_rows)
+                self.assertIn(2003, colab_rows)
+                self.assertNotIn(2004, colab_rows)
+                self.assertTrue(all(v == "not_restricted_us" for v in colab_rows.values()))
+
 
 if __name__ == "__main__":
     unittest.main()
