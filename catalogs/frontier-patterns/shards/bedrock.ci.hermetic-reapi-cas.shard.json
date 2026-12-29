@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "A planted undeclared environment variable or undeclared file dependency returns a stale cached PASS, or P95 CI latency fails to improve by >=3x over local-only caching across 20 consecutive PRs.",
+  "id": "bedrock.ci.hermetic-reapi-cas",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Local siso-proved-skip caches only on Linux x64 via a C recorder shim, and packages/ci/static-cache.ts caches gate outcomes only per machine.",
+    "crates/siso-fast-cas already implements fast parallel SHA-256 content addressing in Rust; extending it to standard REAPI v2 ActionCache + ContentAddressableStorage avoids inventing a bespoke cache protocol.",
+    "packages/host/shared-cas-layer.ts already handles hard-linked read-only multi-slot sharing on local disk; fronting it with a remote blob tier makes cold ephemeral runners warm on boot.",
+    "Adding cross-platform digest normalization (darwin-arm64, linux-x64, linux-arm64) over Bedrock's declared gate inputs eliminates duplicate work between local dev and CI.",
+    "Hermetic sandboxed actions (crates/siso-sandbox on Linux, Seatbelt/container on macOS) prevent undeclared-input cache poisoning."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "REAPI v2 ActionCache and CAS protocol specification.",
+      "ref": "https://github.com/bazelbuild/remote-apis",
+      "type": "url"
+    },
+    {
+      "note": "Polyglot remote execution and fine-grained build graph architecture.",
+      "ref": "https://github.com/facebook/buck2",
+      "type": "url"
+    },
+    {
+      "note": "Open-source REAPI v2 CAS and remote execution reference.",
+      "ref": "https://github.com/buildbarn/bb-remote-execution",
+      "type": "url"
+    },
+    {
+      "note": "Hermetic content-addressed store and input closure model.",
+      "ref": "https://github.com/NixOS/nix",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "ci/remote-cas",
+  "success_criteria": "Fleet-wide action cache hit rate >=85% on unchanged PR slices across >=2 distinct machines; cold CI runner warm time drops >=5x with zero soundness violations under planted undeclared-input mutation tests.",
+  "target_consumers": [
+    "bedrock/crates/siso-fast-cas",
+    "bedrock/packages/host/shared-cas-layer.ts",
+    "bedrock/packages/ci/proof-store.ts",
+    "bedrock/packages/proved-skip",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Cross-Platform Hermetic Polyglot Remote CAS & Execution Fabric (REAPI v2)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Turns repeated polyglot builds and verification gates (node, cargo, tsc, oxlint, lean, blood) across laptops, Linux build boxes, and CI runners into sub-50ms network blob hits, collapsing fleet-wide CI wall-clock and compute spend 10x-100x.",
+  "wired_in": []
+}

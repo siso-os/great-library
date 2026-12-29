@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any killed or restarted workflow executes a non-idempotent side effect twice, loses a pending timer/signal across a deploy, or fails to run compensation handlers on terminal error.",
+  "id": "agency-os.workflow.durable-business-sagas",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "bos/workspace/src/ contains thin local helpers (flow, then, runs, repeats, server/jobs.ts) and read-back-outbox verifies single outbound writes, but no durable execution runtime coordinates multi-day business sagas with compensation handlers and human wait-signals.",
+    "External automation glue (Zapier/n8n) breaks tenant isolation, secret boundaries, and ACID consistency with the business database.",
+    "Embedding a Postgres-backed durable execution pattern (DBOS model) runs workflow checkpoints inside the tenant's existing PG16 transaction boundary with deterministic replay across deploys, restarts, and multi-day approval pauses."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Postgres-backed durable workflow execution, timers, and replay in TypeScript.",
+      "ref": "https://github.com/dbos-inc/dbos-transact-ts",
+      "type": "url"
+    },
+    {
+      "note": "Saga compensation, durable timers, and human signal patterns.",
+      "ref": "https://github.com/temporalio/temporal",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "workflow/durable-sagas",
+  "success_criteria": "A 7-step cross-module fulfillment+billing saga survives forced SIGKILL at every step boundary and resumes cleanly with 0 duplicate external effects, verified compensation rollback on terminal step failure, and multi-day human approval wait persistence across deploys.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/bos/workspace/src/flow",
+    "agency-os/packages/siso-blocks/bos/workspace/src/runs",
+    "agency-os/packages/siso-blocks/bos/workspace/src/then",
+    "agency-os/packages/read-back-outbox"
+  ],
+  "tier": 1,
+  "title": "Postgres-Backed Durable Human+Agent Business Workflow & Compensation Saga Runtime",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Makes multi-day, multi-system business workflows (quote -> deposit -> PO -> customs -> warehouse receipt -> e-invoice -> COD recon) crash-proof, resumable, and compensatable inside plain TypeScript + PG16 — zero lost steps, zero duplicate charges, and zero external workflow-server sprawl.",
+  "wired_in": []
+}

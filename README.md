@@ -62,6 +62,7 @@ Counted 2026-12-28 by `engines/library/holdings.py` in [Great Library](https://g
 | [Agent tools and lessons](https://agents.sisolabs.space/) | What works when agents do the work | 156 tools judged, 62 answers |
 | [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/caf3a997c86bc40a1b6612d9d154b42df2e3883f/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
 | [Architecture patterns](https://github.com/siso-os/great-library/tree/main/catalogs/architecture-patterns) | Which contract to use and how to test it | 15 patterns |
+| [Frontier patterns](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-patterns) | Which proposals to test across the four pillars | 74 shards |
 | [God Questions](https://github.com/siso-os/great-library/tree/main/catalogs/god-questions) | What is still unsolved in engineering | 809 questions |
 | [Frontier lab code](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-labs) | What the best labs have published | 219 repositories |
 | [Sit-on-top sources](https://github.com/siso-os/great-library/tree/main/catalogs/sit-on-top-atlas) | What to build on instead of rebuilding | 462 permissive sources |
@@ -126,6 +127,7 @@ and run `python3 engines/vertical-atlas/ask.py top-copy` to rank reusable tools.
 | [Sit-on-top atlas](catalogs/sit-on-top-atlas/README.md) | Sources to build on |
 | [Ideas](catalogs/ideas/README.md) | A proposal format that says how the idea could be proved wrong |
 | [Architecture patterns](catalogs/architecture-patterns/README.md) | Search design contracts, check catalog growth and scan workspace licence boundaries |
+| [Frontier patterns](catalogs/frontier-patterns/README.md) | Review [unwired proposals by tier](catalogs/frontier-patterns/backlog.md) or run `engines/library/bin/siso-shard-collect query --shards catalogs/frontier-patterns/shards --pillar agent-os --unwired` |
 | [AST gates](catalogs/ast-gates/README.md), [Simulation testing](catalogs/dst-ci-sandbox/README.md), [Formal verification](catalogs/formal-verif/README.md), [Merge and version control](catalogs/merge-vcs/README.md), [Rust databases and media](catalogs/rust-db-media/README.md) | Short shelves of picked engineering sources |
 
 The offline search is [`engines/library`](engines/library/library.py).

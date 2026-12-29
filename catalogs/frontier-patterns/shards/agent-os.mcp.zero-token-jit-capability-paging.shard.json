@@ -1,0 +1,66 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Page-fault round-trips add >1.5 extra LLM turns on average erasing prefill savings, stripped _meta loses taint, or billed total cost fails to drop on paired 20-task benchmarks.",
+  "id": "agent-os.mcp.zero-token-jit-capability-paging",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Zero-token progressive MCP host (extracted pattern from anomalyco/baku — GPL-3.0, pattern only, never copy code; plus atlassian-labs/mcp-compressor Apache-2.0 and voicetreelab/lazy-mcp MIT): installing 0 vs 100 extensions produces byte-identical initialize + tools/list (+0 context tokens) via compact 2-3 facade tools (search/describe/invoke) + on-demand typed signature paging + RFC 8785 JCS/BLAKE3 schema lockfile.",
+    "Virtual-memory skill/tool paging closes the verified gap in agent-os: while siso-gateway-codemode.mjs compresses MCP schemas to 3 tools, runtime/skills/ still injects multi-KB Markdown SKILL.md bundles wholesale. Maintain a unified page-table directory (<450 tokens) of typed capability_id entries, page in exact sections on capability page faults, and evict 0-hit dead skills automatically.",
+    "Inline UNTRUSTED framing (anomalyco/darkline, MIT/Apache-2.0): embed prompt-injection taint boundaries directly inside returned text payloads rather than relying solely on MCP _meta fields, which many harnesses silently strip.",
+    "Single-transport plugin confinement & zero-IO SimWorld testing (anomalyco/wrath, MIT/Apache-2.0): never allow a single plugin to access both LAN and Internet; hard-block the agent role from self-approval; test MCP permission contracts in milliseconds with seeded SimWorld + shrinking oracles.",
+    "Stateful tool-output dedup & adaptive backoff (claudioemmanuel/squeez, Apache-2.0, zero-dep Rust; headroomlabs-ai/headroom, Apache-2.0): hash per-session file reads so unchanged re-reads emit 'identical to Read #N' and edited re-reads emit unified diff hunks; preserve exact SHAs/UUIDs/file:line + exit codes + failure tails; auto-loosen compression 1 level whenever expansion/retrieve rate exceeds 5%; reject lossy LM compressors (LLMLingua) and ELv2/BUSL shrinkers.",
+    "Hot vs cold handoff split (pingdotgg/ts-rust, MIT): enforce <=64 KB allowlisted current-state handoff files separated from append-only history.jsonl; fail CI if history creeps back into the hot file."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT/Apache-2.0 inline UNTRUSTED payload framing",
+      "ref": "https://github.com/anomalyco/darkline",
+      "type": "url"
+    },
+    {
+      "note": "MIT/Apache-2.0 single-transport confinement & wrath-mcp-sim",
+      "ref": "https://github.com/anomalyco/wrath",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 stateful re-read collapse, MinHash dedup & adaptive backoff",
+      "ref": "https://github.com/claudioemmanuel/squeez",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 lazy MCP schema proxy",
+      "ref": "https://github.com/atlassian-labs/mcp-compressor",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 lossless tool-output compression",
+      "ref": "https://github.com/headroomlabs-ai/headroom",
+      "type": "url"
+    },
+    {
+      "note": "MCP protocol specification",
+      "ref": "https://modelcontextprotocol.io/specification/2026-07-28/basic/versioning",
+      "type": "url"
+    },
+    {
+      "note": "Existing 3-tool Code Mode facade",
+      "ref": "agent-os:fleet/bin/siso-gateway-codemode.mjs",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "mcp-gateway/paging",
+  "success_criteria": "Adding 50+ MCP tools adds 0 bytes to initial tools/list; Turn-0 system+skill+tool tokens drop >=75% with >=95% top-3 tool recall; UNTRUSTED framing survives _meta stripping; stashed-output re-expansion stays <5%; hot handoff <=64 KB.",
+  "target_consumers": [
+    "agent-os",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "Zero-Token JIT Capability Paging, Inline UNTRUSTED Framing & Stateful Tool-Output Dedup",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Treats agent context like L1 cache and 100s of skills/MCP tools like disk — slashing Turn-0 tool/skill footprint >=75% (to <450 tokens, +0 tokens per added extension), shrinking >10 KB raw dumps 99.4%, and preventing prompt-injection metadata stripping.",
+  "wired_in": []
+}

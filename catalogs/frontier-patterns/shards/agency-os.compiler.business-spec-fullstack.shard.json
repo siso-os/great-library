@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Runtime behavior diverges from declared spec invariants, or client customization requires hand-editing generated core files instead of spec/extension slots.",
+  "id": "agency-os.compiler.business-spec-fullstack",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Today Agency OS maintains two parallel implementations: packages/client-os (os.json -> PG16/PGlite SQL + Hono API + React shell) and packages/siso-blocks/bos (116 hand-composed src modules with own/ overrides).",
+    "Compiling a single versioned IR (business-spec/v2: entities, fields, state machines, invariants, RBAC matrix, workflows, views, connectors) emits strictly typed SQL migrations, API contracts, RLS policies, OpenAPI/MCP tools, and UI schemas simultaneously.",
+    "Unlike runtime low-code tools (Retool/Budibase/NocoDB) that store untyped JSON blobs, compiling to checked TypeScript + SQL preserves static typechecking, Lean/property-based invariant verification, and clean auditable git diffs.",
+    "Separating declarative client specs and extension slots from generated core files guarantees seamless upstream compiler upgrades."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Metadata-driven relational workspace generation model.",
+      "ref": "https://github.com/nocodb/nocodb",
+      "type": "url"
+    },
+    {
+      "note": "Data-model-driven extensible business application platform.",
+      "ref": "https://github.com/nocobase/nocobase",
+      "type": "url"
+    },
+    {
+      "note": "Internal business app schema-to-UI/API compilation reference.",
+      "ref": "https://github.com/Budibase/budibase",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "compiler/business-spec",
+  "success_criteria": "One declarative business-spec compiles end-to-end into PG16 + PGlite schema, typed server routes, RLS policies, MCP tools, and UI screens with zero hand-written glue; a customized spec survives 10 sequential upstream compiler upgrades with 0 manual merge conflicts.",
+  "target_consumers": [
+    "agency-os/packages/client-os",
+    "agency-os/agency/factory/os",
+    "agency-os/packages/siso-blocks/bos/workspace/src/own",
+    "bedrock/packages/edg"
+  ],
+  "tier": 0,
+  "title": "Unified Declarative Business-Spec to Typed Full-Stack App Compiler",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Unifies Agency OS's two parallel architectures (packages/client-os and packages/siso-blocks/bos) into one versioned typed IR compiling entities, invariants, RBAC, workflows, APIs, MCP tools, and UI screens from a single source of truth — 10x faster vertical delivery with zero upstream merge conflicts.",
+  "wired_in": []
+}

@@ -1,0 +1,71 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Operational-only manifest loses >=10 pp solve rate vs persona/slogan prompt on blinded paired evals across 2+ model families, or dynamic prefix bytes change between identical dispatches.",
+  "id": "agent-os.context.operational-manifest-and-kv-lint",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Persona and ambition slogans fail controlled benchmarks: Zheng et al. (EMNLP 2024, 162 roles, 2,410 Qs) found no factual lift; Xiao et al. (May 2026, 38 expert roles) found no-role baseline beat every persona (4.390 vs 4.349-4.382) while reducing clarity (4.896 -> 4.514-4.716); internal blind-judge tests showed padded ambition prose added ~33% spend, whereas naming a concrete command + job moved tool invocation from 21/32 to 32/32 and halved small-model tokens.",
+    "Gloaguen et al. (ETH Zurich, 2026) showed verbose AGENTS.md files gave no statistically significant solve-rate lift while raising cost >20% and steps; Lulla et al. (2026, 124 PRs) showed concise operational manifests cut median runtime -28.64% and output tokens -16.58%.",
+    "Scope-widening prose degrades coding accuracy: Desai et al. (Amazon, Dec 2026, 6,790 SWE-bench Verified trajectories) proved a 1-1.5x patch-size Goldilocks zone (59.6% resolve vs 34.8% at >10x) where a minimal-change prompt cut Over-Engineering Score 40% and input tokens up to 42%; Goel et al. (Nov 2026, 7,660 trajectories) found 89% of unneeded edits silently alter behavior and self-audit catches only 36%.",
+    "Instruction-density primacy decay (IFScale: 68% accuracy at max density) and multi-turn drift (SysBench) are solved by keeping root AGENTS.md <=4096 B (CONV-01 SSOT + 1-line CLAUDE.md shim) and loading <=3 focused Skills on demand (SkillsBench: +16.6 pp pass rate; CONV-03: 70-90% idle prompt cut).",
+    "Compile agent briefs through PromptIR S->P->V (stable -> problem -> volatile) and gate templates with kv-cache-lint.ts catching 5 dynamic cache-killer classes (dynamic-timestamp, dynamic-clock-call, dynamic-telemetry, dynamic-uuid-entropy, mutable-version-counter) in the first 60% prefix window.",
+    "Adversarial tension preserved: founders report 'bare minimum' omissions, yet ambition slogans inflate fluff without accuracy gain — resolve via concrete named commands, executable hooks, and workspace-local OBJECTIVES.md rather than global persona prose."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Zheng et al. (EMNLP 2024) persona role accuracy study",
+      "ref": "https://arxiv.org/abs/2311.10054",
+      "type": "url"
+    },
+    {
+      "note": "Gloaguen et al. (2026) AGENTS.md cost tax",
+      "ref": "https://arxiv.org/abs/2602.11988",
+      "type": "url"
+    },
+    {
+      "note": "Lulla et al. (2026) concise operational manifest savings",
+      "ref": "https://arxiv.org/abs/2601.20404",
+      "type": "url"
+    },
+    {
+      "note": "SkillsBench (2026) progressive skill +16.6 pp lift",
+      "ref": "https://arxiv.org/abs/2602.12670",
+      "type": "url"
+    },
+    {
+      "note": "Desai et al. (2026) 1-1.5x patch-size Goldilocks zone",
+      "ref": "https://arxiv.org/abs/2612.04613",
+      "type": "url"
+    },
+    {
+      "note": "IFScale instruction-density primacy decay",
+      "ref": "https://arxiv.org/abs/2507.11538",
+      "type": "url"
+    },
+    {
+      "note": "5 dynamic KV cache-killer linter",
+      "ref": "siso-ecosystem:packages/think/kv-cache-lint.ts",
+      "type": "file"
+    },
+    {
+      "note": "PromptIR S->P->V compiler and Tier-0 dispatch guard",
+      "ref": "siso-ecosystem:packages/think/prompt-infra.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "context/diet",
+  "success_criteria": "Root AGENTS.md <=4096 B ratcheted against HEAD^1; all skill/brief templates pass kv-cache-lint with 0 findings in the first 60% prefix; paired A/B keeps tokens <=1.25x control with zero fabricated multipliers or boundary violations.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Operational-Only Boot Manifest, PromptIR S->P->V & KV Prefix-Cache Linter",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Eliminates >20% inference cost tax from bloated AGENTS.md prose, cuts Over-Engineering Score by 40% and input tokens up to 42%, lifts focused skill pass rates +16.6 pp (33.9% -> 50.5%), and prevents prompt-cache invalidation via static first-60% prefix linting.",
+  "wired_in": []
+}

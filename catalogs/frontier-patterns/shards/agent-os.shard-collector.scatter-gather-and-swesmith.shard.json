@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": ">20% of synthesized fault tasks are flaky under 3x pass-k replay, reducer false-merges distinct findings >2%, or silent partial results pass without missing-shard errors.",
+  "id": "agent-os.shard-collector.scatter-gather-and-swesmith",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Verified gap: agent-os has no shard-collector runtime (only a prose skill work/kit/skills/siso-deep-shard-audit), causing ad-hoc fan-out sweeps to silently drop shards, stall on slow stragglers, duplicate overlapping findings, and lack distributed OTel GenAI trace trees.",
+    "Deterministic shard-collector runtime: typed partitioner hashing repo modules into disjoint shards -> idempotent dispatcher with p95 straggler hedging -> streaming schema-validated reducer with content-hash + AST-anchor deduplication -> mandatory quorum completeness certificate (COMPLETE k/k or exact missing shard IDs; refuses silent partial aggregation) -> W3C/OTel GenAI parent/child spans.",
+    "Pair with agent-os fleet-raid (fleet/tools/fleet-raid/cli.ts): caps every scout report at <=2048 UTF-8 bytes at read time (fatal UTF-8 decode before JSON parse) and aggregates disjoint parallel worktree write sets (exit 1 on overlap, exit 2 on invalid report).",
+    "Autonomous SWE-smith task factory (arXiv:2504.21798): continuously applies AST/LLM fault mutations inside sandboxes, retains ONLY mutations that compile AND deterministically fail existing tests (2x fail on C~1, 2x pass on HEAD), permanently solving the 0/40 eval scarcity bottleneck with zero human curation."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "SWE-smith autonomous fault-injection task factory",
+      "ref": "https://arxiv.org/abs/2504.21798",
+      "type": "url"
+    },
+    {
+      "note": "MIT SWE-smith implementation",
+      "ref": "https://github.com/SWE-bench/SWE-smith",
+      "type": "url"
+    },
+    {
+      "note": "2048B bounded scout validator & disjoint worktree planner",
+      "ref": "agent-os:fleet/tools/fleet-raid/cli.ts",
+      "type": "file"
+    },
+    {
+      "note": "Current prose-only shard audit skill proving runtime gap",
+      "ref": "agent-os:work/kit/skills/siso-deep-shard-audit",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "shard-collector/eval-factory",
+  "success_criteria": "50-shard audit survives 10% simulated worker crashes/hangs with 100% completeness certificate, <1.3x ideal parallel wall time, 0 duplicate findings, full OTel GenAI trace export, and >=200 autonomously verified fault tasks/week.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Deterministic Scatter-Gather Shard-Collector Runtime, Fleet-Raid & SWE-smith Task Factory",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Fills the completely missing shard-collector code package with straggler-hedged map-reduce and quorum completeness certificates (zero silent dropped shards!), bounded 2048B scout reports, and an autonomous SWE-smith mutation factory generating 1,000s of fresh verified eval tasks.",
+  "wired_in": []
+}

@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Any cross-test state leak, missed DDL lock/RLS hazard, stale sequence/role mutation surviving reset, or pglite divergence from real PG16.",
+  "id": "bedrock.database.rust-sql-ast-and-cow-pg-proxy",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Native SQL AST gates: zero-dep crates/siso-sqlcheck (689 KB) cut 520 migrations (8,840 SQL statements) from 4,801.7 ms -> 450.8 ms (10.65x, 7/7 guard parity). Native pganalyze/pg_query.rs (v18.1.0, MIT, no Protobuf) parses 517 SQL files (1.5-2.7 MB) in ~10-30 ms (100x+ vs Node/PG regex scanners).",
+    "Live PG16 Savepoint/CoW Wire Proxy (crates/siso-pg-proxy, 439 KB): cut live PG 16.16 FILE_COPY from 213.26 ms -> 3.94 ms (54.11x) with 252.5 us median internal RESET and 0 leaks across 50 isolated cycles covering triggers, RLS, nested transactions, and temp tables.",
+    "Template ID discipline: bind template digest to PG binary, init flags, locale, extensions, migrations, grants, fixtures, role, and harness version; lease with generation + control connection; discard entire shard on global drift (roles, sequences, cluster settings).",
+    "Hard anti-pattern rejection: NEVER substitute pure-Rust PG fakes or WASM pglite for verification parity — they break PG16 RLS, PL/pgSQL triggers, pg_catalog, 40P01/55P03 deadlocks/lock timeouts, and LISTEN/NOTIFY (real PG16 killed 29/29 planted faults where fakes missed 18/24!). Use theseus-rs/postgresql-embedded (Apache-2.0, #![forbid(unsafe)] Docker-free real PG) and postgresml/pgcat (MIT, Tokio R/W pooler)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT native Rust Postgres libpg_query AST parser",
+      "ref": "https://github.com/pganalyze/pg_query.rs",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Docker-free embedded real Postgres",
+      "ref": "https://github.com/theseus-rs/postgresql-embedded",
+      "type": "url"
+    },
+    {
+      "note": "MIT Tokio Postgres R/W pooler",
+      "ref": "https://github.com/postgresml/pgcat",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 Rust SQLite LSP & static analyzer",
+      "ref": "https://github.com/LalitMaganti/syntaqlite",
+      "type": "url"
+    },
+    {
+      "note": "Warm Postgres template pool daemon",
+      "ref": "siso-ecosystem:packages/db/pg-pool-daemon.ts",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "database/verification",
+  "success_criteria": "Warm single-session savepoint reset <1 ms; 0 cross-test leaks across planted sequence/role/index/temp-table/RLS mutations; 100% PG16 DDL/RLS/lock-timeout parity.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Pure-Rust SQL AST Gate (pg_query.rs) & Live PG16 Savepoint/CoW Wire Proxy (54x Reset)",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Cuts SQL migration verification 10.65x-100x+ using real Postgres libpg_query ASTs instead of fragile regexes, and accelerates real PG16 test DB resets 54.11x (213.26 ms -> 3.94 ms; internal RESET 252.5 us) with zero cross-test drift.",
+  "wired_in": []
+}

@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Median journal replay overhead exceeds 5% of step wall time, >1% journal divergence occurs under stubbed LLM responses, or a script escapes VM isolation / loses durability across restart.",
+  "id": "agent-os.runtime.durable-journal-and-confined-codemode",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Verified gap: agent-os runtime/hooks/hooks/checkpoint.mjs is a 22-line metadata-only PreCompact stub storing no tool outputs or state, and node:vm is NOT a security boundary (zero heap/fuel cap, cannot suspend across process restarts).",
+    "Model every agent run as an append-only invocation journal recording (seq, step_kind, input_digest, output_digest, virtual_clock, rng_seed, idempotency_key) across every non-deterministic boundary (llm_call, tool_exec, http_req, clock, rand), paired with sub-ms SQLite-WAL flight-data recording (MGQ-058) and fork(run_id, seq_k, override_patch) completing in <50 ms without re-executing steps 0..k.",
+    "Replace node:vm with permissively licensed confined resumable VMs: anomalyco/psychoscript (MIT, 3 lockstep VMs in TS/Rust/Blood caps:[], portable FORMAT=6 frame snapshots, Host.durableFn({start, wait, cancel}) surviving hours-long approval waits & restarts, deterministic max_steps fuel, cross-platform max_heap_bytes, Clock::ThreadCpu excluding host wait), pydantic/monty (MIT, Rust Python sandbox for AI code), vercel-labs/quickjs-wasi (MIT), and vercel-labs/durable-harness (Apache-2.0).",
+    "CRITICAL LICENSE CROSS-CHECK: Do NOT build on or copy restatedev/restate (BSL-1.1) or inngest/inngest (SSPL-1.0); use strictly MIT/Apache-2.0 substrates (psychoscript, temporalio/temporal MIT, durable-harness Apache-2.0, s2-streamstore/s2 MIT) implementing equivalent journal-replay semantics.",
+    "Pair with anomalyco/opencode SessionDoorbell ((time_suspended, doorbell) 4-state atomic SQLite run coordination) and jlongster/freezedry (MIT V8 build-time heap serializer) for near-zero cold starts; keep typed MCP primary and dynamic JS selective where it saves tokens."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MIT lockstep confined bytecode VM with Host.durableFn & snapshots",
+      "ref": "https://github.com/anomalyco/psychoscript",
+      "type": "url"
+    },
+    {
+      "note": "MIT Rust Python sandbox for AI code",
+      "ref": "https://github.com/pydantic/monty",
+      "type": "url"
+    },
+    {
+      "note": "MIT snapshotable WASM JS sandbox",
+      "ref": "https://github.com/vercel-labs/quickjs-wasi",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 durable agent execution harness",
+      "ref": "https://github.com/vercel-labs/durable-harness",
+      "type": "url"
+    },
+    {
+      "note": "MIT durable execution reference architecture",
+      "ref": "https://github.com/temporalio/temporal",
+      "type": "url"
+    },
+    {
+      "note": "Current 22-line metadata-only stub proving the gap",
+      "ref": "agent-os:runtime/hooks/hooks/checkpoint.mjs",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "runtime/durability",
+  "success_criteria": "Across 100 random mid-run process kills at step k, 100% resume with 0 duplicated mutating tool calls and byte-identical deterministic journal state; fork(run_id, seq_k) completes <50 ms; untrusted script cannot escape VM or exceed fuel/heap caps.",
+  "target_consumers": [
+    "agent-os",
+    "agency-os"
+  ],
+  "tier": 0,
+  "title": "Crash-Proof Durable Agent Journal, Time-Travel Forking & Confined Resumable Bytecode VMs",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Turns crash-prone multi-hour agent runs and unsafe node:vm evals into deterministic, resumable, time-travel-forkable state machines surviving restarts and hours-long approval pauses at zero re-execution token cost.",
+  "wired_in": []
+}

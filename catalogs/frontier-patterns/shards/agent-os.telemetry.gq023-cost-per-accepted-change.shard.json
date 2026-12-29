@@ -1,0 +1,46 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Unattributed or mis-attributed spend exceeds 10% across a 50-PR audit sample, or telemetry instrumentation adds >2% latency or token overhead to tool calls.",
+  "id": "agent-os.telemetry.gq023-cost-per-accepted-change",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "work/token-meter currently aggregates daily (day, machine, provider, account, model) totals without attributing spend to any PR, task, retry, or surviving change.",
+    "work/lander logs submit_to_main_sec, wake_count, and failure_packet_lines while leaving polling_calls_per_land null.",
+    "Propagating an immutable change_id and OpenTelemetry GenAI trace_id across thread launches, MCP gateway calls, ship submissions, CI runs, and git-revert monitors attributes 100% of direct and retry spend to exact accepted outcomes.",
+    "Closes the GQ-023 observability loop, feeding ground-truth unit economics into ECOSYSTEM benchmarks, owner dashboards, and closed-loop bandit routing."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "OpenTelemetry GenAI semantic conventions for token/cost/span tracing.",
+      "ref": "https://opentelemetry.io/docs/specs/semconv/gen-ai/",
+      "type": "url"
+    },
+    {
+      "note": "Open-source LLM trace, cost attribution, and outcome evaluation model.",
+      "ref": "https://github.com/langfuse/langfuse",
+      "type": "url"
+    },
+    {
+      "note": "Multi-provider token and spend accounting primitives.",
+      "ref": "https://github.com/BerriAI/litellm",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "telemetry/gq-023",
+  "success_criteria": "100% of merged PRs carry exact attributed tokens_in, tokens_out, cache_read_tokens, usd_equivalent, retry_count, polling_calls, ci_seconds, and reverted_within_14d with <1% unattributed spend and <2% tool-call overhead.",
+  "target_consumers": [
+    "agent-os/work/token-meter",
+    "agent-os/work/lander",
+    "agent-os/runtime/outcomes",
+    "bedrock/packages/flywheel/cost-ledger.ts"
+  ],
+  "tier": 0,
+  "title": "Live Token & Cost Unit-Economics Telemetry per Accepted Change (GQ-023)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Upgrades observability from coarse daily aggregate token counts to exact full-lifecycle unit economics per surviving merged commit (including retries, abandoned branches, polling waste, cache-read ratios, CI seconds, and 14-day revert survival), unlocking real ROI ranking of every hook, skill, model, and MCP backend.",
+  "wired_in": []
+}

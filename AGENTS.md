@@ -9,7 +9,7 @@ Use this shelf while building. Never import it, call it or ship it from a client
 3. For `path#ID`, search the file for that ID. Never read a whole `tier-1` file.
 4. `python3 engines/library/library.py shelves` describes each shelf and its licence.
 
-## 16 shelves
+## 17 shelves
 
 - architecture-patterns (held-here, MIT)
 - ast-gates (held-here, MIT)
@@ -18,6 +18,7 @@ Use this shelf while building. Never import it, call it or ship it from a client
 - dst-ci-sandbox (held-here, MIT)
 - formal-verif (held-here, MIT)
 - frontier-labs (held-here, MIT)
+- frontier-patterns (held-here, MIT)
 - god-questions (held-here, MIT)
 - ideas (template, MIT)
 - merge-vcs (held-here, MIT)

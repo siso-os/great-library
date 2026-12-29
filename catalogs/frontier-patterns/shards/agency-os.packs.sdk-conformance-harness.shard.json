@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any certified pack leaks cross-tenant data, accepts floating-point money, leaves orphan tables after uninstall, or inflates disabled-tenant boot payload.",
+  "id": "agency-os.packs.sdk-conformance-harness",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "packages/siso-blocks/packs/ currently holds only 1 proof-of-concept vertical pack, while 11 full PG16 Tier 2 packages (inventory, orders-pos, pricing, purchasing, landed-cost, treasury-recon, read-back-outbox, oracle-dock, doc-shares, onboarding-kit, pack-vn-sea) sit unwired outside bos/bin/new-os.mjs.",
+    "host/src/pack-sdk/ validates manifests and digests, but no automated Pack Conformance Runner certifies packs against contract-2 invariants.",
+    "Shipping a reusable pack-verify CLI testing bigint minor-unit money, zero-sum ledger balance, deny-by-default capability gating, RLS cross-tenant isolation, idempotency, zero-egress compliance, clean uninstall/data-export, and upgrade survival turns every vertical pack into a certified drop-in module."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Plugin and modular business-app extension packaging architecture.",
+      "ref": "https://github.com/appsmithorg/appsmith",
+      "type": "url"
+    },
+    {
+      "note": "Marketplace connector and pack lifecycle conventions.",
+      "ref": "https://github.com/ToolJet/ToolJet",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "packs/conformance-sdk",
+  "success_criteria": "All 11 existing Tier 2 packages plus >=3 vertical packs install via one declarative installer and pass 100% of automated conformance checks (tenant isolation, RBAC, bigint money, idempotency, zero-egress, clean uninstall) with 0 KB bundle impact when disabled.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/host/src/pack-sdk",
+    "agency-os/packages/siso-blocks/packs",
+    "agency-os/packages/siso-qa-walker"
+  ],
+  "tier": 1,
+  "title": "Vertical & Country Pack SDK with Deterministic Conformance Test Harness",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Unlocks a zero-tax composable ecosystem where all 11 existing unwired Tier 2 ERP packages plus 100+ future vertical/country packs install declaratively with 0 KB tax when disabled and mathematically certified tenant, money, RBAC, and clean-uninstall invariants.",
+  "wired_in": []
+}

@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "DAG invalidation/re-planning thrash exceeds 40% of runs, making total token spend match or exceed sequential ReAct baseline.",
+  "id": "agent-os.execution.workflow-dag-llmcompiler",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Verified gap: agent-os fleet/tools/workflow_chain/chain.py only runs static manually authored sequential recipes where the first failure halts everything, while open-ended tasks fall back to sequential ReAct loops accumulating 50-200 micro-turns.",
+    "LLMCompiler architecture (Kim et al., arXiv:2312.04511): planner emits a typed parallel DAG ($1.symbols, $2.diff_files) separating EXECUTE (zero-LLM deterministic) from DECIDE/GENERATE (LLM-backed) nodes; a streaming task-fetching unit dispatches ready nodes concurrently as dependencies resolve.",
+    "Grimoire Stage DAGs (MGQ-108) & Deterministic Triggers (MGQ-133): replace monolithic multi-skill prompts (which degrade sharply past 4 simultaneous skills) with sequential typed DAG stages using fresh contexts and <=2 active skills per stage, triggered deterministically by file extensions, AST imports, and error signatures rather than brittle prose matching.",
+    "CALM Partitioning (MGQ-122): parallelize write nodes ONLY when AST write-set overlap is empty (else serialize cleanly); couple with 65k-token git-commit + JSON-invariant hard resets (MGQ-048) for multi-hour pipelines and automatic graduation of recurring verified DAG shapes into zero-token compiled cantrips."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "LLMCompiler parallel function calling paper",
+      "ref": "https://arxiv.org/abs/2312.04511",
+      "type": "url"
+    },
+    {
+      "note": "Reference LLMCompiler DAG scheduler",
+      "ref": "https://github.com/SqueezeAILab/LLMCompiler",
+      "type": "url"
+    },
+    {
+      "note": "Existing static sequential chain runner",
+      "ref": "agent-os:fleet/tools/workflow_chain/chain.py",
+      "type": "file"
+    },
+    {
+      "note": "MGQ-108 Grimoire DAGs, MGQ-122 CALM partitioning, MGQ-133 deterministic triggers",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "execution/dag-compiler",
+  "success_criteria": "On a 20-task multi-tool repo-audit/refactor suite, >=3.0x wall-clock speedup and >=4.0x fewer input tokens vs sequential ReAct at equal or higher hidden-test pass rate, with 0 concurrent write-set collisions.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Dynamic Workflow DAG Compiler (LLMCompiler) & Grimoire Stage DAGs Replacing Chat Loops",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Replaces sequential turn-by-turn ReAct chat loops (re-reading 100% of prior history on every tool call) with typed parallel DAGs compiled once per objective — cutting LLM round-trips 4x-10x, wall-clock latency ~3.7x, and token spend ~6.7x.",
+  "wired_in": []
+}

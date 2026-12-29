@@ -1,0 +1,13 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "frontier-patterns",
+  "title": "Frontier patterns",
+  "what": "Proposals across four pillars, with evidence, acceptance tests and a backlog ranked by tier.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 74,
+  "unit": "shards",
+  "sources": ["great-library"],
+  "pii_audit": "pass"
+}

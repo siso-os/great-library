@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Shadow audit catches any stale green returned when an uncached run fails, remote read-hit rate stays <50%, or network transfer latency exceeds compute saved.",
+  "id": "agent-os.execution.fleet-cas-speculative-tool-fabric",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Verified gap: agent-os fleet/bin/siso-gateway-codemode.mjs runs siso_exec fresh on every call with zero cross-agent memoization, while bedrock packages/deploy/traced-cache.ts is single-host, local-disk, and verify-only (and prior A06 remote proof-cache suffered a 0% read-hit write-only bug).",
+    "Adopt Bazel Remote Execution API (ActionCache + ContentAddressableStorage) semantics for hermetic pure agent tools: action_digest = BLAKE3(tool_id, canonical_args, input_tree_merkle_root, env_salt, sandbox_image_digest), backed by local NVMe L1 + zero-egress R2/LAN L2 object storage (MGQ-042).",
+    "Speculative prefetch: while the LLM decodes tokens for turn t, pre-warm read-only CAS lookups, codegraph caller subtrees, and impacted test targets inferred from the active dirty diff (dirty_files -> impact_tests).",
+    "Eliminates fleet thundering herds when 10-50 parallel agents inspect or verify the same commit SHA, and binds directly into durable-journal output digests and Ed25519-signed trunk proof manifests."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Bazel REAPI ActionCache & CAS specification",
+      "ref": "https://github.com/bazelbuild/remote-apis",
+      "type": "url"
+    },
+    {
+      "note": "Unmemoized gateway execution path",
+      "ref": "agent-os:fleet/bin/siso-gateway-codemode.mjs",
+      "type": "file"
+    },
+    {
+      "note": "Single-host verify cache baseline",
+      "ref": "siso-ecosystem:packages/deploy/traced-cache.ts",
+      "type": "file"
+    },
+    {
+      "note": "Sound external-input-closure skip oracle",
+      "ref": "siso-ecosystem:packages/proved-skip/README.md",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "mcp-gateway/cas",
+  "success_criteria": "Across a 10-agent parallel monorepo benchmark, >=65% of read/verify/build tool calls hit fleet CAS with p95 hit latency <25 ms and 0% false-positive stale hits verified by shadow re-execution.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Fleet-Wide Content-Addressed (CAS) Tool Memoization & Speculative Prefetch Fabric",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Turns O(N_agents) redundant reads, AST parses, builds, docs fetches, and baseline tests across an agent fleet into O(1) SHA-256 ActionCache hits — lifting single-host 334x verify-cache physics (21.4s -> 64ms) to fleet-wide multi-machine execution.",
+  "wired_in": []
+}

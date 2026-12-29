@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Misses any planted cross-tenant escalation bug in a 10-policy corpus or exceeds 5 seconds solving time on typical 50-entity SaaS schemas.",
+  "id": "bedrock.formal.authz-smt-prover",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "packages/contract/policy-rls.ts currently proves a fixed 5-role/6-action table via WASM, and packages/db/grants-matrix-check.ts checks live DB grants, but neither proves arbitrary consumer policies with nested teams, delegated capabilities, soft deletes, or cross-tenant joins.",
+    "Cedar's Lean-verified policy semantics and SMT encoding (Z3) let Bedrock answer universal escalation queries (exists actor, tenant, role, action, resource causing cross-tenant allow?) exhaustively in milliseconds.",
+    "Verifying both API route guards and Postgres RLS USING/WITH CHECK clauses jointly catches layered mismatches such as permissive routes masking strict RLS, nullable tenant_id bypasses, or service-role leaks.",
+    "Every counterexample tuple emitted by the solver exports directly as a concrete regression test inside packages/db/grants-matrix-check.ts."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Authorization policy language and evaluator designed for formal analysis.",
+      "ref": "https://github.com/cedar-policy/cedar",
+      "type": "url"
+    },
+    {
+      "note": "Lean formal specification and SMT authorization analyzer for Cedar.",
+      "ref": "https://github.com/cedar-policy/cedar-spec",
+      "type": "url"
+    },
+    {
+      "note": "SMT solver for universal privilege-escalation queries.",
+      "ref": "https://github.com/Z3Prover/z3",
+      "type": "url"
+    },
+    {
+      "note": "Declarative policy-as-code reference model.",
+      "ref": "https://github.com/open-policy-agent/opa",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "formal/authz-prover",
+  "success_criteria": "Proves non-escalation or emits minimal concrete exploit tuples across arbitrary N-role/M-resource schemas including transitive delegation; catches 100% of 10 planted cross-tenant escalation bugs (including RLS USING/WITH CHECK asymmetry and nullable tenant_id bypasses) in <5 seconds on 50-entity schemas.",
+  "target_consumers": [
+    "bedrock/packages/contract/policy-rls.ts",
+    "bedrock/packages/db/grants-matrix-check.ts",
+    "bedrock/packages/formal",
+    "bedrock/packages/app-checks",
+    "agency-os"
+  ],
+  "tier": 0,
+  "title": "Generalized Multi-Tenant Authz, RBAC & Postgres RLS Escalation Prover (Cedar/SMT)",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces fixed-table checks and regex security audits with mathematical SMT/Cedar escalation proofs across arbitrary N-role/M-entity API routes and Postgres RLS policies, proving cross-tenant isolation or emitting an exact concrete exploit tuple in milliseconds.",
+  "wired_in": []
+}

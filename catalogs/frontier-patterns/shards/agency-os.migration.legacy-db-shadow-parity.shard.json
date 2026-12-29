@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any unflagged money-sum or row-count discrepancy exists at cutover time, or CDC restart duplicates records.",
+  "id": "agency-os.migration.legacy-db-shadow-parity",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Existing bos/workspace/src/sheets-in handles static XLSX/CSV/shopfile imports, with zero CDC streaming, incremental cursor sync, dual-write routing, or continuous row-hash parity diffing.",
+    "Real-world ERP migrations fail on hidden drift between initial export and cutover weekend, not initial schema mapping.",
+    "Combining Debezium CDC for relational databases, declarative typed extraction pipelines (dlt model) for SaaS APIs, and Bedrock's order-invariant Merkle row-digest verifier (packages/equiv/merkle-ddmin.ts) proves 99.99%+ parity continuously before flipping traffic.",
+    "Maintaining shadow reverse-sync during initial cutover keeps fallback reversible until the business signs off."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Log-based Change Data Capture for Postgres, MySQL, and SQL Server.",
+      "ref": "https://github.com/debezium/debezium",
+      "type": "url"
+    },
+    {
+      "note": "Declarative Python/schema-evolving incremental data load pipelines.",
+      "ref": "https://github.com/dlt-hub/dlt",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "migration/shadow-parity",
+  "success_criteria": "Continuous shadow sync mirrors a live legacy Postgres/MySQL/API workload into Agency OS with <5s lag; parity checker reports exact per-table row counts, bigint money sums, and Merkle digests; traffic cutover completes with 0 lost writes and verified reversible shadow fallback.",
+  "target_consumers": [
+    "agency-os/packages/siso-blocks/bos/workspace/src/sheets-in",
+    "agency-os/packages/read-back-outbox",
+    "bedrock/packages/equiv"
+  ],
+  "tier": 1,
+  "title": "Zero-Touch Legacy DB to Agency OS Migrator & Dual-Write Shadow-Parity Engine",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Compresses ERP/CRM migrations off legacy systems (Odoo, ERPNext, Shopify, Airtable, Xero, legacy Postgres/MySQL) from 3-6 months of brittle CSV scripts into continuous CDC shadow syncs with mathematical row-count, money-sum, and Merkle-digest parity proofs before instant reversible cutover.",
+  "wired_in": []
+}

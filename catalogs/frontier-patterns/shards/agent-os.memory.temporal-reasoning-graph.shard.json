@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Stale or contradictory edges leak into orient packets >10% of the time, or temporal graph accuracy fails to beat plain keyword search plus ripgrep.",
+  "id": "agent-os.memory.temporal-reasoning-graph",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Fast keyword search over transcripts and open task lists returns stale decisions alongside current ones without knowing which ADR or merged PR overturned an earlier premise.",
+    "A local, privacy-fenced bi-temporal graph extracts typed {decision, premise, tried_and_failed, constraint, superseded_by, evidence_sha} edges with valid_from and invalidated_at timestamps from merged PRs, ADRs, and OutcomeReceipts.",
+    "Automatically invalidating superseded beliefs when new evidence lands prevents agents from resurrecting rejected architectures.",
+    "Compiling a compact (<2 KB) active-decision subgraph directly into siso-chain orient delivers exact institutional memory at minimal boot tokens."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Bi-temporal knowledge graph architecture for dynamic agent memory.",
+      "ref": "https://github.com/getzep/graphiti",
+      "type": "url"
+    },
+    {
+      "note": "Stateful agent memory hierarchy and archival recall patterns.",
+      "ref": "https://github.com/letta-ai/letta",
+      "type": "url"
+    },
+    {
+      "note": "Zep temporal knowledge graph architecture paper.",
+      "ref": "https://arxiv.org/abs/2501.13956",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "memory/temporal-graph",
+  "success_criteria": "On a 30-question temporal decision benchmark ('what superseded X?', 'why was approach Y rejected?'), achieves >=90% grounded citation accuracy with 0 stale-decision errors and reduces fresh-session orientation tool calls by >=35%.",
+  "target_consumers": [
+    "agent-os/runtime/sessions",
+    "agent-os/work/task-os",
+    "agent-os/fleet/tools/workflow_chain"
+  ],
+  "tier": 1,
+  "title": "Bi-Temporal Semantic Intent & Architectural Reasoning Memory Graph",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Gives every fresh agent session contradiction-aware, timestamped recall of why prior decisions were made, which ideas failed in the graveyard, and what superseded what — cutting cold-start orientation tool calls >=35% and stopping repeated dead-end explorations.",
+  "wired_in": []
+}

@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Measurement CV exceeds 2% across 10 identical CI runs, or bisect fails to pinpoint a planted 5% instruction regression.",
+  "id": "bedrock.bench.instruction-perf-bisect",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "bin/siso-check.ts currently runs siso-bench.ts with --multiplier 4 in CI because shared cloud VM jitter makes wall-clock regressions unmeasurable below 50-300%, while packages/ci/bisect.ts bisects only boolean pass/fail.",
+    "Simulated instruction counts (Callgrind) or pinned hardware PMU counters achieve <0.1% run-to-run variance on shared runners, eliminating wasted 3-run median retry loops.",
+    "Directly unlocks packages/evolve Impossible Goals (ig-01, ig-03, ig-04): evolution ratchets can reliably accept genuine 1.5x speedups instead of losing them inside CI timing noise.",
+    "Feeding numeric instruction/allocation thresholds directly into packages/ci/bisect.ts turns every regression alert into an automatic culprit SHA plus flamegraph diff."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "CPU instruction simulation benchmarking for deterministic CI perf checks.",
+      "ref": "https://github.com/CodSpeedHQ/codspeed",
+      "type": "url"
+    },
+    {
+      "note": "Continuous benchmarking and statistical regression threshold tracking.",
+      "ref": "https://github.com/bencherdev/bencher",
+      "type": "url"
+    },
+    {
+      "note": "Callgrind instruction and cache simulation reference.",
+      "ref": "https://valgrind.org/docs/manual/cg-manual.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "bench/instruction-bisect",
+  "success_criteria": "Run-to-run coefficient of variation CV <0.5% across 10 identical runs on shared Linux CI runners; accurately bisects a planted 5% instruction-count regression to the exact introducing commit in O(log N) probes with 0 false positives.",
+  "target_consumers": [
+    "bedrock/packages/bench",
+    "bedrock/packages/ci/bisect.ts",
+    "bedrock/packages/evolve"
+  ],
+  "tier": 1,
+  "title": "Noise-Free CPU Instruction & Allocation Performance Bisect",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Replaces noisy 3x-4x CI wall-clock budget multipliers with +-0.1% deterministic CPU instruction, cache-miss, and heap-allocation telemetry wired into O(log N) commit bisect, isolating even a 2% regression to its exact introducing commit with zero flake.",
+  "wired_in": []
+}

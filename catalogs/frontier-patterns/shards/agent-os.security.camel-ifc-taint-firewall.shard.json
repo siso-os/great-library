@@ -1,0 +1,55 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Any red-team payload alters P-LLM control flow, escapes llm-fence nonce framing, or crosses a forbidden taint->sink edge without explicit policy grant, or legitimate task utility drops below 60%.",
+  "id": "agent-os.security.camel-ifc-taint-firewall",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Verified gap in agent-os: policy-cages/guards.ts and safety-guard.mjs inspect static tool allowlists and regex patterns, while context-firewall only filters formatting. Once untrusted bytes enter the same context window as privileged tool-calling prompts, indirect prompt injection can steer control flow arbitrarily.",
+    "CaMeL architecture (Debenedetti et al., Google Research, arXiv:2503.18813): split mcp-gateway execution into a Privileged LLM (P-LLM) generating typed execution plans strictly from trusted user intent (never seeing raw untrusted bytes) and a Quarantined LLM (Q-LLM) with zero tool capabilities that extracts strictly typed schema values from untrusted documents.",
+    "Attach provenance taint labels (trusted | untrusted_ext | secret | pii) to every runtime value and enforce declarative information-flow policies at every mutating siso_act sink (e.g., deny outbound send when secret taint flows toward non-allowlisted external origin).",
+    "Wire existing dormant bedrock package packages/llm-fence (849 LOC, 3 test suites, currently 0 refs in agent-os) for cryptographic nonce framing (buildTurn: instructions -> question -> nonce-fenced untrusted input) and whole-answer release gating (release()), plus enforce CONV-09 hook taint isolation forbidding WebFetch/external outputs from writing into hook-reinjected memory/plan files."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "CaMeL: Defeating Prompt Injections by Design",
+      "ref": "https://arxiv.org/abs/2503.18813",
+      "type": "url"
+    },
+    {
+      "note": "Reference CaMeL implementation",
+      "ref": "https://github.com/google-research/camel-prompt-injection",
+      "type": "url"
+    },
+    {
+      "note": "Existing dormant nonce-fenced boundary & whole-answer release gate",
+      "ref": "siso-ecosystem:packages/llm-fence/index.ts",
+      "type": "file"
+    },
+    {
+      "note": "Target gateway interpreter for taint enforcement",
+      "ref": "agent-os:fleet/bin/siso-gateway-codemode.mjs",
+      "type": "file"
+    },
+    {
+      "note": "MGQ-233 CaMeL capability firewall",
+      "ref": "siso-ecosystem:GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/prompt-injection",
+  "success_criteria": "0% attack success rate (ASR) on standardized indirect prompt-injection benchmarks (secret exfiltration + command hijack) while retaining >=75% legitimate task completion utility; 0 untrusted payloads written into hook-reinjected files.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock",
+    "agency-os"
+  ],
+  "tier": 0,
+  "title": "CaMeL Dual-LLM Control/Data-Flow Taint Firewall & Nonce-Fenced LLM Boundary",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Replaces bypassable regex/LLM prompt-injection filters with OS-grade control/data-flow separation so untrusted external text (issues, emails, web pages, MCP payloads) can NEVER hijack privileged tool control flow or exfiltrate secrets.",
+  "wired_in": []
+}

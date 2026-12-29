@@ -186,6 +186,11 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
                 "entries_copied_here": manifests["world-graph"]["entries"],
                 "pointer_url": manifests["world-graph"]["pointer"]["url"],
             },
+            "frontier_patterns": {
+                "state": manifests["frontier-patterns"]["state"],
+                "licence": manifests["frontier-patterns"]["licence"],
+                "entries_held_here": len(library.matching(root, files, "catalogs/frontier-patterns/shards/**/*.shard.json")),
+            },
             "ideas": {
                 "state": manifests["ideas"]["state"],
                 "licence": manifests["ideas"]["licence"],

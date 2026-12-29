@@ -1,0 +1,65 @@
+{
+  "created_at": "2026-12-28T23:45:00Z",
+  "falsifier": "Cheap-to-frontier retry thrash makes total cost per passed task higher than always-flagship on >50% of task classes.",
+  "id": "agent-os.routing.routellm-radix-kv-and-tiered-ladder",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Measured lever-priority order (cost-orchestrator.v2): (1) carried context per request (largest lever), (2) explicit per-spawn reasoning effort (default high/medium; avoid xhigh/max unless proven — 8/8 lanes once leaked onto xhigh via profile defaults; Theo 9-video consensus confirms xhigh often loops and scores worse), (3) turn count, (4) model tier.",
+    "L0->L4 lane ladder + Plan-Then-Fill: L0 deterministic tool/compiler (0 tokens) -> L1 inline (cold worker spawn costs ~24k-37k tokens) -> L2 cheap worker on bounded spec (A30 eval: 92.2% first-pass, 100% within <=1 repair when deterministic solver eliminates invalid choices first) -> L3 default medium builder -> L4 flagship ONLY on diff-risk paths (auth, money, secrets, migrations, deletes, computed from git diff --name-only) or after 2 failed cycles.",
+    "Preference-trained dynamic routing (RouteLLM, arXiv:2406.18665) + pre-token Clairvoyant Router (MGQ-052) + System-1 single-forward-pass routing (NandhaKishorM/laya, Apache-2.0): train lightweight structural classifiers on cross-family PoLL win/loss labels + AST/blast-radius features to predict P(weak_model_passes), cascading cheap->frontier only on low confidence or 5-rollout consensus entropy (MGQ-100).",
+    "KV-cache prefix-affinity scheduling (RadixAttention / sglang, arXiv:2312.07104) + local hybrid inference (JustVugg/colibri Apache-2.0 NVMe MoE streaming, jundot/omlx Apache-2.0 Apple Silicon MLX + SSD KV cache): route threads sharing system prompts/codebase summaries to the same warm KV backend to lock in ~90% cached-prefill discounts.",
+    "Enforce hard per-task caps in code (max 3 cycles/lane, max 1 flagship escalation, compact <=200-word returns) and verify exact model IDs in transcripts (catching 10x legacy-alias pricing drift)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "RouteLLM preference-trained model routing",
+      "ref": "https://arxiv.org/abs/2406.18665",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 RouteLLM implementation",
+      "ref": "https://github.com/lm-sys/RouteLLM",
+      "type": "url"
+    },
+    {
+      "note": "RadixAttention / SGLang KV prefix reuse",
+      "ref": "https://arxiv.org/abs/2312.07104",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 single-forward-pass System-1 typed router",
+      "ref": "https://github.com/NandhaKishorM/laya",
+      "type": "url"
+    },
+    {
+      "note": "Apache-2.0 MLX + SSD KV-cache local inference",
+      "ref": "https://github.com/jundot/omlx",
+      "type": "url"
+    },
+    {
+      "note": "Existing static deterministic role/model policy",
+      "ref": "agent-os:fleet/tools/control_plane/route.py",
+      "type": "file"
+    },
+    {
+      "note": "L0->L4 lever-priority contract",
+      "ref": "siso:agents/harness/docs/prompts/cost-orchestrator.v2.md",
+      "type": "file"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "routing/model-selection",
+  "success_criteria": "Live A/B across 100+ tasks cuts total cost per passed job >=40% vs always-flagship with <=1% drop in hidden-test pass rate; warm prefix-cache hit rate >=85%; 0 unflagged xhigh or legacy-priced model spawns.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Tiered Cost-Orchestrator Ladder (L0->L4), RouteLLM Bandit Router & RadixAttention KV Dispatch",
+  "ttl_days": 30,
+  "updated_at": "2026-12-28T23:45:00Z",
+  "why_10x": "Cuts frontier model spend 3x-8x at equal task pass rates by pulling levers in measured priority order (context -> effort -> turns -> model), predicting weak-model sufficiency before token 1, and co-locating shared prompt prefixes on warm KV slots.",
+  "wired_in": []
+}

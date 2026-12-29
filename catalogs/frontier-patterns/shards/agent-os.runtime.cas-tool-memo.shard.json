@@ -1,0 +1,50 @@
+{
+  "created_at": "2026-12-28T23:50:00Z",
+  "falsifier": "Any stale cache hit returns PASS on a mutated tree, or CAS lookup overhead exceeds 20ms p95.",
+  "id": "agent-os.runtime.cas-tool-memo",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "In parallel swarms working on the same repository snapshot, every agent independently re-runs tsc, pytest, codegraph, rg, and lint checks on identical git trees, multiplying both CPU load and input tokens.",
+    "token-factory/cache.core.ts defines verified caches with tombstones and the loopback MCP gateway caches initialize handshakes, but neither memoizes tool outputs keyed by sha256(tool_version, normalized_args, input_git_tree_sha, env_fingerprint).",
+    "Requiring an explicit effect: 'pure' | 'read' capability tag on memoizable tools plus tombstone invalidation ensures zero stale hits and strictly bypasses mutating/non-deterministic tools.",
+    "Pairing CAS hits with siso-spill returns compact content handles instead of re-inflating agent context windows."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Content-addressed action caching semantics.",
+      "ref": "https://github.com/bazelbuild/remote-apis",
+      "type": "url"
+    },
+    {
+      "note": "Distributed CAS storage and invalidation patterns.",
+      "ref": "https://github.com/buildbarn/bb-remote-execution",
+      "type": "url"
+    },
+    {
+      "note": "Task input hashing and replayable log/artifact memoization.",
+      "ref": "https://github.com/vercel/turborepo",
+      "type": "url"
+    },
+    {
+      "note": "Deterministic input-hash store addressing.",
+      "ref": "https://nixos.org/manual/nix/stable/store/",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "runtime/cas-tool-memo",
+  "success_criteria": "Across a 5-agent parallel swarm on a shared repo commit, CAS hit rate reaches >=60% on deterministic read/check/index tools with 0 false cache hits verified by planted-mutation differential tests and <=20ms p95 lookup latency.",
+  "target_consumers": [
+    "agent-os/fleet/tools/context_diet",
+    "agent-os/fleet/tools/codegraph",
+    "token-factory/cache"
+  ],
+  "tier": 1,
+  "title": "Cross-Agent Content-Addressed Tool-Call & MCP Memoization",
+  "ttl_days": 60,
+  "updated_at": "2026-12-28T23:50:00Z",
+  "why_10x": "Shares verified outputs of expensive deterministic tool calls (codegraph, typechecks, test slices, git diffs, linters, repo X-rays) across concurrent agents via a content-addressed key in the MCP gateway, cutting redundant swarm CPU and token burn 3x-10x.",
+  "wired_in": []
+}

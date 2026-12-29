@@ -96,6 +96,11 @@ def records(root=ROOT):
     path = root / "catalogs/ui-hub/looks.json"
     for look in json.loads(path.read_text())["looks"]:
         yield f"{rel(path, root)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
+    for p in matching(root, files, "catalogs/frontier-patterns/shards/**/*.shard.json"):
+        shard = json.loads(p.read_text())
+        if shard["stage"] != "cut":
+            text = " ".join([shard["pillar"], shard["sub_pillar"], shard["why_10x"], *shard["reasoning"]])
+            yield rel(p, root), shard["title"], text
     for p in matching(root, files, "catalogs/*/entries.json"):
         for entry in json.loads(p.read_text())["entries"]:
             tags = " ".join(entry.get("tags", []))
