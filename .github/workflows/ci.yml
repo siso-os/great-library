@@ -15,9 +15,9 @@ env:
 jobs:
   # Always run, including when the planner can reuse other results.
   wiring-gate:
-    uses: siso-os/siso-ecosystem/.github/workflows/ci-fast.yml@768d7af332423485934ad2e7d4174c7f9711da9e # v3.42.0
+    uses: siso-os/siso-ecosystem/.github/workflows/ci-fast.yml@2f6c72cc5805030b5deb688044a4294c827d2474 # v3.42.1
     with:
-      ref: 768d7af332423485934ad2e7d4174c7f9711da9e # v3.42.0
+      ref: 2f6c72cc5805030b5deb688044a4294c827d2474 # v3.42.1
       runs-on: ubuntu-24.04
       clock: ${{ github.event_name == 'push' && 'trunk' || 'pr' }}
   plan:
