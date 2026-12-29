@@ -161,6 +161,23 @@ Every source below was observed on 2026-08-07. “Observed” means that the dep
 | `DGR-SRC-FAA-SAFETY` | [FAA Safety Advisory Circulars](https://www.faa.gov/regulations_policies/advisory_circulars) | `originating_agency` | Crew Resource Management (`AC 120-51E`), operational safety checklists | Track superseded revisions and effective dates. |
 | `DGR-SRC-OPENFDA` | [openFDA Public Datasets](https://open.fda.gov/) | `government_publisher` | `CC0-1.0` FAERS, MAUDE device failures, and recalls | Spontaneous reporting lacks denominators; never treat as medical advice. |
 
+### Bulk federal open-data, financial forensics, statutory ground truth, and industrial safety sources
+
+| Source ID | System | Custody role | Best used for | Key blind spots |
+|---|---|---|---|---|
+| `DGR-SRC-ODNI-ICD203` | [ODNI Intelligence Community Directive 203 (Analytic Standards)](https://www.dni.gov/files/documents/ICD/ICD-203-Analytic-Standards.pdf) | `originating_agency` | estimative language, analytic tradecraft standards, uncertainty calibration | Policy directive; verify current revision date. |
+| `DGR-SRC-SEC-EDGAR-BULK` | [SEC EDGAR Bulk Submissions, CompanyFacts JSON, FSDS & FTD](https://www.sec.gov/edgar/sec-api-documentation) | `originating_agency` | XBRL financial statements, corporate filings, failure-to-deliver ledgers | Declare contact `User-Agent` and stay under 10 req/s; issuers restate numbers. |
+| `DGR-SRC-FDIC-BANKFIND` | [FDIC BankFind Suite API and Historical Failed Bank List](https://banks.data.fdic.gov/docs/) | `originating_agency` | call reports, bank balance-sheet ratios, historical insolvency ledger | Covers FDIC-insured institutions only; non-bank financials excluded. |
+| `DGR-SRC-CFPB-COMPLAINTS` | [CFPB Consumer Complaint Database (Bulk CSV/JSON)](https://www.consumerfinance.gov/data-research/consumer-complaints/) | `originating_agency` | consumer financial friction patterns, product failure narratives | Unverified consumer reports; exclude PII and treat counts with denominator care. |
+| `DGR-SRC-USCODE-USLM` | [Office of the Law Revision Counsel — U.S. Code USLM XML Bulk](https://uscode.house.gov/download/download.shtml) | `originating_agency` | authoritative statutory ground truth in structured XML | Track release point and positive-law vs non-positive-law titles. |
+| `DGR-SRC-ECFR-API` | [Electronic Code of Federal Regulations (eCFR) Versioned API v1](https://www.ecfr.gov/developers/documentation/api/v1) | `originating_agency` | versioned federal regulatory text and point-in-time diffs | Unofficial editorial compilation; cross-check Federal Register for legal effect. |
+| `DGR-SRC-TREASURY-FISCAL` | [U.S. Treasury Fiscal Data Open API](https://fiscaldata.treasury.gov/api-documentation/) | `originating_agency` | Daily Treasury Statement, debt-to-the-penny, yield curves, federal cash flows | Verify reporting cutoffs and restatements across fiscal years. |
+| `DGR-SRC-FOMC-TRANSCRIPTS` | [Federal Reserve FOMC Public Transcripts, Minutes, and Tealbooks](https://www.federalreserve.gov/monetarypolicy/fomc_historical.htm) | `originating_agency` | verbatim monetary crisis deliberations and staff Tealbook forecasts | Five-year publication lag on full verbatim transcripts. |
+| `DGR-SRC-OPENFEMA` | [FEMA OpenFEMA Bulk Disaster Declarations and Recovery Datasets](https://www.fema.gov/about/openfema/data-sets) | `originating_agency` | disaster declarations, hazard mitigation, public assistance failure patterns | Administrative records reflect federal declarations, not all local damage. |
+| `DGR-SRC-PHMSA-INCIDENTS` | [DOT PHMSA Pipeline and Hazardous Materials Incident Data](https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data) | `originating_agency` | pipeline/hazmat root-cause failure modes and barrier breakdowns | Reporting thresholds changed across decades; normalize before trend checks. |
+| `DGR-SRC-OSHA-INSPECTIONS` | [DOL OSHA Enforcement, Inspection, and Fatality Bulk Data](https://enforcedata.dol.gov/views/data_catalogs.php) | `originating_agency` | workplace safety enforcement, citation patterns, severe injury telemetry | Covers federal and participating state-plan inspections; contest status evolves. |
+| `DGR-SRC-OSTI-DOE` | [DOE OSTI.GOV Public Energy and National Laboratory Reports API](https://www.osti.gov/api/v1/docs) | `originating_agency` | national-lab technical reports, energy systems, physics/engineering research | Check item-level contractor copyright and distribution notices before caching. |
+
 ## Official source families
 
 ### CIA
