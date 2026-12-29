@@ -28,3 +28,16 @@ engines/library/bin/siso-frontier-radar --telemetry scratch/misses.jsonl --min-m
 ```
 
 Use `engines.library.frontier_radar.record_query_miss()` to atomically append scrubbed query-miss telemetry (fails closed on home paths, emails, tokens, private IPs, or deny-listed names). Exit codes: `0` valid report, `1` strict policy/schema failure, `2` invalid input or CLI error.
+
+## Single Front Door (`library.py`)
+
+`engines/library/library.py` exposes all four engines directly alongside `shelves`, `find`, `pull`, and `bench` (standard library only, no network):
+
+```sh
+python3 -B engines/library/library.py hybrid-search "RLS" --json
+python3 -B engines/library/library.py radar --top 10 --markdown
+python3 -B engines/library/library.py audit-map --markdown
+python3 -B engines/library/library.py drift --as-of 2026-12-29 --json
+```
+
+`hybrid-search` auto-builds and incrementally verifies the cached SQLite FTS5 + symbol index whenever `source_hash` changes. `radar` defaults to `--from-os-map` when no `--telemetry` is given, and `audit-map` defaults to `catalogs/os-coverage-map/evidence-snapshot.json` when no `--snapshot` or `--repos-root` is given.

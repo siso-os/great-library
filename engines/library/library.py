@@ -2,9 +2,14 @@
 
     python3 engines/library/library.py shelves
     python3 engines/library/library.py find [--shelf <id>] [--tag <tag>] [--limit N] [--json] <query>
+    python3 engines/library/library.py hybrid-search [--shelf <id>] [--os <domain>] [--spdx <id>] [--kind <k>] [--limit N] [--db <path>] [--rebuild] [--include-non-permissive] [--json] <query>
     python3 engines/library/library.py pull <entry-id-or-owner/repo> [--json]
+    python3 engines/library/library.py radar [--from-os-map | --telemetry <path|->] [--top N] [--json | --markdown] [...]
+    python3 engines/library/library.py audit-map [--snapshot <path> | --repos-root <dir>] [--json | --markdown] [...]
+    python3 engines/library/library.py drift [--snapshot <path>] [--as-of YYYY-MM-DD] [--shelf <id>] [--json | --markdown] [...]
     python3 engines/library/library.py bench [--json | --write-receipt <path>]
 """
+import argparse
 import collections
 import datetime
 import hashlib
@@ -374,6 +379,105 @@ def find_filtered(ask, *, limit=5, shelf=None, tag=None, root=ROOT):
     return out
 
 
+def _ensure_engine_path():
+    here = str(Path(__file__).resolve().parent)
+    if here not in sys.path:
+        sys.path.insert(0, here)
+
+
+def _cmd_hybrid_search(argv):
+    _ensure_engine_path()
+    import hybrid_index
+
+    parser = argparse.ArgumentParser(
+        prog="library.py hybrid-search",
+        description="Run SQLite FTS5 + exact symbol hybrid search (auto-building/updating cache DB).",
+    )
+    parser.add_argument("query", nargs="+", help="Search query or symbol/identifier/slug")
+    parser.add_argument("--db", type=Path, default=hybrid_index.DEFAULT_DB_PATH, help="Cached SQLite DB path")
+    parser.add_argument("--rebuild", action="store_true", help="Force full index rebuild")
+    parser.add_argument("--limit", type=int, default=10, help="Max ranked results (default: 10)")
+    parser.add_argument("--os", dest="os_domain", default=None, help="Filter by 13-OS enterprise domain")
+    parser.add_argument("--shelf", default=None, help="Filter by catalog shelf")
+    parser.add_argument("--spdx", default=None, help="Filter by exact SPDX licence identifier")
+    parser.add_argument("--kind", default=None, help="Filter by document kind (shard, oss-repo, entry, ...)")
+    parser.add_argument(
+        "--include-non-permissive",
+        action="store_true",
+        default=False,
+        help="Include pointer/non-permissive docs (default: strict permissive allowlist only)",
+    )
+    parser.add_argument("--json", action="store_true", help="Emit deterministic JSON output")
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code) if isinstance(exc.code, int) else 2
+
+    query_text = " ".join(args.query).strip()
+    if not query_text:
+        print("error: query must not be empty", file=sys.stderr)
+        return 2
+    try:
+        hybrid_index.build_index(ROOT, args.db, force=args.rebuild)
+        payload = hybrid_index.query_index(
+            args.db,
+            query_text,
+            limit=args.limit,
+            permissive_only=not args.include_non_permissive,
+            spdx=args.spdx,
+            os_domain=args.os_domain,
+            shelf=args.shelf,
+            kind=args.kind,
+        )
+    except hybrid_index.InvalidInputError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    except hybrid_index.CorruptIndexError as exc:
+        print(f"FAIL corrupt/invalid index: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(payload, indent=2, ensure_ascii=False, sort_keys=True))
+    else:
+        sys.stdout.write(hybrid_index._format_human("query", payload))
+    return 0 if payload["results"] else 1
+
+
+def _cmd_radar(argv):
+    _ensure_engine_path()
+    import frontier_radar
+
+    args = list(argv)
+    if not any(a in ("-h", "--help", "--telemetry", "--from-os-map") or a.startswith("--telemetry=") for a in args):
+        args = ["--from-os-map", *args]
+    return int(frontier_radar.main(args))
+
+
+def _cmd_audit_map(argv):
+    _ensure_engine_path()
+    import os_map_audit
+
+    args = list(argv)
+    default_snap = ROOT / os_map_audit.DEFAULT_SNAPSHOT_REL
+    if (
+        default_snap.is_file()
+        and not any(
+            a in ("-h", "--help", "--snapshot", "--repos-root")
+            or a.startswith(("--snapshot=", "--repos-root="))
+            for a in args
+        )
+    ):
+        args = ["--snapshot", str(default_snap), *args]
+    return int(os_map_audit.main(args))
+
+
+def _cmd_drift(argv):
+    _ensure_engine_path()
+    import graft_drift
+
+    return int(graft_drift.main(list(argv)))
+
+
 def main(argv):
     if argv[:1] == ["shelves"]:
         files = tracked(ROOT) if (ROOT / ".git").exists() else None
@@ -435,6 +539,14 @@ def main(argv):
         hits = find(" ".join(terms))
         print(show(hits) or "nothing found")
         return 0 if hits else 1
+    if argv[:1] == ["hybrid-search"]:
+        return _cmd_hybrid_search(argv[1:])
+    if argv[:1] == ["radar"]:
+        return _cmd_radar(argv[1:])
+    if argv[:1] == ["audit-map"]:
+        return _cmd_audit_map(argv[1:])
+    if argv[:1] == ["drift"]:
+        return _cmd_drift(argv[1:])
     if argv[:1] == ["bench"]:
         if argv == ["bench"]:
             spec, rows = bench()

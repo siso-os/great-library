@@ -15,6 +15,8 @@
         "work/evals",
         "work/kit/skills/siso-deep-shard-audit",
         "work/lander",
+        "work/rinse_queue",
+        "work/skill_guard",
         "work/task-os",
         "work/token-meter"
       ],
@@ -45,9 +47,12 @@
         "work/lander/lander/budget.py",
         "work/lander/landing_turn.py",
         "work/review_gate/gate.py",
+        "work/rinse_queue/failure_to_gate.py",
+        "work/rinse_queue/queue.py",
+        "work/skill_guard/scanner.py",
         "work/token-meter/src/ledger.mjs"
       ],
-      "revision": "fb0becaff770e052e93a08859c4384ee67d0c006"
+      "revision": "4f874a3b747981c735d15ca32a04cd736ffe2f4c"
     },
     "bedrock-machine": {
       "dirs": [
@@ -60,18 +65,22 @@
       "paths": [
         "bin/siso-alert-doctor",
         "bin/siso-disk",
+        "bin/siso-expiry-check",
         "bin/siso-machine-doctor",
         "bin/siso-vault-serve",
         "core/disk_os/archive.py",
         "core/disk_os/capacity.py",
         "core/disk_os/cgroup_swap_guard.py",
         "core/disk_os/cgroup_walls.py",
+        "core/disk_os/cow_invariants.py",
         "core/disk_os/dedupe.py",
+        "core/disk_os/expiry_inventory.py",
         "core/disk_os/pg_plan/out_of_band_alert.py",
         "core/disk_os/restore_drill.py",
-        "core/disk_os/sre_guards.py"
+        "core/disk_os/sre_guards.py",
+        "core/disk_os/sre_live_collect.py"
       ],
-      "revision": "1fa5ea37377f04d9037eade4dc3d9f6e2e64e634"
+      "revision": "3bf476ecac31930d391f5e1818275a2b80981dd8"
     },
     "siso-ecosystem": {
       "dirs": [
@@ -87,6 +96,7 @@
         "packages/blood-tools",
         "packages/boundary-contract",
         "packages/ci",
+        "packages/comms-gate",
         "packages/compiler",
         "packages/compliance-os",
         "packages/compound",
@@ -129,8 +139,12 @@
         "packages/ci/bisect.ts",
         "packages/ci/proof-passport.ts",
         "packages/ci/proof-store.ts",
+        "packages/comms-gate/human-send-wall.ts",
+        "packages/comms-gate/mail-auth-check.ts",
+        "packages/comms-gate/receipt-reconciler.ts",
         "packages/compliance-os/consent-audit.ts",
         "packages/compliance-os/erasure-proof.ts",
+        "packages/compliance-os/schema-pii-map.ts",
         "packages/compliance-os/sovereignty-fence.ts",
         "packages/compound/distill.ts",
         "packages/compound/scar-to-rule.api.ts",
@@ -149,11 +163,13 @@
         "packages/finops-os/bank-reconcile.ts",
         "packages/finops-os/budget-circuit-breaker.ts",
         "packages/finops-os/fx-ledger-checks.ts",
+        "packages/finops-os/money-harsh-harness.ts",
         "packages/fleet/bin/wiring-audit.ts",
         "packages/flywheel/bin/siso-curator-gate.ts",
         "packages/flywheel/bin/siso-next-work.ts",
         "packages/flywheel/bug-to-scar.ts",
         "packages/flywheel/cost-ledger.ts",
+        "packages/formal/authz-prover.ts",
         "packages/formal/index.ts",
         "packages/gates/gates/capability-not-role.ts",
         "packages/gates/gates/float-money.ts",
@@ -168,17 +184,22 @@
         "packages/identity-os/auth-modern-checks.ts",
         "packages/identity-os/key-rotation.ts",
         "packages/identity-os/offboard-contract.ts",
+        "packages/identity-os/principal-route-matrix.ts",
         "packages/kit/crater-consumers.ts",
         "packages/kit/provenance-gate.ts",
         "packages/llm-fence/index.ts",
         "packages/radar/license-deny.api.ts",
         "packages/radar/src/judge.ts",
         "packages/scar-promote/classes.ts",
+        "packages/security-os/asvs-baseline-gate.ts",
+        "packages/security-os/free-endpoint-data-wall.ts",
         "packages/security-os/pii-erasure-wall.ts",
         "packages/security-os/prompt-taint-fence.ts",
+        "packages/security-os/provenance-attest.ts",
         "packages/security-os/sbom-sca.ts",
         "packages/security-os/secret-hygiene.ts",
         "packages/security-os/security-headers.ts",
+        "packages/security-os/ssrf-egress-gate.ts",
         "packages/security-os/unguarded-routes.ts",
         "packages/security-os/webhook-sig.ts",
         "packages/shadow/index.ts",
@@ -202,7 +223,7 @@
         "packages/vault/promote.ts",
         "packages/wiring-gate/unwired-ferraris.ts"
       ],
-      "revision": "6de6490795575ffaa813eb6fb44dee94a727877f"
+      "revision": "723aeaee6488d2261f78ff5b1e67bc439fb32622"
     }
   },
   "schema": "siso.os-map-snapshot/1"
