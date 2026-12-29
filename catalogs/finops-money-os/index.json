@@ -1,0 +1,543 @@
+{
+  "schema": "great-library.os-research-shelf/1",
+  "shelf": "finops-money-os",
+  "title": "FinOps & Money OS",
+  "enterprise_os": "finops-money-os",
+  "adr0031_domains": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "licence": "MIT",
+  "allowlist_enforced": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "0BSD",
+    "CC0-1.0"
+  ],
+  "summary": {
+    "standards_and_papers": 10,
+    "permissive_oss_repos": 21,
+    "public_thinkers": 6,
+    "engineering_blueprints": 6,
+    "total_entries": 43
+  },
+  "standards_and_papers": [
+    {
+      "id": "fmo-std-finops-focus",
+      "title": "FinOps Open Cost and Usage Specification (FOCUS v1.0 / v1.1)",
+      "organization": "FinOps Foundation (Linux Foundation)",
+      "year": 2024,
+      "url": "https://focus.finops.org/",
+      "category": "finops-standard",
+      "invariants": [
+        "Normalizes AWS CUR, GCP Billing Export, Azure Cost Management, Kubernetes, and SaaS spend into one canonical column schema",
+        "Separates BilledCost, EffectiveCost (amortized commitments), and ListCost to prevent distorted unit economics",
+        "Reference specification only (published under documentation terms; never vendor spec text as code)"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "fmo-paper-tigerbeetle-architecture",
+      "title": "TigerBeetle Financial Accounting Database Architecture (Double-Entry OLTP + VOPR DST)",
+      "organization": "TigerBeetle Systems (Joran Dirk Greef et al.)",
+      "year": 2023,
+      "url": "https://docs.tigerbeetle.com/concepts/architecture/",
+      "category": "architecture-paper",
+      "invariants": [
+        "Strict debit-equals-credit conservation enforced at the storage engine level via immutable 128-byte accounts and transfers",
+        "Native two-phase pending/post/void transfers eliminate distributed lock races during authorization holds",
+        "Strict serializability via Viewstamped Replication verified continuously under deterministic simulation testing"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-paper-stripe-idempotency-ledger",
+      "title": "Implementing Stripe-Like Idempotency Keys and Immutable Financial Ledgers",
+      "organization": "Stripe Engineering (Brandur Leach et al.)",
+      "year": 2017,
+      "url": "https://stripe.com/blog/idempotency",
+      "category": "engineering-paper",
+      "invariants": [
+        "Every mutating financial API call requires a client-supplied idempotency key persisted atomically in the same DB transaction",
+        "Replaying an identical key returns the original response; mismatched parameters with a reused key fail closed",
+        "Atomic recovery points allow safe retry after partial external PSP calls without double-charging"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-std-formance-numscript",
+      "title": "Numscript Declarative Financial Transaction Language",
+      "organization": "Formance",
+      "year": 2023,
+      "url": "https://docs.formance.com/numscript/",
+      "category": "accounting-dsl",
+      "invariants": [
+        "Expresses multi-party splits, platform fees, percentage holds, and fallback funding sources declaratively",
+        "Guarantees value conservation across arbitrary multi-currency postings before committing to the ledger"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-std-ubl-peppol-en16931",
+      "title": "OASIS UBL 2.1/2.3 and Peppol BIS Billing 3.0 (EN 16931 E-Invoicing)",
+      "organization": "OASIS and OpenPeppol",
+      "year": 2023,
+      "url": "https://docs.peppol.eu/poacc/billing/3.0/",
+      "category": "e-invoicing-standard",
+      "invariants": [
+        "Canonical structured XML/JSON invoice grammar validated deterministically against Schematron tax and rounding rules",
+        "Supports four-corner Peppol network delivery and mandatory EU/APAC B2B/B2G e-invoicing compliance"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-std-iso-20022",
+      "title": "ISO 20022 Universal Financial Industry Message Scheme (pain, pacs, camt)",
+      "organization": "ISO TC 68",
+      "year": 2022,
+      "url": "https://www.iso20022.org/",
+      "category": "payment-rails-standard",
+      "invariants": [
+        "Structured payment initiation (pain.001), interbank clearing (pacs.008), and cash-management statements (camt.053)",
+        "Deterministic end-to-end payment identifiers enable automated zero-touch bank reconciliation"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-std-iso-4217-minor-units",
+      "title": "ISO 4217 Currency Codes and Exact Fixed-Point / Minor-Unit Money Arithmetic",
+      "organization": "ISO / IEEE 754 Financial Best Practices",
+      "year": 2020,
+      "url": "https://www.iso.org/iso-4217-currency-codes.html",
+      "category": "numerical-standard",
+      "invariants": [
+        "Never store or compute currency values in binary floating-point (IEEE 754 float/double)",
+        "Represent money as (integer minor units, ISO 4217 currency, scale) or arbitrary-precision decimal with deterministic allocation",
+        "Allocate remainder pennies explicitly (largest-remainder or proportional split) so sums always reconcile exactly"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "fmo-std-finops-framework",
+      "title": "Cloud FinOps Framework: Inform, Optimize, Operate and Egress/Spot Architecture",
+      "organization": "FinOps Foundation",
+      "year": 2024,
+      "url": "https://www.finops.org/framework/",
+      "category": "finops-framework",
+      "invariants": [
+        "Attribute 100% of compute, storage, egress, and AI token spend to tenant/feature/PR unit-economics tags",
+        "Eliminate cross-AZ and internet egress tax via zero-egress object stores, regional affinity, and local caches",
+        "Shift stateless and batch workloads onto Spot/Preemptible instances with graceful 2-minute interruption checkpoints"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "fmo-paper-bitemporal-accounting",
+      "title": "Bitemporal Accounting and Immutable Event-Sourced Ledgers",
+      "organization": "Martin Fowler / Richard Snodgrass",
+      "year": 2005,
+      "url": "https://martinfowler.com/eaaDev/AccountingNarrative.html",
+      "category": "architecture-paper",
+      "invariants": [
+        "Never UPDATE or DELETE posted ledger entries; correct mistakes exclusively via offsetting reversal and adjustment entries",
+        "Track both valid_time (economic period) and recorded_time (commit timestamp) so historical period closes stay reproducible"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-std-pci-dss-v4-scope-minimization",
+      "title": "PCI-DSS v4.0 Cardholder Scope Minimization and Network Tokenization",
+      "organization": "PCI Security Standards Council",
+      "year": 2024,
+      "url": "https://www.pcisecuritystandards.org/",
+      "category": "payments-compliance",
+      "invariants": [
+        "Keep raw cardholder PANs completely outside application servers using hosted fields and vaulted payment tokens",
+        "Enforce webhook signature verification and replay-window validation on all payment provider callbacks"
+      ],
+      "siso_domain": "agency-os"
+    }
+  ],
+  "permissive_oss_repos": [
+    {
+      "id": "fmo-oss-tigerbeetle",
+      "repo": "tigerbeetle/tigerbeetle",
+      "url": "https://github.com/tigerbeetle/tigerbeetle",
+      "licence": "Apache-2.0",
+      "commit": "aea893f0298328321d57015d84717082358c2d2d",
+      "category": "double-entry-ledger-db",
+      "what": "Purpose-built distributed financial accounting database in Zig delivering 1M+ TPS strict double-entry OLTP with deterministic simulation testing.",
+      "why_10x": "Eliminates hot-account row-lock contention and guarantees conservation of money at the storage engine boundary.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-formance-ledger",
+      "repo": "formancehq/ledger",
+      "url": "https://github.com/formancehq/ledger",
+      "licence": "MIT",
+      "commit": "85100e86bd29bb037f96956f855b674ce673e879",
+      "category": "programmable-ledger",
+      "what": "Open-source programmable double-entry financial ledger powered by Numscript and PostgreSQL with immutable log history.",
+      "why_10x": "Clean MIT double-entry ledger with declarative multi-leg splits, holds, and audit queries.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-formance-numscript",
+      "repo": "formancehq/numscript",
+      "url": "https://github.com/formancehq/numscript",
+      "licence": "MIT",
+      "commit": "8da87ea764f4cb13ee6e93be081db36d8ba435b5",
+      "category": "accounting-dsl",
+      "what": "Standalone parser and interpreter for Numscript financial transaction scripts.",
+      "why_10x": "Turns complex commission, escrow, and tax split logic into auditable, testable 10-line transaction specs.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-opencost",
+      "repo": "opencost/opencost",
+      "url": "https://github.com/opencost/opencost",
+      "licence": "Apache-2.0",
+      "commit": "3535a89e5aa7d76f267c4b8bf0187f72f134b383",
+      "category": "cloud-finops-allocation",
+      "what": "CNCF incubating vendor-neutral cost monitoring engine for Kubernetes, cloud compute, storage, network egress, and FOCUS exports.",
+      "why_10x": "Real-time per-namespace, per-label, and per-workload cost visibility with zero SaaS vendor lock-in.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-infracost",
+      "repo": "infracost/infracost",
+      "url": "https://github.com/infracost/infracost",
+      "licence": "Apache-2.0",
+      "commit": "5179e4354bac06d4f294f04a3a09113382390941",
+      "category": "shift-left-finops-ci",
+      "what": "CI/CD cloud cost estimation engine computing Terraform and IaC monthly cost diffs directly inside pull requests.",
+      "why_10x": "Catches runaway NAT gateway, GPU, and storage cost regressions before infrastructure PRs merge.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-dinerojs",
+      "repo": "dinerojs/dinero.js",
+      "url": "https://github.com/dinerojs/dinero.js",
+      "licence": "MIT",
+      "commit": "76b969e519dc44675d4af898d25629995d0b16f2",
+      "category": "money-arithmetic",
+      "what": "Immutable TypeScript/JavaScript library for creating, calculating, allocating, and formatting monetary values without float drift.",
+      "why_10x": "Enforces currency-safe arithmetic and lossless penny allocation across Agency OS frontends and Node APIs.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-shopspring-decimal",
+      "repo": "shopspring/decimal",
+      "url": "https://github.com/shopspring/decimal",
+      "licence": "MIT",
+      "commit": "a5eee101f66d97f2d1bde1b6d1ebea3a93897354",
+      "category": "money-arithmetic",
+      "what": "Arbitrary-precision fixed-point decimal numbers in Go with SQL/JSON marshaling and deterministic rounding.",
+      "why_10x": "De-facto standard Go decimal library preventing floating-point rounding discrepancies in ledgers and invoices.",
+      "siso_domain": "agency-os",
+      "verification_note": "Verified MIT directly in repository LICENSE file"
+    },
+    {
+      "id": "fmo-oss-openmeter",
+      "repo": "openmeterio/openmeter",
+      "url": "https://github.com/openmeterio/openmeter",
+      "licence": "Apache-2.0",
+      "commit": "19ce7e5a62c9c600f8bc1b642f87f19e6767a1fd",
+      "category": "usage-metering-billing",
+      "what": "Real-time CloudEvents usage metering and entitlement engine built on Kafka and ClickHouse for AI tokens, API calls, and compute.",
+      "why_10x": "Idempotent, sub-second metering and hard quota enforcement for agent token budgets and SaaS usage billing.",
+      "siso_domain": "agent-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-killbill",
+      "repo": "killbill/killbill",
+      "url": "https://github.com/killbill/killbill",
+      "licence": "Apache-2.0",
+      "commit": "36c3921d0d81cdad34371925ce828382d4336764",
+      "category": "subscription-billing",
+      "what": "Open-source recurring billing, invoicing, proration, dunning, and multi-PSP payment orchestration platform.",
+      "why_10x": "Battle-tested reference architecture for proration edge cases, timezone billing cycles, and invoice state machines.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-blnk",
+      "repo": "blnkfinance/blnk",
+      "url": "https://github.com/blnkfinance/blnk",
+      "licence": "Apache-2.0",
+      "commit": "f3172a43be61620a990662687c684f7e22bf459d",
+      "category": "double-entry-ledger",
+      "what": "Open-source Go financial ledger supporting double-entry balances, inflight holds, multi-currency accounts, and automated reconciliation.",
+      "why_10x": "Lightweight Postgres+Redis double-entry ledger with built-in matching rules for external bank/PSP statements.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-hyperswitch",
+      "repo": "juspay/hyperswitch",
+      "url": "https://github.com/juspay/hyperswitch",
+      "licence": "Apache-2.0",
+      "commit": "5822dae8bdfb541d3d113c49330683e5ea46dd0d",
+      "category": "payment-orchestration",
+      "what": "High-performance Rust payment switch providing unified multi-PSP routing, smart retries, vaulting, and reconciliation.",
+      "why_10x": "Eliminates single-PSP lock-in and failover downtime with deterministic cost- and success-rate routing.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-ledger-cli",
+      "repo": "ledger/ledger",
+      "url": "https://github.com/ledger/ledger",
+      "licence": "BSD-3-Clause",
+      "commit": "112bdbc0534ccd682bf5dc33f001cc0471eb8fc2",
+      "category": "plain-text-accounting",
+      "what": "Original high-speed C++ plain-text double-entry accounting engine supporting multi-commodity lots and immutable journal verification.",
+      "why_10x": "Permissive BSD-3-Clause plain-text accounting reference (avoiding GPL copyleft of beancount/hledger).",
+      "siso_domain": "bedrock",
+      "verification_note": "Verified BSD-3-Clause directly in repository LICENSE file"
+    },
+    {
+      "id": "fmo-oss-cloud-custodian",
+      "repo": "cloud-custodian/cloud-custodian",
+      "url": "https://github.com/cloud-custodian/cloud-custodian",
+      "licence": "Apache-2.0",
+      "commit": "fbcad7bb54e85243bdf429f58a8843a46e159944",
+      "category": "automated-finops-governance",
+      "what": "CNCF incubating YAML rules engine automating cloud waste cleanup (orphaned EBS, idle VMs, untagged resources, off-hours shutdown).",
+      "why_10x": "Turns FinOps cost-waste policies into automated, zero-token remediation workflows across AWS, GCP, and Azure.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-ph-ubl",
+      "repo": "phax/ph-ubl",
+      "url": "https://github.com/phax/ph-ubl",
+      "licence": "Apache-2.0",
+      "commit": "85dfbf4235fc005eaa153e2c778f2784869ada5e",
+      "category": "e-invoicing-ubl-peppol",
+      "what": "Reference Apache-2.0 library for reading, writing, and validating OASIS UBL 2.0–2.4 and Peppol BIS e-invoices.",
+      "why_10x": "Provides strict XSD/Schematron validation for automated European and global compliant e-invoicing.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-moov-ach",
+      "repo": "moov-io/ach",
+      "url": "https://github.com/moov-io/ach",
+      "licence": "Apache-2.0",
+      "commit": "70861ecb352742a1fd1635b308699d0dadb7f064",
+      "category": "payment-rails",
+      "what": "Production Go library and HTTP server for generating, parsing, validating, and reconciling NACHA ACH bank clearing files.",
+      "why_10x": "Strict deterministic validation of bank-rail batch files with zero proprietary clearing middleware.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-currencyjs",
+      "repo": "scurker/currency.js",
+      "url": "https://github.com/scurker/currency.js",
+      "licence": "MIT",
+      "commit": "72898ce024509ddfbe75d14a07e1a5f4c1bdd03a",
+      "category": "money-arithmetic",
+      "what": "Tiny zero-dependency integer-backed currency math and distribution library for JavaScript/TypeScript.",
+      "why_10x": "Sub-2KB drop-in helper preventing floating-point penny drift in checkout and invoice totals.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-bigjs",
+      "repo": "MikeMcl/big.js",
+      "url": "https://github.com/MikeMcl/big.js",
+      "licence": "MIT",
+      "commit": "cdbc06f1d5ae9be429b97f433ee884cf9ad28072",
+      "category": "money-arithmetic",
+      "what": "Minimal, battle-tested arbitrary-precision decimal arithmetic library for JavaScript with exact rounding modes.",
+      "why_10x": "Exact decimal tax rates, FX conversions, and multi-decimal pricing calculations with zero external dependencies.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-rust-decimal",
+      "repo": "paupino/rust-decimal",
+      "url": "https://github.com/paupino/rust-decimal",
+      "licence": "MIT",
+      "commit": "e50f9eada3f43994a829b44b6ab81aa2db5c2f57",
+      "category": "money-arithmetic",
+      "what": "128-bit exact decimal number implementation in pure Rust for high-throughput financial engines and billing pipelines.",
+      "why_10x": "Stack-allocated exact decimal math with explicit banker's rounding and zero heap allocation.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-stripe-go",
+      "repo": "stripe/stripe-go",
+      "url": "https://github.com/stripe/stripe-go",
+      "licence": "MIT",
+      "commit": "2fe761e7964d0409e11806174bbbe0b943ea6f5f",
+      "category": "payment-sdk-patterns",
+      "what": "Official Stripe Go SDK demonstrating canonical idempotency-key retries, exponential backoff with jitter, and webhook HMAC verification.",
+      "why_10x": "Reference implementation for resilient payment API clients and safe retry semantics.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-karpenter",
+      "repo": "kubernetes-sigs/karpenter",
+      "url": "https://github.com/kubernetes-sigs/karpenter",
+      "licence": "Apache-2.0",
+      "commit": "9b8f1e89dd5e2505439158b4ba3bc00261c2d554",
+      "category": "spot-compute-optimization",
+      "what": "Kubernetes SIG node autoscaler that dynamically right-sizes instances, bin-packs pods, and consolidates workloads onto Spot capacity.",
+      "why_10x": "Cuts cloud compute bills 40–70% through continuous bin-packing and automated Spot interruption handling.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-kepler",
+      "repo": "sustainable-computing-io/kepler",
+      "url": "https://github.com/sustainable-computing-io/kepler",
+      "licence": "Apache-2.0",
+      "commit": "54a392736177309e3336635df7f394073231d17d",
+      "category": "energy-cost-telemetry",
+      "what": "CNCF sandbox eBPF power and energy consumption exporter attributing hardware energy cost per process, container, and pod.",
+      "why_10x": "Enables hardware-level FinOps and power-per-workload attribution on bare-metal and self-hosted fleets.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    }
+  ],
+  "public_thinkers": [
+    {
+      "id": "fmo-thinker-joran-greef",
+      "name": "Joran Dirk Greef",
+      "affiliation": "TigerBeetle Systems (Public Engineering Talks & Papers)",
+      "focus": "Financial accounting databases, strict double-entry OLTP, mechanical sympathy, and deterministic simulation testing",
+      "canonical_work": "TigerBeetle Design Doc and NASA Power-of-10 Financial Systems Engineering",
+      "url": "https://tigerbeetle.com/blog/"
+    },
+    {
+      "id": "fmo-thinker-brandur-leach",
+      "name": "Brandur Leach",
+      "affiliation": "Public Systems Engineer (Former Stripe Architect)",
+      "focus": "Idempotency keys, transactional outboxes, resilient payment APIs, and Postgres reliability",
+      "canonical_work": "Implementing Stripe-like Idempotency Keys in Postgres",
+      "url": "https://brandur.org/idempotency-keys"
+    },
+    {
+      "id": "fmo-thinker-martin-fowler",
+      "name": "Martin Fowler",
+      "affiliation": "Public Software Architecture Author",
+      "focus": "Accounting patterns, Money value object, immutable ledger reversals, and bitemporal event history",
+      "canonical_work": "Patterns for Things That Change with Time & Accounting Patterns",
+      "url": "https://martinfowler.com/eaaDev/AccountingNarrative.html"
+    },
+    {
+      "id": "fmo-thinker-storment-fuller",
+      "name": "J.R. Storment & Mike Fuller",
+      "affiliation": "FinOps Foundation (O'Reilly Authors)",
+      "focus": "Cloud FinOps lifecycle, FOCUS normalization, unit economics, and engineering cost accountability",
+      "canonical_work": "Cloud FinOps (O'Reilly, 2nd Edition)",
+      "url": "https://www.finops.org/"
+    },
+    {
+      "id": "fmo-thinker-martin-kleppmann",
+      "name": "Martin Kleppmann",
+      "affiliation": "University of Cambridge (Public Academic Author)",
+      "focus": "Event-sourced ledgers, serializability, exactly-once semantics, and distributed state consistency",
+      "canonical_work": "Designing Data-Intensive Applications",
+      "url": "https://dataintensive.net/"
+    },
+    {
+      "id": "fmo-thinker-corey-quinn",
+      "name": "Corey Quinn",
+      "affiliation": "Public Cloud Economics Practitioner",
+      "focus": "Cloud egress traps, NAT gateway taxation, commitment traps, and pragmatic AWS billing architecture",
+      "canonical_work": "Cloud Economics & Data Transfer Architecture Analyses",
+      "url": "https://www.lastweekinaws.com/"
+    }
+  ],
+  "engineering_blueprints": [
+    {
+      "id": "fmo-bp-stripe-ledger",
+      "company": "Stripe",
+      "title": "Stripe Ledger: Immutable Event Verification and Automated Global Reconciliation",
+      "url": "https://stripe.com/blog/ledger-stripe-system-for-tracking-and-validating-money-movement",
+      "key_patterns": [
+        "Model every payment lifecycle state transition as a verified balance-conserving journal entry",
+        "Run continuous automated reconciliation comparing internal ledger events against external card-network and bank settlement files",
+        "Enforce strict idempotency keys and monotonic timestamps to eliminate duplicate money movement"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-bp-square-books",
+      "company": "Block / Square",
+      "title": "Books: Globally Consistent Immutable Double-Entry Accounting Service",
+      "url": "https://developer.squareup.com/blog/books-an-immutable-double-entry-accounting-database-service/",
+      "key_patterns": [
+        "Enforce append-only immutable books where every journal entry sums to zero per currency",
+        "Separate high-concurrency balance materialization from append-only journal truth",
+        "Use versioned optimistic concurrency checks to prevent double-spends on merchant payout accounts"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-bp-uber-global-ledger",
+      "company": "Uber",
+      "title": "Gulfstream / Payment Ledger: Idempotent Multi-Currency Order Accounting at Scale",
+      "url": "https://www.uber.com/blog/engineering/",
+      "key_patterns": [
+        "Split trip/order pricing, tax withholding, driver payouts, and incentives into distinct ledger legs with atomic commit",
+        "Use transactional outboxes so ledger commits and external PSP capture calls never diverge silently",
+        "Reconcile settlement lag asynchronously with explicit clearing/suspense accounts"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "fmo-bp-cloudflare-zero-egress",
+      "company": "Cloudflare",
+      "title": "Zero-Egress Object Storage (R2) and Edge Compute Economics",
+      "url": "https://blog.cloudflare.com/introducing-r2-object-storage/",
+      "key_patterns": [
+        "Eliminate punitive cloud egress fees by serving assets, artifacts, and Parquet lakes from zero-egress object storage",
+        "Co-locate lightweight routing and caching at the edge to avoid cross-AZ NAT gateway charges",
+        "Pair range-request columnar reads with edge caching for near-zero transfer bills"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "fmo-bp-airbnb-finops-attribution",
+      "company": "Airbnb",
+      "title": "Automated Cloud Cost Attribution, Unit Economics, and Spot Compute Scheduling",
+      "url": "https://medium.com/airbnb-engineering",
+      "key_patterns": [
+        "Mandate ownership and cost-center tags in CI so untagged resources cannot deploy",
+        "Surface cost-per-booking and cost-per-PR-build metrics directly to engineering teams",
+        "Automate Spot/Preemptible node consolidation and storage lifecycle tiering"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "fmo-bp-netflix-cloud-efficiency",
+      "company": "Netflix",
+      "title": "Automated Cloud Efficiency, Right-Sizing, and Idle Capacity Reclamation",
+      "url": "https://netflixtechblog.com/",
+      "key_patterns": [
+        "Continuously measure CPU/RAM/network utilization vs provisioned capacity and auto-generate right-sizing PRs",
+        "Schedule burst batch workloads into off-peak regional capacity pools at steep Spot discounts",
+        "Treat efficiency metrics (cost per stream / cost per accepted change) as first-class SLOs"
+      ],
+      "siso_domain": "bedrock"
+    }
+  ]
+}

@@ -1,0 +1,606 @@
+{
+  "schema": "great-library.os-research-shelf/1",
+  "shelf": "identity-auth-os",
+  "title": "Identity & Auth OS",
+  "enterprise_os": "identity-auth-os",
+  "adr0031_domains": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "licence": "MIT",
+  "allowlist_enforced": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "0BSD",
+    "CC0-1.0"
+  ],
+  "summary": {
+    "standards_and_papers": 10,
+    "permissive_oss_repos": 26,
+    "public_thinkers": 6,
+    "engineering_blueprints": 6,
+    "total_entries": 48
+  },
+  "standards_and_papers": [
+    {
+      "id": "iao-std-oauth-2-1",
+      "title": "The OAuth 2.1 Authorization Framework (IETF draft-ietf-oauth-v2-1)",
+      "organization": "IETF OAuth Working Group",
+      "year": 2024,
+      "url": "https://oauth.net/2.1/",
+      "category": "protocol-standard",
+      "invariants": [
+        "PKCE (S256) is mandatory for all authorization code flows, including confidential clients",
+        "Implicit grant and Resource Owner Password Credentials (ROPC) grant are removed",
+        "Exact redirect URI string matching with zero wildcard matching and sender-constrained or rotating refresh tokens"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "iao-std-oidc-core-1-0",
+      "title": "OpenID Connect Core 1.0 and Discovery 1.0",
+      "organization": "OpenID Foundation",
+      "year": 2014,
+      "url": "https://openid.net/specs/openid-connect-core-1_0.html",
+      "category": "protocol-standard",
+      "invariants": [
+        "Cryptographically verified ID tokens bound to issuer, audience, nonce, and exp claims",
+        "Automated JWKS key rotation with strict alg allowlists (rejecting alg=none and key-confusion attacks)",
+        "Standardized pairwise subject identifiers for privacy-preserving federated login"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "iao-std-fapi-2-0",
+      "title": "FAPI 2.0 Security Profile (Financial-Grade API)",
+      "organization": "OpenID Foundation FAPI Working Group",
+      "year": 2023,
+      "url": "https://openid.net/specs/fapi-security-profile-2_0-final.html",
+      "category": "security-profile",
+      "invariants": [
+        "Mandates Pushed Authorization Requests (PAR, RFC 9126) to keep authorization parameters off browser URLs",
+        "Requires sender-constrained access tokens via mTLS (RFC 8705) or DPoP (RFC 9449)",
+        "Formally analyzed with Tamarin/ProVerif against mix-up, replay, and CSRF attacks"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-std-webauthn-fido2",
+      "title": "W3C WebAuthn Level 2/3 and FIDO2 CTAP2 (Passkeys)",
+      "organization": "W3C and FIDO Alliance",
+      "year": 2023,
+      "url": "https://www.w3.org/TR/webauthn-2/",
+      "category": "authentication-standard",
+      "invariants": [
+        "Origin-bound public-key assertions eliminate credential-stuffing and real-time adversary-in-the-middle phishing",
+        "Server stores only public keys and sign counters; private keys never leave hardware authenticators",
+        "Supports discoverable credentials (passkeys) with cryptographic user verification (UV) flags"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "iao-paper-google-zanzibar",
+      "title": "Zanzibar: Google's Consistent, Global Authorization System",
+      "organization": "Ruoming Pang et al. (USENIX ATC)",
+      "year": 2019,
+      "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
+      "category": "white-paper",
+      "invariants": [
+        "Unified relationship-based access control (ReBAC) tuple graph expressing RBAC, ABAC, and hierarchical sharing",
+        "Opaque Zookie consistency tokens prevent the new-enemy problem after ACL revocations",
+        "Leopard specialized index evaluates deeply nested group memberships in sub-10ms tail latency"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "iao-std-spiffe-spire",
+      "title": "SPIFFE (Secure Production Identity Framework for Everyone) Specifications",
+      "organization": "CNCF SPIFFE Working Group",
+      "year": 2022,
+      "url": "https://spiffe.io/docs/latest/spiffe-about/overview/",
+      "category": "workload-identity",
+      "invariants": [
+        "Every workload receives a URI-formatted SPIFFE ID backed by short-lived X.509 or JWT SVIDs",
+        "Platform and kernel attestation replaces long-lived static API keys and hardcoded credentials",
+        "Federated trust bundles allow mutual TLS across clouds and on-prem hosts without shared secrets"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-paper-google-beyondcorp",
+      "title": "BeyondCorp: A New Approach to Enterprise Security",
+      "organization": "Rory Ward and Betsy Beyer (USENIX ;login:)",
+      "year": 2014,
+      "url": "https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/",
+      "category": "white-paper",
+      "invariants": [
+        "Access decisions depend exclusively on authenticated user identity and verified device posture, never network location",
+        "Identity-Aware Access Proxy enforces per-request authorization, mTLS, and short-lived session leases",
+        "Eliminates flat privileged VPNs that enable lateral movement after perimeter compromise"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-std-envelope-kms-rotation",
+      "title": "NIST SP 800-57 Key Management and Envelope Encryption Architecture",
+      "organization": "NIST",
+      "year": 2020,
+      "url": "https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final",
+      "category": "cryptography-standard",
+      "invariants": [
+        "Two-tier KEK/DEK envelope encryption keeps root keys inside KMS/HSM while encrypting payloads locally with AEAD",
+        "Bind tenant_id, table, and record_id as Associated Authenticated Data (AAD) to prevent ciphertext swapping",
+        "Automated non-disruptive key versioning and rotation schedules with cryptographic destruction support"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-std-rfc9449-dpop-rfc8705-mtls",
+      "title": "RFC 9449 (OAuth 2.0 DPoP) and RFC 8705 (OAuth 2.0 mTLS Client Auth)",
+      "organization": "IETF",
+      "year": 2023,
+      "url": "https://datatracker.ietf.org/doc/html/rfc9449",
+      "category": "protocol-standard",
+      "invariants": [
+        "Sender-constrain access and refresh tokens to a client-held asymmetric key pair",
+        "Stolen bearer tokens become useless when replayed from another host or browser session"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-std-nist-sp-800-63b",
+      "title": "NIST SP 800-63B Digital Identity Guidelines: Authentication and Lifecycle Management",
+      "organization": "NIST",
+      "year": 2024,
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html",
+      "category": "authentication-standard",
+      "invariants": [
+        "Distinguishes AAL1, AAL2, and AAL3 assurance levels with verifier-impersonation resistance at AAL3",
+        "Mandates breached-password screening, rate limiting, and removal of arbitrary composition/rotation rules"
+      ],
+      "siso_domain": "agency-os"
+    }
+  ],
+  "permissive_oss_repos": [
+    {
+      "id": "iao-oss-ory-hydra",
+      "repo": "ory/hydra",
+      "url": "https://github.com/ory/hydra",
+      "licence": "Apache-2.0",
+      "commit": "4174065ffb052799890f7480f5360a877a67ffc1",
+      "category": "oauth2-oidc-server",
+      "what": "OpenID Certified OAuth 2.0 and OpenID Connect server written in Go, decoupling identity UI from token issuance.",
+      "why_10x": "Drop-in hardened OAuth 2.1/OIDC engine supporting PKCE, PAR, and JWT/opaque token introspection.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-ory-kratos",
+      "repo": "ory/kratos",
+      "url": "https://github.com/ory/kratos",
+      "licence": "Apache-2.0",
+      "commit": "b86338da04a040247a07f46100a86dcfb3875909",
+      "category": "identity-management",
+      "what": "Headless cloud-native identity and user management server supporting passkeys, WebAuthn, TOTP, OIDC, and account recovery.",
+      "why_10x": "Eliminates bespoke login/recovery security bugs with schema-driven identity flows.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-ory-keto",
+      "repo": "ory/keto",
+      "url": "https://github.com/ory/keto",
+      "licence": "Apache-2.0",
+      "commit": "f50b4892b31d01d736720c7ec358db9a1bd3e724",
+      "category": "rebac-zanzibar",
+      "what": "Open-source Google Zanzibar implementation providing global relationship-based permission checks over gRPC/REST.",
+      "why_10x": "Standardizes multi-tenant hierarchical access checks with auditable relation tuples.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-dex",
+      "repo": "dexidp/dex",
+      "url": "https://github.com/dexidp/dex",
+      "licence": "Apache-2.0",
+      "commit": "0b6846ae1e8049d00bd580b31f7d84d94a10de92",
+      "category": "identity-federation",
+      "what": "CNCF OpenID Connect identity broker federating SAML, LDAP, GitHub, Google, and enterprise IdPs behind one OIDC interface.",
+      "why_10x": "Lets apps speak pure OIDC while plugging into heterogeneous enterprise directories.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-go-webauthn",
+      "repo": "go-webauthn/webauthn",
+      "url": "https://github.com/go-webauthn/webauthn",
+      "licence": "BSD-3-Clause",
+      "commit": "f06c7601321ee9f51f766f736cdf695031bd0c94",
+      "category": "webauthn-fido2",
+      "what": "Production Go library implementing FIDO2/WebAuthn registration, assertion, attestation, and passkey verification.",
+      "why_10x": "Handles CBOR/COSE attestation and origin checks safely without hand-rolled cryptography.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified BSD-3-Clause via GitHub API"
+    },
+    {
+      "id": "iao-oss-simplewebauthn",
+      "repo": "MasterKale/SimpleWebAuthn",
+      "url": "https://github.com/MasterKale/SimpleWebAuthn",
+      "licence": "MIT",
+      "commit": "f01eb2cc226ca148cdfd1df6dbcee10cea5ec37a",
+      "category": "webauthn-fido2",
+      "what": "TypeScript browser and server libraries implementing W3C WebAuthn passkeys and hardware security key flows.",
+      "why_10x": "Type-safe zero-boilerplate passkey authentication for Agency OS web apps.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-spire",
+      "repo": "spiffe/spire",
+      "url": "https://github.com/spiffe/spire",
+      "licence": "Apache-2.0",
+      "commit": "8ca8eec8fb481ce5c85da2dd61ac0ef10fef01b0",
+      "category": "workload-identity",
+      "what": "CNCF graduated SPIFFE Runtime Environment issuing short-lived attested X.509 and JWT SVIDs to services and hosts.",
+      "why_10x": "Replaces static service tokens across multi-host fleets with auto-rotated cryptographic workload identity.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-spicedb",
+      "repo": "authzed/spicedb",
+      "url": "https://github.com/authzed/spicedb",
+      "licence": "Apache-2.0",
+      "commit": "66f8a10e4a56b7a85c7ede764a61b015c7f5bc2a",
+      "category": "rebac-zanzibar",
+      "what": "Production Zanzibar-inspired ReBAC database with declarative schema DSL, ZedTokens (Zookies), and Postgres/CockroachDB backends.",
+      "why_10x": "Gives fine-grained multi-tenant authorization with causal consistency and built-in schema validation tests.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-openfga",
+      "repo": "openfga/openfga",
+      "url": "https://github.com/openfga/openfga",
+      "licence": "Apache-2.0",
+      "commit": "aba82634ceb31e8bde33b9a07c4f176b37290e7d",
+      "category": "rebac-zanzibar",
+      "what": "CNCF incubating high-performance Zanzibar authorization engine with modular DSL, conditional tuples (ABAC+ReBAC), and SDKs.",
+      "why_10x": "Combines relationship graphs with contextual conditions (e.g. tainted agent sessions or IP/time bounds).",
+      "siso_domain": "agent-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-better-auth",
+      "repo": "better-auth/better-auth",
+      "url": "https://github.com/better-auth/better-auth",
+      "licence": "MIT",
+      "commit": "cc9fe2ae7dc215e218e7ef3207f5b88ab8243554",
+      "category": "typescript-auth-framework",
+      "what": "Comprehensive MIT TypeScript authentication framework with organizations, RBAC, passkeys, OAuth/OIDC, 2FA, and database adapters.",
+      "why_10x": "Self-hosted drop-in alternative to commercial auth SaaS with zero vendor lock-in for Agency OS.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-oslo-crypto",
+      "repo": "oslo-project/crypto",
+      "url": "https://github.com/oslo-project/crypto",
+      "licence": "MIT",
+      "commit": "8b3910f8efca5d6074964c4f13a9484461b3a09c",
+      "category": "auth-primitives",
+      "what": "Runtime-agnostic, minimal-dependency TypeScript cryptographic primitives (successor to lucia-auth/oslo).",
+      "why_10x": "Auditable low-level primitives for constant-time comparison, HMAC, hashing, and secure token generation.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API (active successor to archived pilcrowonpaper/oslo)"
+    },
+    {
+      "id": "iao-oss-oslo-webauthn",
+      "repo": "oslo-project/webauthn",
+      "url": "https://github.com/oslo-project/webauthn",
+      "licence": "MIT",
+      "commit": "c18f66408797c4f264b662e55024d9a0de34ab4e",
+      "category": "webauthn-fido2",
+      "what": "Minimal, zero-bloat WebAuthn attestation and assertion verification library from the Oslo project.",
+      "why_10x": "Tiny surface area for auditing passkey verification across Node, Bun, and edge runtimes.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-age",
+      "repo": "FiloSottile/age",
+      "url": "https://github.com/FiloSottile/age",
+      "licence": "BSD-3-Clause",
+      "commit": "27282b6f4feedd127d810e21e119d1ca61fcbadb",
+      "category": "modern-encryption",
+      "what": "Simple, modern, audited file encryption tool and Go library using X25519, ChaCha20-Poly1305, and scrypt with no config footguns.",
+      "why_10x": "Replaces legacy PGP complexity with deterministic, composable secret encryption for vaults and CI artifacts.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified BSD-3-Clause via GitHub API"
+    },
+    {
+      "id": "iao-oss-tink-go",
+      "repo": "tink-crypto/tink-go",
+      "url": "https://github.com/tink-crypto/tink-go",
+      "licence": "Apache-2.0",
+      "commit": "d8ecdaa3be6a4e5ca95b655db41e2c7b532187f4",
+      "category": "envelope-encryption-kms",
+      "what": "Google's misuse-resistant cryptography library for Go supporting AEAD, KMS envelope encryption, keysets, and safe key rotation.",
+      "why_10x": "Eliminates nonce reuse, unauthenticated modes, and manual key-version headers via versioned Keyset primitives.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API (active successor to archived google/tink monorepo)"
+    },
+    {
+      "id": "iao-oss-tink-java",
+      "repo": "tink-crypto/tink-java",
+      "url": "https://github.com/tink-crypto/tink-java",
+      "licence": "Apache-2.0",
+      "commit": "b9a8ac3e46aef202b332a4f68911e0ab56fa48b6",
+      "category": "envelope-encryption-kms",
+      "what": "Misuse-resistant Tink cryptography and KMS envelope encryption library for JVM services.",
+      "why_10x": "Provides wire-compatible keysets and KMS wrappers across polyglot backends.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-oauth2-proxy",
+      "repo": "oauth2-proxy/oauth2-proxy",
+      "url": "https://github.com/oauth2-proxy/oauth2-proxy",
+      "licence": "MIT",
+      "commit": "b5f2ba9ef4e590d28caa256255647e1d438b49aa",
+      "category": "identity-aware-proxy",
+      "what": "Reverse proxy and static-file server providing OIDC/OAuth2 authentication in front of internal web services.",
+      "why_10x": "Adds zero-trust SSO authentication to any internal dashboard or admin tool without modifying app code.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-keycloak",
+      "repo": "keycloak/keycloak",
+      "url": "https://github.com/keycloak/keycloak",
+      "licence": "Apache-2.0",
+      "commit": "850d9030014577f9d2ef55ca6151daaa15a661e4",
+      "category": "enterprise-idp",
+      "what": "CNCF incubating full-featured enterprise Identity and Access Management server supporting OIDC, SAML 2.0, FAPI, WebAuthn, and multi-realm SSO.",
+      "why_10x": "Battle-tested enterprise IdP with strict FAPI profiles and federated enterprise directory sync.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-pomerium",
+      "repo": "pomerium/pomerium",
+      "url": "https://github.com/pomerium/pomerium",
+      "licence": "Apache-2.0",
+      "commit": "3b0b06382f62549551f5b51820a7dad9bbe9e4b4",
+      "category": "beyondcorp-proxy",
+      "what": "Context-aware BeyondCorp identity-aware access proxy enforcing per-request policy, mTLS, and short-lived signed identity headers.",
+      "why_10x": "Replaces legacy VPNs with cryptographic per-route authorization and full audit logs.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-step-ca",
+      "repo": "smallstep/certificates",
+      "url": "https://github.com/smallstep/certificates",
+      "licence": "Apache-2.0",
+      "commit": "0c0bcbb8b0f72a7dcea588dfb159a9e274c6c72b",
+      "category": "internal-pki-ssh-ca",
+      "what": "Private ACME, X.509, and SSH Certificate Authority issuing short-lived certificates for hosts, workloads, and users.",
+      "why_10x": "Replaces static SSH keys and manual TLS certs with automated OIDC-backed short-lived certificates.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-node-oidc-provider",
+      "repo": "panva/node-oidc-provider",
+      "url": "https://github.com/panva/node-oidc-provider",
+      "licence": "MIT",
+      "commit": "189b5b9aa9096e71ec83276af93c40f20bbbd5e3",
+      "category": "oauth2-oidc-server",
+      "what": "OpenID Certified OAuth 2.0 / OIDC / FAPI 2.0 provider implementation for Node.js.",
+      "why_10x": "Gold-standard spec compliance in TypeScript/Node including DPoP, PAR, JARM, and PKCE.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-panva-jose",
+      "repo": "panva/jose",
+      "url": "https://github.com/panva/jose",
+      "licence": "MIT",
+      "commit": "58bb92ae61193d83eb6cb7dc4a538b435d9eb822",
+      "category": "jwt-jose-crypto",
+      "what": "Zero-dependency universal JWA/JWS/JWE/JWT/JWK/JWKS implementation using WebCrypto across Node, browsers, Deno, and edge workers.",
+      "why_10x": "Safe-by-default cryptographic token verification eliminating classic JWT algorithm-confusion bugs.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-golang-jwt",
+      "repo": "golang-jwt/jwt",
+      "url": "https://github.com/golang-jwt/jwt",
+      "licence": "MIT",
+      "commit": "fbcecfe98dc2c57aade2cf21eea0ff1e757ae201",
+      "category": "jwt-jose-crypto",
+      "what": "Maintained Go implementation of JSON Web Tokens with explicit algorithm allowlisting and claim validation.",
+      "why_10x": "Minimal, idiomatic JWT parsing and signing for Go control planes.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "iao-oss-authelia",
+      "repo": "authelia/authelia",
+      "url": "https://github.com/authelia/authelia",
+      "licence": "Apache-2.0",
+      "commit": "a5d5536dee62ad855f96e17f4853758b893691be",
+      "category": "sso-mfa-portal",
+      "what": "Lightweight self-hosted SSO, OIDC, and multi-factor authentication portal (WebAuthn, TOTP) integrating with Caddy/NGINX/Traefik.",
+      "why_10x": "Fast Go auth portal adding passkeys and OIDC forward-auth to reverse proxies with minimal RAM footprint.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-cedar",
+      "repo": "cedar-policy/cedar",
+      "url": "https://github.com/cedar-policy/cedar",
+      "licence": "Apache-2.0",
+      "commit": "c16e38d7a01bdaa96d4e7cb2e5cae86018041b09",
+      "category": "formal-authz-policy",
+      "what": "Fast, safe, formally verified authorization policy language and Rust evaluator (originally AWS Verified Permissions).",
+      "why_10x": "Supports Lean-verified policy semantics and SMT automated reasoning to prove privilege invariants statically.",
+      "siso_domain": "agent-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "iao-oss-casbin",
+      "repo": "apache/casbin",
+      "url": "https://github.com/apache/casbin",
+      "licence": "Apache-2.0",
+      "commit": "a357acb2b90c28092a797ab776247e6148b7a19d",
+      "category": "access-control-library",
+      "what": "Multi-language authorization library supporting ACL, RBAC, ABAC, and multi-tenant domain models via PERM metamodel.",
+      "why_10x": "Embedded zero-network policy evaluation across Go, TypeScript, Python, and Rust.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API (now hosted under apache/casbin)"
+    },
+    {
+      "id": "iao-oss-aws-encryption-sdk",
+      "repo": "aws/aws-encryption-sdk-python",
+      "url": "https://github.com/aws/aws-encryption-sdk-python",
+      "licence": "Apache-2.0",
+      "commit": "71493e9a3b129e21c23aae36a42368b72a99e44b",
+      "category": "envelope-encryption-kms",
+      "what": "Reference implementation of committing AEAD envelope encryption with multi-KMS keyring support and encryption context validation.",
+      "why_10x": "Prevents key-commitment attacks and enforces explicit encryption-context AAD checking on decrypt.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    }
+  ],
+  "public_thinkers": [
+    {
+      "id": "iao-thinker-aaron-parecki",
+      "name": "Aaron Parecki",
+      "affiliation": "IETF OAuth Working Group Editor (Public Standards Author)",
+      "focus": "Co-author of OAuth 2.1, OAuth 2.0 Security Best Current Practice, and PKCE guidance",
+      "canonical_work": "OAuth 2.0 Simplified and IETF OAuth 2.1 Specification",
+      "url": "https://oauth.net/2.1/"
+    },
+    {
+      "id": "iao-thinker-filippo-valsorda",
+      "name": "Filippo Valsorda",
+      "affiliation": "Independent Cryptography Engineer / Former Go Cryptography Lead",
+      "focus": "Misuse-resistant cryptography, age file encryption, post-quantum hybrid TLS, Go stdlib crypto",
+      "canonical_work": "age Encryption Specification and Go Cryptography Design",
+      "url": "https://words.filippo.io/"
+    },
+    {
+      "id": "iao-thinker-daniel-fett",
+      "name": "Daniel Fett",
+      "affiliation": "IETF OAuth / OpenID FAPI Security Researcher",
+      "focus": "Formal web security proofs for OAuth 2.0, OIDC, FAPI 2.0, and DPoP",
+      "canonical_work": "A Comprehensive Formal Security Analysis of OAuth 2.0 (ACM CCS 2016) & RFC 9449",
+      "url": "https://danielfett.de/"
+    },
+    {
+      "id": "iao-thinker-ruoming-pang",
+      "name": "Ruoming Pang",
+      "affiliation": "Google Zanzibar Lead Author (USENIX ATC 2019)",
+      "focus": "Global consistent ReBAC authorization systems and Zookie causal-consistency protocols",
+      "canonical_work": "Zanzibar: Google's Consistent, Global Authorization System (2019)",
+      "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/"
+    },
+    {
+      "id": "iao-thinker-rory-ward-betsy-beyer",
+      "name": "Rory Ward & Betsy Beyer",
+      "affiliation": "Google BeyondCorp Authors (USENIX ;login:)",
+      "focus": "Zero-trust enterprise access architecture, identity-aware proxies, and device trust tiers",
+      "canonical_work": "BeyondCorp: A New Approach to Enterprise Security (2014)",
+      "url": "https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/"
+    },
+    {
+      "id": "iao-thinker-filip-skokan",
+      "name": "Filip Skokan",
+      "affiliation": "OpenID Foundation / IETF Contributor (panva)",
+      "focus": "Hardened OIDC/FAPI/JOSE runtime implementations and spec conformance testing",
+      "canonical_work": "panva/jose and panva/node-oidc-provider",
+      "url": "https://github.com/panva"
+    }
+  ],
+  "engineering_blueprints": [
+    {
+      "id": "iao-bp-google-zanzibar-rebac",
+      "company": "Google",
+      "title": "Zanzibar Global Authorization Graph, Zookies, and Leopard Indexing",
+      "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/",
+      "key_patterns": [
+        "Store authorization state as compact (object, relation, subject) tuples evaluated via deterministic set algebra",
+        "Attach causal snapshot timestamps (Zookies) to document mutations so stale caches never leak newly revoked access",
+        "Precompute transitive group closures with Leopard indexes for sub-10ms P99 permission checks"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "iao-bp-google-beyondcorp",
+      "company": "Google",
+      "title": "BeyondCorp Identity-Aware Access Proxy and Trust Inference",
+      "url": "https://cloud.google.com/beyondcorp",
+      "key_patterns": [
+        "Every HTTP/RPC request traverses an authenticating proxy checking user MFA, device certificate, and policy",
+        "Continuous trust evaluation revokes access immediately when device posture or employment state changes",
+        "Zero implicit trust for office LANs or corporate VPN CIDR ranges"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-bp-aws-cedar-kms",
+      "company": "AWS",
+      "title": "Cedar Formally Verified Authorization and KMS Envelope Encryption",
+      "url": "https://www.cedarpolicy.com/en/research",
+      "key_patterns": [
+        "Model authorization policies in Cedar and verify deny-overrides and privilege boundaries in Lean/SMT",
+        "Use KMS-wrapped per-record DEKs with strict tenant AAD binding and key-committing AEAD",
+        "Automate annual or epoch-based KEK rotation without re-encrypting petabyte object stores"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-bp-cloudflare-zero-trust",
+      "company": "Cloudflare",
+      "title": "Short-Lived mTLS Certificates and Edge Identity Verification",
+      "url": "https://blog.cloudflare.com/zero-trust-architecture/",
+      "key_patterns": [
+        "Exchange OIDC login assertions for short-lived signed JWTs and ephemeral SSH/mTLS certificates",
+        "Verify cryptographic assertions at the edge before traffic ever touches origin application servers",
+        "Enforce per-session audit logs capturing identity, target route, and policy decision"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-bp-github-oidc-passkeys",
+      "company": "GitHub",
+      "title": "Short-Lived OIDC Workload Federation and Mandatory Phishing-Resistant MFA",
+      "url": "https://docs.github.com/en/actions/security-for-github-actions/security-hardening-your-deployments/about-security-hardening-with-openid-connect",
+      "key_patterns": [
+        "Eliminate static CI cloud keys by exchanging signed per-job OIDC tokens bound to repo, ref, and environment claims",
+        "Roll out WebAuthn passkeys and hardware keys as default second factor with auditable recovery codes",
+        "Constrain fine-grained tokens to single repositories, narrow scopes, and short expiration windows"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "iao-bp-airbnb-multi-tenant-rls",
+      "company": "Airbnb / Multi-Tenant SaaS Pattern",
+      "title": "Defense-in-Depth Authorization: App-Layer ReBAC + Postgres RLS + Secret Brokering",
+      "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "key_patterns": [
+        "Enforce fine-grained ReBAC/Cedar at the API gateway while mirroring tenant boundaries in PostgreSQL Row-Level Security",
+        "Set transaction-scoped SET LOCAL app.tenant_id so connection pooling can never bleed tenant context across requests",
+        "Keep agent/worker credentials outside sandboxes via blind secret brokers that inject auth headers only on allowlisted egress"
+      ],
+      "siso_domain": "agent-os"
+    }
+  ]
+}
