@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "finops-money-os",
+  "title": "FinOps & Money OS",
+  "what": "Global standards, white papers, SPDX-verified permissive open-source engines, public practitioners, and engineering blueprints for FinOps FOCUS, TigerBeetle double-entry ledgers, Stripe idempotent accounting, Formance/Numscript, UBL/Peppol e-invoicing, cloud egress/Spot optimization, and exact money arithmetic.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 43,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

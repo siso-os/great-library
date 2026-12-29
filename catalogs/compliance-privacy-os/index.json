@@ -1,0 +1,510 @@
+{
+  "schema": "great-library.os-research-shelf/1",
+  "shelf": "compliance-privacy-os",
+  "title": "Compliance & Privacy OS",
+  "enterprise_os": "compliance-privacy-os",
+  "adr0031_domains": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "licence": "MIT",
+  "allowlist_enforced": [
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "0BSD",
+    "CC0-1.0"
+  ],
+  "summary": {
+    "standards_and_papers": 10,
+    "permissive_oss_repos": 18,
+    "public_thinkers": 6,
+    "engineering_blueprints": 6,
+    "total_entries": 40
+  },
+  "standards_and_papers": [
+    {
+      "id": "cpo-std-gdpr-2016-679",
+      "title": "EU General Data Protection Regulation (Regulation (EU) 2016/679)",
+      "organization": "European Parliament and Council",
+      "year": 2016,
+      "url": "https://eur-lex.europa.eu/eli/reg/2016/679/oj",
+      "category": "regulation",
+      "invariants": [
+        "Lawful basis and purpose limitation before collection (Articles 5 and 6)",
+        "Data minimization and storage limitation with deterministic TTL enforcement",
+        "Right to erasure (Article 17) and portability (Article 20) via verifiable pipelines",
+        "Data protection by design and by default (Article 25) and 72-hour breach reporting (Article 33)"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-std-soc2-tsc",
+      "title": "AICPA SOC 2 Type II Trust Services Criteria (Security, Availability, Processing Integrity, Confidentiality, Privacy)",
+      "organization": "AICPA",
+      "year": 2017,
+      "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "category": "assurance-standard",
+      "invariants": [
+        "Continuous automated control evidence collection across observation windows instead of point-in-time screenshots",
+        "Immutable change-management linkage from PR review to production deployment artifact",
+        "Least-privilege access reviews and deterministic offboarding receipts"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-std-iso-27001-27701",
+      "title": "ISO/IEC 27001:2022 (ISMS) and ISO/IEC 27701:2019 (PIMS)",
+      "organization": "ISO/IEC JTC 1/SC 27",
+      "year": 2022,
+      "url": "https://www.iso.org/standard/27001",
+      "category": "management-standard",
+      "invariants": [
+        "Unified Statement of Applicability mapping technical controls to organizational risk",
+        "Explicit separation of PII Controller vs PII Processor control obligations (ISO 27701)",
+        "Traceable sub-processor registers and cross-border transfer records"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "cpo-std-nist-privacy-framework",
+      "title": "NIST Privacy Framework: A Tool for Improving Privacy Through Enterprise Risk Management (v1.0 / v1.1)",
+      "organization": "NIST",
+      "year": 2020,
+      "url": "https://www.nist.gov/privacy-framework",
+      "category": "framework",
+      "invariants": [
+        "Five core functions: Identify-P, Govern-P, Control-P, Communicate-P, Protect-P",
+        "Disassociated processing and data-action inventory separating privacy risk from security-only threats",
+        "Direct crosswalk to NIST SP 800-53 Rev. 5 privacy controls"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-std-nist-oscal",
+      "title": "NIST OSCAL (Open Security Controls Assessment Language)",
+      "organization": "NIST",
+      "year": 2021,
+      "url": "https://pages.nist.gov/OSCAL/",
+      "category": "machine-readable-standard",
+      "invariants": [
+        "Structured JSON/YAML schemas for control catalogs, profiles, system security plans, and assessment results",
+        "Enables zero-token CI validation of compliance posture against versioned control baselines"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-paper-dwork-roth-dp",
+      "title": "The Algorithmic Foundations of Differential Privacy",
+      "organization": "Cynthia Dwork and Aaron Roth (Foundations and Trends in Theoretical Computer Science)",
+      "year": 2014,
+      "url": "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf",
+      "category": "white-paper",
+      "invariants": [
+        "Formal (epsilon, delta)-differential privacy guarantees resilient to arbitrary auxiliary information",
+        "Post-processing immunity and sequential/parallel privacy budget composition accounting",
+        "Calibrated Laplace and Gaussian noise mechanisms bounded by query sensitivity"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "cpo-paper-reardon-secure-deletion",
+      "title": "SoK: Secure Data Deletion (Cryptographic Erasure / Crypto-Shredding)",
+      "organization": "Joel Reardon, David Basin, Srdjan Capkun (IEEE Symposium on Security and Privacy)",
+      "year": 2013,
+      "url": "https://ieeexplore.ieee.org/document/6547118",
+      "category": "white-paper",
+      "invariants": [
+        "Per-subject or per-tenant Data Encryption Keys (DEKs) wrapped by KMS enable instant erasure across immutable logs and backups",
+        "Destroying the subject DEK converts GDPR Article 17 deletion from O(backups) rewrite into O(1) auditable key destruction",
+        "Requires strict separation between encrypted payload stores and key metadata stores"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "cpo-std-edpb-sovereignty-schrems2",
+      "title": "EDPB Recommendations 01/2020 on Supplementary Measures for Regional Data Sovereignty",
+      "organization": "European Data Protection Board",
+      "year": 2021,
+      "url": "https://www.edpb.europa.eu/our-work-tools/our-documents/recommendations/recommendations-012020-measures-supplement-transfer_en",
+      "category": "sovereignty-standard",
+      "invariants": [
+        "Pin tenant storage, backups, telemetry, and KMS keys strictly inside designated legal jurisdictions",
+        "Enforce split-processing or client-held encryption keys when control planes span regions",
+        "Fail closed on cross-region egress attempts via deterministic routing and policy gates"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-std-w3c-dpv-gpc",
+      "title": "W3C Data Privacy Vocabulary (DPV) and Global Privacy Control (GPC)",
+      "organization": "W3C Data Privacy Vocabularies and Controls Community Group",
+      "year": 2024,
+      "url": "https://w3c.github.io/dpv/dpv/",
+      "category": "consent-standard",
+      "invariants": [
+        "Machine-readable taxonomy of processing purposes, legal bases, consent states, and retention policies",
+        "Honor browser-level Sec-GPC: 1 headers deterministically before loading optional trackers or third-party scripts"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "cpo-std-eu-ai-act-nist-airmf",
+      "title": "EU AI Act (Regulation (EU) 2024/1689) and NIST AI Risk Management Framework 1.0",
+      "organization": "European Union and NIST",
+      "year": 2024,
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "category": "ai-governance",
+      "invariants": [
+        "Risk-tiered AI system classification with mandatory logging, provenance, and human-oversight controls",
+        "Explicit generation-time disclosure and immutable audit trails for autonomous agent actions"
+      ],
+      "siso_domain": "agent-os"
+    }
+  ],
+  "permissive_oss_repos": [
+    {
+      "id": "cpo-oss-google-differential-privacy",
+      "repo": "google/differential-privacy",
+      "url": "https://github.com/google/differential-privacy",
+      "licence": "Apache-2.0",
+      "commit": "c1a5be5110af4d13099b82e0014c307c3a207432",
+      "category": "differential-privacy",
+      "what": "Production C++, Go, Java, and ZetaSQL/Beam libraries for bounded epsilon-delta differential privacy aggregations.",
+      "why_10x": "Replaces brittle ad-hoc k-anonymity scripts with mathematically verified DP accounting, bounding, and noise generation.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-opendp",
+      "repo": "opendp/opendp",
+      "url": "https://github.com/opendp/opendp",
+      "licence": "MIT",
+      "commit": "e6ba4aed14248b4866221d191b228bce6c9e44cc",
+      "category": "differential-privacy",
+      "what": "Modular Rust core with Python bindings implementing a proof-checked differential privacy framework (Harvard/OpenDP).",
+      "why_10x": "Type-checked transformations and measurements prevent floating-point privacy leakage and budget miscalculations.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "cpo-oss-opa",
+      "repo": "open-policy-agent/opa",
+      "url": "https://github.com/open-policy-agent/opa",
+      "licence": "Apache-2.0",
+      "commit": "229de47370d1f7b118a06d6cf7108cccdaef9edf",
+      "category": "policy-as-code",
+      "what": "CNCF graduated general-purpose policy engine evaluating declarative Rego rules across Kubernetes, CI/CD, APIs, and data planes.",
+      "why_10x": "Turns GDPR residency, retention, and SOC 2 compliance rules into deterministic zero-token policy gates.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-conftest",
+      "repo": "open-policy-agent/conftest",
+      "url": "https://github.com/open-policy-agent/conftest",
+      "licence": "Apache-2.0",
+      "commit": "c53335ef1ee32d02301f1d5f716cd2807ae5f24d",
+      "category": "policy-as-code",
+      "what": "CLI tool for writing automated Rego tests against structured configuration files (Terraform, Kubernetes, Dockerfiles, JSON/YAML).",
+      "why_10x": "Blocks unencrypted buckets, non-compliant regions, and missing retention policies in CI before infrastructure ever deploys.",
+      "siso_domain": "bedrock",
+      "verification_note": "Verified Apache-2.0 directly in repository LICENSE file"
+    },
+    {
+      "id": "cpo-oss-presidio",
+      "repo": "data-privacy-stack/presidio",
+      "url": "https://github.com/data-privacy-stack/presidio",
+      "licence": "MIT",
+      "commit": "a4ed7289a0c0d2b5d5042951af1cb8c55681d6dd",
+      "category": "pii-detection-redaction",
+      "what": "Context-aware PII identification and anonymization engine (originally Microsoft Presidio) for text and images.",
+      "why_10x": "Provides deterministic regex + NER + checksum recognizers for redacting PII before LLM calls, logs, or analytics exports.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified MIT via GitHub API (canonical repo moved from microsoft/presidio)"
+    },
+    {
+      "id": "cpo-oss-osquery",
+      "repo": "osquery/osquery",
+      "url": "https://github.com/osquery/osquery",
+      "licence": "Apache-2.0",
+      "commit": "ee040bb34aa904f87cf161f720e4d8050101fe8d",
+      "category": "endpoint-compliance",
+      "what": "SQL-powered operating system instrumentation and continuous host compliance telemetry across Linux, macOS, and Windows.",
+      "why_10x": "Exposes disk encryption, patch state, running daemons, and firewall posture as queryable tables for automated SOC 2 host evidence.",
+      "siso_domain": "bedrock",
+      "verification_note": "Verified dual-licensed Apache-2.0 OR GPL-2.0-only in LICENSE; SISO elects Apache-2.0"
+    },
+    {
+      "id": "cpo-oss-fides",
+      "repo": "ethyca/fides",
+      "url": "https://github.com/ethyca/fides",
+      "licence": "Apache-2.0",
+      "commit": "e87f3ff835af368defc1ec42dc29ec545a288585",
+      "category": "privacy-engineering",
+      "what": "Privacy-as-code taxonomy, declarative data-category annotations, and automated Data Subject Request (DSR) orchestration reference.",
+      "why_10x": "Demonstrates declarative data-map schemas and CI privacy-diff checks (archived reference; architecture patterns are Apache-2.0).",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API (archived upstream reference)"
+    },
+    {
+      "id": "cpo-oss-compliance-as-code",
+      "repo": "ComplianceAsCode/content",
+      "url": "https://github.com/ComplianceAsCode/content",
+      "licence": "BSD-3-Clause",
+      "commit": "d03edcc05eb4fb81034d358a657045283486d40d",
+      "category": "baseline-hardening",
+      "what": "Machine-readable CIS, DISA STIG, HIPAA, PCI-DSS, and ISO baseline rules and automated remediation content.",
+      "why_10x": "Supplies curated, auditable host-hardening rulesets ready for zero-token verification against fleet machines.",
+      "siso_domain": "bedrock",
+      "verification_note": "Verified BSD-3-Clause directly in repository LICENSE file"
+    },
+    {
+      "id": "cpo-oss-prowler",
+      "repo": "prowler-cloud/prowler",
+      "url": "https://github.com/prowler-cloud/prowler",
+      "licence": "Apache-2.0",
+      "commit": "6ed8922ee598d3bff48baa61d2b95282f92eae20",
+      "category": "cloud-compliance-cspm",
+      "what": "Multi-cloud security and compliance assessment engine mapping AWS, GCP, Azure, and Kubernetes posture to GDPR, SOC 2, ISO 27001, and HIPAA.",
+      "why_10x": "Automates hundreds of cloud compliance checks into machine-readable OCSF/JSON audit receipts.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-kyverno",
+      "repo": "kyverno/kyverno",
+      "url": "https://github.com/kyverno/kyverno",
+      "licence": "Apache-2.0",
+      "commit": "a69abc992070667ca4e4ff53a555545381d07b56",
+      "category": "admission-compliance",
+      "what": "Kubernetes-native policy engine validating, mutating, and generating compliant cluster resources and image attestation checks.",
+      "why_10x": "Enforces workload compliance invariants at admission time without requiring a separate DSL.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-checkov",
+      "repo": "bridgecrewio/checkov",
+      "url": "https://github.com/bridgecrewio/checkov",
+      "licence": "Apache-2.0",
+      "commit": "3def99d2922cfd020760ef446dd5c346b03944a9",
+      "category": "iac-compliance",
+      "what": "Graph-based static analysis engine for Terraform, CloudFormation, Kubernetes, Helm, and Dockerfiles with compliance mappings.",
+      "why_10x": "Catches encryption-at-rest, public-bucket, and audit-logging regressions before infrastructure changes merge.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-kubescape",
+      "repo": "kubescape/kubescape",
+      "url": "https://github.com/kubescape/kubescape",
+      "licence": "Apache-2.0",
+      "commit": "d58b12fe46e90c6e12a7538d0144409a62d9ac16",
+      "category": "cluster-compliance",
+      "what": "CNCF Kubernetes security and compliance platform checking NSA-CISA, MITRE ATT&CK, CIS, and SOC 2 controls.",
+      "why_10x": "Combines static manifest scanning with runtime RBAC and SBOM posture reports.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-compliance-trestle",
+      "repo": "oscal-compass/compliance-trestle",
+      "url": "https://github.com/oscal-compass/compliance-trestle",
+      "licence": "Apache-2.0",
+      "commit": "ebd4da3f4758b74f4536c2b6e176a2740c573cf1",
+      "category": "oscal-automation",
+      "what": "OSCAL Compass Python SDK and CLI for authoring, validating, and transforming NIST OSCAL compliance-as-code artifacts in Git.",
+      "why_10x": "Treats compliance documentation as Git-versioned, schema-validated code with CI diff gates.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-in-toto",
+      "repo": "in-toto/in-toto",
+      "url": "https://github.com/in-toto/in-toto",
+      "licence": "Apache-2.0",
+      "commit": "e352b43ad7cb8915d84c36d791aa61346152a0a3",
+      "category": "attestation-evidence",
+      "what": "CNCF graduated cryptographic supply-chain and build-step attestation framework verifying every stage of artifact production.",
+      "why_10x": "Produces tamper-evident SOC 2 and ISO 27001 change-control evidence directly from CI/CD steps.",
+      "siso_domain": "bedrock",
+      "verification_note": "Verified Apache-2.0 directly in repository LICENSE file"
+    },
+    {
+      "id": "cpo-oss-rekor",
+      "repo": "sigstore/rekor",
+      "url": "https://github.com/sigstore/rekor",
+      "licence": "Apache-2.0",
+      "commit": "aee3d3ce520dfdebadbc397550ffc88a28370c46",
+      "category": "transparency-log",
+      "what": "Append-only Merkle transparency log for anchoring cryptographic signatures, attestations, and audit checkpoints.",
+      "why_10x": "Prevents undetected local audit-log rewriting by externally anchoring hash-chain checkpoints.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "cpo-oss-cookieconsent",
+      "repo": "orestbida/cookieconsent",
+      "url": "https://github.com/orestbida/cookieconsent",
+      "licence": "MIT",
+      "commit": "5a5adf6a190c587bae1e228367d82dec8e9d04a3",
+      "category": "consent-management",
+      "what": "Zero-dependency GDPR/ePrivacy consent management library with granular category gating and script blocking.",
+      "why_10x": "Lightweight, strictly MIT alternative to bloated SaaS consent banners with deterministic opt-in enforcement.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "cpo-oss-klaro",
+      "repo": "kiprotect/klaro",
+      "url": "https://github.com/kiprotect/klaro",
+      "licence": "BSD-3-Clause",
+      "commit": "db9f1aca906a392990c58c58475366a091012ea7",
+      "category": "consent-management",
+      "what": "Declarative open-source consent manager supporting purpose-based opt-in, GPC signals, and consent state APIs.",
+      "why_10x": "Enforces zero-leak consent gating on web apps without third-party tracking scripts.",
+      "siso_domain": "agency-os",
+      "verification_note": "Verified BSD-3-Clause directly in repository LICENSE file"
+    },
+    {
+      "id": "cpo-oss-trillian",
+      "repo": "google/trillian",
+      "url": "https://github.com/google/trillian",
+      "licence": "Apache-2.0",
+      "commit": "9d04c667a36412bfe2416b199f12e40e5f4410ac",
+      "category": "verifiable-audit-log",
+      "what": "Cryptographically verifiable append-only Merkle tree data store powering Certificate Transparency and tamper-evident audit ledgers.",
+      "why_10x": "Gives auditors cryptographic inclusion and consistency proofs for compliance event histories.",
+      "siso_domain": "bedrock",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    }
+  ],
+  "public_thinkers": [
+    {
+      "id": "cpo-thinker-cynthia-dwork",
+      "name": "Cynthia Dwork",
+      "affiliation": "Harvard University (Public Academic Research)",
+      "focus": "Co-inventor of Differential Privacy and formal privacy composition theory",
+      "canonical_work": "The Algorithmic Foundations of Differential Privacy (2014)",
+      "url": "https://www.cis.upenn.edu/~aaroth/Papers/privacybook.pdf"
+    },
+    {
+      "id": "cpo-thinker-salil-vadhan",
+      "name": "Salil Vadhan",
+      "affiliation": "Harvard University / OpenDP (Public Academic Research)",
+      "focus": "Foundations of provable differential privacy libraries and OpenDP architecture",
+      "canonical_work": "The Complexity of Differential Privacy and OpenDP Programming Framework",
+      "url": "https://opendp.org/"
+    },
+    {
+      "id": "cpo-thinker-latanya-sweeney",
+      "name": "Latanya Sweeney",
+      "affiliation": "Harvard Data Privacy Lab (Public Academic Research)",
+      "focus": "k-anonymity, re-identification attacks on supposedly anonymized datasets",
+      "canonical_work": "Simple Demographics Often Identify People Uniquely (2000)",
+      "url": "https://dataprivacylab.org/"
+    },
+    {
+      "id": "cpo-thinker-helen-nissenbaum",
+      "name": "Helen Nissenbaum",
+      "affiliation": "Cornell Tech (Public Academic Research)",
+      "focus": "Contextual Integrity framework for formalizing appropriate information flows",
+      "canonical_work": "Privacy in Context: Technology, Policy, and the Integrity of Social Life (2009)",
+      "url": "https://nissenbaum.tech.cornell.edu/"
+    },
+    {
+      "id": "cpo-thinker-lorrie-cranor",
+      "name": "Lorrie Faith Cranor",
+      "affiliation": "Carnegie Mellon University CyLab (Public Academic Research)",
+      "focus": "Usable privacy, consent engineering, privacy nutrition labels, and GPC standards",
+      "canonical_work": "Usable Privacy and Security Engineering Research",
+      "url": "https://www.cylab.cmu.edu/"
+    },
+    {
+      "id": "cpo-thinker-dan-boneh",
+      "name": "Dan Boneh",
+      "affiliation": "Stanford University Applied Cryptography Group (Public Academic Research)",
+      "focus": "Applied cryptography, revocable/cryptographic erasure, and zero-knowledge compliance proofs",
+      "canonical_work": "A Revocable Backup System (1996) and Applied Cryptography",
+      "url": "https://crypto.stanford.edu/~dabo/"
+    }
+  ],
+  "engineering_blueprints": [
+    {
+      "id": "cpo-bp-cloudflare-data-localization",
+      "company": "Cloudflare",
+      "title": "Data Localization Suite: Regional Services, Metadata Boundary, and Keyless TLS",
+      "url": "https://blog.cloudflare.com/introducing-data-localization-suite/",
+      "key_patterns": [
+        "Separate TLS termination and data-plane inspection strictly to jurisdiction-pinned edge PoPs",
+        "Keep private keys inside regional HSMs via Keyless SSL while preserving global DDoS mitigation",
+        "Enforce Customer Metadata Boundary so logs and analytics never exit the tenant region"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-bp-google-dp-pipeline",
+      "company": "Google",
+      "title": "Plume and RAPPOR: Scalable Differential Privacy Telemetry Pipelines",
+      "url": "https://research.google/pubs/plume-differential-privacy-at-scale/",
+      "key_patterns": [
+        "Enforce per-user contribution bounding before aggregation so noise calibration stays provably tight",
+        "Automated privacy-budget ledger prevents repeated analyst queries from exhausting epsilon limits",
+        "Eliminates raw event retention by emitting only noisy aggregated metrics downstream"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "cpo-bp-apple-crypto-erasure",
+      "company": "Apple",
+      "title": "Data Protection Classes and Per-Entity Cryptographic Erasure",
+      "url": "https://support.apple.com/guide/security/welcome/web",
+      "key_patterns": [
+        "Encrypt every subject record or file with a unique key wrapped inside a hardware-backed class key",
+        "Achieve deterministic, instantaneous erasure by wiping key slots rather than scanning immutable media",
+        "Enforce stateless verification and zero-retention boundaries in Private Cloud Compute nodes"
+      ],
+      "siso_domain": "agency-os"
+    },
+    {
+      "id": "cpo-bp-meta-policy-zones",
+      "company": "Meta",
+      "title": "Privacy-Aware Infrastructure (PAI) and Purpose-Limitation Policy Zones",
+      "url": "https://engineering.fb.com/2022/09/07/security/privacy-aware-infrastructure-purpose-limitation/",
+      "key_patterns": [
+        "Attach machine-readable data-lineage and purpose tags to every storage asset and RPC context",
+        "Enforce policy zones at the data-access layer so unauthorized cross-purpose reads fail closed at runtime",
+        "Verify policy coverage statically in CI alongside runtime audit sampling"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-bp-stripe-continuous-compliance",
+      "company": "Stripe",
+      "title": "Compliance-as-Code, Scoped Cardholder Enclaves, and Immutable Audit Evidence",
+      "url": "https://stripe.com/docs/security",
+      "key_patterns": [
+        "Isolate high-compliance regulated data inside a minimal dedicated vault enclave with narrow token APIs",
+        "Generate continuous CI/CD deployment attestations linking every production binary to reviewed commits",
+        "Automate retention TTL sweeps and cryptographic audit-log verification"
+      ],
+      "siso_domain": "bedrock"
+    },
+    {
+      "id": "cpo-bp-uber-pii-discovery",
+      "company": "Uber",
+      "title": "Automated Data Classification, Retention TTL, and Erasure Orchestration",
+      "url": "https://www.uber.com/blog/engineering/",
+      "key_patterns": [
+        "Continuous schema and sample-based PII scanning catches unannotated sensitive columns in analytical lakes",
+        "Declarative retention contracts bind every table to an automated expiry or anonymization job",
+        "Idempotent DSR workflow DAGs verify erasure completion across OLTP, OLAP, and object stores"
+      ],
+      "siso_domain": "agency-os"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "compliance-privacy-os",
+  "title": "Compliance & Privacy OS",
+  "what": "Global standards, white papers, SPDX-verified permissive open-source engines, public researchers, and engineering blueprints for GDPR, SOC 2 Type II, ISO 27001/27701, NIST Privacy/OSCAL, regional data sovereignty, differential privacy, cryptographic erasure, and consent governance.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 40,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}

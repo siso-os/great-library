@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "identity-auth-os",
+  "title": "Identity & Auth OS",
+  "what": "Global standards, white papers, SPDX-verified permissive open-source engines, public security researchers, and engineering blueprints for OAuth 2.1, OIDC, FAPI 2.0, WebAuthn/FIDO2, Google Zanzibar ReBAC, SPIFFE/SPIRE, BeyondCorp zero-trust, and envelope encryption/KMS rotation.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 48,
+  "unit": "entries",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}
