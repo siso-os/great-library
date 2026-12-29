@@ -54,7 +54,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | Licence-checked reusable catalog modules | **733** entries across 7 curated source shelves (0 excluded) |
 | Background shard references | **0** permissive references; **922** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
 | Collections (shelves) | **18** shelves (15 held-here, 2 pointer, 1 template) |
-| Offline engines | **8** engines: [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
+| Offline engines | **10** engines: [arena](engines/arena/README.md), [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [clean-room-compiler](engines/clean-room-compiler/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
 | Strict permissive licence allowlist | **7** allowed SPDX (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD`, `CC0-1.0`); **1** reference-only (`MPL-2.0`) |
 
 | Collection | State | Licence | Held on disk |
@@ -159,6 +159,8 @@ Every check below runs offline against the repository on disk:
 | Repository rules & privacy fence | Layout, layer order, strict permissive licences, sources, entries, privacy, and Markdown links | `python3 engines/library/check.py` |
 | Planted-fault library test suite | Checks catch planted licence, count, link, privacy, and shard faults | `python3 -B engines/library/run_tests.py` |
 | Discovery benchmark ([spec](schemas/discovery-benchmark.json), [receipt](docs/receipts/library-bench.json)) | Newcomer questions resolve offline within the token budget | `python3 engines/library/library.py bench` |
+| Arena benchmark ([suite](arena/great-library-vs-web.json), [receipt](docs/receipts/great-library-arena.json)) | 50 engineering queries + 15 copyleft/unlicensed traps at 100% trap rejection and `<100ms` p95 offline latency | `node engines/arena/run_arena.mjs --check` |
+| Clean-Room Knowledge Pack compiler ([docs](engines/clean-room-compiler/README.md)) | Licence-audited, source-cited `siso.knowledge-pack/1` bundles with fail-closed privacy & citation gates | `python3 engines/clean-room-compiler/compile_pack.py --check` |
 | Site facts & inspection seals | `AGENTS.md`, `ECOSYSTEM.json`, `site-facts.json`, and benchmark receipt match tracked inputs | `python3 engines/library/emit_site_facts.py --check` |
 | Static catalogue page | [`web/index.html`](web/index.html) matches shelf manifests | `python3 web/build.py --check` |
 | UI Hub compiler & planted-bug gates | MIT-only promotion compiler and workspace licence split tests pass | `cd engines/ui-hub && npm ci && npm run verify` |

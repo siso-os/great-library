@@ -77,6 +77,9 @@ SAFE_CORE_PREFIXES = (
     "catalogs/sit-on-top-atlas/",
     "catalogs/vertical-atlas/",
     "engines/vertical-atlas/",
+    "arena/",
+    "engines/arena/",
+    "engines/clean-room-compiler/",
     ".github/tapes/",
     "_archive/",
 )
