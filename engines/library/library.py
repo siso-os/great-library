@@ -117,6 +117,19 @@ def records(root=ROOT):
             notes = [system["owns"], *(s["name"] for s in system["subdomains"]), *system["blindspots"],
                      *(t["what"] for t in system["zero_token_compilation_targets"]), *system["next_research_targets"]]
             yield f"{rel(p, root)}#{system['id']}", system["name"], " ".join([system["name"], *notes])
+    for p in matching(root, files, "catalogs/*/index.json"):
+        doc = json.loads(p.read_text())
+        if doc.get("schema") != "great-library.os-research-shelf/1":
+            continue
+        shelf = doc.get("shelf", p.parent.name)
+        for item in doc.get("standards_and_papers", []):
+            yield f"{rel(p, root)}#{item['id']}", item["title"], " ".join([shelf, item["category"], item["title"], item.get("organization", ""), *item.get("invariants", [])])
+        for item in doc.get("permissive_oss_repos", []):
+            yield f"{rel(p, root)}#{item['id']}", item["repo"], " ".join([shelf, item["category"], item["repo"], item["licence"], item["what"], item["why_10x"]])
+        for item in doc.get("public_thinkers", []):
+            yield f"{rel(p, root)}#{item['id']}", item["name"], " ".join([shelf, item["name"], item["focus"], item.get("canonical_work", "")])
+        for item in doc.get("engineering_blueprints", []):
+            yield f"{rel(p, root)}#{item['id']}", item["title"], " ".join([shelf, item["company"], item["title"], *item.get("key_patterns", [])])
 
 
 def search_index(root):
@@ -156,7 +169,15 @@ def opened(where, root=ROOT):
     if path.endswith(".jsonl"):
         return next(line for line in text.splitlines() if json.loads(line)["id"] == item)
     data = json.loads(text)
-    rows = data.get("collections") or data.get("looks") or data.get("systems") or data["entries"]
+    if data.get("schema") == "great-library.os-research-shelf/1":
+        rows = (
+            data.get("standards_and_papers", [])
+            + data.get("permissive_oss_repos", [])
+            + data.get("public_thinkers", [])
+            + data.get("engineering_blueprints", [])
+        )
+    else:
+        rows = data.get("collections") or data.get("looks") or data.get("systems") or data["entries"]
     return json.dumps(next(r for r in rows if r.get("id", r.get("i")) == item))
 
 

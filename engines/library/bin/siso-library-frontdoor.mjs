@@ -310,6 +310,20 @@ export function computeCounts(root = DEFAULT_ROOT) {
       detail.systems = systems.length;
       detail.subdomains = systems.reduce((n, system) => n + system.subdomains.length, 0);
       heldSummary = `${fmt(detail.systems)} operating systems (${fmt(detail.subdomains)} subdomains)`;
+    } else if (existsSync(join(shelfDir, 'index.json')) && readJson(join(shelfDir, 'index.json')).schema === 'great-library.os-research-shelf/1') {
+      const doc = readJson(join(shelfDir, 'index.json'));
+      const repos = Array.isArray(doc.permissive_oss_repos) ? doc.permissive_oss_repos : [];
+      const standards = Array.isArray(doc.standards_and_papers) ? doc.standards_and_papers : [];
+      const thinkers = Array.isArray(doc.public_thinkers) ? doc.public_thinkers : [];
+      const blueprints = Array.isArray(doc.engineering_blueprints) ? doc.engineering_blueprints : [];
+      const total = repos.length + standards.length + thinkers.length + blueprints.length;
+      const reusable = repos.filter((r) => allowedSet.has(r.licence)).length;
+      detail.total = total;
+      detail.permissiveRepos = reusable;
+      detail.standardsAndPapers = standards.length;
+      detail.publicThinkers = thinkers.length;
+      detail.engineeringBlueprints = blueprints.length;
+      heldSummary = `${fmt(total)} entries (${fmt(reusable)} licence-checked repos, ${fmt(standards.length)} standards/papers, ${fmt(thinkers.length)} thinkers, ${fmt(blueprints.length)} blueprints)`;
     } else if (state === 'pointer') {
       detail.copiedHere = 0;
       heldSummary = '0 copied here (pointer only)';

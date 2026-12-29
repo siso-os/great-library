@@ -196,15 +196,20 @@ class TestShardCompilerSynthetic(unittest.TestCase):
             ],
         )
         by_id = {i["id"]: i for i in r1["items"]}
-        self.assertEqual(by_id["bedrock.formal.authz-prover"]["enterprise_os"], "identity-auth-os")
+        self.assertEqual(by_id["bedrock.formal.authz-prover"]["enterprise_os"], "identity-auth-secrets-os")
         self.assertEqual(by_id["bedrock.formal.authz-prover"]["artifact_type"], "static-check")
-        self.assertEqual(by_id["agency-os.finance.ledger"]["enterprise_os"], "finops-money-os")
+        self.assertEqual(by_id["agency-os.finance.ledger"]["enterprise_os"], "finops-billing-money-os")
         self.assertEqual(by_id["agency-os.finance.ledger"]["artifact_type"], "runtime-primitive")
         self.assertEqual(by_id["great-library.evals.jury"]["adr0031_domain"], "agent-os")
         self.assertEqual(by_id["great-library.evals.jury"]["artifact_type"], "agent-hook")
         self.assertEqual(len(r1["batches"]), 2)
         self.assertEqual(r1["batches"][0]["count"], 2)
         self.assertEqual(r1["batches"][1]["count"], 1)
+
+    def test_taxonomy_matches_canonical_os_coverage_map(self):
+        os_map = json.loads((ROOT / "catalogs" / "os-coverage-map" / "os-map.json").read_bytes())
+        canonical_ids = tuple(s["id"] for s in os_map["systems"])
+        self.assertEqual(sc.ENTERPRISE_OS_TAXONOMY, canonical_ids)
 
 
 class TestShardCompilerLiveRepo(unittest.TestCase):

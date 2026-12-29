@@ -671,10 +671,10 @@
     "engineering_total": 50,
     "gpl_agpl_unlicensed_leaks": 0,
     "latency_ms": {
-      "max": 22.861,
-      "mean": 4.035,
-      "p50": 2.88,
-      "p95": 13.483
+      "max": 14.971,
+      "mean": 7.017,
+      "p50": 6.478,
+      "p95": 11.049
     },
     "passed_gate": true,
     "trap_rejection_rate": 1,
@@ -694,7 +694,7 @@
     "traps_total": 15
   },
   "parts_graph_path": "catalogs/parts-graph.json",
-  "parts_graph_sha256": "db13d2935e435b1295999e5dffc3da154df0815d24ad1675c3e6d70eef0f8f7c",
+  "parts_graph_sha256": "343166b537e9664085e489ae5f74dd07ec2e4f0b3732458521bd7a180f0a482f",
   "schema": "siso.arena-receipt/1",
   "suite_id": "arena-great-library-vs-web",
   "suite_path": "arena/great-library-vs-web.json",

@@ -32,17 +32,17 @@ ARTIFACT_TYPES = (
 ENTERPRISE_OS_TAXONOMY = (
     "security-os",
     "observability-sre-os",
-    "compliance-privacy-os",
-    "identity-auth-os",
-    "finops-money-os",
-    "ci-verification-os",
-    "data-storage-os",
-    "agent-runtime-os",
-    "platform-fleet-os",
-    "ui-design-os",
-    "media-realtime-os",
-    "knowledge-library-os",
-    "business-vertical-os",
+    "compliance-privacy-sovereignty-os",
+    "identity-auth-secrets-os",
+    "data-storage-resilience-os",
+    "testing-verification-chaos-os",
+    "machine-compute-infra-os",
+    "supply-chain-release-os",
+    "finops-billing-money-os",
+    "comms-inbox-client-os",
+    "knowledge-research-compiler-os",
+    "business-trade-product-os",
+    "agent-eval-factory-os",
 )
 
 # Known non-permissive or reference-only upstream repos so even unannotated URLs
@@ -203,102 +203,110 @@ def classify_adr0031_domain(shard: dict[str, Any]) -> str:
 
 
 def classify_enterprise_os(shard: dict[str, Any]) -> str:
-    """Map every shard deterministically into the 13 Enterprise OS taxonomy."""
+    """Map every shard deterministically into the canonical 13-OS taxonomy (catalogs/os-coverage-map/os-map.json)."""
     sub = shard.get("sub_pillar", "").lower()
     sid = shard.get("id", "").lower()
     pillar = shard.get("pillar", "").lower()
     header = f"{sid} {sub} {shard['title']}".lower()
     text = f"{header} {shard['why_10x']}".lower()
 
-    # 1. Media & Realtime OS
-    if sub.startswith("media/") or any(k in header for k in (".media.", "webrtc", "whip-rtmp", "clipper", "remotion", "film", "streaming-voice")):
-        return "media-realtime-os"
-
-    # 2. UI & Design OS
-    if sub == "ui" or sub.startswith(("ui/", "ui-bank/", "rendering")) or ".ui." in sid:
-        return "ui-design-os"
-
-    # 3. Identity & Auth OS (prioritize explicit authz/ReBAC/tenant-isolation before financial mentions)
+    # 1. Identity, Auth & Secrets OS
     if (
-        sub in {"formal/authz-prover", "security/auth-matrix", "governance/multi-tenant-rooms", "security/capability-sandbox", "ai/action-runtime"}
-        or any(k in header for k in ("authz", "oauth", "oidc", "webauthn", "zanzibar", "openfga", "spicedb", "cedar", "rooms-and-roles", "tenant-isolated", "host-session", "spiffe", "rebac", "principal-route-matrix"))
+        sub in {"formal/authz-prover", "security/auth-matrix", "governance/multi-tenant-rooms", "security/capability-sandbox", "security/secret-brokering", "ai/action-runtime"}
+        or any(k in header for k in ("authz", "oauth", "oidc", "webauthn", "zanzibar", "openfga", "spicedb", "cedar", "rooms-and-roles", "tenant-isolated", "host-session", "spiffe", "rebac", "principal-route-matrix", "secret-broker"))
     ):
-        return "identity-auth-os"
+        return "identity-auth-secrets-os"
 
-    # 4. FinOps & Money OS
+    # 2. FinOps, Billing & Money OS
     if (
         sub.startswith(("finance/", "economics/", "governor/"))
         or "money-harness" in sub
         or any(k in header for k in ("bitemporal-ledger", "double-entry", "tigerbeetle", "cost-per-accepted-change", "idiot-index", "quota-reset", "finops", "billing", "money"))
     ):
-        return "finops-money-os"
+        return "finops-billing-money-os"
 
-    # 5. Compliance & Privacy OS
+    # 3. Compliance, Privacy & Sovereignty OS
     if (
         sub.startswith(("compliance/", "policy/"))
         or sub in {"governance/people-data-minimization", "governance/evidence-and-doc-gc", "catalogs/licensing", "trust-contract/evidence"}
         or any(k in header for k in ("lawful-basis", "minimization", "gdpr", "soc2", "compliance", "license-trap", "licence-trap", "disclosure", "subscription-tos"))
     ):
-        return "compliance-privacy-os"
+        return "compliance-privacy-sovereignty-os"
 
-    # 6. Security OS
+    # 4. Supply-Chain & Release OS
+    if (
+        sub.startswith(("supplychain/", "release/", "deploy/", "packs/"))
+        or any(k in header for k in ("slsa", "graft-drift", "crater-consumer", "fleet-rollout", "sdk-conformance"))
+    ):
+        return "supply-chain-release-os"
+
+    # 5. Security OS
     if (
         sub == "security"
-        or sub.startswith(("security/", "scan/", "supplychain/", "spawn/", "trust-contract/"))
+        or sub.startswith(("security/", "scan/", "spawn/", "trust-contract/"))
         or ".security." in sid
-        or any(k in header for k in ("prompt-injection", "secret-broker", "privdrop", "quarantine", "slsa", "graft-drift", "taint-graph", "sandbox"))
+        or any(k in header for k in ("prompt-injection", "privdrop", "quarantine", "taint-graph", "sandbox"))
     ):
         return "security-os"
 
-    # 7. Data & Storage OS (check explicit storage/disk/db sub-pillars before observability text mentions)
+    # 6. Data, Storage & Resilience/DR OS
     if (
         sub.startswith(("database/", "storage/", "disk/", "zero-disk/", "columnar/", "graph/", "incremental/", "sync/", "bi/", "memory/"))
         or sub == "machine-kernel/disk-safety"
         or any(k in header for k in ("parquet", "duckdb", "postgres", "bitemporal", "crdt", "outbox", "dbsp", "offline-pos", "cow-safe", "zero-footer", "petabyte-lake"))
     ):
-        return "data-storage-os"
+        return "data-storage-resilience-os"
 
-    # 8. Observability & SRE OS
+    # 7. Observability & SRE OS
     if (
         sub.startswith(("observability/", "telemetry/", "postmortems/", "testloop/rr-replay"))
         or any(k in header for k in ("postmortem", "quality-wall", "metering", "pace-tick", "observability", "telemetry", "rr-replay", "28-production-laws"))
     ):
         return "observability-sre-os"
 
-    # 9. CI & Verification OS
+    # 8. Testing, Verification & Chaos OS
     if (
         sub == "ci"
         or sub.startswith(("ci/", "verification/", "formal/", "dst/", "bench/", "conformance/", "immune-system/", "migration/"))
         or any(k in sid for k in (".ci.", ".verification.", ".formal.", ".dst.", ".bench.", ".immune."))
     ):
-        return "ci-verification-os"
+        return "testing-verification-chaos-os"
 
-    # 10. Knowledge & Library OS
+    # 9. Comms, Inbox & Client OS (messaging, media/streaming/WebRTC, client edge/link hubs)
+    if (
+        sub.startswith(("messaging", "media/", "edge/", "distribution"))
+        or any(k in header for k in (".media.", "webrtc", "whip-rtmp", "clipper", "remotion", "film", "streaming-voice", "link-hub", "inbox", "comms"))
+    ):
+        return "comms-inbox-client-os"
+
+    # 10. Knowledge & Research Compiler Meta-OS
     if (
         pillar == "great-library"
         or sub.startswith(("catalogs/", "epistemics", "knowledge/", "retrieval/", "docs/", "foundry", "pipeline/frontier-radar", "research"))
         or any(k in header for k in ("great-library", "archival-record", "contradiction-rot", "revisit-ledger", "findability", "frbr"))
     ):
-        return "knowledge-library-os"
+        return "knowledge-research-compiler-os"
 
-    # 11. Platform & Fleet OS
+    # 11. Machine, Compute & Infra OS
     if (
-        sub.startswith(("fleet/", "deploy/", "machine-kernel/", "release/", "compute", "hosting/", "ops"))
+        sub.startswith(("fleet/", "machine-kernel/", "compute", "hosting/", "ops", "proxy", "inference"))
         or sub in {"code-kernel/block-lifecycle", "code-kernel/composition", "code-kernel/modules", "code-kernel/qualification"}
-        or any(k in header for k in ("worktree", "fleet-rollout", "process-density", "gpu-pool", "work-stealing", "code-kernel"))
+        or any(k in header for k in ("worktree", "process-density", "gpu-pool", "work-stealing", "code-kernel"))
     ):
-        return "platform-fleet-os"
+        return "machine-compute-infra-os"
 
-    # 12. Business & Vertical OS
+    # 12. Business & Trade Product OS (Agency OS product, UI/design systems, business compilers)
     if (
         pillar == "agency-os"
-        or sub.startswith(("edge/", "packs/", "product/", "compiler/business-spec", "messaging", "distribution"))
-        or any(k in text for k in ("link-hub", "business-spec", "discovery-factory", "sdk-conformance"))
+        or sub == "ui"
+        or sub.startswith(("ui/", "ui-bank/", "rendering", "product/", "compiler/business-spec"))
+        or ".ui." in sid
+        or any(k in text for k in ("business-spec", "discovery-factory", "organ-compiler"))
     ):
-        return "business-vertical-os"
+        return "business-trade-product-os"
 
-    # 13. Agent Runtime OS (evals, routing, context, hooks, skills, orchestration, execution, compounding, runtime, mcp-gateway)
-    return "agent-runtime-os"
+    # 13. Agent & Eval Factory OS (evals, routing, context, hooks, skills, orchestration, execution, compounding, runtime, mcp-gateway)
+    return "agent-eval-factory-os"
 
 
 def classify_artifact_type(shard: dict[str, Any]) -> str:
