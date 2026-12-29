@@ -4,9 +4,9 @@
   "maturity_rule": "1 mapped: subdomains named. 2 sourced: a library shelf supplies evidence. 3 partly in code: at least one subdomain has public runnable code. 4 code in every subdomain, which can still be partial. 5 drilled: every subdomain also has a dated drill receipt. Levels 1 to 4 are computed from evidence paths.",
   "evidence_rule": "A path shows that public code or reference material exists for part of a subdomain. It does not show full coverage, or that a client uses it. Private work is not counted.",
   "evidence_revisions": {
-    "siso-ecosystem": "68487e15c2ec3997ad83eb14f3d0ad25be996dd6",
-    "bedrock-machine": "6a7fe09539786b3e4d321eafa5c3dcc29fe82d05",
-    "agent-os": "1c6b92f8ddd7bc1ce15f9a80a83535522b121d3d"
+    "siso-ecosystem": "6de6490795575ffaa813eb6fb44dee94a727877f",
+    "bedrock-machine": "1fa5ea37377f04d9037eade4dc3d9f6e2e64e634",
+    "agent-os": "fb0becaff770e052e93a08859c4384ee67d0c006"
   },
   "systems": [
     {
@@ -31,7 +31,10 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/app-checks",
-            "siso-ecosystem:packages/boundary-contract"
+            "siso-ecosystem:packages/boundary-contract",
+            "siso-ecosystem:packages/security-os",
+            "siso-ecosystem:packages/security-os/unguarded-routes.ts",
+            "siso-ecosystem:packages/security-os/webhook-sig.ts"
           ]
         },
         {
@@ -39,7 +42,8 @@
           "name": "Identity attack requirements",
           "owner": "identity-auth-secrets-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/identity-os/auth-modern-checks.ts"
           ]
         },
         {
@@ -57,7 +61,8 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/teeth/ci-supply-gate.ts",
-            "siso-ecosystem:packages/teeth/supply-lock.ts"
+            "siso-ecosystem:packages/teeth/supply-lock.ts",
+            "siso-ecosystem:packages/security-os/sbom-sca.ts"
           ]
         },
         {
@@ -67,7 +72,8 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/llm-fence",
-            "agent-os:fleet/tools/policy-cages"
+            "agent-os:fleet/tools/policy-cages",
+            "siso-ecosystem:packages/security-os/prompt-taint-fence.ts"
           ]
         },
         {
@@ -85,7 +91,8 @@
           "owner": "compliance-privacy-sovereignty-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:crates/siso-leak-scan"
+            "siso-ecosystem:crates/siso-leak-scan",
+            "siso-ecosystem:packages/security-os/pii-erasure-wall.ts"
           ]
         },
         {
@@ -95,7 +102,8 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/approvals",
-            "siso-ecosystem:packages/gates/gates/float-money.ts"
+            "siso-ecosystem:packages/gates/gates/float-money.ts",
+            "siso-ecosystem:packages/security-os/webhook-sig.ts"
           ]
         },
         {
@@ -113,7 +121,8 @@
           "owner": "security-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "bedrock-machine:core/native/log-scrub"
+            "bedrock-machine:core/native/log-scrub",
+            "siso-ecosystem:packages/security-os/secret-hygiene.ts"
           ]
         },
         {
@@ -121,7 +130,8 @@
           "name": "Browser and client security",
           "owner": "security-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/security-os/security-headers.ts"
           ]
         },
         {
@@ -139,7 +149,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 12,
-        "with_runnable_evidence": 9
+        "with_runnable_evidence": 11
       },
       "blindspots": [
         "No public gate asserts CSP, Trusted Types and isolation headers in a real browser on every response class.",
@@ -220,7 +230,9 @@
           "owner": "observability-sre-os",
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
-            "bedrock-machine:core/disk_os/pg_plan/out_of_band_alert.py"
+            "bedrock-machine:core/disk_os/pg_plan/out_of_band_alert.py",
+            "bedrock-machine:core/disk_os/sre_guards.py",
+            "bedrock-machine:bin/siso-alert-doctor"
           ]
         },
         {
@@ -229,7 +241,8 @@
           "owner": "machine-compute-infra-os",
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
-            "bedrock-machine:core/disk_os/cgroup_walls.py"
+            "bedrock-machine:core/disk_os/cgroup_walls.py",
+            "bedrock-machine:core/disk_os/sre_guards.py"
           ]
         },
         {
@@ -256,7 +269,8 @@
           "owner": "observability-sre-os",
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
-            "siso-ecosystem:packages/truth"
+            "siso-ecosystem:packages/truth",
+            "bedrock-machine:core/disk_os/sre_guards.py"
           ]
         },
         {
@@ -274,7 +288,8 @@
           "owner": "data-storage-resilience-os",
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
-            "bedrock-machine:core/disk_os/pg_recovery"
+            "bedrock-machine:core/disk_os/pg_recovery",
+            "bedrock-machine:core/disk_os/restore_drill.py"
           ]
         },
         {
@@ -364,34 +379,45 @@
           "id": "data-inventory",
           "name": "Data map and records of processing",
           "owner": "compliance-privacy-sovereignty-os",
-          "evidence": []
+          "evidence": [
+            "great-library:catalogs/compliance-privacy-os"
+          ]
         },
         {
           "id": "retention-erasure",
           "name": "Retention and provable erasure",
           "owner": "compliance-privacy-sovereignty-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "great-library:catalogs/compliance-privacy-os",
+            "siso-ecosystem:packages/compliance-os/erasure-proof.ts"
           ]
         },
         {
           "id": "residency",
           "name": "Residency and cross-border transfer",
           "owner": "compliance-privacy-sovereignty-os",
-          "evidence": []
+          "evidence": [
+            "great-library:catalogs/compliance-privacy-os",
+            "siso-ecosystem:packages/compliance-os/sovereignty-fence.ts"
+          ]
         },
         {
           "id": "consent-rights",
           "name": "Consent and data-subject requests",
           "owner": "compliance-privacy-sovereignty-os",
-          "evidence": []
+          "evidence": [
+            "great-library:catalogs/compliance-privacy-os",
+            "siso-ecosystem:packages/compliance-os/consent-audit.ts"
+          ]
         },
         {
           "id": "control-evidence",
           "name": "Control mapping and audit evidence",
           "owner": "compliance-privacy-sovereignty-os",
           "evidence": [
-            "siso-ecosystem:packages/truth/evidence-ledger"
+            "siso-ecosystem:packages/truth/evidence-ledger",
+            "siso-ecosystem:packages/compliance-os"
           ]
         },
         {
@@ -420,7 +446,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 8,
-        "with_runnable_evidence": 2
+        "with_runnable_evidence": 5
       },
       "blindspots": [
         "No executable data map compares declared personal data with a live schema.",
@@ -483,7 +509,9 @@
           "owner": "identity-auth-secrets-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:packages/truth/bin/siso-sign-in-drill.ts"
+            "siso-ecosystem:packages/truth/bin/siso-sign-in-drill.ts",
+            "great-library:catalogs/identity-auth-os",
+            "siso-ecosystem:packages/identity-os"
           ]
         },
         {
@@ -491,7 +519,9 @@
           "name": "Sessions, OAuth and token binding",
           "owner": "identity-auth-secrets-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "great-library:catalogs/identity-auth-os",
+            "siso-ecosystem:packages/identity-os/auth-modern-checks.ts"
           ]
         },
         {
@@ -509,7 +539,8 @@
           "name": "Service, machine and agent identity",
           "owner": "identity-auth-secrets-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "great-library:catalogs/identity-auth-os"
           ]
         },
         {
@@ -517,7 +548,8 @@
           "name": "Secret storage and injection",
           "owner": "identity-auth-secrets-os",
           "evidence": [
-            "bedrock-machine:bin/siso-vault-serve"
+            "bedrock-machine:bin/siso-vault-serve",
+            "siso-ecosystem:packages/security-os/secret-hygiene.ts"
           ]
         },
         {
@@ -525,21 +557,26 @@
           "name": "Key rotation, escrow and destruction",
           "owner": "identity-auth-secrets-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "great-library:catalogs/identity-auth-os",
+            "siso-ecosystem:packages/identity-os/key-rotation.ts"
           ]
         },
         {
           "id": "joiner-leaver",
           "name": "Access review, joiners and leavers",
           "owner": "identity-auth-secrets-os",
-          "evidence": []
+          "evidence": [
+            "great-library:catalogs/identity-auth-os",
+            "siso-ecosystem:packages/identity-os/offboard-contract.ts"
+          ]
         }
       ],
       "current_maturity": {
         "level": 3,
         "label": "partly in code",
         "subdomains": 7,
-        "with_runnable_evidence": 3
+        "with_runnable_evidence": 6
       },
       "blindspots": [
         "Account recovery is often weaker than sign-in and has no shared test.",
@@ -621,7 +658,8 @@
           "owner": "data-storage-resilience-os",
           "evidence": [
             "bedrock-machine:core/disk_os/pg_recovery",
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/restore_drill.py"
           ]
         },
         {
@@ -873,7 +911,8 @@
           "evidence": [
             "bedrock-machine:core/disk_os/cgroup_walls.py",
             "bedrock-machine:core/disk_os/cgroup_swap_guard.py",
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/sre_guards.py"
           ]
         },
         {
@@ -883,7 +922,8 @@
           "evidence": [
             "bedrock-machine:core/disk_os/capacity.py",
             "bedrock-machine:bin/siso-disk",
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/sre_guards.py"
           ]
         },
         {
@@ -989,7 +1029,8 @@
           "owner": "supply-chain-release-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:packages/teeth/supply-lock.ts"
+            "siso-ecosystem:packages/teeth/supply-lock.ts",
+            "siso-ecosystem:packages/kit/crater-consumers.ts"
           ]
         },
         {
@@ -1008,7 +1049,8 @@
           "evidence": [
             "siso-ecosystem:bin/siso-provenance.ts",
             "siso-ecosystem:packages/kit/provenance-gate.ts",
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/security-os/sbom-sca.ts"
           ]
         },
         {
@@ -1017,7 +1059,9 @@
           "owner": "supply-chain-release-os",
           "evidence": [
             "agent-os:work/lander",
-            "great-library:catalogs/merge-vcs"
+            "great-library:catalogs/merge-vcs",
+            "agent-os:work/lander/landing_turn.py",
+            "agent-os:work/review_gate/gate.py"
           ]
         },
         {
@@ -1027,7 +1071,8 @@
           "evidence": [
             "siso-ecosystem:packages/deploy",
             "bedrock-machine:core/disk_os/release_receiver",
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/restore_drill.py"
           ]
         },
         {
@@ -1118,7 +1163,9 @@
           "owner": "finops-billing-money-os",
           "evidence": [
             "siso-ecosystem:packages/formal/ledger-core",
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "great-library:catalogs/finops-money-os",
+            "siso-ecosystem:packages/finops-os/fx-ledger-checks.ts"
           ]
         },
         {
@@ -1126,7 +1173,8 @@
           "name": "Billing, payments and refunds",
           "owner": "finops-billing-money-os",
           "evidence": [
-            "siso-ecosystem:packages/truth/bin/siso-pay-drill.ts"
+            "siso-ecosystem:packages/truth/bin/siso-pay-drill.ts",
+            "great-library:catalogs/finops-money-os"
           ]
         },
         {
@@ -1142,7 +1190,10 @@
           "id": "reconciliation",
           "name": "Provider and bank reconciliation",
           "owner": "finops-billing-money-os",
-          "evidence": []
+          "evidence": [
+            "great-library:catalogs/finops-money-os",
+            "siso-ecosystem:packages/finops-os/bank-reconcile.ts"
+          ]
         },
         {
           "id": "tax-einvoicing",
@@ -1156,7 +1207,9 @@
           "owner": "finops-billing-money-os",
           "evidence": [
             "agent-os:work/token-meter",
-            "siso-ecosystem:packages/flywheel/cost-ledger.ts"
+            "siso-ecosystem:packages/flywheel/cost-ledger.ts",
+            "great-library:catalogs/finops-money-os",
+            "siso-ecosystem:packages/finops-os/budget-circuit-breaker.ts"
           ]
         },
         {
@@ -1170,7 +1223,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 7,
-        "with_runnable_evidence": 4
+        "with_runnable_evidence": 5
       },
       "blindspots": [
         "Tax and e-invoicing rules differ by country and are not held as dated data.",
@@ -1383,7 +1436,9 @@
           "owner": "knowledge-research-compiler-os",
           "evidence": [
             "great-library:engines/library/shards.py",
-            "siso-ecosystem:packages/wiring-gate"
+            "siso-ecosystem:packages/wiring-gate",
+            "great-library:engines/library/shard_compiler.py",
+            "siso-ecosystem:packages/wiring-gate/unwired-ferraris.ts"
           ]
         },
         {
@@ -1407,7 +1462,8 @@
           "name": "Coverage map and gap finding",
           "owner": "knowledge-research-compiler-os",
           "evidence": [
-            "great-library:catalogs/os-coverage-map"
+            "great-library:catalogs/os-coverage-map",
+            "great-library:engines/library/os_map_audit.py"
           ]
         }
       ],
@@ -1415,7 +1471,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 7,
-        "with_runnable_evidence": 5
+        "with_runnable_evidence": 6
       },
       "blindspots": [
         "Most shards have no recorded caller, so research runs ahead of use.",
@@ -1428,7 +1484,7 @@
           "kind": "check",
           "home": "great-library",
           "what": "Recompute maturity from evidence paths and reject a hand-edited score",
-          "status": "proposed"
+          "status": "implemented"
         },
         {
           "kind": "check",
@@ -1649,7 +1705,9 @@
           "owner": "agent-eval-factory-os",
           "evidence": [
             "agent-os:fleet/bin",
-            "siso-ecosystem:packages/fleet"
+            "siso-ecosystem:packages/fleet",
+            "agent-os:fleet/org.py",
+            "agent-os:fleet/thread_health.py"
           ]
         },
         {
@@ -1658,7 +1716,8 @@
           "owner": "agent-eval-factory-os",
           "evidence": [
             "siso-ecosystem:packages/approvals",
-            "siso-ecosystem:packages/llm-fence"
+            "siso-ecosystem:packages/llm-fence",
+            "agent-os:work/review_gate/gate.py"
           ]
         }
       ],

@@ -4,17 +4,17 @@ Use this to see which operating system owns a job, what public evidence exists a
 
 | # | Operating system | Maturity | Subdomains with runnable public code | First thing to compile |
 |---|---|---|---|---|
-| 1 | Security OS | 3 partly in code | 9 of 12 | Generate a cross-principal authorization matrix from the route table |
+| 1 | Security OS | 3 partly in code | 11 of 12 | Generate a cross-principal authorization matrix from the route table |
 | 2 | Observability & SRE OS | 3 partly in code | 9 of 11 | Compile an objective into burn-rate rules and test them with synthetic series |
-| 3 | Compliance, Privacy & Sovereignty OS | 3 partly in code | 2 of 8 | Fail the build on an undeclared personal-data column |
-| 4 | Identity, Auth & Secrets OS | 3 partly in code | 3 of 7 | Replay a captured token without its key and expect refusal |
+| 3 | Compliance, Privacy & Sovereignty OS | 3 partly in code | 5 of 8 | Fail the build on an undeclared personal-data column |
+| 4 | Identity, Auth & Secrets OS | 3 partly in code | 6 of 7 | Replay a captured token without its key and expect refusal |
 | 5 | Data, Storage & Resilience/DR OS | 3 partly in code | 5 of 8 | Restore the off-site copy on an empty machine and time it |
 | 6 | Testing, Verification & Chaos OS | 3 partly in code | 7 of 8 | Require each promise to name a test that fails when it is broken |
 | 7 | Machine, Compute & Infra OS | 3 partly in code | 5 of 8 | Contain batch work so the database keeps its latency |
 | 8 | Supply-Chain & Release OS | 3 partly in code | 5 of 8 | Refuse mutable action refs, widened tokens and too-new releases |
-| 9 | FinOps, Billing & Money OS | 3 partly in code | 4 of 7 | Attack the ledger role directly with five planted money faults |
+| 9 | FinOps, Billing & Money OS | 3 partly in code | 5 of 7 | Attack the ledger role directly with five planted money faults |
 | 10 | Comms, Inbox & Client OS | 3 partly in code | 1 of 7 | Verify domain mail authentication and unsubscribe headers before sending |
-| 11 | Knowledge & Research Compiler Meta-OS | 3 partly in code | 5 of 7 | Recompute maturity from evidence paths and reject a hand-edited score |
+| 11 | Knowledge & Research Compiler Meta-OS | 3 partly in code | 6 of 7 | Recompute maturity from evidence paths and reject a hand-edited score |
 | 12 | Business & Trade Product OS | 3 partly in code | 2 of 8 | Compile each trade map into required screens, events and tests |
 | 13 | Agent & Eval Factory OS | 4 code in every subdomain | 8 of 8 | Track taint across tools, files, memory and sub-agents |
 
@@ -41,7 +41,8 @@ The library never ships to a client.
 
 ```sh
 python3 engines/library/library.py find --shelf os-coverage-map backup restore
-python3 -m unittest engines/library/tests/test_os_shelves.py
+python3 -B engines/library/os_map_audit.py --snapshot catalogs/os-coverage-map/evidence-snapshot.json
+python3 -m unittest engines/library/tests/test_os_shelves.py engines/library/test_os_map_audit.py
 ```
 
-To change a score, add or remove an evidence path on a subdomain and update `current_maturity`. The test recomputes it and rejects a mismatch. Every compilation target is marked `proposed` until its code exists.
+To change a score, add or remove an evidence path on a subdomain, update `current_maturity`, and run `os_map_audit.py` (with `--snapshot` offline or `--repos-root` against local checkouts). The auditor recomputes maturity strictly from verified evidence paths, checks shard `wired_in` status across the compiled shards, and fails closed on inflation, drift, or missing paths. Every compilation target is marked `proposed` until its code exists.
