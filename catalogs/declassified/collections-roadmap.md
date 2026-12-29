@@ -71,6 +71,13 @@ Every programme must declare its source universe, identifiers, release/version m
 | `DGR-COLL-033` | Aerospace, Aviation, Chemical, and Nuclear Failure Forensics Corpus | P0 | standard | `DGR-SRC-NASA-LLIS` |
 | `DGR-COLL-034` | Clinical Safety, Adverse Events, and Device Failure Telemetry | P1 | standard | `DGR-SRC-OPENFDA` |
 
+### Wave 7 — Financial forensics, statutory ground truth, and industrial safety bulk open data
+
+| ID | Collection | Priority | Risk | First authoritative source |
+|---|---|---:|---|---|
+| `DGR-COLL-035` | Financial, Banking, and Monetary Crisis Forensics (SEC/FDIC/CFPB/Treasury/FOMC) | P0 | standard | `DGR-SRC-SEC-EDGAR-BULK` |
+| `DGR-COLL-036` | Statutory Ground Truth, Analytic Standards, and Industrial/Disaster Failure Forensics | P0 | standard | `DGR-SRC-ODNI-ICD203` |
+
 ## What each programme must produce
 
 1. A dated source-snapshot manifest with pagination, retries, failures, exclusions, and change detection.

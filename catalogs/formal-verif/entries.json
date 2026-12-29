@@ -168,6 +168,50 @@
         "commit": "695f1aa7809ba0813f5f7a6b470861c27dbfd0df",
         "locator": "branch:main"
       }
+    },
+    {
+      "id": "formal-verif/stateright",
+      "shelf": "formal-verif",
+      "title": "stateright/stateright",
+      "summary": "Rust actor-model and distributed-systems model checker with interactive state-space exploration; use it to exhaustively verify consensus, lease, and replication protocols.",
+      "tags": [
+        "rust",
+        "model-checker",
+        "distributed",
+        "actors",
+        "verification",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/stateright/stateright",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "519984739ebdd0da6e9a314114f02b56fbd421e4",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "formal-verif/porcupine",
+      "shelf": "formal-verif",
+      "title": "anishathalye/porcupine",
+      "summary": "Fast linearizability checker in Go for concurrent and distributed histories; permissive MIT replacement for checking atomic state-machine invariants against recorded execution traces.",
+      "tags": [
+        "go",
+        "linearizability",
+        "distributed",
+        "testing",
+        "verification",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/anishathalye/porcupine",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "97cd067defd99df172053ba7f4ca5bbae57fe446",
+        "locator": "branch:master"
+      }
     }
   ]
 }

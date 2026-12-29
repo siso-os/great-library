@@ -548,6 +548,29 @@
         "commit": "b2a0620f0168a5a89681be7919a98d9a49ab22af",
         "locator": "branch:main"
       }
+    },
+    {
+      "id": "dst-ci-sandbox/foundationdb",
+      "shelf": "dst-ci-sandbox",
+      "title": "apple/foundationdb",
+      "summary": "Distributed transactional key-value store engineered around Flow deterministic simulation testing (DST); canonical blueprint for reproducing rare cluster faults from a single seed.",
+      "tags": [
+        "dst",
+        "simulation",
+        "distributed",
+        "database",
+        "transactions",
+        "fault-injection",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/apple/foundationdb",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "79a280f145afdb2647e5beabe52d109e445b1359",
+        "locator": "branch:main"
+      }
     }
   ]
 }

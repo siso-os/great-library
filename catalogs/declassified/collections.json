@@ -701,6 +701,62 @@
       "payload_policy": "metadata_and_link_only",
       "risk_tier": "standard",
       "promotion_gate": "Retain denominator caveats and CC0-1.0 attribution metadata; exclude diagnostic or clinical-advice framing."
+    },
+    {
+      "id": "DGR-COLL-035",
+      "title": "Financial, Banking, and Monetary Crisis Forensics (SEC/FDIC/CFPB/Treasury/FOMC)",
+      "theme": "economic_and_regulatory_forensics",
+      "status": "seed_ready",
+      "priority": "P0",
+      "scope": "Index primary U.S. federal financial filings, bank failure ledgers, consumer friction datasets, Treasury cash flows, and verbatim FOMC transcripts.",
+      "research_questions": [
+        "Which balance-sheet ratios and liquidity lags precede institutional insolvency across FDIC/SEC records?",
+        "How do FOMC real-time crisis deliberations diverge from post-hoc market narratives?"
+      ],
+      "source_ids": [
+        "DGR-SRC-SEC-EDGAR-BULK",
+        "DGR-SRC-FDIC-BANKFIND",
+        "DGR-SRC-CFPB-COMPLAINTS",
+        "DGR-SRC-TREASURY-FISCAL",
+        "DGR-SRC-FOMC-TRANSCRIPTS"
+      ],
+      "required_artifact_types": [
+        "bulk_filings",
+        "failure_ledgers",
+        "verbatim_transcripts"
+      ],
+      "payload_policy": "official_public_copy_after_review",
+      "risk_tier": "standard",
+      "promotion_gate": "Pin snapshot dates, exclude third-party licensed series (e.g. FRED non-PD), and verify checksums on bulk downloads."
+    },
+    {
+      "id": "DGR-COLL-036",
+      "title": "Statutory Ground Truth, Analytic Standards, and Industrial/Disaster Failure Forensics",
+      "theme": "statutory_and_industrial_safety",
+      "status": "seed_ready",
+      "priority": "P0",
+      "scope": "Index ODNI ICD 203 analytic standards alongside U.S. Code USLM XML, eCFR regulatory rules, OpenFEMA disasters, PHMSA pipeline incidents, OSHA enforcement, and DOE OSTI reports.",
+      "research_questions": [
+        "Which recurring operational and regulatory failure patterns span PHMSA, OSHA, and FEMA records?",
+        "How can ODNI ICD 203 estimative standards and statutory XML feed deterministic compliance checks?"
+      ],
+      "source_ids": [
+        "DGR-SRC-ODNI-ICD203",
+        "DGR-SRC-USCODE-USLM",
+        "DGR-SRC-ECFR-API",
+        "DGR-SRC-OPENFEMA",
+        "DGR-SRC-PHMSA-INCIDENTS",
+        "DGR-SRC-OSHA-INSPECTIONS",
+        "DGR-SRC-OSTI-DOE"
+      ],
+      "required_artifact_types": [
+        "statutory_xml",
+        "incident_datasets",
+        "analytic_standards"
+      ],
+      "payload_policy": "official_public_copy_after_review",
+      "risk_tier": "standard",
+      "promotion_gate": "Record statutory release point / API date and verify item-level contractor rights for DOE OSTI entries."
     }
   ]
 }
