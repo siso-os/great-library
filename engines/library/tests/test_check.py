@@ -1,11 +1,19 @@
 """Each rule is tried against a fault planted in a copy of the repository. A rule that misses its fault fails here."""
+import atexit
+import functools
 import json
+import os
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover
+    fcntl = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import check  # noqa: E402
@@ -49,17 +57,50 @@ class Leaks(unittest.TestCase):
         self.assertEqual(check.leaks("the acmeist poets", ["acme"]), [])
 
 
+def _clone_dir(src, dst):
+    proc = subprocess.run(["cp", "--reflink=auto", "-a", str(src), str(dst)], capture_output=True, check=False)
+    if proc.returncode != 0:
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+
+
+def _build_planted_template(root):
+    for p in check.tracked(schema.ROOT):
+        if p.startswith(("engines/ui-hub/", "engines/people-graph/", "engines/books/")) and not p.endswith(("README.md", "package.json")):
+            continue
+        (root / p).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(schema.ROOT / p, root / p)
+    subprocess.run(["git", "init", "-q", str(root)], check=True)
+    return root
+
+
+@functools.lru_cache(maxsize=1)
+def _planted_template():
+    shared = os.environ.get("GL_TEST_SHARED_CACHE")
+    if shared and fcntl is not None:
+        cache_dir = Path(shared)
+        target = cache_dir / "planted-repo"
+        if (target / ".git").is_dir():
+            return target
+        with open(cache_dir / "planted-repo.lock", "w", encoding="utf-8") as lock_file:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            if not (target / ".git").is_dir():
+                staging = cache_dir / f"planted-repo-staging-{os.getpid()}"
+                _build_planted_template(staging)
+                os.replace(staging, target)
+            return target
+    tmp = tempfile.mkdtemp(prefix="gl-planted-template-")
+    atexit.register(shutil.rmtree, tmp, True)
+    return _build_planted_template(Path(tmp) / "r")
+
+
 class Planted(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         self.root = Path(tmp.name) / "r"
-        for p in check.tracked(schema.ROOT):
-            if p.startswith(("engines/ui-hub/", "engines/people-graph/", "engines/books/")) and not p.endswith(("README.md", "package.json")):
-                continue
-            (self.root / p).parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(schema.ROOT / p, self.root / p)
-        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        _clone_dir(_planted_template(), self.root)
 
     def found(self, rule):
         return check.CHECKS[rule](self.root, check.tracked(self.root))

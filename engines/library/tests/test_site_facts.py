@@ -1,17 +1,25 @@
 """Exercise the real generators on isolated copies of the tracked Git inputs."""
+import atexit
 import datetime
+import functools
 from hashlib import sha256
 import io
 import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from unittest.mock import patch
+
+try:
+    import fcntl
+except ImportError:  # pragma: no cover
+    fcntl = None
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import emit_site_facts as emit  # noqa: E402
@@ -26,10 +34,43 @@ def encoded(data):
     return (json.dumps(data, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
 
 
-def checkout(dest):
+def _clone_dir(src, dst):
+    proc = subprocess.run(["cp", "--reflink=auto", "-a", str(src), str(dst)], capture_output=True, check=False)
+    if proc.returncode != 0:
+        if dst.exists():
+            shutil.rmtree(dst)
+        shutil.copytree(src, dst)
+
+
+def _build_checkout_template(dest):
     subprocess.run(["git", "checkout-index", "--all", f"--prefix={dest}/"], cwd=ROOT, check=True)
     subprocess.run(["git", "init", "-q"], cwd=dest, check=True)
     subprocess.run(["git", "add", "-f", "."], cwd=dest, check=True)
+    return dest
+
+
+@functools.lru_cache(maxsize=1)
+def _checkout_template():
+    shared = os.environ.get("GL_TEST_SHARED_CACHE")
+    if shared and fcntl is not None:
+        cache_dir = Path(shared)
+        target = cache_dir / "site-facts-repo"
+        if (target / ".git" / "index").is_file():
+            return target
+        with open(cache_dir / "site-facts-repo.lock", "w", encoding="utf-8") as lock_file:
+            fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
+            if not (target / ".git" / "index").is_file():
+                staging = cache_dir / f"site-facts-repo-staging-{os.getpid()}"
+                _build_checkout_template(staging)
+                os.replace(staging, target)
+            return target
+    tmp = tempfile.mkdtemp(prefix="gl-site-facts-template-")
+    atexit.register(shutil.rmtree, tmp, True)
+    return _build_checkout_template(Path(tmp) / "repo")
+
+
+def checkout(dest):
+    _clone_dir(_checkout_template(), dest)
     return dest
 
 
