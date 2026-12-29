@@ -1,3 +1,607 @@
-#!/bin/sh
-# Search frontier patterns, architecture contracts and the unwired backlog offline.
-exec python3 -I -S "$(dirname "$0")/../pattern_query.py" "$@"
+#!/usr/bin/env node
+/**
+ * Offline Great Library query CLI (<100ms, zero dependencies, Node ESM).
+ *
+ * Unified Job-ID Parts Graph / BOM mode (siso.library-bom/1):
+ *   engines/library/bin/siso-library-query --for-industry vn-retail-shop --json
+ *   engines/library/bin/siso-library-query --for-industry agency --json
+ *   engines/library/bin/siso-library-query --domain pos-checkout --json
+ *   engines/library/bin/siso-library-query --search "thermal receipt" --json
+ *   engines/library/bin/siso-library-query --licence-check --json
+ *
+ * Frontier & architecture shard search mode (backward compatible):
+ *   engines/library/bin/siso-library-query --pillar agent-os --tier '<=1' --query "prefix stability" --json
+ *   engines/library/bin/siso-library-query --stats --json
+ */
+import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const SCRIPT_PATH = realpathSync(fileURLToPath(import.meta.url));
+const DEFAULT_ROOT = resolve(dirname(SCRIPT_PATH), '../../..');
+const SOURCE_PREFIX = 'https://github.com/siso-os/great-library/blob/main/';
+const PILLARS = ['bedrock', 'agent-os', 'agency-os', 'great-library'];
+const TIERS = [0, 1, 2, 3];
+const KIND_RANK = {
+  'vertical-capability': 0,
+  'ui-kit': 1,
+  shard: 2,
+  'catalog-part': 3,
+  'shelf-reference': 4,
+};
+
+const HELP = `Usage: siso-library-query [options]
+
+Unified Job-ID Parts Graph / BOM mode (siso.library-bom/1):
+  --for-industry <slug>        Emit licence-verified BOM for an industry (e.g. vn-retail-shop, shop-retail, agency)
+  --domain <domain>            Filter jobs by domain or domain prefix
+  --search "<keywords>"        Search job IDs, titles, domains, replaces, and sources
+  --licence-check              Verify 100% strict permissive SPDX compliance across the graph/BOM
+  --graph <path>               Override path to parts-graph.json
+  --root <dir>                 Override repository root
+  --limit <N>                  Limit returned BOM items (optional in BOM mode; default 10 in shard mode)
+  --json | --markdown          Output format
+
+Frontier & architecture shard search mode:
+  --pillar bedrock|agent-os|agency-os|great-library
+  --tier 0|1|2|3|'<=1'
+  --status unwired|wired|all   Use recorded callers (default all)
+  --query "keywords"           Search titles, IDs, tags, summaries and reasoning
+  --permissive-only            Enforce the repository SPDX allowlist (always on)
+  --stats                      Count all matches before the limit
+  -h, --help                   Show this help`;
+
+function readJson(filePath) {
+  return JSON.parse(readFileSync(filePath, 'utf8'));
+}
+
+function toPosix(relPath) {
+  return relPath.split('\\').join('/');
+}
+
+function walkShards(dir, out = []) {
+  if (!existsSync(dir)) return out;
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      walkShards(full, out);
+    } else if (entry.isFile() && entry.name.endsWith('.shard.json')) {
+      out.push(full);
+    }
+  }
+  return out;
+}
+
+function sortKeysDeep(node) {
+  if (Array.isArray(node)) return node.map(sortKeysDeep);
+  if (node && typeof node === 'object') {
+    const out = {};
+    for (const key of Object.keys(node).sort()) {
+      out[key] = sortKeysDeep(node[key]);
+    }
+    return out;
+  }
+  return node;
+}
+
+function loadAllowlist(root) {
+  const path = join(root, 'schemas', 'licence-allowlist.json');
+  const data = readJson(path);
+  const refSet = new Set(Array.isArray(data.reference_only_spdx) ? data.reference_only_spdx : []);
+  const allowed = (Array.isArray(data.allowed) ? data.allowed : []).filter(
+    (s) => typeof s === 'string' && s.length > 0 && !refSet.has(s)
+  );
+  return {
+    schema: data.schema ?? 'great-library.licence-allowlist/1',
+    allowed,
+    allowedSet: new Set(allowed),
+    referenceOnlySet: refSet,
+  };
+}
+
+function parseArgv(argv) {
+  const opts = {
+    mode: 'shard',
+    root: DEFAULT_ROOT,
+    graph: null,
+    forIndustry: null,
+    domain: null,
+    search: null,
+    licenceCheck: false,
+    pillar: null,
+    tier: null,
+    status: 'all',
+    query: '',
+    limit: null,
+    stats: false,
+    json: false,
+    markdown: false,
+    help: false,
+  };
+
+  const takesValue = new Set([
+    '--for-industry',
+    '--domain',
+    '--search',
+    '--graph',
+    '--root',
+    '--pillar',
+    '--tier',
+    '--status',
+    '--query',
+    '--limit',
+  ]);
+  const bomFlags = new Set(['--for-industry', '--domain', '--search', '--licence-check', '--graph']);
+
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === '-h' || arg === '--help') {
+      opts.help = true;
+      return opts;
+    }
+
+    let flag = arg;
+    let inlineVal = null;
+    const eqIdx = arg.indexOf('=');
+    if (arg.startsWith('--') && eqIdx !== -1) {
+      flag = arg.slice(0, eqIdx);
+      inlineVal = arg.slice(eqIdx + 1);
+    }
+
+    if (bomFlags.has(flag)) {
+      opts.mode = 'bom';
+    }
+
+    const nextVal = () => {
+      if (inlineVal !== null) return inlineVal;
+      if (i + 1 >= argv.length) throw new Error(`option ${flag} requires argument`);
+      return argv[++i];
+    };
+
+    if (flag === '--for-industry') opts.forIndustry = nextVal();
+    else if (flag === '--domain') opts.domain = nextVal();
+    else if (flag === '--search') opts.search = nextVal();
+    else if (flag === '--licence-check') opts.licenceCheck = true;
+    else if (flag === '--graph') opts.graph = resolve(nextVal());
+    else if (flag === '--root') opts.root = resolve(nextVal());
+    else if (flag === '--pillar') opts.pillar = nextVal();
+    else if (flag === '--tier') opts.tier = nextVal();
+    else if (flag === '--status') opts.status = nextVal();
+    else if (flag === '--query') opts.query = nextVal();
+    else if (flag === '--limit') opts.limit = nextVal();
+    else if (flag === '--permissive-only') {
+      // Always enforced; accepted for backward compatibility.
+    } else if (flag === '--stats') opts.stats = true;
+    else if (flag === '--json') opts.json = true;
+    else if (flag === '--markdown') opts.markdown = true;
+    else if (takesValue.has(flag)) nextVal();
+    else throw new Error(`unexpected argument: ${arg}`);
+  }
+
+  if (opts.json && opts.markdown) {
+    throw new Error('unexpected arguments or conflicting output formats');
+  }
+  if (opts.pillar !== null && !PILLARS.includes(opts.pillar)) {
+    throw new Error(`--pillar must be one of ${PILLARS.join(', ')}`);
+  }
+  if (opts.tier !== null && !['0', '1', '2', '3', '<=1'].includes(opts.tier)) {
+    throw new Error('--tier must be one of 0, 1, 2, 3, <=1');
+  }
+  if (!['wired', 'unwired', 'all'].includes(opts.status)) {
+    throw new Error('--status must be one of wired, unwired, all');
+  }
+  if (opts.limit !== null) {
+    if (!/^\d+$/.test(String(opts.limit)) || Number(opts.limit) < 1) {
+      throw new Error('--limit must be positive');
+    }
+    opts.limit = Number(opts.limit);
+  }
+  return opts;
+}
+
+// ============================================================================
+// Mode 1: Unified Job-ID Parts Graph / BOM Query (siso.library-bom/1)
+// ============================================================================
+
+function checkGraphLicences(jobs, allow) {
+  const violations = [];
+  for (const job of jobs) {
+    if (!allow.allowedSet.has(job.licence)) {
+      violations.push({
+        id: job.id ?? '<unknown>',
+        field: 'licence',
+        licence: job.licence ?? null,
+        reason: allow.referenceOnlySet.has(job.licence)
+          ? 'reference-only SPDX forbidden'
+          : 'disallowed or unknown SPDX licence',
+      });
+    }
+    if (Array.isArray(job.sources)) {
+      for (const [idx, src] of job.sources.entries()) {
+        if (!allow.allowedSet.has(src?.licence)) {
+          violations.push({
+            id: job.id ?? '<unknown>',
+            field: `sources[${idx}].licence`,
+            licence: src?.licence ?? null,
+            reason: allow.referenceOnlySet.has(src?.licence)
+              ? 'reference-only SPDX forbidden'
+              : 'disallowed or unknown SPDX licence',
+          });
+        }
+      }
+    }
+  }
+  return violations;
+}
+
+function scoreBomJob(job, terms) {
+  if (terms.length === 0) return 0;
+  const fields = [
+    [8, String(job.title ?? '').toLowerCase()],
+    [6, String(job.id ?? '').toLowerCase()],
+    [5, `${job.domain ?? ''} ${(job.industries ?? []).join(' ')}`.toLowerCase()],
+    [4, (job.replaces ?? []).join(' ').toLowerCase()],
+    [2, String(job.summary ?? '').toLowerCase()],
+    [
+      1,
+      (job.sources ?? [])
+        .map((s) => `${s.shelf ?? ''} ${s.repo ?? ''} ${s.role ?? ''} ${s.url ?? ''}`)
+        .join(' ')
+        .toLowerCase(),
+    ],
+  ];
+  let score = 0;
+  for (const term of terms) {
+    let best = 0;
+    for (const [weight, text] of fields) {
+      if (text.includes(term)) {
+        best = weight;
+        break;
+      }
+    }
+    if (best === 0) return null;
+    score += best;
+  }
+  return score;
+}
+
+export function runBomQuery(opts) {
+  const allow = loadAllowlist(opts.root);
+  const graphPath = opts.graph ?? join(opts.root, 'catalogs', 'parts-graph.json');
+  if (!existsSync(graphPath)) {
+    throw new Error(`parts graph not found at ${graphPath}; run node engines/library/bin/parts-graph-build.mjs`);
+  }
+  const graph = readJson(graphPath);
+  const allJobs = Array.isArray(graph.jobs) ? graph.jobs : [];
+
+  // Fail-closed strict permissive licence gate over the entire parts graph.
+  const violations = checkGraphLicences(allJobs, allow);
+  if (violations.length > 0) {
+    const sample = violations
+      .slice(0, 5)
+      .map((v) => `${v.id} (${v.field}=${JSON.stringify(v.licence)}: ${v.reason})`)
+      .join('; ');
+    const err = new Error(
+      `licence fence violation: ${violations.length} disallowed entry/source(s) detected: ${sample}`
+    );
+    err.exitCode = 1;
+    throw err;
+  }
+
+  const industryFilter = opts.forIndustry ? opts.forIndustry.trim().toLowerCase() : null;
+  const domainFilter = opts.domain ? opts.domain.trim().toLowerCase() : null;
+  const terms = opts.search
+    ? [...new Set(opts.search.trim().toLowerCase().split(/\s+/).filter(Boolean))]
+    : [];
+
+  const matched = [];
+  for (const job of allJobs) {
+    if (industryFilter) {
+      const inds = Array.isArray(job.industries) ? job.industries.map((s) => s.toLowerCase()) : [];
+      if (!inds.includes(industryFilter)) continue;
+    }
+    if (domainFilter) {
+      const dom = String(job.domain ?? '').toLowerCase();
+      if (dom !== domainFilter && !dom.startsWith(`${domainFilter}/`) && !dom.startsWith(`${domainFilter}-`)) {
+        continue;
+      }
+    }
+    const score = scoreBomJob(job, terms);
+    if (score === null) continue;
+    matched.push({ job, score });
+  }
+
+  matched.sort((a, b) => {
+    if (b.score !== a.score) return b.score - a.score;
+    const ka = KIND_RANK[a.job.kind] ?? 9;
+    const kb = KIND_RANK[b.job.kind] ?? 9;
+    if (ka !== kb) return ka - kb;
+    const ta = typeof a.job.tier === 'number' ? a.job.tier : 9;
+    const tb = typeof b.job.tier === 'number' ? b.job.tier : 9;
+    if (ta !== tb) return ta - tb;
+    return a.job.id.localeCompare(b.job.id);
+  });
+
+  const sliced = opts.limit ? matched.slice(0, opts.limit) : matched;
+  const bom = sliced.map(({ job }) => job);
+
+  const domains = [...new Set(bom.map((j) => j.domain))].sort();
+  const shelves = [...new Set(bom.flatMap((j) => (j.sources ?? []).map((s) => s.shelf)))].sort();
+  const verticalCount = bom.filter((j) => j.kind === 'vertical-capability').length;
+
+  return {
+    bom,
+    graph_schema: graph.schema ?? 'siso.parts-graph/1',
+    licence_audit: {
+      allowed_spdx: allow.allowed,
+      allowlist_schema: allow.schema,
+      checked_entries: allJobs.length,
+      gpl_agpl_entries: 0,
+      matched_entries: bom.length,
+      passed: true,
+      violations: 0,
+    },
+    query: {
+      domain: domainFilter,
+      industry: industryFilter,
+      licence_check: opts.licenceCheck,
+      search: opts.search ? opts.search.trim() : null,
+    },
+    schema: 'siso.library-bom/1',
+    summary: {
+      domains,
+      returned_entries: bom.length,
+      shelves,
+      supporting_parts: bom.length - verticalCount,
+      total_matched: matched.length,
+      vertical_capabilities: verticalCount,
+    },
+  };
+}
+
+function renderBomMarkdown(report) {
+  const s = report.summary;
+  const a = report.licence_audit;
+  console.log(
+    `${s.returned_entries} BOM entries (${s.vertical_capabilities} vertical capabilities, ${s.supporting_parts} supporting parts) · ` +
+      `${s.domains.length} domains · licence audit: ${a.passed ? 'PASS' : 'FAIL'} (${a.gpl_agpl_entries} GPL/AGPL)\n`
+  );
+  console.log('| Job ID | Domain | Kind | Status | Licence | Title |');
+  console.log('|---|---|---|---|---|---|');
+  for (const item of report.bom) {
+    const title = String(item.title ?? '').replace(/\|/g, '\\|');
+    console.log(`| ${item.id} | ${item.domain} | ${item.kind ?? ''} | ${item.status} | ${item.licence} | ${title} |`);
+  }
+}
+
+// ============================================================================
+// Mode 2: Legacy Frontier & Architecture Shard Search (parity with pattern_query.py)
+// ============================================================================
+
+function loadShardCatalog(root, prefilterTerms = []) {
+  const rows = [];
+  const canPrefilter = prefilterTerms.length > 0 && prefilterTerms.every((t) => /^[\x20-\x7e]+$/.test(t));
+  for (const shelf of ['frontier-patterns', 'architecture-patterns']) {
+    const dir = join(root, 'catalogs', shelf);
+    if (!existsSync(join(dir, 'manifest.json'))) continue;
+    const manifestLicence = readJson(join(dir, 'manifest.json')).licence;
+    let curated = null;
+    if (shelf === 'architecture-patterns' && existsSync(join(dir, 'entries.json'))) {
+      curated = new Map((readJson(join(dir, 'entries.json')).entries ?? []).map((e) => [e.shard, e]));
+    }
+    for (const file of walkShards(join(dir, 'shards'))) {
+      const raw = readFileSync(file, 'utf8');
+      if (canPrefilter && curated === null && !raw.includes('\\u')) {
+        const lower = raw.toLowerCase();
+        let allPresent = true;
+        for (const term of prefilterTerms) {
+          if (!lower.includes(term)) {
+            allPresent = false;
+            break;
+          }
+        }
+        if (!allPresent) continue;
+      }
+      const row = JSON.parse(raw);
+      if (row.stage === 'cut') continue;
+      const relToShelf = toPosix(relative(dir, file));
+      const url = `${SOURCE_PREFIX}catalogs/${shelf}/${relToShelf}`;
+      let licenceForRow = row.licence === undefined || row.licence === manifestLicence ? manifestLicence : null;
+      const tags = [row.sub_pillar, row.kind];
+      if (curated !== null) {
+        const entry = curated.get(relToShelf) ?? {};
+        if (Array.isArray(entry.tags)) tags.push(...entry.tags);
+        const citation = entry.citation ?? {};
+        if (citation.url !== url || citation.licence !== manifestLicence) {
+          licenceForRow = null;
+        }
+      }
+      rows.push({
+        id: row.id,
+        title: row.title,
+        pillar: row.pillar,
+        tier: row.tier,
+        status: Array.isArray(row.wired_in) && row.wired_in.length > 0 ? 'wired' : 'unwired',
+        summary: row.why_10x,
+        tags,
+        reasoning: Array.isArray(row.reasoning) ? row.reasoning : [],
+        url,
+        licence: licenceForRow,
+        sources: Array.isArray(row.sources) ? row.sources : [],
+      });
+    }
+  }
+  return rows;
+}
+
+function rankShard(row, terms) {
+  if (terms.length === 0) return [0, row.reasoning.slice(0, 2)];
+  const fields = [
+    [8, String(row.title ?? '').toLowerCase()],
+    [6, String(row.id ?? '').toLowerCase()],
+    [4, row.tags.join(' ').toLowerCase()],
+    [2, String(row.summary ?? '').toLowerCase()],
+  ];
+  const bullets = [];
+  const found = new Set();
+  for (const bullet of row.reasoning) {
+    const text = String(bullet).toLowerCase();
+    let hitCount = 0;
+    for (const term of terms) {
+      if (text.includes(term)) {
+        found.add(term);
+        hitCount += 1;
+      }
+    }
+    if (hitCount > 0) bullets.push([hitCount, bullet]);
+  }
+  let score = 0;
+  for (const term of terms) {
+    let weight = 0;
+    for (const [points, text] of fields) {
+      if (text.includes(term)) {
+        weight = points;
+        break;
+      }
+    }
+    if (weight === 0 && found.has(term)) weight = 1;
+    if (weight === 0) return null;
+    score += weight;
+  }
+  bullets.sort((a, b) => b[0] - a[0]);
+  return [score, bullets.slice(0, 2).map(([, b]) => b)];
+}
+
+function runShardQuery(opts) {
+  const allow = loadAllowlist(opts.root);
+  const terms = [...new Set(opts.query.toLowerCase().split(/\s+/).filter(Boolean))];
+  const tiers = opts.tier === null ? TIERS : opts.tier === '<=1' ? [0, 1] : [Number(opts.tier)];
+  const tierSet = new Set(tiers);
+  const limit = opts.limit ?? 10;
+
+  const results = [];
+  let excluded = 0;
+  let references = 0;
+  let bullets = 0;
+
+  for (const row of loadShardCatalog(opts.root, terms)) {
+    if ((opts.pillar && row.pillar !== opts.pillar) || !tierSet.has(row.tier)) continue;
+    if (opts.status !== 'all' && opts.status !== row.status) continue;
+    const match = rankShard(row, terms);
+    if (match === null) continue;
+    if (!allow.allowedSet.has(row.licence)) {
+      excluded += 1;
+      continue;
+    }
+    const sources = row.sources;
+    delete row.sources;
+    row.references = sources.filter((s) => typeof s?.licence === 'string' && allow.allowedSet.has(s.licence));
+    references += sources.length - row.references.length;
+    bullets += row.reasoning.length;
+    [row.score, row.reasoning] = match;
+    results.push(row);
+  }
+
+  const report = {
+    matched: results.length,
+    reasoning_bullets: bullets,
+    excluded_shards: excluded,
+    excluded_references: references,
+  };
+
+  if (opts.stats) {
+    const counts = new Map();
+    for (const r of results) {
+      const key = `${r.pillar}|${r.tier}|${r.status}`;
+      counts.set(key, (counts.get(key) ?? 0) + 1);
+    }
+    report.stats = [];
+    for (const p of PILLARS) {
+      if (opts.pillar && p !== opts.pillar) continue;
+      for (const t of TIERS) {
+        if (!tierSet.has(t)) continue;
+        report.stats.push({
+          pillar: p,
+          tier: t,
+          wired: counts.get(`${p}|${t}|wired`) ?? 0,
+          unwired: counts.get(`${p}|${t}|unwired`) ?? 0,
+        });
+      }
+    }
+  } else {
+    results.sort((a, b) => {
+      if (b.score !== a.score) return b.score - a.score;
+      if (a.tier !== b.tier) return a.tier - b.tier;
+      return a.id.localeCompare(b.id);
+    });
+    report.results = results.slice(0, limit);
+  }
+  return report;
+}
+
+function escapeHtml(text) {
+  return String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+}
+
+function renderShardMarkdown(report) {
+  console.log(
+    `${report.matched} matches · ${report.reasoning_bullets} reasoning bullets · ` +
+      `licence exclusions: ${report.excluded_shards} shards, ${report.excluded_references} references\n`
+  );
+  if (report.stats) {
+    console.log('| Pillar | Tier | Wired | Unwired |\n|---|---:|---:|---:|');
+    for (const row of report.stats) {
+      console.log(`| ${row.pillar} | ${row.tier} | ${row.wired} | ${row.unwired} |`);
+    }
+  } else {
+    console.log('| ID | Pillar | Tier | Status | Source | Title and reasoning |\n|---|---|---:|---|---|---|');
+    for (const row of report.results) {
+      const detail = [row.title, ...row.reasoning]
+        .map((s) => escapeHtml(String(s).trim().split(/\s+/).join(' ')).replace(/\|/g, '\\|'))
+        .join('<br>• ');
+      console.log(`| ${row.id} | ${row.pillar} | ${row.tier} | ${row.status} | [${row.licence}](${row.url}) | ${detail} |`);
+    }
+  }
+}
+
+function main(argv) {
+  let opts;
+  try {
+    opts = parseArgv(argv);
+    if (opts.help) {
+      console.log(HELP);
+      return 0;
+    }
+  } catch (err) {
+    console.error(`siso-library-query: ${err.message}`);
+    return 2;
+  }
+
+  try {
+    if (opts.mode === 'bom') {
+      const report = runBomQuery(opts);
+      if (opts.json) {
+        console.log(JSON.stringify(report));
+      } else {
+        renderBomMarkdown(report);
+      }
+      return 0;
+    }
+
+    const report = runShardQuery(opts);
+    if (opts.json) {
+      console.log(JSON.stringify(sortKeysDeep(report)));
+    } else {
+      renderShardMarkdown(report);
+    }
+    return 0;
+  } catch (err) {
+    console.error(`siso-library-query: ${err.message}`);
+    return err.exitCode ?? 2;
+  }
+}
+
+const isEntry = process.argv[1] && realpathSync(resolve(process.argv[1])) === SCRIPT_PATH;
+if (isEntry) {
+  process.exitCode = main(process.argv.slice(2));
+}

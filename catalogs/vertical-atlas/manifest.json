@@ -1,0 +1,16 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "vertical-atlas",
+  "title": "Vertical Market Atlas",
+  "what": "White-label industry capability catalogs (multi-store retail and digital/creative/ops agency) cross-linked to licence-verified Job-ID entries in catalogs/parts-graph.json.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 23,
+  "unit": "vertical capabilities",
+  "sources": [
+    "great-library"
+  ],
+  "engine": "engines/vertical-atlas",
+  "pii_audit": "pass"
+}

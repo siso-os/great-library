@@ -282,6 +282,16 @@ export function computeCounts(root = DEFAULT_ROOT) {
       detail.v3DdlFiles = ddl.length;
       detail.v3SampleFiles = samples.length;
       heldSummary = `${fmt(detail.realPeople)} real people (schema & synthetic fixtures only: ${fmt(ddl.length)} DDL, ${fmt(samples.length)} samples)`;
+    } else if (shelfId === 'vertical-atlas') {
+      const catFiles = walkFiles(shelfDir, (_full, name) => name.endsWith('.json') && name !== 'manifest.json');
+      let capabilities = 0;
+      for (const file of catFiles) {
+        const doc = readJson(file);
+        capabilities += Array.isArray(doc.capabilities) ? doc.capabilities.length : 0;
+      }
+      detail.catalogs = catFiles.length;
+      detail.capabilities = capabilities;
+      heldSummary = `${fmt(catFiles.length)} white-label catalogs (${fmt(capabilities)} capabilities)`;
     } else if (state === 'pointer') {
       detail.copiedHere = 0;
       heldSummary = '0 copied here (pointer only)';

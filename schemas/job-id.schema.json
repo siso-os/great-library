@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/job-id.schema.json",
+  "title": "Unified Job-ID Parts Graph Entry (siso.job-id/1)",
+  "description": "Canonical schema unifying job IDs across vertical market capabilities, frontier/architecture shards, UI kits, and curated permissive OSS catalog parts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "domain",
+    "industries",
+    "title",
+    "licence",
+    "status",
+    "sources",
+    "replaces",
+    "evidence_paths"
+  ],
+  "properties": {
+    "schema": {
+      "const": "siso.job-id/1"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9:._/-]+$"
+    },
+    "domain": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._/-]+$"
+    },
+    "industries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]+$"
+      }
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "kind": {
+      "enum": [
+        "vertical-capability",
+        "shard",
+        "catalog-part",
+        "ui-kit",
+        "shelf-reference"
+      ]
+    },
+    "pillar": {
+      "enum": [
+        "bedrock",
+        "agency-os",
+        "agent-os",
+        "great-library"
+      ]
+    },
+    "tier": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "licence": {
+      "enum": [
+        "MIT",
+        "Apache-2.0",
+        "BSD-2-Clause",
+        "BSD-3-Clause",
+        "ISC",
+        "0BSD",
+        "CC0-1.0"
+      ]
+    },
+    "status": {
+      "enum": [
+        "wired",
+        "ready",
+        "unwired",
+        "pointer"
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "shelf",
+          "licence"
+        ],
+        "properties": {
+          "shelf": {
+            "type": "string",
+            "minLength": 1
+          },
+          "repo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "url": {
+            "type": "string",
+            "pattern": "^https://"
+          },
+          "commit": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{40}$"
+          },
+          "role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "licence": {
+            "enum": [
+              "MIT",
+              "Apache-2.0",
+              "BSD-2-Clause",
+              "BSD-3-Clause",
+              "ISC",
+              "0BSD",
+              "CC0-1.0"
+            ]
+          }
+        }
+      }
+    },
+    "replaces": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "evidence_paths": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

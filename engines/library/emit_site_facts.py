@@ -104,6 +104,13 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
     pg_v3_ddl = library.matching(root, files, "catalogs/people-graph/schema/v3/ddl/*.sql")
     pg_v3_samples = library.matching(root, files, "catalogs/people-graph/schema/v3/sample/*.sql")
 
+    # Vertical Market Atlas: directly count tracked white-label catalogs and capabilities
+    va_files = [
+        p for p in library.matching(root, files, "catalogs/vertical-atlas/*.json")
+        if p.name != "manifest.json"
+    ]
+    va_capabilities = sum(len(_load_json(p).get("capabilities", [])) for p in va_files)
+
     license_first_line = (root / "LICENSE").read_text(encoding="utf-8").splitlines()[0].strip()
     repo_licence = "MIT" if license_first_line.startswith("MIT License") else license_first_line
 
@@ -196,6 +203,13 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
                 "licence": manifests["ideas"]["licence"],
                 "status": "schema_template_only",
                 "entries_held_here": manifests["ideas"]["entries"],
+            },
+            "vertical_atlas": {
+                "state": manifests["vertical-atlas"]["state"],
+                "licence": manifests["vertical-atlas"]["licence"],
+                "catalogs_held_here": len(va_files),
+                "capabilities_held_here": va_capabilities,
+                "engine": manifests["vertical-atlas"]["engine"],
             },
             **{
                 shelf_id.replace("-", "_"): {

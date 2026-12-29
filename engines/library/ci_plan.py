@@ -54,6 +54,7 @@ SAFE_CORE_EXACT = {
     "site-facts.json",
     "ECOSYSTEM.json",
     "_archive/README.md",
+    "catalogs/parts-graph.json",
     ".github/workflows/readme-media.yml",
 }
 SAFE_CORE_PREFIXES = (
@@ -74,6 +75,8 @@ SAFE_CORE_PREFIXES = (
     "catalogs/rust-db-media/",
     "catalogs/frontier-labs/",
     "catalogs/sit-on-top-atlas/",
+    "catalogs/vertical-atlas/",
+    "engines/vertical-atlas/",
     ".github/tapes/",
     "_archive/",
 )

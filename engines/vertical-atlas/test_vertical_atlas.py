@@ -160,5 +160,98 @@ class AtlasTests(unittest.TestCase):
             self.assertEqual(json.loads(output), ask.query(catalog, recipe, *args))
 
 
+class VerticalCatalogTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.tmp = Path(temporary.name)
+
+    def _copy_live_inputs(self):
+        vdir = self.tmp / "vertical-atlas"
+        vdir.mkdir(exist_ok=True)
+        for src in compiler.DEFAULT_VERTICAL_DIR.glob("*.json"):
+            (vdir / src.name).write_text(src.read_text(encoding="utf-8"), encoding="utf-8")
+        graph = self.tmp / "parts-graph.json"
+        graph.write_text(compiler.DEFAULT_PARTS_GRAPH.read_text(encoding="utf-8"), encoding="utf-8")
+        return vdir, graph
+
+    def test_live_shop_retail_and_agency_catalogs_pass_check_cli(self):
+        proc = subprocess.run(
+            [sys.executable, str(HERE / "compiler.py"), "--check", "--json"],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + "\n" + proc.stderr)
+        report = json.loads(proc.stdout)
+        self.assertTrue(report["ok"])
+        self.assertEqual(report["schema"], "siso.vertical-atlas-check/1")
+        self.assertEqual(report["catalogs_count"], 2)
+        self.assertEqual(report["capabilities_total"], 23)
+        self.assertEqual(report["capabilities_linked"], 23)
+        self.assertEqual(report["licence_violations"], 0)
+        self.assertEqual(report["gpl_agpl_entries"], 0)
+        self.assertEqual(report["forbidden_term_hits"], 0)
+        by_id = {c["id"]: c for c in report["catalogs"]}
+        self.assertIn("vn-retail-shop", by_id["shop-retail"]["industry_slugs"])
+        self.assertIn("agency", by_id["agency"]["industry_slugs"])
+
+    def test_planted_gpl_agpl_mpl_rejected(self):
+        for bad_spdx in ("GPL-3.0", "AGPL-3.0", "MPL-2.0", "UNKNOWN"):
+            with self.subTest(spdx=bad_spdx):
+                vdir, graph = self._copy_live_inputs()
+                shop = vdir / "shop-retail.json"
+                doc = json.loads(shop.read_text(encoding="utf-8"))
+                doc["capabilities"][0]["recommended_packages"][0]["licence"] = bad_spdx
+                shop.write_text(json.dumps(doc), encoding="utf-8")
+
+                report = compiler.validate_vertical_catalogs(catalogs_dir=vdir, parts_graph_path=graph)
+                self.assertFalse(report["ok"])
+                self.assertGreaterEqual(report["licence_violations"], 1)
+                self.assertTrue(any(bad_spdx in err for err in report["errors"]), report["errors"])
+
+    def test_missing_job_id_and_domain_mismatch_rejected(self):
+        vdir, graph = self._copy_live_inputs()
+        agency = vdir / "agency.json"
+        doc = json.loads(agency.read_text(encoding="utf-8"))
+        doc["capabilities"][0]["job_id"] = "job.agency.nonexistent-capability"
+        doc["capabilities"][1]["domain"] = "wrong-domain"
+        agency.write_text(json.dumps(doc), encoding="utf-8")
+
+        report = compiler.validate_vertical_catalogs(catalogs_dir=vdir, parts_graph_path=graph)
+        self.assertFalse(report["ok"])
+        self.assertTrue(any("not found in parts-graph.json" in err for err in report["errors"]), report["errors"])
+        self.assertTrue(any("domain mismatch" in err for err in report["errors"]), report["errors"])
+
+    def test_planted_forbidden_brand_word_and_leak_rejected(self):
+        vdir, graph = self._copy_live_inputs()
+        shop = vdir / "shop-retail.json"
+        doc = json.loads(shop.read_text(encoding="utf-8"))
+        doc["summary"] = "Custom build for SyntheticClientBrand Corp"
+        shop.write_text(json.dumps(doc), encoding="utf-8")
+
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(HERE / "compiler.py"),
+                "--check",
+                "--json",
+                "--catalogs-dir",
+                str(vdir),
+                "--parts-graph",
+                str(graph),
+                "--deny-word",
+                "syntheticclientbrand",
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 1)
+        report = json.loads(proc.stdout)
+        self.assertFalse(report["ok"])
+        self.assertGreaterEqual(report["forbidden_term_hits"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
