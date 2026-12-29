@@ -325,6 +325,35 @@ class InputGate(Rebuild):
     def count(self):
         return len(self.builds.read_text(encoding="utf-8")) if self.builds.exists() else 0
 
+    def test_missing_builder_fails_before_launch_and_keeps_live_index(self):
+        builder = rebuild.HERE / "build.py"
+        builder.unlink()
+        with mock.patch.dict(os.environ, {"ATLAS_BUILDER": ""}), mock.patch.object(rebuild, "step") as step:
+            self.assertEqual(rebuild.main(["--collect", "none"]), 1)
+            step.assert_not_called()
+        note = f"missing builder script: {builder} (pass --builder or set ATLAS_BUILDER)"
+        self.assertIn(note, self.logged())
+        self.assertFalse(self.rows()[-1]["ok"])
+        self.assertEqual(self.rows()[-1]["note"], note)
+        self.assertEqual(rebuild.LIVE.read_text(encoding="utf-8"), "yesterday's index")
+        self.assertFalse(rebuild.INPUTS.exists())
+        self.assertEqual(rebuild.LOCK.read_text(encoding="utf-8"), "")
+
+    def test_builder_flag_overrides_env_even_when_data_is_unchanged(self):
+        def builder(name):
+            return self.script(
+                self.d / f"{name} builder.py",
+                f"open(sys.argv[sys.argv.index('--out') + 1], 'w').write({name!r})\n",
+            )
+
+        args = ["--collect", "none", "--input-gate", "enforce"]
+        with mock.patch.dict(os.environ, {"ATLAS_BUILDER": str(builder("env"))}):
+            self.assertEqual(rebuild.main(args), 0)
+            self.assertEqual(rebuild.LIVE.read_text(encoding="utf-8"), "env")
+            self.assertEqual(rebuild.main([*args, "--builder", os.path.relpath(builder("flag"))]), 0)
+            self.assertEqual(rebuild.LIVE.read_text(encoding="utf-8"), "flag")
+            self.assertEqual(self.count(), 0)
+
     def test_the_fingerprint_names_every_input_and_not_status(self):
         names = [n for n, _ in rebuild.input_files()]
         self.assertEqual(

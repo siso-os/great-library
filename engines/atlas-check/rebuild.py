@@ -179,10 +179,14 @@ def live_stamp():
     return [st.st_size, st.st_mtime_ns]
 
 
-def fingerprint(old=None):
+def fingerprint(old=None, builder=None):
     cache = (old or {}).get("files") or {}
     files = {}
-    for name, path in input_files():
+    inputs = input_files()
+    # Include external builders without invalidating fingerprints for the default layout.
+    if builder is not None and builder != HERE / "build.py":
+        inputs.append((f"builder:{builder}", builder))
+    for name, path in inputs:
         try:
             st = path.stat()
             was = cache.get(name)
@@ -228,11 +232,11 @@ def gate_mode(flag=None):
     return mode
 
 
-def gate(mode):
+def gate(mode, builder=None):
     """(skip, fingerprint): whether to skip this build, and the fingerprint to save after a swap."""
     t = time.monotonic()
     old = saved_inputs()
-    fp = fingerprint(old)
+    fp = fingerprint(old, builder)
     took = f"{len(fp['files'])} files, {time.monotonic() - t:.1f}s"
     if mode == "off" or os.environ.get("ATLAS_COLLECT_FULL"):
         log(f"input gate {'off' if mode == 'off' else 'bypassed (--full)'}: building ({took})")
@@ -531,9 +535,10 @@ def release(f):
     f.close()
 
 
-def rebuild(collectors=LOCAL, publish=False, timing=True, lim=None, mode=None, floors_path=None):
+def rebuild(collectors=LOCAL, publish=False, timing=True, lim=None, mode=None, floors_path=None, builder=None):
     lim = limits() if lim is None else lim
     mode = gate_mode(mode)
+    builder = Path(builder or os.environ.get("ATLAS_BUILDER") or HERE / "build.py").expanduser().resolve()
     steps = [n for n in collectors if (HERE / "collect" / f"{n}.py").exists()]
     collect_budget = min(lim["collect"], sum(lim.get(n, lim["default"]) for n in steps))
     longest = collect_budget + lim["build"] + lim["doctor"] + (lim["publish"] if publish else 0)
@@ -541,27 +546,32 @@ def rebuild(collectors=LOCAL, publish=False, timing=True, lim=None, mode=None, f
     if lock is None:
         return 3
     try:
-        return _rebuild(collectors, publish, timing, lim, collect_budget, mode, floors_path=floors_path)
+        return _rebuild(collectors, publish, timing, lim, collect_budget, mode, floors_path=floors_path, builder=builder)
     finally:
         release(lock)
 
 
-def _rebuild(collectors, publish, timing, lim, collect_budget, mode="dry-run", *, floors_path=None):
+def _rebuild(collectors, publish, timing, lim, collect_budget, mode="dry-run", *, floors_path=None, builder):
     ok, free, need = room()
     if not ok:
         return refuse_room(free, need, "start")
     t0 = time.monotonic()
     failed = collect(collectors, lim, t0 + collect_budget)
-    skip, fp = gate(mode)
+    ok, free, need = room()  # re-verify free disk after collectors wrote atoms
+    if not ok:
+        return refuse_room(free, need, "build")
+    if not builder.is_file():
+        note = f"missing builder script: {builder} (pass --builder or set ATLAS_BUILDER)"
+        log(note)
+        record(ok=False, note=note)
+        return 1
+    skip, fp = gate(mode, builder)
     if skip:
         note = "inputs unchanged: build skipped" + (f"; collectors failed: {', '.join(failed)}" if failed else "")
         record(ok=True, skipped=True, note=note)
         return 0
-    ok, free, need = room()  # re-verify free disk after collectors wrote atoms
-    if not ok:
-        return refuse_room(free, need, "build")
     NEXT.unlink(missing_ok=True)
-    code, out, err, secs = step("build", [sys.executable, str(HERE / "build.py"), "--out", str(NEXT)], lim["build"])
+    code, out, err, secs = step("build", [sys.executable, str(builder), "--out", str(NEXT)], lim["build"])
     if code is None:
         log(f"build: TIMED OUT after {secs:.0f}s (limit {lim['build']:.0f}s), killed; index left as it was")
         NEXT.unlink(missing_ok=True)
@@ -706,6 +716,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Safe, locked, disk-guarded Atlas index rebuild runner.")
     ap.add_argument("--nightly", action="store_true", help="run the full local collector set and optional post-hook")
     ap.add_argument("--collect", help="comma-separated collectors, or none (default: graph_import)")
+    ap.add_argument("--builder", type=Path, help="Python index builder (default: ATLAS_BUILDER or adjacent build.py)")
     ap.add_argument("--no-timing", action="store_true", help="skip query timing checks in doctor")
     ap.add_argument("--full", action="store_true", help="collect even when inputs are unchanged, and bypass input gate")
     ap.add_argument("--publish", action="store_true", help="land status row into git via gh PR after rebuild")
@@ -739,6 +750,7 @@ def main(argv=None):
         lim=lim,
         mode=gate_mode(a.input_gate),
         floors_path=a.floors,
+        builder=a.builder,
     )
     if a.nightly:
         post_hook(lim["post_hook"], cmd=a.post_hook_cmd)

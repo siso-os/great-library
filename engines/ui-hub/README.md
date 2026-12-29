@@ -11,6 +11,20 @@ npm run build:examples   # three example apps, into .out/
 npm run gate -- <path>   # check your own screens
 ```
 
+### Export an example with `siso-ui`
+
+Run these commands from `engines/ui-hub`. The offline showcase lets you switch examples, screens and looks, inspect the React source and copy the matching export command.
+
+```bash
+npm run ui -- list --json
+npm run ui -- showcase --out .out/showcase
+npm run ui -- add agency-ops --look warm-atelier --format both --out .out/agency
+npm run ui -- check .out/agency --json
+npm run ui -- registry --out .out/registry
+```
+
+Open `.out/showcase/index.html` locally. Choose `html`, `react` or `both` for `add`. Exports refuse to overwrite edits. The registry contains the bundled examples as editable shadcn blocks.
+
 ### MIT-only shadcn `registry.json` promotion compiler
 
 Compiles UI Hub catalogs into a deterministic shadcn Registry v2 bundle (`registry.json`, `all.json`, `PROMOTION-RECEIPT.json`) behind four fail-closed gates (strict permissive SPDX allowlist, full transitive dep/font/icon/asset closure, pinned provenance, and privacy/security scanning):

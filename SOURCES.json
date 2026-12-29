@@ -1,6 +1,6 @@
 {
   "schema": "great-library.sources/1",
-  "pinned_on": "2026-12-28",
+  "pinned_on": "2026-12-29",
   "sources": [
     {
       "id": "siso-ui-bank",
@@ -18,7 +18,8 @@
         "added a sources and licences heading to the catalogue NOTICE",
         "one test reads the committed looks file and no longer calls the internet",
         "README replaced",
-        "added MIT-only shadcn registry compiler promote.py and planted-bug tests"
+        "added MIT-only shadcn registry compiler promote.py and planted-bug tests",
+        "ported the siso-ui CLI and tests from MIT patch 4ec9331e2a96b0e882537eb5260623cb2f382739 with local npm commands and current gate diagnostics"
       ],
       "held_out": [
         "docs/assets (pictures)",
@@ -154,7 +155,7 @@
     {
       "id": "siso-ecosystem",
       "repository": "siso-os/siso-ecosystem",
-      "commit": "caf3a997c86bc40a1b6612d9d154b42df2e3883f",
+      "commit": "9b1581e7ee04ace8bc13b14df2e22784be73f321",
       "origin_visibility": "public",
       "licence": "MIT",
       "mode": "pointer",
@@ -185,7 +186,8 @@
         "many.py takes the test command as an argument",
         "rescued atoms.py, identity.py, doctor.py, rebuild.py and four read-only collectors (books, graph_import, people_v2, repo_cards) with environment and CLI path flags",
         "scrubbed local host paths and replaced real person or channel examples with synthetic stand-ins",
-        "added offline regression and privacy-fence tests"
+        "added offline regression and privacy-fence tests",
+        "made the external index builder configurable and checked its path before launch"
       ],
       "held_out": [
         "two superseded collect_v1 files (replaced by incremental front-to-back collectors and direct tests)"
