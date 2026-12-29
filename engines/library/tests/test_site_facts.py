@@ -46,6 +46,10 @@ def _build_checkout_template(dest):
     subprocess.run(["git", "checkout-index", "--all", f"--prefix={dest}/"], cwd=ROOT, check=True)
     subprocess.run(["git", "init", "-q"], cwd=dest, check=True)
     subprocess.run(["git", "add", "-f", "."], cwd=dest, check=True)
+    # A routine change may leave ROOT's generated files old. Strict tests start from a refreshed copy.
+    for args in ((EMITTER, "--boot"), ("engines/library/library.py", "bench", "--write-receipt", emit.RECEIPT_REL), (EMITTER,)):
+        run(dest, *args)
+    subprocess.run(["git", "add", "-f", "."], cwd=dest, check=True)
     return dest
 
 
@@ -92,7 +96,7 @@ class SiteFactsGate(unittest.TestCase):
     def test_live_repo_passes_under_two_seconds_without_a_new_measurement(self):
         with patch.object(library, "run_bench_receipt", side_effect=AssertionError("receipt re-timed")):
             t0 = time.perf_counter()
-            self.assertEqual(emit.check_facts(ROOT), [])
+            self.assertEqual(emit.check_tree(ROOT), [])
             self.assertLess(time.perf_counter() - t0, 2.0)
         facts = json.loads(run(self.root, EMITTER, "--native"))
         self.assertEqual(facts["schema"], "siso.site-facts/1")
@@ -116,7 +120,7 @@ class SiteFactsGate(unittest.TestCase):
             run(root, "web/build.py", seed=seed)
             for name in (*OUTPUTS, "web/index.html", emit.RECEIPT_REL):
                 raw = (root / name).read_bytes()
-                self.assertEqual(raw, subprocess.check_output(["git", "show", ":" + name], cwd=ROOT))
+                self.assertEqual(raw, subprocess.check_output(["git", "show", ":" + name], cwd=root))
                 self.assertFalse(raw.startswith(b"\xef\xbb\xbf"))
                 self.assertEqual(raw, raw.rstrip(b"\r\n") + b"\n")
                 if name.endswith(".json"):
@@ -124,7 +128,7 @@ class SiteFactsGate(unittest.TestCase):
             run(root, EMITTER, "--check")
 
     def test_input_digest_uses_git_blob_bytes_and_modes(self):
-        entries = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=ROOT)
+        entries = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=self.root)
         inputs = []
         for row in entries.rstrip(b"\0").split(b"\0"):
             metadata, name = row.split(b"\t", 1)
@@ -132,7 +136,7 @@ class SiteFactsGate(unittest.TestCase):
             if name.decode() not in (*OUTPUTS, "web/index.html", emit.RECEIPT_REL):
                 inputs.append((name, mode, oid))
         batch = b"".join(oid + b"\n" for _, _, oid in inputs)
-        blobs = io.BytesIO(subprocess.check_output(["git", "cat-file", "--batch"], input=batch, cwd=ROOT))
+        blobs = io.BytesIO(subprocess.check_output(["git", "cat-file", "--batch"], input=batch, cwd=self.root))
         digest = sha256()
         for name, mode, oid in inputs:
             actual, kind, size = blobs.readline().split()
@@ -140,7 +144,7 @@ class SiteFactsGate(unittest.TestCase):
             blob = blobs.read(int(size))
             self.assertEqual(blobs.read(1), b"\n")
             digest.update(b"\0".join((name, mode, sha256(blob).hexdigest().encode())) + b"\n")
-        self.assertEqual(digest.hexdigest(), json.loads((ROOT / "site-facts.json").read_bytes())["inputsSha256"])
+        self.assertEqual(digest.hexdigest(), json.loads((self.root / "site-facts.json").read_bytes())["inputsSha256"])
 
     def test_inventory_and_receipt_have_separate_seals(self):
         doc = json.loads((self.root / "ECOSYSTEM.json").read_bytes())
@@ -235,15 +239,103 @@ class SiteFactsGate(unittest.TestCase):
                 run(self.root, EMITTER)
                 self.assertIn(reason, run(self.root, EMITTER, "--check", success=False))
 
-    def test_boot_edit_breaks_workload_hash_and_oversized_template_fails(self):
+    def test_boot_edit_changes_the_replay_and_oversized_template_fails(self):
         boot = self.root / "AGENTS.md"
         boot.write_bytes(boot.read_bytes() + b"one extra line\n")
         error = run(self.root, EMITTER, "--check", success=False)
-        self.assertIn("inputs_sha256 drift", error)
+        self.assertNotIn("inputs_sha256 drift", error)  # a generated page is not an input
+        self.assertIn("question rows differ", error)
         self.assertIn("AGENTS.md is out of date", error)
         template = self.root / "docs/agents.in.md"
         template.write_text("<!-- inventory -->\n" + "é" * 2048 + "\n", encoding="utf-8")
         self.assertIn("4096", run(self.root, EMITTER, "--boot", success=False))
+
+    def stage(self, name, data):
+        (self.root / name).write_bytes(data)
+        subprocess.run(["git", "add", "-f", name], cwd=self.root, check=True)
+
+    def test_check_tree_accepts_unrelated_edits_that_make_strict_check_fail(self):
+        run(self.root, EMITTER, "--check-tree")
+        for name in ("README.md", "engines/library/holdings.py", "docs/decisions/ADR-0001-great-library-boundary.md"):
+            self.stage(name, (self.root / name).read_bytes() + b"\n# one more line\n")
+        self.stage("docs/one-more-page.md", b"# One more page\n\nNothing here.\n")
+        strict = run(self.root, EMITTER, "--check", success=False)
+        self.assertIn("ECOSYSTEM.json is out of date", strict)
+        self.assertIn("inputs_sha256 drift", strict)
+        self.assertIn("ok ", run(self.root, EMITTER, "--check-tree"))
+
+    def test_check_tree_rejects_every_planted_corruption(self):
+        names = (*OUTPUTS, emit.RECEIPT_REL, emit.TEMPLATE, "layers.json", "SOURCES.json", "catalogs/ui-hub/manifest.json")
+        clean = {name: (self.root / name).read_bytes() for name in names}
+
+        def edit(name, change):
+            data = json.loads(clean[name])
+            change(data)
+            return name, encoded(data)
+
+        def reseal(change):
+            """Damage the inventory and fix its seal, so only the deeper check can object."""
+            name, eco = edit("ECOSYSTEM.json", change)
+            seal = sha256(encoded(json.loads(eco)["inspection"])).hexdigest()
+            return [(name, eco), edit("site-facts.json", lambda d: d.update(inventorySha256=seal))]
+
+        eco, facts, receipt = "ECOSYSTEM.json", "site-facts.json", emit.RECEIPT_REL
+        faults = {
+            "schema": ([edit(eco, lambda d: d.update(schema="siso.ecosystem/9"))], "invalid schema"),
+            "inspection schema": (reseal(lambda d: d["inspection"].update(schema="other/1")), "invalid inspection schema"),
+            "facts schema": ([edit(facts, lambda d: d.update(schema="siso.site-facts/1"))], "site-facts.json: invalid schema"),
+            "boot_bytes": (reseal(lambda d: d["inspection"].update(boot_bytes=1)), "boot_bytes 1"),
+            "seal": ([edit(facts, lambda d: d.update(inventorySha256="0" * 64))], "inventorySha256 drift"),
+            "unsealed inventory": ([edit(eco, lambda d: d["inspection"]["sources"][0].update(license="GPL"))], "inventorySha256 drift"),
+            "inputs": ([edit(facts, lambda d: d.update(inputsSha256="0" * 64))], "inputsSha256 differs"),
+            "public count": ([edit(facts, lambda d: d["counts"][0].update(value=9999))], "counts differ"),
+            "public result": ([edit(facts, lambda d: d["results"][0].update(value=9999))], "results differ"),
+            "inventory count": (reseal(lambda d: d["inspection"]["counts"].update(edges=99)), "count of edges"),
+            "lost field": (reseal(lambda d: d["inspection"].pop("edges")), "invalid inspection input"),
+            "not JSON": ([(eco, b"<<<<<<< ours\n")], "invalid inspection input"),
+            "not canonical": ([(facts, clean[facts] + b"\n")], "not canonical"),
+            "hand-edited boot page": ([("AGENTS.md", clean["AGENTS.md"].replace(b"licence", b"license", 1))], "AGENTS.md: text"),
+            "template without its page": ([(emit.TEMPLATE, clean[emit.TEMPLATE] + b"new rule\n")], "AGENTS.md: text"),
+            "boot page over budget": ([(emit.TEMPLATE, clean[emit.TEMPLATE] + b"x" * 4096 + b"\n")], "4096"),
+            "forged score": ([edit(receipt, lambda d: d["score"].update(passed=d["score"]["passed"] + 1))], "score disagrees"),
+            "forged row": ([edit(receipt, lambda d: d["questions"][0].update(tokens=1))], "tokens disagrees"),
+            "lost row": ([edit(receipt, lambda d: d["questions"].pop())], "do not match the specification"),
+            "swapped receipt": ([edit(receipt, lambda d: d.update(elapsed_ms=1.5))], "result differs"),
+            "broken layers": ([("layers.json", b"{}\n")], "invalid inspection input"),
+            "broken sources": ([("SOURCES.json", b"[]\n")], "invalid inspection input"),
+            "wrong shelf id": ([edit("catalogs/ui-hub/manifest.json", lambda d: d.update(id="other"))], "wrong shelf id"),
+        }
+        for label, (edits, message) in faults.items():
+            with self.subTest(fault=label):
+                for name, data in edits:
+                    self.assertNotEqual(data, clean[name])
+                    self.stage(name, data)
+                errors = emit.check_tree(self.root)
+                for name, _ in edits:
+                    self.stage(name, clean[name])
+                self.assertTrue(any(message in error for error in errors), errors)
+        self.assertEqual(emit.check_facts(self.root), [])
+
+    def test_check_tree_rejects_unstaged_missing_or_unstable_outputs_and_a_failed_gate(self):
+        path = self.root / "site-facts.json"
+        raw = path.read_bytes()
+        path.write_bytes(raw + b"\n")
+        self.assertIn("index differs", run(self.root, EMITTER, "--check-tree", success=False))
+        path.unlink()
+        self.assertIn("missing tracked site-facts.json", run(self.root, EMITTER, "--check-tree", success=False))
+        path.write_bytes(raw)
+        good = emit.render(self.root)
+        with patch.object(emit, "render", side_effect=[good, {**good, "ECOSYSTEM.json": b"other"}]):
+            self.assertEqual(emit.check_tree(self.root), ["ECOSYSTEM.json: two renders differ"])
+        spec, rows = library.bench(self.root)
+        with patch.object(library, "bench", return_value=(spec, [(row[0], False, *row[2:]) for row in rows])):
+            self.assertEqual(emit.check_tree(self.root), ["the benchmark does not pass its gate on this tree"])
+
+    def test_ci_is_strict_on_release_branches_only(self):
+        ci = (ROOT / ".github/workflows/ci.yml").read_text(encoding="utf-8")
+        self.assertRegex(ci, r"HEAD_REF: \$\{\{ github\.head_ref \}\}\n +run: \|\n"
+                             r' +if \[\[ "\$HEAD_REF" == release/\* \]\]; then\n +python3 -B \S+emit_site_facts\.py --check\n'
+                             r" +else\n +python3 -B \S+emit_site_facts\.py --check-tree\n +fi\n")
 
     def test_web_drift_is_rejected_by_the_native_check(self):
         run(self.root, "web/build.py", "--check")

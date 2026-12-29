@@ -36,7 +36,7 @@ Use this shelf while building. Never import it, call it or ship it from a client
 2. Record the repository, full commit or hash, licence, changes and exclusions in `SOURCES.json`.
 3. For licences outside the allowed list in `schemas/licence-allowlist.json`, keep only a pointer.
 4. Keep real private people, home paths, private addresses, emails, phone numbers and keys out of every file, including tests.
-5. Stage new inputs. Edit `docs/agents.in.md` to change this page. After changing the boot text or discovery inputs, run the first two commands below. Regenerate the inventory and web page before checking them.
+5. Stage new inputs. Edit `docs/agents.in.md` to change this page. After changing the boot text, run the commands below. Other changes leave `ECOSYSTEM.json`, `site-facts.json` and the benchmark receipt alone: `--check-tree` lets them lag, and `release/*` refreshes them for the strict `--check`.
 
 ```sh
 python3 engines/library/emit_site_facts.py --boot
@@ -44,7 +44,7 @@ python3 engines/library/library.py bench --write-receipt docs/receipts/library-b
 python3 engines/library/emit_site_facts.py
 python3 web/build.py
 python3 engines/library/check.py
-python3 engines/library/emit_site_facts.py --check
+python3 engines/library/emit_site_facts.py --check-tree
 python3 web/build.py --check
 ```
 

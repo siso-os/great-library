@@ -3,13 +3,15 @@
     python3 engines/library/emit_site_facts.py --boot
     python3 engines/library/library.py bench --write-receipt docs/receipts/library-bench.json
     python3 engines/library/emit_site_facts.py
-    python3 engines/library/emit_site_facts.py --check
+    python3 engines/library/emit_site_facts.py --check       # byte for byte, for release/*
+    python3 engines/library/emit_site_facts.py --check-tree  # for every other change
     python3 engines/library/emit_site_facts.py --native
 """
 import datetime
 from hashlib import sha256
 import json
 import math
+import re
 import statistics
 import subprocess
 import sys
@@ -25,7 +27,8 @@ OUT_REL = "site-facts.json"
 BOOT = "AGENTS.md"
 TEMPLATE = "docs/agents.in.md"
 ECOSYSTEM = "ECOSYSTEM.json"
-OUTPUTS = [BOOT, ECOSYSTEM, OUT_REL, "web/index.html"]
+OUTPUTS = [BOOT, ECOSYSTEM, OUT_REL]
+EXTERNAL_OUTPUTS = ["web/index.html"]  # generated too, but written and checked by web/build.py
 KINDS = ("cli", "hook", "mcp", "part", "shelf", "skill", "unit")
 BENCH = "library-bench"
 ID = "great-library"
@@ -247,7 +250,7 @@ def inventory_hash(root, files):
     """Hash tracked definitions separately from generated pages and timed evidence."""
     digest = sha256()
     for name, mode in sorted(files.items()):
-        if name in OUTPUTS or name == RECEIPT_REL:
+        if name in OUTPUTS or name in EXTERNAL_OUTPUTS or name == RECEIPT_REL:
             continue
         blob = sha256((root / name).read_bytes()).hexdigest().encode()
         digest.update(name.encode() + b"\0" + mode + b"\0" + blob + b"\n")
@@ -303,7 +306,7 @@ def inspection(root, files, manifests, boot, native):
     checks = [
         {"id": name, "argv": ["python3", "-B", path, *args], "evidence": ref(path)}
         for name, path, *args in (
-            ("inventory", "engines/library/emit_site_facts.py", "--check"),
+            ("inventory", "engines/library/emit_site_facts.py", "--check-tree"),
             ("repo", "engines/library/check.py"),
             ("web", "web/build.py", "--check"),
         )
@@ -370,13 +373,19 @@ def render_facts(root=ROOT):
     return render(root)[OUT_REL].decode()
 
 
-def verify_receipt(root):
-    """Replay search without a timer and independently score the recorded question rows."""
+def verify_receipt(root, *, fresh=True):
+    """Replay search without a timer and independently score the recorded question rows.
+
+    With fresh=False the receipt may describe an older tree. Its own rows must still add up,
+    answer today's questions, and today's replay must pass the gate.
+    """
     receipt = _load_json(root / RECEIPT_REL)
     errors = []
     if (root / RECEIPT_REL).read_bytes() != library.canonical(receipt):
         errors.append(f"{RECEIPT_REL} is not canonical JSON")
-    if receipt["inputs_sha256"] != library.inputs_sha256(root):
+    if not re.fullmatch("[0-9a-f]{64}", receipt["inputs_sha256"]):
+        errors.append(f"{RECEIPT_REL}: inputs_sha256 is not a digest")
+    if fresh and receipt["inputs_sha256"] != library.inputs_sha256(root):
         errors.append(f"{RECEIPT_REL}: inputs_sha256 drift, refresh the benchmark receipt")
     elapsed = receipt["elapsed_ms"]
     if type(elapsed) not in (float, int) or not math.isfinite(elapsed) or elapsed <= 0:
@@ -388,9 +397,17 @@ def verify_receipt(root):
         {"id": qid, "answer_in": question["answer_in"], "ok": ok, "tokens": used, "reason": reason}
         for question, (qid, ok, used, reason) in zip(spec["questions"], replay, strict=True)
     ]
-    if library.canonical(questions) != library.canonical(expected):
+    if fresh and library.canonical(questions) != library.canonical(expected):
         errors.append("benchmark question rows differ from untimed replay")
         return errors
+    if [(q["id"], q["answer_in"]) for q in questions] != [(q["id"], q["answer_in"]) for q in expected]:
+        errors.append("benchmark question rows do not match the specification")
+        return errors
+    if any(type(q["ok"]) is not bool or type(q["tokens"]) is not int or q["tokens"] < 0 for q in questions):
+        errors.append("benchmark question rows are malformed")
+        return errors
+    if sum(q["ok"] for q in expected) < spec["pass_at"]:
+        errors.append("the benchmark does not pass its gate on this tree")
     used = [q["tokens"] for q in questions]
     passed = [q["tokens"] for q in questions if q["ok"] and q["tokens"] <= spec["token_budget"]]
     gate = len(passed) >= spec["pass_at"]
@@ -398,7 +415,7 @@ def verify_receipt(root):
         errors.append("benchmark receipt did not pass its gate")
     fields = {
         "schema": "great-library.bench-receipt/1", "command": "python3 engines/library/library.py bench",
-        "what_it_measures": spec["what_it_measures"], "records_indexed": sum(1 for _ in library.records(root)),
+        "what_it_measures": spec["what_it_measures"], "records_indexed": sum(1 for _ in library.records(root)) if fresh else receipt["records_indexed"],
         "token_budget": spec["token_budget"],
         "score": {"passed": len(passed), "total": len(used), "pass_at": spec["pass_at"], "passed_gate": gate},
         "tokens": {"min": min(used), "max": max(used), "median": round(statistics.median(used)),
@@ -409,6 +426,73 @@ def verify_receipt(root):
         if library.canonical(receipt[name]) != library.canonical(value):
             errors.append(f"{RECEIPT_REL}: {name} disagrees with benchmark rows or specification")
     return errors
+
+
+def committed_problems(root):
+    """Do the committed outputs agree with each other? They may be older than the tree."""
+    errors = []
+
+    def expect(ok, detail):
+        if not ok:
+            errors.append(detail)
+
+    files = library.tracked(root)
+    missing = [f"missing tracked {path}" for path in OUTPUTS if path not in files or not (root / path).is_file()]
+    if missing:
+        return missing
+    for path in (*OUTPUTS, RECEIPT_REL):
+        staged = subprocess.check_output(["git", "-C", root, "show", ":" + path])
+        expect(staged == (root / path).read_bytes(), f"{path}: the index differs from the worktree")
+    boot = (root / BOOT).read_bytes()
+    document, facts, receipt = (_load_json(root / path) for path in (ECOSYSTEM, OUT_REL, RECEIPT_REL))
+    for path, data in ((ECOSYSTEM, document), (OUT_REL, facts)):
+        expect((root / path).read_bytes() == library.canonical(data), f"{path}: not canonical JSON")
+    expect(set(document) == {"schema", "inspection"} and document["schema"] == "siso.ecosystem/1", f"{ECOSYSTEM}: invalid schema")
+    record = document["inspection"]
+    expect(record["schema"] == "siso.inspection/1" and record["id"] == record["domain"] == ID
+           and record["status"] == "verified" and record["outputs"] == OUTPUTS,
+           f"{ECOSYSTEM}: invalid inspection schema, identity, status or outputs")
+    expect(re.fullmatch("[0-9a-f]{64}", record["inputsSha256"]), f"{ECOSYSTEM}: inputsSha256 is not a digest")
+    expect(record["boot_bytes"] == len(boot) and 0 < len(boot) <= 4096,
+           f"{ECOSYSTEM}: boot_bytes {record['boot_bytes']}, {BOOT} has {len(boot)}")
+    for group in ("components", "edges", "sources", "capabilities", "checks", "benchmarks"):
+        expect(record["counts"][group] == len(record[group]), f"{ECOSYSTEM}: count of {group}")
+    for kind in KINDS:
+        expect(record["counts"]["capabilities." + kind] == sum(row["kind"] == kind for row in record["capabilities"]),
+               f"{ECOSYSTEM}: count of capabilities.{kind}")
+    owners = {row["id"] for row in record["components"]}
+    ends = {f"{ID}/{owner}" for owner in owners}
+    expect(all({row["from"], row["to"]} <= ends for row in record["edges"]), f"{ECOSYSTEM}: edge endpoint")
+    expect(all(row["owner"] in owners for row in record["capabilities"]), f"{ECOSYSTEM}: capability owner")
+    expect(facts["schema"] == "siso.site-facts/2" and facts["id"] == facts["domain"] == ID, f"{OUT_REL}: invalid schema or identity")
+    expect(facts["inventorySha256"] == sha256(library.canonical(record)).hexdigest(), f"{OUT_REL}: inventorySha256 drift")
+    expect(facts["inputsSha256"] == record["inputsSha256"], f"{OUT_REL}: inputsSha256 differs from {ECOSYSTEM}")
+    expect({row["id"]: row["value"] for row in facts["counts"]} == record["counts"], f"{OUT_REL}: counts differ from {ECOSYSTEM}")
+    expect(facts["results"] == list(record["receipts"].values()), f"{OUT_REL}: results differ from {ECOSYSTEM}")
+    result = record["receipts"][BENCH]
+    expect((result["sha256"], result["value"], result["measuredInputsSha256"], result["measuredAt"])
+           == (sha256((root / RECEIPT_REL).read_bytes()).hexdigest(), receipt["score"]["passed"],
+               receipt["inputs_sha256"], receipt["measured_at"]), f"{ECOSYSTEM}: result differs from {RECEIPT_REL}")
+    # The shelf list may lag, but policy prose may not: an edit to the boot template must ship its page.
+    before, after = (root / TEMPLATE).read_bytes().split(b"<!-- inventory -->")
+    listing = boot[len(before):len(boot) - len(after)]
+    expect(boot.startswith(before) and boot.endswith(after)
+           and re.fullmatch(rb"## \d+ shelves\n(?:\n- [^\n]+)+", listing), f"{BOOT}: text differs from {TEMPLATE}")
+    return errors
+
+
+def check_tree(root=ROOT):
+    """For routine PRs: the tree renders, twice alike, and the committed outputs agree with each other.
+
+    Counts, the whole-tree digest and the timed receipt may be out of date, so two PRs
+    need not edit the same generated line. release/* refreshes them and runs --check.
+    """
+    try:
+        first, second = render(root), render(root)
+        errors = [f"{path}: two renders differ" for path in first if first[path] != second[path]]
+        return errors + committed_problems(root) + verify_receipt(root, fresh=False)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError, subprocess.CalledProcessError) as exc:
+        return [f"invalid inspection input: {exc!r}"]
 
 
 def check_facts(root=ROOT):
@@ -430,8 +514,8 @@ def check_facts(root=ROOT):
 
 
 def main(argv):
-    if argv == ["--check"]:
-        errors = check_facts()
+    if argv in (["--check"], ["--check-tree"]):
+        errors = check_facts() if argv == ["--check"] else check_tree()
         for error in errors:
             print(f"FAIL {error}", file=sys.stderr)
         if not errors:
