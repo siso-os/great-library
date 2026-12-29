@@ -1,1 +1,1411 @@
-{"schema_version":"0.1.0","record_type":"declassified_government_source_index","observed_at":"2026-08-07","scope_note":"Official and secondary source systems for declassified and public government records.","publication_boundary":"Metadata and links only unless item-level rights and safety review permits a copy.","sources":[{"id":"DGR-SRC-CIA-READING-ROOM","name":"CIA Freedom of Information Act Electronic Reading Room","owner":"CIA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.cia.gov/readingroom/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-CIA-RESOURCES","name":"CIA Public Resources","owner":"CIA","jurisdiction":"US","source_class":"official_archive","authority":"official_context","custody_role":"originating_agency","official":true,"locator":"https://www.cia.gov/resources/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-CATALOG","name":"National Archives Catalog","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://catalog.archives.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-NDC-RELEASE-LISTS","name":"National Declassification Center Release Lists","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://www.archives.gov/declassification/ndc/release-lists","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-SPECIAL-ACCESS","name":"NARA Special Access and FOIA","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://www.archives.gov/research/foia","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-PRESIDENTIAL-LIBRARIES","name":"Presidential Libraries and Presidential Records Access","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://www.archives.gov/presidential-libraries","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-JFK","name":"President John F. Kennedy Assassination Records Collection","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://www.archives.gov/research/jfk","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-UAP-RG615","name":"NARA Record Group 615 — Unidentified Anomalous Phenomena Records Collection","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://www.archives.gov/research/topics/uaps/rg-615","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-FBI-VAULT","name":"FBI Records: The Vault","owner":"FBI","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://vault.fbi.gov/foia","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NSA-DECLASSIFICATION","name":"NSA Declassification and Transparency Initiatives","owner":"NSA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-DIA-READING-ROOM","name":"DIA FOIA Electronic Reading Room","owner":"DIA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.dia.mil/FOIA/FOIA-Electronic-Reading-Room/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-ODNI-READING-ROOM","name":"ODNI FOIA Reading Room","owner":"ODNI","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.dni.gov/index.php/what-we-do/foia-reading-room","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NRO-READING-ROOM","name":"NRO Electronic Reading Room","owner":"NRO","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.nro.gov/foia-home/foia-resources-reading-room/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NRO-DECLASSIFIED-PROGRAMS","name":"NRO Declassified Programs and Projects","owner":"NRO","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.nro.gov/foia-home/Declassified-NRO-Programs-and-Projects/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-STATE-FRUS","name":"Foreign Relations of the United States","owner":"U.S. State","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"government_publisher","official":true,"locator":"https://history.state.gov/historicaldocuments","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-STATE-FOIA","name":"U.S. Department of State Freedom of Information Act Virtual Reading Room","owner":"U.S. State","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://foia.state.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-DOE-OPENNET","name":"DOE OpenNet","owner":"U.S. DOE","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.osti.gov/opennet/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-DOE-HUMAN-RADIATION","name":"DOE Openness — Human Radiation Experiments (archived site)","owner":"U.S. DOE","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://ehss.energy.gov/ohre/index.html","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NASA-NTRS","name":"NASA Technical Reports Server","owner":"NASA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"government_publisher","official":true,"locator":"https://ntrs.nasa.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-ARMY-FOIA","name":"U.S. Army FOIA Reading Room","owner":"U.S. Army","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://foia.army.mil/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-AIR-FORCE-FOIA","name":"Department of the Air Force FOIA Library","owner":"U.S. Air Force","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.compliance.af.mil/Library/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NAVY-FOIA","name":"Department of the Navy Inspector General FOIA Reading Room","owner":"U.S. Navy","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"originating_agency","official":true,"locator":"https://www.secnav.navy.mil/ig/Pages/foia2.aspx","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-FOIA-GOV","name":"FOIA.gov","owner":"DOJ","jurisdiction":"US","source_class":"official_archive","authority":"official_context","custody_role":"government_publisher","official":true,"locator":"https://www.foia.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-GOVINFO","name":"GovInfo","owner":"GPO","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"government_publisher","official":true,"locator":"https://www.govinfo.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-CONGRESS-GOV","name":"Congress.gov","owner":"U.S. Congress","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"government_publisher","official":true,"locator":"https://www.congress.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-CRS-REPORTS","name":"Congressional Research Service Reports","owner":"CRS","jurisdiction":"US","source_class":"official_archive","authority":"official_context","custody_role":"government_publisher","official":true,"locator":"https://crsreports.congress.gov/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-GAO","name":"U.S. Government Accountability Office Reports and Decisions","owner":"GAO","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"oversight_body","official":true,"locator":"https://www.gao.gov/advanced-search","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-FEDERAL-REGISTER","name":"FederalRegister.gov","owner":"NARA/GPO","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"government_publisher","official":true,"locator":"https://www.federalregister.gov/","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-LOC-FINDING-AIDS","name":"Library of Congress Finding Aids and Digital Collections","owner":"Library of Congress","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_or_donor_custodian","official":true,"locator":"https://findingaids.loc.gov/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-MILITARY","name":"NARA Military Records Research","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"primary_official","custody_role":"legal_custodian","official":true,"locator":"https://www.archives.gov/research/military","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NARA-REDACTION-CODES","name":"NARA / ISCAP Redaction Codes","owner":"NARA","jurisdiction":"US","source_class":"official_archive","authority":"official_context","custody_role":"oversight_body","official":true,"locator":"https://www.archives.gov/declassification/iscap/redaction-codes.html","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-PIDB","name":"Public Interest Declassification Board","owner":"PIDB","jurisdiction":"US","source_class":"official_archive","authority":"official_context","custody_role":"oversight_body","official":true,"locator":"https://www.archives.gov/declassification/pidb","locator_status":"verified","update_model":"periodic","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-NATIONAL-SECURITY-ARCHIVE","name":"National Security Archive","owner":"GWU NSA","jurisdiction":"US","source_class":"secondary_archive","authority":"secondary_discovery","custody_role":"index_and_publisher","official":false,"locator":"https://nsarchive.gwu.edu/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-WILSON-DIGITAL-ARCHIVE","name":"Wilson Center Digital Archive","owner":"Wilson Center","jurisdiction":"International","source_class":"secondary_archive","authority":"secondary_discovery","custody_role":"index_and_publisher","official":false,"locator":"https://digitalarchive.wilsoncenter.org/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-MUCKROCK","name":"MuckRock Requests, FOIA Log Explorer, and Document Collections","owner":"MuckRock","jurisdiction":"US","source_class":"secondary_archive","authority":"secondary_discovery","custody_role":"request_and_release_archive","official":false,"locator":"https://www.muckrock.com/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-INTERNET-ARCHIVE","name":"Internet Archive","owner":"Internet Archive","jurisdiction":"International","source_class":"secondary_archive","authority":"secondary_preservation","custody_role":"preservation_mirror","official":false,"locator":"https://archive.org/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"},{"id":"DGR-SRC-DOCUMENTCLOUD","name":"DocumentCloud","owner":"DocumentCloud","jurisdiction":"International","source_class":"secondary_archive","authority":"secondary_discovery","custody_role":"preservation_mirror","official":false,"locator":"https://www.documentcloud.org/","locator_status":"verified","update_model":"rolling","access_modes":["web"],"release_mechanisms":["official"],"machine_access":{"status":"review","notes":"Verify before use."},"use_for":["discovery"],"limitations":"Item review required.","rights_note":"Item rights review.","safety_note":"Item safety review.","observed_at":"2026-08-07"}]}
+{
+  "schema_version": "0.1.0",
+  "record_type": "declassified_government_source_index",
+  "observed_at": "2026-08-07",
+  "scope_note": "Official and secondary source systems for declassified and public government records.",
+  "publication_boundary": "Metadata and links only unless item-level rights and safety review permits a copy.",
+  "sources": [
+    {
+      "id": "DGR-SRC-CIA-READING-ROOM",
+      "name": "CIA Freedom of Information Act Electronic Reading Room",
+      "owner": "CIA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.cia.gov/readingroom/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-CIA-RESOURCES",
+      "name": "CIA Public Resources",
+      "owner": "CIA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "official_context",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.cia.gov/resources/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-CATALOG",
+      "name": "National Archives Catalog",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://catalog.archives.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-NDC-RELEASE-LISTS",
+      "name": "National Declassification Center Release Lists",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://www.archives.gov/declassification/ndc/release-lists",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-SPECIAL-ACCESS",
+      "name": "NARA Special Access and FOIA",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://www.archives.gov/research/foia",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-PRESIDENTIAL-LIBRARIES",
+      "name": "Presidential Libraries and Presidential Records Access",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://www.archives.gov/presidential-libraries",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-JFK",
+      "name": "President John F. Kennedy Assassination Records Collection",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://www.archives.gov/research/jfk",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-UAP-RG615",
+      "name": "NARA Record Group 615 — Unidentified Anomalous Phenomena Records Collection",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://www.archives.gov/research/topics/uaps/rg-615",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-FBI-VAULT",
+      "name": "FBI Records: The Vault",
+      "owner": "FBI",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://vault.fbi.gov/foia",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NSA-DECLASSIFICATION",
+      "name": "NSA Declassification and Transparency Initiatives",
+      "owner": "NSA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.nsa.gov/Helpful-Links/NSA-FOIA/Declassification-Transparency-Initiatives/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-DIA-READING-ROOM",
+      "name": "DIA FOIA Electronic Reading Room",
+      "owner": "DIA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.dia.mil/FOIA/FOIA-Electronic-Reading-Room/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-ODNI-READING-ROOM",
+      "name": "ODNI FOIA Reading Room",
+      "owner": "ODNI",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.dni.gov/index.php/what-we-do/foia-reading-room",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NRO-READING-ROOM",
+      "name": "NRO Electronic Reading Room",
+      "owner": "NRO",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.nro.gov/foia-home/foia-resources-reading-room/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NRO-DECLASSIFIED-PROGRAMS",
+      "name": "NRO Declassified Programs and Projects",
+      "owner": "NRO",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.nro.gov/foia-home/Declassified-NRO-Programs-and-Projects/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-STATE-FRUS",
+      "name": "Foreign Relations of the United States",
+      "owner": "U.S. State",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://history.state.gov/historicaldocuments",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-STATE-FOIA",
+      "name": "U.S. Department of State Freedom of Information Act Virtual Reading Room",
+      "owner": "U.S. State",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://foia.state.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-DOE-OPENNET",
+      "name": "DOE OpenNet",
+      "owner": "U.S. DOE",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.osti.gov/opennet/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-DOE-HUMAN-RADIATION",
+      "name": "DOE Openness — Human Radiation Experiments (archived site)",
+      "owner": "U.S. DOE",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://ehss.energy.gov/ohre/index.html",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NASA-NTRS",
+      "name": "NASA Technical Reports Server",
+      "owner": "NASA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://ntrs.nasa.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-ARMY-FOIA",
+      "name": "U.S. Army FOIA Reading Room",
+      "owner": "U.S. Army",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://foia.army.mil/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-AIR-FORCE-FOIA",
+      "name": "Department of the Air Force FOIA Library",
+      "owner": "U.S. Air Force",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.compliance.af.mil/Library/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NAVY-FOIA",
+      "name": "Department of the Navy Inspector General FOIA Reading Room",
+      "owner": "U.S. Navy",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.secnav.navy.mil/ig/Pages/foia2.aspx",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-FOIA-GOV",
+      "name": "FOIA.gov",
+      "owner": "DOJ",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "official_context",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://www.foia.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-GOVINFO",
+      "name": "GovInfo",
+      "owner": "GPO",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://www.govinfo.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-CONGRESS-GOV",
+      "name": "Congress.gov",
+      "owner": "U.S. Congress",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://www.congress.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-CRS-REPORTS",
+      "name": "Congressional Research Service Reports",
+      "owner": "CRS",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "official_context",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://crsreports.congress.gov/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-GAO",
+      "name": "U.S. Government Accountability Office Reports and Decisions",
+      "owner": "GAO",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "oversight_body",
+      "official": true,
+      "locator": "https://www.gao.gov/advanced-search",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-FEDERAL-REGISTER",
+      "name": "FederalRegister.gov",
+      "owner": "NARA/GPO",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://www.federalregister.gov/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-LOC-FINDING-AIDS",
+      "name": "Library of Congress Finding Aids and Digital Collections",
+      "owner": "Library of Congress",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_or_donor_custodian",
+      "official": true,
+      "locator": "https://findingaids.loc.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-MILITARY",
+      "name": "NARA Military Records Research",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "legal_custodian",
+      "official": true,
+      "locator": "https://www.archives.gov/research/military",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NARA-REDACTION-CODES",
+      "name": "NARA / ISCAP Redaction Codes",
+      "owner": "NARA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "official_context",
+      "custody_role": "oversight_body",
+      "official": true,
+      "locator": "https://www.archives.gov/declassification/iscap/redaction-codes.html",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-PIDB",
+      "name": "Public Interest Declassification Board",
+      "owner": "PIDB",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "official_context",
+      "custody_role": "oversight_body",
+      "official": true,
+      "locator": "https://www.archives.gov/declassification/pidb",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-NATIONAL-SECURITY-ARCHIVE",
+      "name": "National Security Archive",
+      "owner": "GWU NSA",
+      "jurisdiction": "US",
+      "source_class": "secondary_archive",
+      "authority": "secondary_discovery",
+      "custody_role": "index_and_publisher",
+      "official": false,
+      "locator": "https://nsarchive.gwu.edu/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-WILSON-DIGITAL-ARCHIVE",
+      "name": "Wilson Center Digital Archive",
+      "owner": "Wilson Center",
+      "jurisdiction": "International",
+      "source_class": "secondary_archive",
+      "authority": "secondary_discovery",
+      "custody_role": "index_and_publisher",
+      "official": false,
+      "locator": "https://digitalarchive.wilsoncenter.org/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-MUCKROCK",
+      "name": "MuckRock Requests, FOIA Log Explorer, and Document Collections",
+      "owner": "MuckRock",
+      "jurisdiction": "US",
+      "source_class": "secondary_archive",
+      "authority": "secondary_discovery",
+      "custody_role": "request_and_release_archive",
+      "official": false,
+      "locator": "https://www.muckrock.com/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-INTERNET-ARCHIVE",
+      "name": "Internet Archive",
+      "owner": "Internet Archive",
+      "jurisdiction": "International",
+      "source_class": "secondary_archive",
+      "authority": "secondary_preservation",
+      "custody_role": "preservation_mirror",
+      "official": false,
+      "locator": "https://archive.org/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-DOCUMENTCLOUD",
+      "name": "DocumentCloud",
+      "owner": "DocumentCloud",
+      "jurisdiction": "International",
+      "source_class": "secondary_archive",
+      "authority": "secondary_discovery",
+      "custody_role": "preservation_mirror",
+      "official": false,
+      "locator": "https://www.documentcloud.org/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Verify before use."
+      },
+      "use_for": [
+        "discovery"
+      ],
+      "limitations": "Item review required.",
+      "rights_note": "Item rights review.",
+      "safety_note": "Item safety review.",
+      "observed_at": "2026-08-07"
+    },
+    {
+      "id": "DGR-SRC-USMC-MCPEL",
+      "name": "U.S. Marine Corps Publications Electronic Library (MCPEL)",
+      "owner": "USMC",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.marines.mil/News/Publications/MCPEL/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Official doctrinal PDFs (MCDP 1 Warfighting, MCDP 1-3 Tactics); U.S. Government works under 17 U.S.C. 105."
+      },
+      "use_for": [
+        "doctrine",
+        "strategy",
+        "tactics"
+      ],
+      "limitations": "Verify distribution statement A (approved for public release) and third-party imagery before mirroring.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105); verify embedded third-party figures.",
+      "safety_note": "Public doctrinal publications only; exclude restricted tactical manuals.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-ARMY-APD",
+      "name": "U.S. Army Publishing Directorate (APD)",
+      "owner": "US Army",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://armypubs.army.mil/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Public-release ADP/FM/ATP doctrine (ADP 6-0 Mission Command, FM 3-0, FM 6-0); filter strictly to distribution-A public publications."
+      },
+      "use_for": [
+        "doctrine",
+        "command_and_control",
+        "operations"
+      ],
+      "limitations": "CAC-gated manuals are excluded; index strictly Distribution Statement A public publications.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105) for Distribution A public editions.",
+      "safety_note": "Exclude non-public or hazardous operational manuals.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-CIA-CSI",
+      "name": "CIA Center for the Study of Intelligence (CSI) Publications",
+      "owner": "CIA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.cia.gov/resources/csi/",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Public analytic tradecraft classics including Richards Heuer (Psychology of Intelligence Analysis) and Sherman Kent (Words of Estimative Probability)."
+      },
+      "use_for": [
+        "intelligence_tradecraft",
+        "cognitive_bias",
+        "analytic_calibration"
+      ],
+      "limitations": "Mix of official CSI works and external-author Studies in Intelligence articles; check per-article copyright.",
+      "rights_note": "Item-level rights review required for non-agency contributors; agency-authored CSI monographs are U.S. Gov works.",
+      "safety_note": "Public analytic methodology publications only.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-NASA-LLIS",
+      "name": "NASA Lessons Learned Information System & Mishap Investigation Archives",
+      "owner": "NASA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://llis.nasa.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Pairs with NASA NTRS OpenAPI and annual ntrs-public-metadata NDJSON dumps; covers Rogers Commission (Challenger), Apollo 13, Columbia CAIB, and Mars Climate Orbiter."
+      },
+      "use_for": [
+        "failure_forensics",
+        "systems_engineering",
+        "fault_management"
+      ],
+      "limitations": "Verify individual lesson export controls and embedded contractor media.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105) unless contractor copyright noted.",
+      "safety_note": "Public engineering reliability and mishap-prevention records.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-NTSB-API",
+      "name": "NTSB Accident Investigation Portal & Developer API",
+      "owner": "NTSB",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://developer.ntsb.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Official NTSB Enterprise API (GetCasesByDateRangeV2) and bulk aviation/marine/rail data downloads at data.ntsb.gov."
+      },
+      "use_for": [
+        "failure_forensics",
+        "human_factors",
+        "checklist_discipline"
+      ],
+      "limitations": "Preliminary reports change before final probable-cause adoption; distinguish preliminary vs final dockets.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Exclude graphic victim or witness PII when summarizing dockets.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-CSB",
+      "name": "U.S. Chemical Safety and Hazard Investigation Board (CSB) Investigations",
+      "owner": "CSB",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.csb.gov/investigations/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "No formal REST API; final investigation reports and safety recommendations published as public PDFs (BP Texas City, Macondo/Deepwater Horizon, West Fertilizer)."
+      },
+      "use_for": [
+        "failure_forensics",
+        "process_safety",
+        "organizational_drift"
+      ],
+      "limitations": "No bulk API; inspect final report dates and open recommendation status.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Focus on organizational, instrumentation, and barrier-failure lessons; exclude hazardous synthesis details.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-NRC-ADAMS",
+      "name": "U.S. Nuclear Regulatory Commission ADAMS Public Documents & NUREG Series",
+      "owner": "NRC",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.nrc.gov/reading-rm/adams.html",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Public NUREG safety and human-reliability series including NUREG/CR-1278 (THERP), NUREG-1150 (PRA), and Three Mile Island post-incident reports."
+      },
+      "use_for": [
+        "human_reliability",
+        "probabilistic_risk",
+        "failure_forensics"
+      ],
+      "limitations": "Exclude sensitive safeguards information; index strictly public ADAMS/NUREG collections.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105) for NRC-authored staff reports; check contractor NUREG/CR notices.",
+      "safety_note": "Public human-reliability and risk-methodology records only.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-FAA-SAFETY",
+      "name": "FAA Safety Advisory Circulars & Service Difficulty Reports",
+      "owner": "FAA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.faa.gov/regulations_policies/advisory_circulars",
+      "locator_status": "verified",
+      "update_model": "periodic",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "review",
+        "notes": "Covers AC 120-51E (Crew Resource Management) and public aviation reliability/human-factors circulars."
+      },
+      "use_for": [
+        "crew_resource_management",
+        "human_factors",
+        "aviation_safety"
+      ],
+      "limitations": "Track superseded circular revisions and effective dates.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public safety guidance only.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-OPENFDA",
+      "name": "openFDA Public Adverse-Event, Recall, and Device Failure Datasets",
+      "owner": "FDA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "government_publisher",
+      "official": true,
+      "locator": "https://open.fda.gov/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "CC0-1.0 bulk zipped-JSON manifest at https://api.fda.gov/download.json covering FAERS, MAUDE device failures, and recalls."
+      },
+      "use_for": [
+        "device_failure_forensics",
+        "adverse_events",
+        "clinical_safety"
+      ],
+      "limitations": "Spontaneous adverse-event reports do not establish causal incidence rates without denominator review.",
+      "rights_note": "Dedicated to the public domain under CC0-1.0 per open.fda.gov license terms.",
+      "safety_note": "Aggregate safety telemetry only; never use as medical advice.",
+      "observed_at": "2026-12-29"
+    }
+  ]
+}

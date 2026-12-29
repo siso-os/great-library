@@ -147,6 +147,20 @@ Every source below was observed on 2026-08-07. “Observed” means that the dep
 
 
 
+### Military doctrine, analytic tradecraft, and engineering failure-forensics sources
+
+| Source ID | System | Custody role | Best used for | Key blind spots |
+|---|---|---|---|---|
+| `DGR-SRC-USMC-MCPEL` | [U.S. Marine Corps Publications Electronic Library](https://www.marines.mil/News/Publications/MCPEL/) | `originating_agency` | mission command, maneuver doctrine (`MCDP 1`, `MCDP 1-3`) | Verify Distribution Statement A public release and third-party imagery. |
+| `DGR-SRC-ARMY-APD` | [U.S. Army Publishing Directorate](https://armypubs.army.mil/) | `originating_agency` | public operational doctrine (`ADP 6-0`, `FM 3-0`, `FM 6-0`) | Exclude CAC-gated manuals; index Distribution A only. |
+| `DGR-SRC-CIA-CSI` | [CIA Center for the Study of Intelligence](https://www.cia.gov/resources/csi/) | `originating_agency` | ACH, cognitive-bias defense (Heuer), estimative probability (Kent) | Distinguish agency monographs from external-author journal articles. |
+| `DGR-SRC-NASA-LLIS` | [NASA Lessons Learned & Mishap Archives](https://llis.nasa.gov/) | `originating_agency` | Rogers/Challenger, CAIB, Apollo 13, Mars Climate Orbiter, fault management | Check contractor media rights and export notices per lesson. |
+| `DGR-SRC-NTSB-API` | [NTSB Developer API & Investigation Portal](https://developer.ntsb.gov/) | `originating_agency` | aviation/rail/marine probable-cause reports, human factors, CRM | Separate preliminary findings from adopted final reports. |
+| `DGR-SRC-CSB` | [U.S. Chemical Safety Board Investigations](https://www.csb.gov/investigations/) | `originating_agency` | organizational drift and barrier failure (BP Texas City, Macondo) | No REST API; final reports published as PDFs. |
+| `DGR-SRC-NRC-ADAMS` | [U.S. NRC ADAMS & NUREG Series](https://www.nrc.gov/reading-rm/adams.html) | `originating_agency` | human reliability (`NUREG/CR-1278` THERP), PRA (`NUREG-1150`), TMI | Public ADAMS collections only; check contractor notices. |
+| `DGR-SRC-FAA-SAFETY` | [FAA Safety Advisory Circulars](https://www.faa.gov/regulations_policies/advisory_circulars) | `originating_agency` | Crew Resource Management (`AC 120-51E`), operational safety checklists | Track superseded revisions and effective dates. |
+| `DGR-SRC-OPENFDA` | [openFDA Public Datasets](https://open.fda.gov/) | `government_publisher` | `CC0-1.0` FAERS, MAUDE device failures, and recalls | Spontaneous reporting lacks denominators; never treat as medical advice. |
+
 ## Official source families
 
 ### CIA

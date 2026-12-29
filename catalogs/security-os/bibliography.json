@@ -1329,6 +1329,54 @@
           "url": "https://github.com/SocketDev/socket-cli"
         }
       ]
+    },
+    {
+      "id": "security-os/reading/nist-ai-rmf-1-0",
+      "type": "standard",
+      "title": "NIST AI Risk Management Framework (AI RMF 1.0, NIST AI 100-1)",
+      "year": 2023,
+      "publisher": "NIST",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "domains": [
+        "ai-agentic",
+        "detection-response"
+      ],
+      "invariants": [
+        "Map, Measure, Manage, and Govern AI risks across the full system lifecycle.",
+        "Document intended context of use, failure modes, and human-override boundaries before deployment."
+      ]
+    },
+    {
+      "id": "security-os/reading/cisa-kev-json-feed",
+      "type": "standard",
+      "title": "CISA Known Exploited Vulnerabilities (KEV) Machine-Readable JSON Feed & CSAF Advisories",
+      "year": 2026,
+      "publisher": "CISA",
+      "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+      "domains": [
+        "detection-response",
+        "supply-chain"
+      ],
+      "invariants": [
+        "Prioritize actively exploited CVEs via deterministic JSON feed ingestion rather than manual bulletin scanning.",
+        "Consume structured CSAF v2.0 advisories alongside KEV due dates."
+      ]
+    },
+    {
+      "id": "security-os/reading/nist-nvd-api-v2",
+      "type": "standard",
+      "title": "NIST National Vulnerability Database (NVD) API v2.0",
+      "year": 2026,
+      "publisher": "NIST",
+      "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+      "domains": [
+        "supply-chain",
+        "detection-response"
+      ],
+      "invariants": [
+        "Cross-reference CVE/CPE/CVSS metadata deterministically via NVD v2 REST pagination.",
+        "Pair NVD severity scores with CISA KEV active-exploitation status before setting SLA urgency."
+      ]
     }
   ]
 }

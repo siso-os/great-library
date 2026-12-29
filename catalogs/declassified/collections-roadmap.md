@@ -62,6 +62,15 @@ Every programme must declare its source universe, identifiers, release/version m
 | `DGR-COLL-029` | Withdrawn, Replaced, and Link-Rotting Public Records Watch | P1 | ongoing_or_contested | `DGR-SRC-INTERNET-ARCHIVE` |
 | `DGR-COLL-030` | Foreign Official Declassification and Diplomatic Archives — Phase Two | P2 | ongoing_or_contested | `DGR-SRC-WILSON-DIGITAL-ARCHIVE` |
 
+### Wave 6 — Military doctrine, analytic tradecraft, and engineering failure forensics
+
+| ID | Collection | Priority | Risk | First authoritative source |
+|---|---|---:|---|---|
+| `DGR-COLL-031` | Military Doctrine, Mission Command, and War Tactics Corpus | P0 | standard | `DGR-SRC-USMC-MCPEL` |
+| `DGR-COLL-032` | Intelligence Tradecraft, ACH, and Analytic Calibration | P0 | standard | `DGR-SRC-CIA-CSI` |
+| `DGR-COLL-033` | Aerospace, Aviation, Chemical, and Nuclear Failure Forensics Corpus | P0 | standard | `DGR-SRC-NASA-LLIS` |
+| `DGR-COLL-034` | Clinical Safety, Adverse Events, and Device Failure Telemetry | P1 | standard | `DGR-SRC-OPENFDA` |
+
 ## What each programme must produce
 
 1. A dated source-snapshot manifest with pagination, retries, failures, exclusions, and change detection.
