@@ -53,8 +53,12 @@ class Lifecycle(unittest.TestCase):
             directory = Path(tmp)
             graveyard = directory / "graveyard.jsonl"
             path = directory / "p12.shard.json"
+            path.write_text(json.dumps(self.row))
+            self.assertEqual(len(shards.load(directory, NOW)), 1)
             cut = dict(self.row, stage="cut", cut_reason="failed trial", graveyard_ref="trial-1")
             path.write_text(json.dumps(cut))
+            with self.assertRaisesRegex(ValueError, "graveyard"):
+                shards.load(directory, NOW)
             grave = {k: cut[k] for k in ("id", "cut_reason", "graveyard_ref")}
             for value in ("", json.dumps(dict(grave, graveyard_ref="other"))):
                 graveyard.write_text(value)

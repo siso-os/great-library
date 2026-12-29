@@ -20,7 +20,7 @@ The [schema](../../schemas/shard.schema.json) defines the library profile of `si
 
 Advance one stage per PR from `found` through `reasoned`, `admitted`, `wired` and `proven`. Record the stage entry time and update time in UTC. A wired shard needs a caller and a proven shard needs a proof receipt. Before wiring, review by the deadline in `ttl_days`. To renew, record `renewal.at` and `renewal.reason`. Editing the text alone does not reset the clock.
 
-To retire an idea at any stage, retain its shard as `cut`, remove its search row and append the same `id`, `cut_reason` and `graveyard_ref` to [graveyard.jsonl](shards/graveyard.jsonl). This prevents reintroducing a rejected idea under the same ID.
+To retire an idea at any stage, retain its shard as `cut`, remove its search row and append the same `id`, `cut_reason` and `graveyard_ref` to `shards/graveyard.jsonl` (created on first retirement). This prevents reintroducing a rejected idea under the same ID.
 
 Run the following after editing shard content. The index keeps its own search tags, citation locators and UI Hub filter. The gate rejects stale contract fields, duplicate IDs and missing shards.
 
