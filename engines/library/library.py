@@ -96,8 +96,7 @@ def records(root=ROOT):
     path = root / "catalogs/ui-hub/looks.json"
     for look in json.loads(path.read_text())["looks"]:
         yield f"{rel(path, root)}#{look['i']}", f"{look['n']}: {look['one']}", f"look {look['n']} {look['one']}"
-    shard_files = [p for shelf in ("frontier-patterns", "security-os", "observability-sre-os")
-                   for p in matching(root, files, f"catalogs/{shelf}/shards/**/*.shard.json")]
+    shard_files = matching(root, files, "catalogs/*/shards/**/*.shard.json")
     for p in shard_files:
         shard = json.loads(p.read_text())
         if shard["stage"] != "cut":

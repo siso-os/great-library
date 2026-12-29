@@ -5,6 +5,7 @@
 -- per Work at its best (lowest numeric) tier and retains stable, pipe-delimited
 -- reason lists for both the winning tier and every matched rule.
 
+DROP VIEW IF EXISTS v_colab_eligible_tier1;
 DROP VIEW IF EXISTS v_extraction_queue;
 DROP VIEW IF EXISTS v_tier_candidates;
 DROP VIEW IF EXISTS v_tier3;
@@ -24,7 +25,7 @@ SELECT DISTINCT b.gid, b.title, b.authors, b.issued
 FROM book b
 JOIN book_class c ON c.gid = b.gid
 WHERE b.media_type = 'Text'
-  AND c.section IN ('B','C','D','E','F','H','J','Q','R','T','L');
+  AND c.section IN ('B','C','D','E','F','H','J','K','L','Q','R','T','U','V');
 
 CREATE VIEW v_tier1_essays AS
 SELECT DISTINCT b.gid, b.title, b.authors, b.issued
@@ -157,6 +158,25 @@ SELECT
   ) AS all_reason_list
 FROM best
 JOIN book b ON b.gid = best.gid;
+
+-- Strict US Public Domain gate for cloud/Colab distillation or external compute.
+CREATE VIEW v_colab_eligible_tier1 AS
+SELECT
+  q.gid,
+  q.tier,
+  q.tier_rank,
+  q.title,
+  q.authors,
+  q.issued,
+  q.reason_list,
+  q.reason_count,
+  b.language,
+  b.payload_rights_state
+FROM v_extraction_queue q
+JOIN book b ON b.gid = q.gid
+WHERE q.tier_rank = 1
+  AND b.media_type = 'Text'
+  AND b.payload_rights_state = 'not_restricted_us';
 
 -- ``book.issued`` remains the Project Gutenberg digitisation date, not a print
 -- publication date. Historical prioritisation must use source-grounded edition
