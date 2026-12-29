@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A newly created live repo remains unmapped past 24h, an archived repo stays listed as active in a map, or a downstream finder disagrees with `systems.json`.",
+  "id": "bedrock.verification.single-canonical-repo-map-and-census",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Audit evidence across a 223-repo multi-org footprint (66 live, 157 archived) showed automated census checks (`repo-homes.tsv` + `check_homes.py --offline`) achieved 221/221 accuracy against GitHub, while hand-kept maps drifted badly: 3/10 wrong in capability JSON, 5/11 wrong in ownership JSON, 2/8 archived repos listed as live, 10/10 sampled route paths invalid in a carried-over doc, and 9 separate partial search tools blind to sibling orgs.",
+    "Designate ONE canonical JSON registry (`systems.json`) as the sole edited source: each row carries `system_id`, `house/org`, `repos[]` (`owner/name`), `entry_command`, `owner_lane`, and `state` (`live|archive|data`).",
+    "Run one checker in two modes: `--offline` on every PR (verifying schema, uniqueness, and disk entry-path resolution) and live API check on a daily schedule (verifying every live repo appears in exactly one system or is marked `data`/`archive`, zero archived repos are listed active, zero live repos are unlisted).",
+    "Generate all downstream indexes, ownership maps, capability tables, and agent finder catalogs mechanically from `systems.json` — and DELETE stale hand-kept markdown repo tables once generated."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "GitHub CLI repo list API for live census verification",
+      "ref": "https://cli.github.com/manual/gh_repo_list",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "verification/topology",
+  "success_criteria": "100% of live org repos mapped to exactly 1 system (or data/archive); 0 archived repos marked active; 0 missing entry paths; 0 hand-maintained duplicate repo tables remaining.",
+  "target_consumers": [
+    "multi-repo-orgs",
+    "platform-teams",
+    "codegraph-indexers",
+    "agent-routers"
+  ],
+  "tier": 2,
+  "title": "Single Generated System-to-Repo Census Map Eliminating Hand-Kept Drift",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates N drifting repo maps and redundant finders (measured audit: 15 maps and 9 finders where hand-kept lists had 3/10 to 5/11 false facts, 10/10 stale doc paths, 2/8 archived repos listed live, and 75% missed org repos) by generating every view from one machine-checked registry.",
+  "wired_in": []
+}

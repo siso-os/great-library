@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A tagged release passes the Crater gate yet breaks a clean greenfield init, silently clobbers a consumer's local edit during upgrade, fails CI on macOS/ARM64, or fails downstream lock/doctor verification.",
+  "id": "bedrock.release.crater-consumer-compat-gate",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Minting a release tag before downstream consumer checks pass creates cascading breakage: in the measured 2026-12 baseline, 4/4 consecutive published v2.x tags failed heavy CI and 0/3 downstream consumers could upgrade cleanly.",
+    "Borrow Rust Crater's dual-sided philosophy: before creating tag vX.Y.Z, run the release candidate read-only against 5 canonical sanitized fixtures: (1) greenfield `init`, (2) brownfield `adopt --upgrade` carrying deliberate local edits, (3) dual-lock coexistence (`kit.lock` + `agent-kit.lock`), (4) strict-sandbox consumer CI workflow (checking no untracked local-pointer file leaks and zero secret-leaking template steps), and (5) full monorepo consumer.",
+    "Use a 2-commit certified release protocol: commit 1 lands code + updates receipts, verify passes 100% + 3-platform native smoke (`ubuntu-24.04` x64, `ubuntu-24.04-arm`, `macos-15`) + Crater 5-fixture pass on the EXACT final commit SHA before tag minting.",
+    "Block release promotion (`promote-gate`) unless `runCrater().ok === true` — never leave Crater as an advisory bench probe or manual script.",
+    "Enforce idempotent multi-consumer PR fan-out only from certified green tags: emit one Release Descriptor binding core SHA + companion-kit digest, keep 2 rollback locks, isolate failing consumers from siblings, open <=1 PR per consumer/SHA on double replay, zero direct default-branch writes, target tag-to-PR latency <5 min.",
+    "Pair with strict upgrade-ownership invariants: reject malformed lock entries before planning writes (never silently drop corrupt records), run the same local-edit hash check on repeated `add` as on `upgrade`, emit executable hook test files alongside every declared `*.test.ts` hook glob, and return a non-zero exit status whenever any requested upgrade is skipped due to conflict."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Rust Crater (downstream compatibility testing pattern) | repo=rust-lang/crater | license=MIT OR Apache-2.0",
+      "ref": "https://github.com/rust-lang/crater",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "release/compatibility",
+  "success_criteria": "100% pass across 5 sanitized consumer fixtures + 3-platform smoke on exact tagged SHA; tag_ci_red_count == 0; injected template-workflow error, sandbox local-file leak, adopt local-edit clobber, or dual-lock path clash fails the gate 4/4 times; double-replay fan-out opens <=1 PR per consumer.",
+  "target_consumers": [
+    "library-maintainers",
+    "kit-publishers",
+    "release-automation",
+    "ci-pipelines"
+  ],
+  "tier": 0,
+  "title": "Pre-Tag Dual-Sided Consumer Compatibility Matrix (Crater Gate)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Prevents broken library/kit releases from ever minting a tag (observed baseline: 4/4 consecutive tags red, 0/3 consumers upgraded, local-edit clobber on upgrade) by testing every release candidate read-only against 5 sanitized consumer fixtures plus a 3-platform smoke matrix before tagging.",
+  "wired_in": []
+}

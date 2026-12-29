@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Two compatible glob patterns both claim the same file, a filtered CLI view hides R0 blockers, or an omitted dependents array is treated as empty.",
+  "id": "bedrock.fleet.crossing-mask-scope-check-and-revision-pair-cache",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Wildcard scope-overlap fix: naive glob overlap checks allowed two patterns owning the same tracked file. Adding a conservative compatible prefix/suffix check reduced missed overlaps on 59,139 generated same-directory pairs (7,462 truly sharing >=1 tracked file) from 901 down to 0, with zero weakened blocks and zero extra blocks on the single-star oracle.",
+    "Content-keyed decision reuse across revisions: across 310 first-parent revisions containing only 16 distinct skill trees, keying comparisons by exact input digests reduced classifications from 5,258 to 52 with identical results on every revision. Any edit to local content, upstream content, or upstream deletion invalidated reuse. Real decision keys must bind owner, tenant, policy, verifier version, dependency set, environment, and expiry.",
+    "Analytical pair-comparison ceiling (do NOT over-claim as production speedup!): on 310 real path inventories, naive enumeration = 1,007,796,720 potential comparisons -> literal directory partitioning = 16,867,748 -> cached pair reuse = 59,905 distinct evaluations (16,823x vs naive, 282x vs partitioned — analytic, not observed wall-clock). Amdahl honesty: 1,000x end-to-end requires serial fraction <0.1%; 1,000,000x requires <1 ppm.",
+    "Unfiltered-first router invariant: synthetic probe demonstrated an R3-only filtered view can HIDE six R0 blockers while still exiting 1. Routers must always read/report unfiltered critical blockers first before applying priority filters. Also: never retire an assumption when its `dependents` field is omitted (omission != confirmed empty list!)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "distilled legacy engineering pattern",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "fleet/scope-and-cache",
+  "success_criteria": "Scope checker catches 100% of crossing-mask prefix/suffix overlaps; decision cache invalidates on any local/upstream/policy/expiry change; router surfaces R0/R1 blockers regardless of filter flag; missing dependents blocks retirement.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Crossing-Mask Wildcard Scope Overlap Check (901->0 Misses), Revision Decision Reuse (5,258->52) & Unfiltered-First Router",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Closes silent wildcard lease collisions (901->0 missed overlaps on 59,139 pairs), cuts repeated revision classification 101x (5,258->52), and stops filtered priority views from hiding R0 blockers.",
+  "wired_in": []
+}

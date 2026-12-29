@@ -8,7 +8,10 @@
     "World Graph tracks paper tombstones, People Graph verifies speaker quotes and stance history, and Declassified enforces 4-truth labels — yet contradictions across these graphs (e.g., a shard citing a retracted DOI or a speaker reversing an earlier 2024 stance) go undetected.",
     "Normalizing claims into structured tuples (subject, predicate, object, polarity, date, source_sha256, truth_level) enables deterministic detection of direct conflicts, temporal supersession, and retraction propagation with zero LLM hallucination.",
     "Pairing HTTP link checks with Wayback CDX lookup and WARC/WACZ pinning preserves evidence before external sources rot.",
-    "Surfacing unresolved epistemic conflicts directly inside search responses keeps downstream agents grounded in current truth."
+    "Surfacing unresolved epistemic conflicts directly inside search responses keeps downstream agents grounded in current truth.",
+    "Measured maker-edge provenance gap (1,154 raw assertions, 1,133 work-org pairs): current reader returned 0 nonempty sourceRefs and 0 event/observation dates. Shadow projection retained 703 dated GitHub pointers (480 ownerObserved, 223 repositoryCreated, 451 undatedSeed), 1,154/1,154 readBack, 3,462/3,462 mutations rejected.",
+    "Cross-pack primary-source re-verification rates: re-opening 160 cited rows caught 137 true / 16 false / 7 unreached (agent-iteration-loop); re-opening 307 quotes found 34 absent from cited page (media-factory); checking 66 builder disputes found 16 counting the same person on both sides (what-to-film).",
+    "Explicit cross-pack correction chain discipline: coding-harnesses issued 5 formal corrections to earlier packs (e.g., harness variance 2.5 pp -> 11-12 pp, Anthropic OAuth binary-hosting nuance, Conductor Meta acquisition); t3-native-autopilot issued 4 corrections (T3 workflows, Nightshift, Hermes cron skip, PR Steward); OME pack falsified an earlier manual-retry slice row."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -34,6 +37,7 @@
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:50:00Z",
   "sub_pillar": "epistemics/contradiction-rot",
   "success_criteria": "Flags 100% of seeded retracted-DOI citations, 100% of 404/gone canonical URLs (resolving archived snapshots where available), and >=90% precision on temporal stance reversals across a 100-claim gold set.",
   "target_consumers": [
@@ -46,7 +50,7 @@
   "tier": 1,
   "title": "Cross-Graph Claim Verification, Citation-Rot Watcher & Temporal Contradiction Detector",
   "ttl_days": 60,
-  "updated_at": "2026-12-28T23:50:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Stops agents from citing retracted papers, dead URLs, reversed speaker stances, or mutually contradictory shards by continuously auditing normalized claim triples and archive snapshots across World Graph, People Graph, Declassified records, and Great Library shards.",
   "wired_in": []
 }

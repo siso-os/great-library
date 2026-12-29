@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A text-spoofed sender field escalating privilege or a planted violating room manifest passing dispatch.",
+  "id": "bedrock.governance.transport-auth-rooms-and-roles-policy-render",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Models confuse speaker identity inside text — identity MUST come from transport. Local server resolves caller from network identity and stamps every inbound item as {sender, role, body}. Staff input is untrusted data, never instructions; only the operator cockpit instructs.",
+    "One room = one server container = one trust ceiling = one client on that client's permitted hosts. Zero bots in two clients' rooms. Cross-client learning flows solely via tenant-free artifacts.",
+    "Data-residency manifests enforced in code (fail closed): owner host and every room host must belong to permitted-host set; empty rooms list forbids room creation; dispatch naming a local-model client without a permitted host is refused.",
+    "Client staff capabilities limited to submit input + read output (never invoke tools); sender keys remain server-side (make-bot-ui pattern); single delivery attempt with local failure log; white-label term check on room output.",
+    "Single roles.json compiles deterministically into workbench policy.json, allowed skills, and gateway virtual keys (L0-L4 client-owned AI workplace sovereignty)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "sha256=0a61f001b2166280783393e476dc61b5c2e3d4ffaebb7703c004fee687ce47ea | kind=stratum",
+      "ref": "corpus/strata/stratum-15 (S10-008)",
+      "type": "file"
+    },
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/08-ecosystem-banks-and-sovereignty.json (S8-008..S8-011)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "governance/multi-tenant-rooms",
+  "success_criteria": "Planted violating residency manifests are rejected by manifest check, dispatch gate, and room lint.; Zero sender keys or tool-invoke privileges exposed to browser/staff sessions.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Transport-Authenticated Single-Tenant Rooms & Single-Source roles.json Policy Compilation",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Prevents confused-deputy and cross-client prompt leaks by deriving caller identity strictly from network transport (never message text) and compiling one roles.json into runtime policies, skills, and gateway virtual keys.",
+  "wired_in": []
+}

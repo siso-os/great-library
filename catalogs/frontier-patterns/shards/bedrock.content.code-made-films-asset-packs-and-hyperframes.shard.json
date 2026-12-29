@@ -1,0 +1,112 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Shipping agent-edited video without cut-frame visual checks, bundling share-alike music or Hunyuan3D assets for UK/EU distribution, automating Google Flow, or mass-uploading interchangeable templated videos to YouTube.",
+  "id": "bedrock.content.code-made-films-asset-packs-and-hyperframes",
+  "kind": "url_pack",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Two-format code film pipeline: (1) 'Show the real thing' — screen recording/phone clip/photo + coded titles/arrows/captions via heygen-com/hyperframes, which natively checks overlaps, cut-off words, contrast, dead stretches, and reading speed (fast check ~2s vs 90-280s full); (2) 'Open it up in 3D' — three.js templates (doorlessai/explainer-video, MIT) rendered 1080p frames in 159 ms on M1 GPU (~2h per 25 min film) vs 1.1s on CPU; 82s of 1080p (1,972 frames) rendered in ~3 min + 2-3 min mux with zero model bill. First kit film ~$5.79, second film via cheap agent $0.29; fact-driven daily videos cost $0 to generate.",
+    "Agent video-editing benchmark: best agent finished only 15 of 56 real editing jobs (most failures = quality). Showing the agent timed visual evidence of frames across each cut raised scores by ~+20 points.",
+    "Verified CC0 / permissive asset packs & film sets: Poly Haven (2,405 assets), ambientCG (2,971 assets), Quaternius Downtown City, Tiny Treats, KayKit Forest, Smithsonian 3D (scans), Amazon Berkeley Objects, Framework Laptop 13 CAD (needs mesh conversion + credit), ProsusAI/vending-bench (AI shop simulation). One 13 MB pack (132 pieces from 8 CC0 kits) produced both a daytime street & night city from 48- and 38-line scene scripts.",
+    "Distribution & pricing honesty traps: (1) YouTube new-channel base rates are brutal (19%-30% hit >10k views across 4 topics, median <200; simulation films 13/45 >10k, median 276; 3D how-it-works 5/10 >100k, median 2,908; Exploded Works median 157,456 vs peers ~2,000); (2) YouTube caps 2 channels/phone/year, ban covers all channels, and interchangeable templated videos are ineligible for monetization; (3) NEVER automate Google Flow (may violate ToS; zero-credit Veo 3.1 Lite Lower Priority is manual Ultra 20x / family manager only); (4) NEVER price paid-software savings from third-party blogs (DocuSign yearly saving was $600 too high for 10 seats — maker's own page only!); (5) NEVER estimate repo rewrite cost by LOC on AI-grown repos (a 9-month repo priced at $50M — suppress estimate when >20k LOC/month!).",
+    "Media asset license traps (DO NOT use commercially/automatically): Hunyuan3D (excludes UK and EU!), GrabCAD & BBC sound effects (non-commercial), unDraw (bans automated use), share-alike music (contaminates entire film as share-alike!). Also note medical-appointment reminder benchmark: Hasvold & Wootton 2011 (29 studies: 34% avg / 29% automated / 39% phone reduction in no-shows)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Real thing plus coded titles (HyperFrames)",
+      "ref": "https://github.com/heygen-com/hyperframes",
+      "type": "url"
+    },
+    {
+      "note": "3D in three.js, starting from explainer-video templates",
+      "ref": "https://github.com/doorlessai/explainer-video",
+      "type": "url"
+    },
+    {
+      "note": "Blender driven by agents",
+      "ref": "https://github.com/EL4CTEO/blender-skills",
+      "type": "url"
+    },
+    {
+      "note": "Google video by API",
+      "ref": "https://cloud.google.com/model-garden/pricing",
+      "type": "url"
+    },
+    {
+      "note": "Google Flow by hand",
+      "ref": "https://support.google.com/flow/answer/16526234?hl=en",
+      "type": "url"
+    },
+    {
+      "note": "Open video model on a rented GPU",
+      "ref": "https://github.com/Wan-Video/Wan2.2",
+      "type": "url"
+    },
+    {
+      "note": "vending-bench (AI models run shops)",
+      "ref": "https://github.com/ProsusAI/vending-bench",
+      "type": "url"
+    },
+    {
+      "note": "Framework laptop CAD",
+      "ref": "https://github.com/FrameworkComputer/Framework-Laptop-13",
+      "type": "url"
+    },
+    {
+      "note": "Smithsonian 3D",
+      "ref": "https://3d.si.edu",
+      "type": "url"
+    },
+    {
+      "note": "Tiny Treats and KayKit Forest",
+      "ref": "https://kaylousberg.itch.io/kaykit-forest",
+      "type": "url"
+    },
+    {
+      "note": "Free, tested",
+      "ref": "https://software.sisolabs.space/",
+      "type": "url"
+    },
+    {
+      "note": "We ran 18 agents",
+      "ref": "https://agents.sisolabs.space/kit.json",
+      "type": "url"
+    },
+    {
+      "note": "Two builders, one fight",
+      "ref": "https://library.sisolabs.space/",
+      "type": "url"
+    },
+    {
+      "note": "Poly Haven (2,405 CC0 assets)",
+      "ref": "https://polyhaven.com",
+      "type": "url"
+    },
+    {
+      "note": "ambientCG (2,971 CC0 assets)",
+      "ref": "https://ambientcg.com",
+      "type": "url"
+    },
+    {
+      "note": "Amazon Berkeley Objects 3D dataset",
+      "ref": "https://registry.opendata.aws/berkeley-objects/",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "media/code-made-films",
+  "success_criteria": "Code-made films pass automated HyperFrames overlap/contrast/reading-time checks plus timed cut-frame inspection, cite only CC0/cleared assets (no Hunyuan3D/GrabCAD/BBC/unDraw/SA-music), verify vendor prices on maker pages, and suppress LOC valuation on >20k LOC/mo repos.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "great-library"
+  ],
+  "tier": 2,
+  "title": "Code-Made Films (HyperFrames + Three.js), CC0 Asset Packs, Agent Editing (+20 pts) & Media License Traps",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Turns video/explainer production into deterministic zero-AI-render-cost code pipelines ($0-$0.29/film after kit setup) with machine visual checks (2s vs 90-280s) and verified CC0/commercial asset sources.",
+  "wired_in": []
+}

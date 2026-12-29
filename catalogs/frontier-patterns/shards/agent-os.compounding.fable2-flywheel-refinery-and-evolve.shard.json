@@ -8,7 +8,17 @@
     "3-Stage Information Refinery (siso-ecosystem:packages/compound, 2,329 LOC — currently unwired from Stop hooks): schema.ts enforces strict siso.compound-packet/1 (rejects prose-only returns, unproven laws, secrets/paths), distill.ts cross-maps findings into REINVENTS_TOMBSTONE|SUPERSEDES|DUPLICATE|REINVENTION|RELATED|NOVEL verdicts, promote.ts appends SHA-256-stamped atoms, and stop-gate.ts (exit 2) blocks agent stop until raw dossiers are distilled.",
     "FABLE-2 Zero-LLM Flywheel (siso-ecosystem:packages/flywheel, 1,923 LOC, 10 test suites): siso-next-work.ts routes purely from verified receipts (missing/stale receipt -> R0 refresh item, never an empty queue); siso-shipped-hash.ts strips TS types/comments to separate zero-runtime Z diffs from DELTA diffs; siso-curator-gate.ts evaluates ACCEPT(b->h) exclusively from the BASE tree (never HEAD, ignoring proposer claims); siso-vault.ts writes fail-closed secret-scanned cold attempts & tombstones.",
     "Unforgeable Keep-or-Revert & Deflation Ratchet (siso-ecosystem:packages/evolve, 1,220 LOC): admits candidates ONLY when zero forbidden paths touched, hypothesis not in tombstones.ts, oracle passes 2x consecutively with 0 skips and >=requiredMutantKills, median of 3 bench runs beats currentBest by >=5% WITHOUT beating physicalFloor (lying-benchmark trap!), and deflate.ts strictly shrinks LOC or boosts speed >=5% at non-regressing quality.",
-    "Attributed Outcome Receipts (agent-os:runtime/outcomes/receipt.py on origin/main #20 + P15 signal_class router): classifies failures into quality | environmental | contract_defect | binding_defect | correlated; ONLY quality moves rank_delta, shared cause_id incidents across multiple owners count once with 0 rank penalty, and silence never triggers retirement."
+    "Attributed Outcome Receipts (agent-os:runtime/outcomes/receipt.py on origin/main #20 + P15 signal_class router): classifies failures into quality | environmental | contract_defect | binding_defect | correlated; ONLY quality moves rank_delta, shared cause_id incidents across multiple owners count once with 0 rank penalty, and silence never triggers retirement.",
+    "Open-loop write-only factory anti-pattern (`ATOM-BX-001`): generating dossiers, ledgers, or standalone packages without a closed production actuator yields ~0x or negative ROI — measured across 2,411 LOC of a reasoning package where all 6 core orchestration exports had 0 non-test production callers (`49` dossiers / `1,522,936 B` / `~380,734 tok` yielded only `5` corpus commits; `44` beads had `43` open / `1` closed).",
+    "Collapse overlapping idea backlogs into 1 canonical index + 1 issue ledger (`ATOM-BX-003`/`TOMB-BX-003`): 6 parallel JSON backlogs drifted by `-65 KB (~16.3k tok)` causing 7x idea rediscovery.",
+    "Verifiable Musk Step-2 net-negative LOC discipline (`ATOM-BX-010`): deleting parallel regex rules (`-671`), duplicated kernel internals (`-759`), and byte-identical vendored consumer copies (`-4,129`) yielded `-5,559` gross / `-4,144` net LOC against `+1,415` LOC of 5-dimension architecture additions — proving simplification funds capability.",
+    "Add `evaluateDispatchGuard` as a hard pre-spawn gate enforcing `<500` pinned tokens (499 UTF-8 byte fallback), 0 facts on negative controls, and SHA-256 verification on every corpus entry read (`>=18/20` held-out top-3 recall).",
+    "[measured-metric] dossiers_to_commits",
+    "[measured-metric] think_prod_callers",
+    "[measured-metric] net_loc_delta",
+    "[measured-metric] backlog_drift_kb",
+    "[measured-metric] dispatch_token_cap",
+    "[measured-metric] top3_recall_target"
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -49,6 +59,7 @@
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "compounding/autonomous-loop",
   "success_criteria": "100% of autonomous agent exits pass compound stop-gate; 100% of autonomous PRs pass BASE-tree siso-curator-gate; 0 tombstoned hypotheses retried within 30d; correlated infra outages produce 0 model/module rank penalties.",
   "target_consumers": [
@@ -58,7 +69,7 @@
   "tier": 0,
   "title": "Unified Autonomous Compounding Spine: 3-Stage Refinery, FABLE-2 Flywheel, Evolve Ratchet & Outcome Receipts",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Closes the entire autonomous engineering loop (capture -> distill -> promote -> next-work -> shipped-hash -> BASE-tree curator-gate -> keep/revert/deflate ratchet -> attributed outcome receipts) with pure deterministic math and ZERO LLM judges or proposer self-reports.",
   "wired_in": []
 }

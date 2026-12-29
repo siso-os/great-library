@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any check reports PASS on zero executed assertions, changes Merkle root under row reordering, accepts a primitive JSON value as an empty snapshot, publishes timings from a failed run, or drops corrupt lock rows on write.",
+  "id": "bedrock.verification.merkle-canonicalization-and-nonvacuous-gates",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Non-vacuous suite rule: never equate `passed === total` when `total === 0`. Calling a vaccine/check runner with an empty registry list (`[]`) must return `UNMEASURABLE` (non-zero exit), never green PASS.",
+    "Row-order-invariant Merkle canonicalization: when normalizing nondeterministic IDs (e.g. UUIDs) before hashing database/table snapshots, NEVER assign sequential symbols on first-encounter order prior to sorting row hashes — reversing two rows with distinct UUIDs and distinct payloads swaps the symbols and changes the Merkle root. Canonicalize rows by content/stable key first, or derive permutation-invariant symbol maps, and assert row-permutation invariance in tests.",
+    "CLI boundary validation: never cast parsed `unknown` JSON directly to a snapshot type (`json as Snapshot`). A bare JSON number and an empty `{}` object both have zero enumerable table keys and compare falsely equal; validate tables, row arrays, and record object shapes strictly at the CLI boundary.",
+    "Benchmark timing provenance: never project benchmark outputs down to `{id, p50}` while discarding `exitCode` — refuse to publish status timings if any required benchmark failed. Never validate committed numeric `benchP50Ms` only for `typeof === 'number'` and copy them forward unchanged; bind every published timing to its benchmark input digest and successful run receipt.",
+    "Fail-closed lockfile & upgrade integrity: reject malformed lock records and non-string hashes before planning writes instead of skipping them and overwriting the lock with a reduced state. Enforce the same local-edit hash check on repeated `add` commands as on `upgrade`, and pair every declared `*.test.ts` hook glob with an actually copied and executed test file."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "JSON Schema Draft 2020-12 (boundary validation)",
+      "ref": "https://json-schema.org/draft/2020-12/json-schema-validation",
+      "type": "url"
+    },
+    {
+      "note": "Merkle Tree canonical hashing reference (RFC 9162 CT v2)",
+      "ref": "https://datatracker.ietf.org/doc/html/rfc9162",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "verification/correctness",
+  "success_criteria": "Empty suite returns UNMEASURABLE (exit != 0); reversed-row snapshot permutation yields byte-identical Merkle root; non-object JSON fails CLI schema validation; failed benchmark run blocks timing publication; malformed lock record aborts without overwriting.",
+  "target_consumers": [
+    "snapshot-comparators",
+    "benchmark-publishers",
+    "lockfile-managers",
+    "verification-suites"
+  ],
+  "tier": 1,
+  "title": "Row-Order-Invariant Merkle Canonicalization & Non-Vacuous Evidence Guards",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates subtle silent false-greens where `0/0` empty test suites pass, malformed JSON compares equal to empty snapshots, row permutations corrupt Merkle digests, failed benchmark runs still publish timings, and corrupt lock entries are silently dropped on rewrite.",
+  "wired_in": []
+}

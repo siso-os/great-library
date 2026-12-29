@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A stricter check maintaining 5/5 agent compliance despite known false positives, or a fail-open auth template passing security review.",
+  "id": "agent-os.empirics.agents-at-work-behavioral-laws",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Check enforcement beats prose (S19-039, S19-041): turning the same knowledge into a deterministic check lifted agents 7/24 -> 19/24; on an unseen repo a check lifted 0/32 -> 27/32.",
+    "Zero-setup & zero-false-positive compliance cliff (S19-059, S19-060): a self-contained check requiring only code fixes was obeyed 5/5 (vs 0/5 when it asked the agent to set up tooling); a single false positive collapsed compliance 5/5 -> 0/5 until fixed.",
+    "Cross-repo fix propagation (S19-064): told immediately after commit where the same fault still stands elsewhere, agents fixed it 5/6 times; untold, 0/8.",
+    "Differential double-implementation (S19-043): writing an important rule a second time in simplest form and fuzzing both on thousands of random inputs found 2 faults missed by 118 unit tests.",
+    "Measured blindspots in real agent code: 6/6 webhook endpoints left open when ticket omitted caller auth (S19-044); fail-open secret check `if (key && given !== key)` instead of `if (!key || given !== key)` (S19-045); 1/13 files finished, tested, and wired to nothing (S19-046); 4/18 rate-limiters allow 10 wrong passwords from a stranger to lock out the owner — count account+IP from trusted proxy's last header entry (S19-062).",
+    "Context & retrieval traps: showing closest-miss RAG snippets made answers worse than showing nothing (S19-036); cache-cliff when switching login or idling >5 min re-bills entire history (S19-067); sparse checkouts hide folders — verify against `git ls-tree origin/main <path>` before claiming code is missing (S19-072).",
+    "Kit packaging & upgrade traps (S19-068..071): start business apps from a whole working app (never empty folder); Node refuses raw TypeScript inside node_modules (ship source folders or built JS); rehearse both brownfield (with pixel diff & rollback) and greenfield upgrades before tagging; pair hash-locked foundation with reversible 2am patch rail keyed to base hash and never rename a client's migration.",
+    "Part-list & batching nuance (S19-063, S19-066): showing the full list of finished parts raised reuse sharply without improving planning; building a custom multi-call batching script saved a strong model nothing except where waiting on slow jobs."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/19-agents-at-work.json (S19-001..S19-072)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "evals/empirical-behavior",
+  "success_criteria": "Every newly introduced CI/pre-commit check is tested on a corpus of valid programs for 0 false positives and runs with zero manual setup.; Auth/webhook task specs explicitly name caller authentication or flag human decision.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "Agents at Work: Empirical Measured Compliance, Check-Design & Delivery Laws",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces folklore about prompting with hard measured behavioral ratios showing when checks are obeyed (5/5 vs 0/5), when prose fails, and exact structural pitfalls caught in real agent runs.",
+  "wired_in": []
+}

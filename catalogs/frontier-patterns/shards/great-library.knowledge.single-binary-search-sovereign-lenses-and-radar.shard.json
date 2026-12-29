@@ -8,7 +8,14 @@
     "Single-binary Rust search, KG & object-storage engines (all MIT/Apache-2.0/BSD-3): xerj-org/xerj (single-binary Rust BM25+vector+hybrid+ES-API+MCP), tobi/qmd (SOTA local CLI KB search), Graphify-Labs/graphify & DeusData/codebase-memory-mcp (code+docs->KG), tursodatabase/turso (Rust SQLite rewrite), tobi/walgit (stateless single-binary Git server on S3/GCS), slatedb/slatedb (Rust LSM on S3), vortex-data/vortex (fastest FOSS Parquet successor), s2-streamstore/s2 & cachey, duckdb/ducklake, firecrawl/anydoc & pdf-inspector (MIT Rust Office/PDF->MD — note main firecrawl is AGPL!), and agent-os siso-codegraphd (2.44s cold index, 69 ms reindex, 1.1 ms find, 0.9 ms callers).",
     "Two-Stroke Grounded Reasoning (COMBO-02/06/08): Stroke 1 (<1 ms local) triggers canonical siso.realm-pack/1 decision operators & counterspells; Stroke 2 (151-1,012 ms, 100 B-24.5 KB) runs parallel zero-auth HTTP-206 Parquet/XML/SPARQL/XBRL micro-lenses (big_patent, SEC XBRL, eCFR, CELLAR, PMC S3 Range, ClinicalTrials, OFAC) using Quickwit single-Range hotcache zone-maps (11.4x footer cut) + 6-gate zero-fabrication quote verification (775/775 quotes exact, 0% drift).",
     "Self-Stacking OSS Radar & Custody (siso-ecosystem:packages/radar, 2,279 LOC, 7 tests): harvest.ts plans isolated cap-box trials; judge.ts requires >=5 paired interleaved runs, >=1.5x speedup or >=30% token cut, >=0 kill-rate delta before promoting; collect-labs.ts stores content-addressed raw sources with offline byte-range verification; license-deny.api.ts blocks 71 copyleft/dead-package traps.",
-    "Open Commons record contract: every Great Library entry binds 40-char commit SHA, verified permissive LICENSE, reproduction status (reported|observed|replicated|disputed|expired|withdrawn), and expiry — offline library.py find/pull already indexes 219 verified permissive repos + 62 traps."
+    "Open Commons record contract: every Great Library entry binds 40-char commit SHA, verified permissive LICENSE, reproduction status (reported|observed|replicated|disputed|expired|withdrawn), and expiry — offline library.py find/pull already indexes 219 verified permissive repos + 62 traps.",
+    "Live DuckDB v2.0.1 `httpfs` & `hyparquet` zero-disk byte benchmarks (0 B stored): HF IMDB `SELECT count(*)` = `64.2 KiB` (1 HEAD + 2 GET, `~0.3%` of file); `GROUP BY label` = `164.2 KiB` (1 HEAD + 26 GET, `~0.8%`); `hyparquet` 1,000-row `label` slice = `99 B / 314ms`; Overture `2026-11-18.0` places bbox count over a metro area = `48.2 MiB` in 72 GETs (`~0.42%` of `11.22 GiB` across 16 files); GBIF occurrence `LIMIT 3` = `64.7 KiB / 1.60s`; HN auto-parquet `LIMIT 3` = `23.3 KiB / 2.85s`; 8-byte Parquet trailer probe = `880ms` (`PAR1`).",
+    "[measured-metric] hf_count_share_pct",
+    "[measured-metric] hf_groupby_share_pct",
+    "[measured-metric] overture_bbox_share_pct",
+    "[measured-metric] hyparquet_1k_slice_bytes",
+    "[measured-metric] gbif_limit3_kib",
+    "[measured-metric] hn_limit3_kib"
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -54,6 +61,7 @@
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "knowledge/search-and-lenses",
   "success_criteria": "Local realm-pack lookup <1 ms; live HTTP-206 range lens <1.1s and <25 KB; 0 fabricated quotes/URLs; 0 unlicensed/copyleft repos enter permissive shelf; OSS promotions require >=5 paired runs with >=1.5x speedup or >=30% token cut.",
   "target_consumers": [
@@ -64,7 +72,7 @@
   "tier": 1,
   "title": "2026 Single-Binary Hybrid Search/Storage, Two-Stroke HTTP-206 Sovereign Lenses, Codegraphd & OSS Radar",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Replaces sprawling search/vector/wiki stacks with single-binary Rust hybrid engines (1.1 ms codegraph find), cuts live primary-record wire transfer 416,845x via zero-auth HTTP-206 Range lenses (<1.1s, <25 KB), and automates paired-benchmark OSS upgrades.",
   "wired_in": []
 }

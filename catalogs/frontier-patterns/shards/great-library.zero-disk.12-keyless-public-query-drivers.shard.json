@@ -1,0 +1,78 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A driver embeds unbounded `COUNT(*)` against QLever, concatenates raw SQL into ClickHouse Play, assumes `default.pypi` holds download counts, or silently treats a 401/429/202 bot-challenge as empty valid data.",
+  "id": "great-library.zero-disk.12-keyless-public-query-drivers",
+  "kind": "url_pack",
+  "pillar": "great-library",
+  "reasoning": [
+    "Top 12 Keyless PASS Drivers (probed 2026-12-10 cold TLS baseline 213-290ms; use keep-alive `undici` Agent per origin for warm speed):",
+    "1) `clickhouse-play` (`https://play.clickhouse.com/?user=play`, POST, `readonly=1`, `max_execution_time=60`, `max_result_rows=1e6`, `max_rows_to_read=2e10`): `github_events` **11,205,768,729 rows** (fresh within ~4h), `hackernews_changes_items` 100.7M (`LIMIT 1 BY id` for dedup), `hackernews` 37.2M, `pypi` 1.03B (file metadata, NOT downloads!), `dns` 2.19B, `tranco` 1.8B, `repos` 13.0M, `uk_price_paid` 31.2M; median **420ms wall / 18ms server**. Gotcha: `actor_login` not in sort key (full 11.2B scan ~1.5s server).",
+    "2) `qlever-wikidata` (`https://qlever.dev/api/wikidata`, CC0): **129,351,153 entities**, **451,228** P2002 X handles (255,964 humans), **17,896** P2037 GitHub, **7,506** both, **2,068,103** P496 ORCID; 20-row founder join **665ms (426ms server)**. CRITICAL budget trap: **30s/60s** & **600s/3600s** per-client query-time limit (observed **1,079s lockout** from unbounded `COUNT(*)`!). Always send `LIMIT`, try exact then `LCASE` on P2002, keep ~8s/min client bucket, parse retry-seconds JSON, fallback to WDQS (5.2-9.2s).",
+    "3) `deps-dev` (`https://api.deps.dev/v3`, CC-BY-4.0): npm/PyPI/Cargo/Go/Maven/NuGet + OpenSSF Scorecard; version **328ms**, project **470ms**, deps 890ms, advisory 720ms, v3alpha dependents 995ms. Gotcha: always pin version (bare `/packages/react` takes 7.4s).",
+    "4) `osv` (`https://api.osv.dev/v1`, CC-BY-4.0): `/querybatch` PURL batch of 2 in **590ms**, single detail 1.67s.",
+    "5) `gleif` (`https://api.gleif.org/api/v1`, CC0): **3,523,451 LEIs**, name search **518ms**, fuzzy 670ms, Level-2 ownership children 3.1s (404 on parent = no reported parent).",
+    "6) `wikidata-search` (`wbsearchentities`, CC0, **1,081ms**) to resolve names -> QIDs without burning QLever budget.",
+    "7) `wikipedia-rest` (CC-BY-SA-4.0, **599ms**) summary + QID bridge.",
+    "8) `federal-register` (US public domain, **615ms**) US regulation timeline.",
+    "9) `crossref` (CC0 metadata, **972ms**, polite `mailto`, **189,715,556 works**).",
+    "10) `hf-hub` (`huggingface.co/api`, per-repo licence, models 520ms-1.6s, datasets **556ms**, daily_papers 1.1s).",
+    "11) `qlever-osm` (`qlever.dev/api/osm-planet`, ODbL, 659,539 `amenity=cafe` in **400ms / 2ms server**, shares QLever budget).",
+    "12) `wayback-cdx` (`web.archive.org/cdx/search/cdx`, link-only metadata, 813ms-2.0s).",
+    "Bench (valid, slower/metered/niche, 20 engines): `sec-edgar` (1.5-6.2s, needs declared UA), `sec-efts` (6.7s), `openalex` (**metered: $0.10/day/IP anon**, reports `meta.cost_usd`; free key $1/day), `hf-datasets-server` `/search` (546ms-1.85s), `worldbank` (941ms), `eurostat` (820ms), `oecd` (1.48s), `qlever-dblp` (1.59B triples, 172ms server), `sparql-dblp` (845ms), `wdqs` (5.2-9.2s fallback), `usaspending` (flaky 1.09s/30s TO), `orcid-public` (2.9s), `pubmed-eutils` (41.57M citations, 2.7s), `openrouter-models` (474 models, 2.5s), `ia-advancedsearch` (53.67M texts, 1.19s), `openlibrary` (1.73s), `itunes-podcasts` (734ms), `github-advisories` (830ms, 60 req/h), `arxiv` (3s spacing), `commoncrawl-index` (7.4-8.9s).",
+    "Dropped / Do NOT wire as keyless (13 engines): `qlever-uniprot` (503), `qlever-pubmed` (403), `qlever-wikimedia-commons` (timeout), `opensanctions` API (401 key), `companies-house` (401 key), `courtlistener` v4 (401 key), `fred` (400 key / conn 000), `imf-datamapper` (403 Akamai), `dblp-rest` (202 Anubis bot wall — use SPARQL instead!), `semantic-scholar` (429 anon pool), `podcastindex` (401 key), `crt.sh` (502/45s timeout), `europepmc` (17.3s)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "ClickHouse Playground SQL API | license=Apache-2.0",
+      "ref": "https://clickhouse.com/docs/get-started/sample-datasets/playground",
+      "type": "url"
+    },
+    {
+      "note": "QLever Wikidata SPARQL endpoint | license=Apache-2.0",
+      "ref": "https://qlever.dev/wikidata",
+      "type": "url"
+    },
+    {
+      "note": "Google deps.dev v3 API | license=CC-BY-4.0",
+      "ref": "https://docs.deps.dev/api/v3/",
+      "type": "url"
+    },
+    {
+      "note": "OSV.dev vulnerability query API | license=CC-BY-4.0",
+      "ref": "https://google.github.io/osv.dev/post-v1-query/",
+      "type": "url"
+    },
+    {
+      "note": "GLEIF LEI API v1 | license=CC0",
+      "ref": "https://www.gleif.org/en/lei-data/gleif-api",
+      "type": "url"
+    },
+    {
+      "note": "Crossref REST API | license=CC0",
+      "ref": "https://api.crossref.org/works",
+      "type": "url"
+    },
+    {
+      "note": "OpenAlex API authentication & metering",
+      "ref": "https://help.openalex.org/api/authentication/",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "zero-disk/public-drivers",
+  "success_criteria": "All 12 primary drivers respond within declared latency/budget ceilings using zero API keys and parameterized/escaped queries; QLever client bucket prevents 429 lockout; OpenAlex metering reads `meta.cost_usd`; zero calls target the 13 dropped endpoints.",
+  "target_consumers": [
+    "world-graphs",
+    "research-agents",
+    "entity-resolvers",
+    "supply-chain-auditors"
+  ],
+  "tier": 1,
+  "title": "Live-Verified Roster of 12 Keyless Public Query Engines (Plus 20 Bench & 13 Dropped)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Turns 11.2B GitHub events, 129.35M Wikidata entities, 189.7M Crossref works, 3.52M LEIs, 100.7M HN items, and global package/CVE graphs into sub-second zero-auth HTTPS API calls with 0 local storage — complete with exact rate-limit traps and 13 failed endpoints so nobody wastes weeks re-probing dead APIs.",
+  "wired_in": []
+}

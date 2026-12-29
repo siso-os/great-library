@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An adopted dependency pulls in archived Kuzu, broken DuckPGQ on 2.0.1, or commercializes CC-BY-NC OpenSanctions data under an MIT export sink.",
+  "id": "great-library.zero-disk.oss-columnar-and-entity-stack",
+  "kind": "url_pack",
+  "pillar": "great-library",
+  "reasoning": [
+    "In-process engine benchmark (DuckDB v2.0.1, 50x `SELECT 42`): `execFileSync('duckdb', ['-json','-c', ...])` = `1,273ms` (~25ms/query, 8 MiB stdout cap, JSON round-trip) vs `@duckdb/node-api@2.0.1-r.1` (MIT, ~65 MB native binding, 16ms open) = **`11ms` (~0.2ms/query, ~115x faster)**, cold remote `GROUP BY` 8.3s. Note: reserve `node-api` for local/multi-query analytics; use `hyparquet` where JS transport must strictly enforce HTTP range byte budgets.",
+    "Adopt — Pure-JS Remote Range Readers: `hyparam/hyparquet@1.35.0` (MIT, 986★, zero deps, 532 KB / 314 KB unpacked; `99 B` 1k-row column slice in `314ms`), `hyparquet-compressors@1.1.5` (MIT, fzstd/hysnappy), `hyparam/icebird@0.10.5` (MIT, Iceberg peeks).",
+    "Adopt — Lakehouse & Catalogs: `duckdb/ducklake` (MIT, 3,444★, verified ATTACH + CREATE TABLE + `snapshots()` on DuckDB 2.0.1; note `SET extension_directory` deprecated warning; full ext set ~359 MB binaries), `awslabs/open-data-registry` (Apache-2.0, 1,848★, 1,511 YAMLs), `OvertureMaps` STAC 1.1.0 (MIT), `huggingface/dataset-viewer` (Apache-2.0, 914★, `/parquet` + `/filter` 0.70s / 1,042 B).",
+    "Adopt — Entity Resolution, Schema & Lineage: `opensanctions/followthemoney@4.11.3` (MIT, 129★, JS + YAML canonical entity/edge types; **CAUTION: FtM CODE is MIT, OpenSanctions DATA is CC-BY-NC!**), `opensanctions/nomenklatura` (MIT, 276★, merge-judgement graph pattern), `opensanctions/rigour` (MIT, 74★, name/address/ID normalizers to port to TS), `moj-analytical-services/splink` (MIT, 2,629★, Fellegi-Sunter SQL compiled for DuckDB backend), `OpenLineage/OpenLineage` (Apache-2.0, 2,818★, JSON Schemas for lineage facets).",
+    "Explicitly Rejected / Deferred (with live evidence): `kuzudb/kuzu` (MIT, 4,024★ — **ARCHIVED 2025-10-10**, watch fork `LadybugDB/ladybug` `@ladybugdb/core@0.23.1` MIT), `cwida/duckpgq-extension` (MIT, 519★ — **`CREATE PROPERTY GRAPH` Parser Error on DuckDB 2.0.1**, use recursive CTEs `USING KEY`), `vortex-data/vortex` (Apache-2.0, 3,389★ — no npm package, 404), `opensanctions/yente` (needs ES/OpenSearch, port scoring only), `graphrag`/`LightRAG`/`graphiti` (LLM-cost/server deps, borrow bi-temporal edge idea only), `parquet-wasm` (heavier than hyparquet), `datafusion`/`polars` Node bindings (lag Rust core), `quackosm` (PBF download violates zero-disk)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "duckdb/duckdb-node-neo (@duckdb/node-api@2.0.1-r.1) | license=MIT",
+      "ref": "https://github.com/duckdb/duckdb-node-neo",
+      "type": "url"
+    },
+    {
+      "note": "duckdb/ducklake | license=MIT",
+      "ref": "https://github.com/duckdb/ducklake",
+      "type": "url"
+    },
+    {
+      "note": "hyparam/hyparquet | license=MIT",
+      "ref": "https://github.com/hyparam/hyparquet",
+      "type": "url"
+    },
+    {
+      "note": "opensanctions/followthemoney | license=MIT",
+      "ref": "https://github.com/opensanctions/followthemoney",
+      "type": "url"
+    },
+    {
+      "note": "moj-analytical-services/splink | license=MIT",
+      "ref": "https://github.com/moj-analytical-services/splink",
+      "type": "url"
+    },
+    {
+      "note": "OpenLineage/OpenLineage | license=Apache-2.0",
+      "ref": "https://github.com/OpenLineage/OpenLineage",
+      "type": "url"
+    },
+    {
+      "note": "awslabs/open-data-registry | license=Apache-2.0",
+      "ref": "https://github.com/awslabs/open-data-registry",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "zero-disk/oss-stack",
+  "success_criteria": "Every adopted package carries verified MIT/Apache-2.0 license with zero GPL/AGPL contagion; `@duckdb/node-api` or `hyparquet` replaces CLI-spawn loops where appropriate; rejected libraries stay blocked from new PRs until upstream blockers clear (e.g., DuckPGQ 2.0.1 parser fix).",
+  "target_consumers": [
+    "data-engineering",
+    "knowledge-graphs",
+    "analytics-engines",
+    "oss-scouts"
+  ],
+  "tier": 1,
+  "title": "Benchmarked Zero-Disk Columnar, Lakehouse & Entity-Resolution OSS Stack (MIT/Apache-2.0)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces 25ms-per-query CLI spawns and bespoke ER/lineage code with `@duckdb/node-api` (115x faster: 11ms vs 1,273ms for 50 queries), pure-JS zero-dep `hyparquet` (99 B column slice), DuckLake snapshots, and MIT Fellegi-Sunter / FollowTheMoney schemas — while saving weeks via explicit rejections (`kuzu` archived, `duckpgq` broken on 2.0.1).",
+  "wired_in": []
+}

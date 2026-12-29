@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A blinded A/B showing a custom notation beats typed host code on first-pass validity and law violations at equal tokens while passing escape-hatch and 60-min clean-checkout handover audits; or a zero-caller package earning measured gain in accepted outcomes per loaded dollar.",
+  "id": "bedrock.architecture.compiler-as-harness-and-buy-hard-cap",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "English carries intent, the host language (TypeScript, SQL, Luau) carries structure, and checkers (types, lints, gates, provers) carry laws — avoid brittle stringly JSON DSLs.",
+    "Cost(S) = upkeep + N*c*(1/pi - 1) + sum(residual leaks) + gap tax. A custom JSON DSL has low pi (out-of-distribution) and growing gap tax; a host-language Dune-style framework has high pi, near-zero gaps, and cheap rules.",
+    "A notation earns its own grammar only if it encodes semantics the host's types, lint, and whole-program pass over a finite IR cannot check. It earns its own language only if a high-loss hazard is semantic, frequent, and unsound to check due to escape hatches (any, casts, raw SQL, FFI, UI slots). On audited hazards, zero slices crossed the language bar.",
+    "Out-of-distribution language adoption gate (watch status until all hold): public inspectable evals with held-out semantics + host interop or hosted target + acceptable license + same-budget blinded A/B >=25% better accepted work/token + independent maintainer clean-checkout drill (patch, deploy, rollback in 60 min with agency access removed). Required agency-owned runtime compiler/interpreter/registry is an automatic reject.",
+    "Factories multiply velocity by product-market fit; at zero PMF they multiply zero. Phase-based feature share caps: client pre-launch <=70% behind flag/gate, client soak 0%, client post-launch <=30%, internal platform <=20%. Measure accepted, deployed client outcomes per engineering day and reviewer-hour — not split PR count."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "sha256=0a61f001b2166280783393e476dc61b5c2e3d4ffaebb7703c004fee687ce47ea | kind=stratum",
+      "ref": "corpus/strata/stratum-15 (S10-001, S10-002, S10-003)",
+      "type": "file"
+    },
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/12-harness-ci-and-ops-patterns.json (S12-019..S12-024)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "architecture/compiler-harness",
+  "success_criteria": "Every banned pattern maps to one typed primitive and one lint whose error names the fix, backed by a planted fixture it must catch.; CI types merged-PR titles (feat, fix, perf, test, unship, chore) and reports monthly feature share per repo against phase caps.; Every flag, tool, job, and skill carries an owner, last-used date, and 14/30-day internal-PMF test; zero usage triggers archival.",
+  "target_consumers": [
+    "bedrock",
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Compiler-as-Agent-Harness T1-T5 Boundary, Clean-Checkout Handover Gate & Phase-Based Feature Caps",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops premature custom DSLs and pre-PMF platform bloat by proving mathematically when a typed host-language framework outperforms a new grammar, and caps internal platform feature work at <=20% so engineering capacity stays welded to verified user outcomes.",
+  "wired_in": []
+}

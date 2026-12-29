@@ -8,7 +8,9 @@
     "Unified Rust media & control plane (all MIT/Apache-2.0): anomalyco/isocast (half OBS CPU & 1/7th RAM: 26.1%/88 MiB vs 68.2%/619 MiB at 1080p60; 500 ms crash-safe fMP4 + unlinked-FD recovery; Wasmtime plugins; Tailscale pinned-key remote; 11 Blood BS.1770-4 audio QA binaries), moq-dev/moq (<300 ms Media-over-QUIC), bluenviron/mediamtx (Go MoQ+SRT+WebRTC+RTMP+LL-HLS), algesten/str0m (Sans-I/O DST-testable Rust WebRTC) + dimpl (Sans-I/O DTLS).",
     "Two-lock density, privacy commit & minimal freeze diagnostics: replacing server media alone while keeping 7 headless Chromium tabs (4,456 MiB) yields 1x density; pairing <=28 MiB combined Rust core with demand-driven typed per-duty browser retirement unlocks 9.3x-28x density. Privacy cutoff uses monotonic boot generation, default-denied rooms, pending-batch/IDR purge, and atomic temp+fsync+rename+dir-fsync seal BEFORE ACK (0/306 private leaks vs 408 unguarded). Use 5 monotonic counters (source/encode/receive/decode/presentation) and explicitly return 'unknown' whenever two histories are indistinguishable.",
     "Offline zero-cloud speech & dictation (all MIT/Apache-2.0): anomalyco/hex (Wayland/Hyprland aarch64 dictation with phonetic 'hex vocabulary add TERM --sounds-like' beam biasing, NEON Stockham RFFT, INT8 ONNX CleanupTaggerV3.1 preserving URLs/flags at 0 LLM latency, shared /streams PCM API), anomalyco/transcribe.cpp (16+ STT families incl. local Vietnamese moonshine-vi, Sortformer diarization, Silero VAD v6.2), 0xShug0/audio.cpp (pure C++ ggml TTS/STT/VAD), k2-fsa/OmniVoice (600+ language TTS), cactus-compute/cactus (<50 MB edge multimodal).",
-    "Non-Remotion programmatic video & creative suite (all MIT/Apache-2.0): anomalyco/bloodshot (~5 MB deterministic native film binaries with zero-GPU ms CPU linter checking clipping/overlaps/WCAG 2.3.1 flash safety), dmtrKovalenko/fframes (Rust Remotion replacement), nexu-io/html-video & openmotion, storytold/{filmcraft,photocraft,vectorcraft,pdfcraft}, heygen-com/hyperframes, kitlangton/psychopomp, getopenscreen/openscreen."
+    "Non-Remotion programmatic video & creative suite (all MIT/Apache-2.0): anomalyco/bloodshot (~5 MB deterministic native film binaries with zero-GPU ms CPU linter checking clipping/overlaps/WCAG 2.3.1 flash safety), dmtrKovalenko/fframes (Rust Remotion replacement), nexu-io/html-video & openmotion, storytold/{filmcraft,photocraft,vectorcraft,pdfcraft}, heygen-com/hyperframes, kitlangton/psychopomp, getopenscreen/openscreen.",
+    "Measured multi-stage per-tenant RAM ladder on a 24,031 MiB host (3,072 MiB system reserve -> 20,959 MiB tenant share, 648 MiB heal reserve): (0) Always-on legacy: 11,024 MiB active / 9,384 MiB idle (0 of 20 tenants fit; OOMs at idle); (1) Sleep off-air headless browsers: 6,856 MiB active / 130 MiB idle (72x idle reduction; 2 active per box); (2) Saved-key API adapters replacing on-air browsers: 4,456 MiB active / 130 MiB idle (~2.5x active density gain vs always-on).",
+    "Explicit multi-resource admission formulas: CPU usable headroom 70% of cores; NIC usable share 70% of link (measured camera 720p30 = 3.0 Mbps in + 3.0 * destinations out; plane admission reserve = 6.0 Mbps in + 4.7 * destinations out); Postgres pool budget = 99 shared overhead + 4 * tenants <= 400 max_connections (socket proxy cap 240)."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -46,20 +48,28 @@
       "note": "MIT Rust Remotion replacement",
       "ref": "https://github.com/dmtrKovalenko/fframes",
       "type": "url"
+    },
+    {
+      "note": "Generalized from 216-verdict box-capacity crucible and integer capacity formulas (NIC/RAM/CPU/PG headroom).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "media/streaming-voice-video",
   "success_criteria": "0 private frames at public sinks across kill-before/after-fsync drills; 0 false confident freeze diagnoses on indistinguishable counter pairs; 0 external egress on local STT/TTS; 0 Remotion/AGPL dependencies in creative pipeline.",
   "target_consumers": [
     "bedrock",
     "great-library",
-    "agent-os"
+    "agent-os",
+    "bedrock/media",
+    "bedrock/machine-kernel"
   ],
   "tier": 1,
   "title": "Unified Rust Media Plane (isocast/MoQ/str0m), Zero-Cloud Voice (hex/audio.cpp) & Non-Remotion Video",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Delivers 9.3x-28x server density (when paired with demand-driven browser retirement), 20x lower edge RSS, 2,500x faster inline audio/freeze telemetry, 100% local privacy-compliant multilingual voice dictation, and zero-Remotion-fee programmatic video.",
   "wired_in": []
 }

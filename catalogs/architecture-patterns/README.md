@@ -1,6 +1,6 @@
 # Architecture patterns
 
-The 15 [reasoning shards](shards/) supply the contracts in the [search index](entries.json). Each gives a decision rule, observable success criteria and a counterexample that would defeat the claim. The criteria are proposed acceptance tests. The pilot measurements describe individual samples.
+The 15 [reasoning shards](shards/) supply the contracts in the [search index](entries.json). Each gives a decision rule, observable success criteria and a counterexample that would defeat the claim. The criteria are proposed acceptance tests. The pilot measurements describe individual samples. The [intake ledger](DISTILL-LEDGER.jsonl) records the SHA-256 of the December 29 update to the [VOID contract](shards/void.shard.json).
 
 Under ADR-0031, the library holds the reference material while the `pillar` field names the domain that would implement the contract. Use the shelf during design and review. Deployed software must work with the library switched off.
 

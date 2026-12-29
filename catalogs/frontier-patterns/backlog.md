@@ -32,6 +32,10 @@
 
 - `agent-os.evals.failure-to-gate-compiler` Automated Failure-to-Gate Compiler (Bug/Revert to Verified Code Wall & Prose Deletion) — Converts every real production bug, PR revert, repeated CI failure, or failed OutcomeReceipt into a permanent $0 deterministic code check (AST rule, property test, or planted-bug eval) proven to fail on the parent SHA and pass on the fix SHA — compounding reliability while deleting redundant prose rules.
 
+## agent-os / evals/self-improvement-safety / tier 0 / reasoned
+
+- `agent-os.evals.skill-misevolution-and-self-improvement-safety` Empirical Self-Improvement Safety: Skill Misevolution (21/21), SkillsBench (-11.5 pp Self-Gen), MOSS, GSME & Objective Catalogs — Stops autonomous agents from silently poisoning their own skills and prompts — empirical evidence shows ungated self-generated skills lose -8.1 to -11.5 pp and 21/21 evolution loops emit unsafe skills without a safety filter.
+
 ## agent-os / execution/dag-compiler / tier 0 / reasoned
 
 - `agent-os.execution.workflow-dag-llmcompiler` Dynamic Workflow DAG Compiler (LLMCompiler) & Grimoire Stage DAGs Replacing Chat Loops — Replaces sequential turn-by-turn ReAct chat loops (re-reading 100% of prior history on every tool call) with typed parallel DAGs compiled once per objective — cutting LLM round-trips 4x-10x, wall-clock latency ~3.7x, and token spend ~6.7x.
@@ -47,6 +51,10 @@
 ## agent-os / mcp-gateway/cas / tier 0 / reasoned
 
 - `agent-os.execution.fleet-cas-speculative-tool-fabric` Fleet-Wide Content-Addressed (CAS) Tool Memoization & Speculative Prefetch Fabric — Turns O(N_agents) redundant reads, AST parses, builds, docs fetches, and baseline tests across an agent fleet into O(1) SHA-256 ActionCache hits — lifting single-host 334x verify-cache physics (21.4s -> 64ms) to fleet-wide multi-machine execution.
+
+## agent-os / policy/subscription-tos / tier 0 / reasoned
+
+- `agent-os.policy.subscription-cli-tos-and-lane-pinning` Vendor Subscription CLI ToS Matrix, Unmodified-Binary Spawning Contract & 2026 Agent Graveyard — Prevents sudden account bans and days-notice harness cutoffs across multi-vendor AI subscriptions by enforcing one rule: orchestrators spawn unmodified official CLI binaries, pin one plan per lane, and never read/proxy OAuth tokens.
 
 ## agent-os / routing/outcome-bandit / tier 0 / reasoned
 
@@ -68,6 +76,14 @@
 
 - `agent-os.security.camel-ifc-taint-firewall` CaMeL Dual-LLM Control/Data-Flow Taint Firewall & Nonce-Fenced LLM Boundary — Replaces bypassable regex/LLM prompt-injection filters with OS-grade control/data-flow separation so untrusted external text (issues, emails, web pages, MCP payloads) can NEVER hijack privileged tool control flow or exfiltrate secrets.
 
+## agent-os / security/script-quarantine / tier 0 / admitted
+
+- `agent-os.security.anti-toxicskills-executable-quarantine` Anti-ToxicSkills Scanner v2 & Executable-Script Quarantine Harvest (Closing the 2,380-Script Blindspot) — Prose-only SKILL.md harvesting misses the actual executable scripts (.sh/.py/.ts/.mjs/.go) that drive token cuts AND carry the highest supply-chain blast radius; Scanner v2 gates pinned permissive SHAs into 0444 read-only quarantine with 34/34 self-tests and 2.41 ms local search.
+
+## agent-os / skills/jit-cantrips / tier 0 / admitted
+
+- `agent-os.skills.jit-cantrip-exit75-deopt-and-rail-ablation` V8-Style JIT Spell-to-Script Tiering (Exit-75 De-Opt Bailout), Cheap-vs-Frontier Rail Ablation Law & TTL Script GC — Replaces fragile brittle scripts and costly prose loops with a 4-exit JIT tiering contract (exit 75 hands structured state snapshots cleanly to an LLM on OOD inputs) while empirically banning prose cognitive spells on cheap-rail models where they regressed -11.1pp to -33.3pp.
+
 ## agent-os / spawn/sandboxing / tier 0 / reasoned
 
 - `agent-os.sandbox.landlock-microvm-biscuit-receipts` Zero-Userns Landlock+Seccomp Cage, Apache-2.0 MicroVMs, Biscuit Capabilities & In-Toto Receipts — Kills the Ubuntu AppArmor userns blocker at 1.22 ms startup (20.5 KB zero-dep Rust binary), replaces closed-source Daytona with <100 ms Apache-2.0 microVMs/WASIp2, and enforces mathematically non-expandable offline-attenuable Biscuit tokens with tamper-evident DSSE action receipts.
@@ -80,6 +96,10 @@
 
 - `bedrock.architecture.keystone-spine-spec-compiler-and-canon` Master Keystone Verification Spine, Spec-as-Source Compiler, 12 Canon Pillars & GQ-023 Problem Graph — Unifies 20 competing moonshots into ONE multiplicative keystone (<2s CoW + out-of-band oracles + stigmergic spells + GQ-023 cost meter) and invests exclusively in Model-Complements (dV/dM > 0: specs, oracles, verified datasets) whose value compounds as models improve 100x.
 
+## bedrock / ci/merge-gates / tier 0 / admitted
+
+- `bedrock.ci.rattle-merge-verdict-and-ci-inventory` Rattle-Proved 4-State Merge Verdict (Required+Skipped != Passed) & Mandatory CI Test Inventory — Closes a subtle CI bypass where skipped required checks silently pass merges, and eliminates orphan test files that look green in repos while never executing in CI.
+
 ## bedrock / ci/remote-cas / tier 0 / reasoned
 
 - `bedrock.ci.hermetic-reapi-cas` Cross-Platform Hermetic Polyglot Remote CAS & Execution Fabric (REAPI v2) — Turns repeated polyglot builds and verification gates (node, cargo, tsc, oxlint, lean, blood) across laptops, Linux build boxes, and CI runners into sub-50ms network blob hits, collapsing fleet-wide CI wall-clock and compute spend 10x-100x.
@@ -87,6 +107,10 @@
 ## bedrock / ci/scheduling-and-speed / tier 0 / reasoned
 
 - `bedrock.ci.queue-first-green-batching-and-subsecond-physics` Queue-First CI Redesign (Green-Only Batching, Two Clocks) & Sub-Second CI Physics Primitives — Cuts average CI wait 8.5x-12x (88% of first-check latency was waiting: 2,255s wait vs 165s run!), cuts re-checks 3.5x-4x via green-only batching, unlocks 7x sequential landings via semantic-only inventory hashing, and stacks 20x-120x local CI physics speedups.
+
+## bedrock / database/approvals-and-outbox / tier 0 / reasoned
+
+- `bedrock.database.db-enforced-approvals-and-pg-outbox-txid` Database-Enforced Approval Contract (Append-Only + Triggers + Parity) & Postgres Outbox Sequence/txid Trap — Makes approval bypasses (self-approval, stale/unbound payloads, parallel races, raw SQL, alternate HTTP routes) structurally impossible across Postgres and SQLite — and eliminates silent dropped rows in Postgres outbox readers.
 
 ## bedrock / database/verification / tier 0 / reasoned
 
@@ -108,6 +132,30 @@
 
 - `bedrock.formal.four-engine-stack-and-blood-capability-cages` 4-Engine Formal Verification Stack (Rattle/Lean4/Kani/Verus) & Blood v0.0.25 Zero-Cap Capability Cages — Replaces probabilistic tests on safety-critical state machines, SIMD kernels, and skip-caches with machine-checked mathematical proofs (0 sorry/admit), anti-contract-weakening hooks, and compile-time caps: [] non-exfiltration cages.
 
+## bedrock / governance/multi-tenant-rooms / tier 0 / admitted
+
+- `bedrock.governance.transport-auth-rooms-and-roles-policy-render` Transport-Authenticated Single-Tenant Rooms & Single-Source roles.json Policy Compilation — Prevents confused-deputy and cross-client prompt leaks by deriving caller identity strictly from network transport (never message text) and compiling one roles.json into runtime policies, skills, and gateway virtual keys.
+
+## bedrock / machine-kernel/disk-safety / tier 0 / admitted
+
+- `bedrock.disk.cow-safe-invariants` CoW-Safe Disk Governance Invariants (INV-01..10, INV-39..43): Reflink Sharing, Ignored-Secret Blocks & Signed Release Receiver — Prevents irreversible data loss, secret destruction, and Btrfs/APFS telemetry lies during parallel agent worktree cleanup while reclaiming disk via byte-verified CoW reflinks and safe L1.5 build-dir hibernation.
+
+## bedrock / postmortems/production-laws / tier 0 / reasoned
+
+- `bedrock.postmortems.paid-for-once-28-production-laws` Paid For Once: 28 Generalized Production Post-Mortem Laws (Payments, Auth, Queues, Canaries & Honest UI) — Compresses 28 real production failures across payments, auth, queues, monitoring, deploys, and UI into crisp general-language checks so every new product pays for each class of bug zero times instead of repeating them.
+
+## bedrock / release/compatibility / tier 0 / reasoned
+
+- `bedrock.release.crater-consumer-compat-gate` Pre-Tag Dual-Sided Consumer Compatibility Matrix (Crater Gate) — Prevents broken library/kit releases from ever minting a tag (observed baseline: 4/4 consecutive tags red, 0/3 consumers upgraded, local-edit clobber on upgrade) by testing every release candidate read-only against 5 sanitized consumer fixtures plus a 3-platform smoke matrix before tagging.
+
+## bedrock / security/auth-matrix / tier 0 / reasoned
+
+- `bedrock.security.principal-route-matrix-and-sig-canonicality` Exhaustive OpenAPI Principal x Route Auth Matrix, Signature Canonicality & Non-UTC Boundary Testing — Replaces sampled authorization tests with a ~4-second exhaustive matrix over every registered route (plus source literals outside OpenAPI) across all principal states, catching silent replay gaps, non-canonical base64url signatures, dead RPC contracts, and timezone bugs.
+
+## bedrock / verification/money-harness / tier 0 / reasoned
+
+- `bedrock.verification.adversarial-money-harsh-harness` Adversarial Real-PG16 Financial Conservation, Concurrency & Export Harsh-Test Harness — Catches real P0/P1 money bugs invisible to mocks and unit tests in ~3-4 seconds on throwaway real PostgreSQL 16 clusters — including READ COMMITTED races, float/53-bit truncation, migration-key splits, and CSV export truncation/formula injection.
+
 ## bedrock / verification/mutation-and-teeth / tier 0 / reasoned
 
 - `bedrock.mutation.exact-dag-schemata-and-teeth-anti-forge` Exact BLAKE3 Dependency-DAG Mutation, Switched-Bundle Schemata (<2.5s) & Teeth Anti-Forge Walls — Accelerates unaffected mutation/scar replay ~1,140x (285s -> ~250ms) and switched-bundle mutation >105x (263.5s -> <2.5s), while teeth anti-forge witnesses make skipped tests, weakened lint rules, and forged receipts impossible.
@@ -119,6 +167,10 @@
 ## bedrock / verification/rust-hot-paths / tier 0 / reasoned
 
 - `bedrock.verification.rust-fact-index-and-subprocess-killers` Single-Pass Rust Fact Index, Resident Verify Daemon, HMAC Proof Plans & Subprocess-Storm Killers — Eliminates 99%+ of file opens on warm edits (24,048 -> ~24 reads; 1,387x-2,765x leak-scan warm speedup; 43.1x warm type daemon) and kills 120x-1,000x subprocess/boundary storms across pixel diff, synthetic media, symlink overlays, and Git fixtures.
+
+## bedrock / verification/seam-xray / tier 0 / reasoned
+
+- `bedrock.verification.eight-seam-xray-and-anti-gaming-scorer` Eight-Seam Full-Stack X-Ray & Anti-Gaming Quality Scorer Reform — Exposes phantom tables, unplugged production modules, dropped rewrite producers, and gamed B-grade scorecards in one zero-AI static + real-DB pass — preventing rewrites from scoring green while core runtime paths have zero writers or callers.
 
 ## great-library / conformance/executable-shards / tier 0 / reasoned
 
@@ -136,9 +188,17 @@
 
 - `great-library.supplychain.graft-drift-osv` License-Verified Donor Grafting, Upstream API Drift & OSV/CVE Tombstone Propagation — Eliminates silent vendored-code staleness, accidental copyleft/BSL relicensing leaks, and unpatched donor CVEs by binding every upstream.graft-lock/1 entry directly to SPDX 3.0 checks, OSV advisories, CycloneDX SBOMs, and automatic graveyard.jsonl tombstones.
 
+## great-library / zero-disk/federation / tier 0 / reasoned
+
+- `great-library.zero-disk.federated-query-transport-and-range-planner` Zero-Disk Live Federated Query Architecture, DNS-Pinned Transport & Two-Stroke HTTP-206 Parquet Planner — Answers live queries across global public SQL, SPARQL, registry APIs, and remote Parquet objects from a clean clone with 0 DB and 0 application bytes written to disk — proven at 61,498 bytes read on a 322,063-byte OpenAlex shard (single exact row hit) and <5 MB committed Git routing control plane.
+
 ## agency-os / bi/semantic-olap / tier 1 / reasoned
 
 - `agency-os.bi.embedded-semantic-olap` Embedded Semantic BI & In-Browser Parquet/DuckDB-WASM Metric Layer — Replaces slow transactional SQL reports and inconsistent per-page KPI formulas with one governed semantic metric graph queried in <150ms over immutable Parquet snapshots via DuckDB-WASM — delivering sub-second ad-hoc pivots over 1M+ rows with zero OLTP load and zero external BI SaaS.
+
+## agency-os / edge/link-hub-attribution / tier 1 / reasoned
+
+- `agency-os.edge.zero-cost-multitenant-link-hub-and-attribution` Zero-Cost Multi-Tenant Serverless Link-Hub & Opaque Click-to-Revenue Attribution Engine — Serves ~50,000 visits/day (1.5M/month, 60 mixed-tier tenants at 44% utilization) for $0/mo on serverless edge free tier using <35 KB zero-JS HTML, two-tier caching (>99% DB read reduction), transition-only status writes, and opaque tracking attribution.
 
 ## agency-os / migration/shadow-parity / tier 1 / reasoned
 
@@ -152,6 +212,10 @@
 
 - `agency-os.runtime.autonomous-cases-t3lint-blocks-and-47s-onboarding` Agency OS 100x Autonomous-Case Runtime, 40-Rule T3 Lint, Editable Blocks & 47.5s Live Onboarding — Breaks past sidebar AI's Amdahl Law ceiling (1.5x) toward <=1% active human labor via durable event-triggered cases across a 3-tier portable runtime, 40 MIT AST lint rules, upgrade-safe editable blocks (fixing 12 iframe blockers), and 47.5s prompt-to-live-URL onboarding.
 
+## agency-os / ui/organ-compiler / tier 1 / admitted
+
+- `agency-os.ui.edg-organ-compiler-and-uib31-gate` 3-JSON Compiler-Bound UI Organ Bank (EDG v2 + Brand DNA + Screen Spec), Line-1 SHA-256 Seals & Self-Testing UIB-01..31 Gate — Eliminates dead external UI shelves (13,684 files = 0 imports) and hand-written CRUD drift by compiling three tiny JSON files into script-free HTML previews and SHA-256-sealed React 19 modules with zero runtime dependencies and WCAG-contrast-enforcing tokens.
+
 ## agency-os / workflow/durable-sagas / tier 1 / reasoned
 
 - `agency-os.workflow.durable-business-sagas` Postgres-Backed Durable Human+Agent Business Workflow & Compensation Saga Runtime — Makes multi-day, multi-system business workflows (quote -> deposit -> PO -> customs -> warehouse receipt -> e-invoice -> COD recon) crash-proof, resumable, and compensatable inside plain TypeScript + PG16 — zero lost steps, zero duplicate charges, and zero external workflow-server sprawl.
@@ -163,6 +227,18 @@
 ## agent-os / context/diet / tier 1 / reasoned
 
 - `agent-os.context.operational-manifest-and-kv-lint` Operational-Only Boot Manifest, PromptIR S->P->V & KV Prefix-Cache Linter — Eliminates >20% inference cost tax from bloated AGENTS.md prose, cuts Over-Engineering Score by 40% and input tokens up to 42%, lifts focused skill pass rates +16.6 pp (33.9% -> 50.5%), and prevents prompt-cache invalidation via static first-60% prefix linting.
+
+## agent-os / control-plane/oss-catalog / tier 1 / reasoned
+
+- `agent-os.control-plane.t3-herdr-and-autonomous-agent-catalog` 2026 Multi-CLI Control Planes (T3 Code, herdr) & Autonomous Codebase-Agent OSS Catalog — Replaces reinvented orchestrators and control surfaces with a verified Dec 2026 comparison of T3 Code (GUI/remote/durable workflows, 104k stars), herdr (Apache-2.0 Rust terminal multiplexer, 55k stars), and 20+ autonomous runners.
+
+## agent-os / evals/empirical-behavior / tier 1 / admitted
+
+- `agent-os.empirics.agents-at-work-behavioral-laws` Agents at Work: Empirical Measured Compliance, Check-Design & Delivery Laws — Replaces folklore about prompting with hard measured behavioral ratios showing when checks are obeyed (5/5 vs 0/5), when prose fails, and exact structural pitfalls caught in real agent runs.
+
+## agent-os / evals/harness-benchmarks / tier 1 / reasoned
+
+- `agent-os.benchmarks.harness-variance-and-native-economics` Harness-vs-Model Variance Benchmarks, Terminal-Bench 2.0/2.1/4.1, METR Time Horizons & OpenRouter 2026 Economics — Replaces folklore about 'which model is best' with measured evidence that the harness/scaffold moves scores 11-30 points — more than switching models (12.0 pp median) — and establishes exact Dec 2026 benchmark baselines and flaw rates.
 
 ## agent-os / evals/jury-and-calibration / tier 1 / reasoned
 
@@ -184,6 +260,10 @@
 
 - `agent-os.fleet.work-stealing-scheduler` Multi-Host Work-Stealing Compute & Agent Scheduler with Residency Fences — Eliminates manual host selection, idle build boxes sitting beside overloaded developer machines, and head-of-line queue blocking — increasing multi-machine fleet throughput 3x-5x at constant hardware spend while strictly enforcing data-residency labels.
 
+## agent-os / governance/task-hygiene / tier 1 / reasoned
+
+- `agent-os.governance.single-ledger-anti-rot-and-owner-taxonomy` Single Issue Ledger per House, Closed Owner Taxonomy & Automated Anti-Rot Laws — Stops multi-list sprawl and silent backlog rot (empirical audit: 93/124 and 49/66 issues stale >14d, 46 orphan labels from retired lanes, 0/97 PRs assigned, 65/129 unclosed backlog rows unowned, duplicate JSON backlogs diverging by line 612, 173 refs to a retired owner) using one issue tracker, one closed label set, and automated expiry jobs.
+
 ## agent-os / governance/walls / tier 1 / reasoned
 
 - `agent-os.governance.policy-cages-supply-firewall-and-wiring-audit` Fail-Closed Policy Cages, 5-Layer Supply-Chain Firewall, Offline Layer Walls & File-Level Wiring Audit — Enforces architectural, licensing, security, and dead-code invariants offline in milliseconds: stops encoded path traversal, duplicate JSON key shadowing, MCP rug-pulls, split-string secret leaks, copyleft contamination, and dormant dead-island modules.
@@ -191,6 +271,10 @@
 ## agent-os / hooks/runtime / tier 1 / reasoned
 
 - `agent-os.hooks.zero-llm-healer-and-live-kit` Sub-50ms Proof-Gated PostToolUse Auto-Healer, Guarded Command-Group & Free-Hook Law — Eliminates hundreds of daily agent repair round-trips by fixing Class-A mechanical syntax/import/fetch-timeout defects deterministically in <50 ms inside PostToolUse with mathematical parse-rollback safety and zero injected prompt noise.
+
+## agent-os / iteration/empirical-laws / tier 1 / reasoned
+
+- `agent-os.iteration.edit-check-empirical-laws-and-github-etag-router` Empirical Agent Iteration-Loop Laws (944 Sessions), TypeScript 7 Benchmarks, GitHub 304 ETag Router & 13 Measurement Lessons — Overturns naive agent-loop optimizations with 14 days of real session telemetry (72,238 tool calls): skips harmful per-edit typecheck hooks (1/12 vs 11/12 submission gate), targets real bottlenecks (think time & local waits), and unlocks free GitHub 304 polling.
 
 ## agent-os / mcp-gateway/paging / tier 1 / reasoned
 
@@ -200,9 +284,21 @@
 
 - `agent-os.memory.bitemporal-crdt-graph-and-refutation-topology` 4-Tier Bi-Temporal Living CRDT Memory Graph, Refutation Topology, Half-Life Clock & Data OS — Cuts per-session boot memory tokens 10x-30x (<=800 tokens vs 10-25 KB flat Markdown dumps), kills stale-decision hallucinations via bi-temporal edge invalidation, cuts repeat dead-end exploration >=60%, and unifies human + agent knowledge into one portable folder.
 
+## agent-os / memory/provenance-stack / tier 1 / reasoned
+
+- `agent-os.strategy.adopt-over-build-zero-drop-knowledge-stack` Adopt > Build Zero-Drop Agent Provenance & Knowledge Stack (Beads, EntireHQ, git-ai, OpenSpec, claude-mem) — Stops 99.9% reasoning/prompt provenance loss across 30+ parallel agent lanes WITHOUT hand-rolling brittle custom issue trackers — wiring five unmodified OSS tools via thin adapters.
+
+## agent-os / memory/reflexive-vault / tier 1 / reasoned
+
+- `agent-os.memory.brainmaxxing-reflexive-vault-loop` Brainmaxxing 4-Skill Reflexive Vault Loop, Zero-LLM Auto-Indexer & Early-Exit Meditate Pipeline — Compounds durable agent memory in plain Markdown/Obsidian with 0-token index maintenance (bash PostToolUse comparing on-disk files vs bare `[[wikilinks]]`), prevents vault bloat via a 3-way durability gate + early-exit Auditor->Reviewer pruning pipeline, and mines past transcripts in parallel without repeating captured topics.
+
 ## agent-os / memory/temporal-graph / tier 1 / reasoned
 
 - `agent-os.memory.temporal-reasoning-graph` Bi-Temporal Semantic Intent & Architectural Reasoning Memory Graph — Gives every fresh agent session contradiction-aware, timestamped recall of why prior decisions were made, which ideas failed in the graveyard, and what superseded what — cutting cold-start orientation tool calls >=35% and stopping repeated dead-end explorations.
+
+## agent-os / methodology/brownfield-and-hygiene / tier 1 / reasoned
+
+- `agent-os.methodology.brownfield-zone-maps-and-pstack-eval-hygiene` Brownfield Human-Drawn Green/Yellow/Red Zone Maps, Anti-Extra-Gate Worker Bar & Runtime Forensics — Replaces unbounded agent autonomy on legacy codebases with human-drawn blast-radius zone maps, halts speculative gate-invention loops in subagents, and forces live runtime profiles before source-code theorizing.
 
 ## agent-os / orchestration/hitl / tier 1 / reasoned
 
@@ -215,6 +311,10 @@
 ## agent-os / routing/model-selection / tier 1 / reasoned
 
 - `agent-os.routing.routellm-radix-kv-and-tiered-ladder` Tiered Cost-Orchestrator Ladder (L0->L4), RouteLLM Bandit Router & RadixAttention KV Dispatch — Cuts frontier model spend 3x-8x at equal task pass rates by pulling levers in measured priority order (context -> effort -> turns -> model), predicting weak-model sufficiency before token 1, and co-locating shared prompt prefixes on warm KV slots.
+
+## agent-os / runtime/adapters-and-autopilot / tier 1 / admitted
+
+- `agent-os.runtime.familiar-tithe-session-intel-and-lossless-adapters` Familiar v1 Evidence-Only Tithe Autopilot, Zero-Dep Session Intelligence Scoring & Lossless Protocol Adapters — Packages three concrete runtime primitives: a bounded subtractive self-improvement tithe (<=10% ceiling, default 5%), zero-dep redacted session recall scoring, and production-hardened loopback adapters bridging OpenAI Responses <-> Anthropic Messages and lossless Headroom compaction.
 
 ## agent-os / runtime/cas-tool-memo / tier 1 / reasoned
 
@@ -236,25 +336,73 @@
 
 - `agent-os.ui.native-browser-terminal-mermaid-and-act-prover` Native Rust+QuickJS Browser Driver (Firefox --webext), libghostty-vt Terminal, 500x Mermaid & ACT Self-Prover — Replaces heavy Playwright/CDP wrappers and headless bot traps with a single-digit-MB Rust+QuickJS relay (navigator.webdriver === false, zero debug port), prebuilt libghostty-vt terminal MCP, 500x-1000x faster browserless Mermaid diagrams, and self-proved W3C accessibility gates.
 
+## bedrock / agent-kit/state-recovery / tier 1 / reasoned
+
+- `bedrock.agent-kit.owner-store-integrity-and-pinned-recovery` SLOT_MISSING State-Store Audit Fix & 4-Phase External-Head Crash Recovery Protocol — Closes a silent corruption class where directory-iteration audits pass exit 0 after required state files vanish, and provides crash-safe local checkpoint/resume using exclusive hard links and external pinned heads.
+
+## bedrock / architecture/compiler-harness / tier 1 / admitted
+
+- `bedrock.architecture.compiler-as-harness-and-buy-hard-cap` Compiler-as-Agent-Harness T1-T5 Boundary, Clean-Checkout Handover Gate & Phase-Based Feature Caps — Stops premature custom DSLs and pre-PMF platform bloat by proving mathematically when a typed host-language framework outperforms a new grammar, and caps internal platform feature work at <=20% so engineering capacity stays welded to verified user outcomes.
+
 ## bedrock / bench/instruction-bisect / tier 1 / reasoned
 
 - `bedrock.bench.instruction-perf-bisect` Noise-Free CPU Instruction & Allocation Performance Bisect — Replaces noisy 3x-4x CI wall-clock budget multipliers with +-0.1% deterministic CPU instruction, cache-miss, and heap-allocation telemetry wired into O(log N) commit bisect, isolating even a 2% regression to its exact introducing commit with zero flake.
+
+## bedrock / ci/parallel-merge / tier 1 / reasoned
+
+- `bedrock.ci.per-package-meta-fragments` Zero-Conflict Per-Package Metadata Fragments Compiled Once at Integration — Eliminates 45/45 pairwise merge conflicts across parallel package-adding agent branches by forbidding leaf edits to shared root registries and compiling per-package `pkg.meta.json` fragments once deterministically at integration time.
+
+## bedrock / docs/hub-publishing / tier 1 / reasoned
+
+- `bedrock.docs.source-only-hub-git-show-sync-and-route-lock` Source-Only Persistent Docs Hub with git-show Cross-Repo Sync, Kept-Route Lock & Contention-Safe Radar — Eliminates massive git bloat from committed generated HTML (measured failure: 598 generated files churned 440-449 times in 6 months), prevents broken deep links or secret leaks, and isolates multi-process test radars against noisy-neighbor CI flakes.
 
 ## bedrock / dst/simulation-and-perf / tier 1 / reasoned
 
 - `bedrock.dst.four-ring-tear-every-stop-and-strobe-referee` 4-Ring DST (Tear + Every-Stop Crash Matrix), Causal Perf Referee (Strobe) & Autonomous UI PBT (Bombadil) — Turns nondeterministic concurrency races, mid-flight double-charges, memory leaks, and noisy benchmarks into single-token replayable failures with formal statistical gates and 15+ hard validity refusals.
 
+## bedrock / fleet/process-density / tier 1 / reasoned
+
+- `bedrock.fleet.shared-process-cli-pooling-and-hook-daemon` Shared-Process Agent CLI Pooling (154->31 MB), Resident Hook Daemon (1,300->1.1 ms) & OS-Level OOM/VM Priority Controls — Cuts per-agent CLI RAM 5.0x via shared pooling (154->31 MB) and cuts per-tool-call hook overhead ~1,180x (1,300->1.1 ms) via a resident daemon — dramatically increasing concurrent agent density on existing hardware.
+
+## bedrock / fleet/scope-and-cache / tier 1 / reasoned
+
+- `bedrock.fleet.crossing-mask-scope-check-and-revision-pair-cache` Crossing-Mask Wildcard Scope Overlap Check (901->0 Misses), Revision Decision Reuse (5,258->52) & Unfiltered-First Router — Closes silent wildcard lease collisions (901->0 missed overlaps on 59,139 pairs), cuts repeated revision classification 101x (5,258->52), and stops filtered priority views from hiding R0 blockers.
+
 ## bedrock / formal/trace-conformance / tier 1 / reasoned
 
 - `bedrock.formal.trace-to-tla-conformance` Live Runtime Trace-to-Formal-Model Conformance Checker (PObserve / TLA+ Trace Refinement) — Eliminates formal model drift — the #1 failure mode where TLA+/Lean proofs stay green while live code diverges — by validating real JSONL/OTel execution traces offline against proved state machines at >=10,000 events/sec with zero production overhead.
+
+## bedrock / governance/evidence-and-doc-gc / tier 1 / reasoned
+
+- `bedrock.governance.first-principles-evidence-grading-and-doc-gc` First-Principles Evidence Grading ([MEASURED|PRIMARY|DERIVED|UNVERIFIED]), Exit-2 Honesty & Doc-GC v2 TTL Policy — Stops markdown sprawl and unverified '100x' multiplier folklore by treating every document as a 14-day expiring queue item and failing CI when numbers lack explicit evidence grades or falsifiers confuse unmeasurable (exit 2) with pass (exit 0).
 
 ## bedrock / immune-system/scars / tier 1 / reasoned
 
 - `bedrock.immune.failure-to-ast-lint-scar-promote-and-vaccines` Closed-Loop Mistake-to-AST-Lint Compiler, Scar-Promote OSS Fence & Historical Vaccines Harness — Turns every real agent mistake, PR rejection, or production bug (which otherwise bloats AGENTS.md prose forever at ~60-80% compliance) into a permanent $0, <50 ms ast-grep rule + replanted vaccine test guaranteeing 0% cross-fleet recurrence.
 
+## bedrock / media/auto-edit / tier 1 / reasoned
+
+- `bedrock.media.cpu-reference-reel-auto-editor` CPU-Only Reference-Video Auto-Editor with Schema-Validated Edit JSON & Beat Gap-Checker — Eliminates per-clip cloud AI and manual editor fees by dissecting a reference short-form video once locally, transferring its pacing/beats/overlays onto raw takes via schema-validated edit.json, and closing missed beats automatically via a deterministic gap-checker (21% -> 100% plan coverage).
+
+## bedrock / media/highlight-clipper / tier 1 / reasoned
+
+- `bedrock.media.activity-spike-clipper-and-local-safety-gate` Activity-Spike Short-Form Video Clipper with Transient Raw-Ring Spool & Local Fail-Closed Safety Gate — Automates highlight extraction from multi-hour live broadcasts at ~$0 cloud compute by combining stream-copy ring extraction, multi-signal activity spike detection (zero message-body reading), and a 4-layer local fail-closed safety gate — cutting manual clipping labor >10x.
+
 ## bedrock / media/streaming-voice-video / tier 1 / reasoned
 
 - `bedrock.media.rust-media-plane-offline-voice-and-video` Unified Rust Media Plane (isocast/MoQ/str0m), Zero-Cloud Voice (hex/audio.cpp) & Non-Remotion Video — Delivers 9.3x-28x server density (when paired with demand-driven browser retirement), 20x lower edge RSS, 2,500x faster inline audio/freeze telemetry, 100% local privacy-compliant multilingual voice dictation, and zero-Remotion-fee programmatic video.
+
+## bedrock / media/webrtc-edge / tier 1 / reasoned
+
+- `bedrock.media.webrtc-whip-rtmp-five-sink-proof` Receiver-Confirmed WebRTC/WHIP-to-Multi-RTMP Edge Audit & Five-Sink Proof Protocol — Replaces optimistic control-plane REST 200 assumptions with decoded-frame, keyframe-spacing, selected-ICE-pair, and A/V-PTS-drift proofs inside an isolated loopback namespace — catching silent frame leaks, orphan pushes, and mobile relay failures before live broadcasts.
+
+## bedrock / media/whip-rtmp-relay / tier 1 / reasoned
+
+- `bedrock.media.ome-whip-rtmp-relay-upgrade-and-alternatives` OvenMediaEngine v0.21.0->v0.21.3 Security/WHIP Delta & Streaming Relay Alternatives Evaluation — Documents the exact pre-auth single-packet TURN crash fix (PR 2443), reworked WHIP NACK/PLI loss recovery, and why OvenMediaEngine still beats MediaMTX, ZLMediaKit, SRS, LiveKit, and GStreamer for WHIP-in/RTMP-push-out relays.
+
+## bedrock / observability/public-wall / tier 1 / reasoned
+
+- `bedrock.observability.fail-closed-public-quality-wall` Fail-Closed Public Quality Snapshot Wall with Small-Cohort Suppression & Dual-Source Accounting — Lets teams publish live release-quality dashboards externally with zero risk of PII/path/secret leaks, zero fake-green low-sample metrics, and zero silent evidence-source omission — validating invariants a second time at the render/publish boundary.
 
 ## bedrock / scan/taint-graph / tier 1 / reasoned
 
@@ -264,21 +412,57 @@
 
 - `bedrock.security.zero-trust-secret-brokers-and-blind-tunnel` Zero-Trust Secret Broker (Deadbolt), Opaque Handles (Thermite), Blind SNI Tunnel & Cap-Box — Makes plaintext secrets unrepresentable inside agent envs, plans, logs, and NAT relay servers — fixing live /v1-admin prefix bypasses, memory dumping, 3-phase Base64/compressed exfiltration, and same-UID sibling theft.
 
+## bedrock / storage/git-and-free-compute / tier 1 / reasoned
+
+- `bedrock.storage.git-json-shape-limits-and-free-compute-matrix` GitHub JSON-in-Git Shape Walls, Key-Bucket Sharding Blueprints & $0 Compute/Storage ToS Matrix (Dec 2026) — Prevents hitting GitHub directory/object walls, Git LFS billing traps, and ToS-banned free compute workers by encoding exact Dec 2026 quotas, cvelistV5-style sharding, and Release-asset off-git channels.
+
 ## bedrock / supplychain/slsa-reproducibility / tier 1 / reasoned
 
 - `bedrock.supplychain.reproducible-slsa-attestation` Bitwise Reproducible Builds & SLSA v1.0 / in-toto Supply-Chain Attestation — Proves every shipped Bedrock binary (all 8 Rust crates, blood-tools, proved-skip) is byte-for-byte reproducible across independent builders and cryptographically bound to source commits via standard SLSA v1.0 / in-toto DSSE bundles verifiable with stock cosign/slsa-verifier.
+
+## bedrock / testloop/agent-output / tier 1 / reasoned
+
+- `bedrock.testloop.compact-verdict-reporter` Compact Bounded Agent CLI Verdict Reporter (<=256B Green / <=1500B First-Failure) — Cuts green test-loop agent token burn 318x (2,868 estimated tokens across 113 verbose lines -> 9 tokens in <=256 bytes, ~5.15M tokens saved per 90 days across 10 lanes) while preserving actionable failure diagnosis and exact targeted rerun commands.
 
 ## bedrock / testloop/rr-replay / tier 1 / reasoned
 
 - `bedrock.testloop.deterministic-rr-replay` OS-Level Deterministic Record & Time-Travel Replay for CI Failures — Eliminates irreproducible CI flakes across real Node, Rust, and Postgres test runs by capturing exact syscalls, signals, futex orderings, and entropy on retry failures and shipping a 100%-deterministic offline time-travel replay bundle.
 
+## bedrock / ui/verification / tier 1 / reasoned
+
+- `bedrock.ui.headless-structure-lock-and-unified-flow-gate` Browserless SSR Structure Lock, Recorded-HAR Replay & Unified Viewport/Theme UI Gate — Replaces 5 drifting screenshot scripts, 4 competing token sets, hand-written fake backend answers, and slow label-only PR rounds (1/22 PRs getting a result under runner load) with a deterministic browserless SSR structure lock, recorded-HAR replay, and one unified viewport/theme/tap-target matrix.
+
+## bedrock / verification/correctness / tier 1 / reasoned
+
+- `bedrock.verification.merkle-canonicalization-and-nonvacuous-gates` Row-Order-Invariant Merkle Canonicalization & Non-Vacuous Evidence Guards — Eliminates subtle silent false-greens where `0/0` empty test suites pass, malformed JSON compares equal to empty snapshots, row permutations corrupt Merkle digests, failed benchmark runs still publish timings, and corrupt lock entries are silently dropped on rewrite.
+
+## bedrock / verification/dx-conformance / tier 1 / reasoned
+
+- `bedrock.verification.advertised-command-and-skill-conformance` Executable Advertised-Command, Doc-Path & Cross-OS Guard Conformance Gate — Stops silent DX rot where 175 documented commands exist statically yet only 4/175 execute in an agent sandbox, skills pin broken flags (`--runs 3` vs min 5) or missing scripts, and generated status docs emit dead CLI verbs.
+
+## bedrock / verification/scar-oracles / tier 1 / reasoned
+
+- `bedrock.verification.scar-oracle-ledger-and-parser-resilience` Historical-Scar Oracle Ledger (AMBER Unproven Gaps) & External-Page Parser Resilience Rules — Stops rewrites from falsely claiming parity when historical incident scars lack runnable test surfaces, and codifies five recurring external-scraping/process-safety bug classes discovered under 200ms loopback chaos testing.
+
 ## great-library / bench/oss-arena / tier 1 / reasoned
 
 - `great-library.bench.oss-arena-harness` Reproducible Head-to-Head OSS Benchmark Arena & Regression Ratchet — Replaces unverified 'faster/better' claims with containerized, hardware-recorded side-by-side arena runs proving SISO components beat top-10 permissive OSS contenders on latency, memory, accuracy, token cost, and license cleanliness — ratcheted on every commit.
 
+## great-library / catalogs/whole-job-replacements / tier 1 / reasoned
+
+- `great-library.catalogs.oss-whole-job-replacements-and-license-traps` Whole-Job OSS Replacements Catalog (Unmodified Service Pattern) & 12 Verified License/Archive Traps (Dec 2026) — Replaces hand-built protocol-heavy jobs with unmodified, sha256-pinned OSS services behind thin REST clients & contract tests — and flags 12 exact SSPL/BSL/noncommercial/archived traps before adoption.
+
+## great-library / columnar/zero-footer-reads / tier 1 / admitted
+
+- `great-library.columnar.hf-xet-zero-footer-parquet-zonemaps` HF Xet Strong-ETag Zero-Footer Parquet Zone-Maps & 29 KB Quickwit Single-Footer WASM Hotcache — Eliminates repeated 20-300 KB Parquet Thrift footer fetches on remote HTTP-206 queries by caching row-group offsets and stats keyed to immutable strong ETags (x-xet-hash) — cutting warm wire transfer 5.2x to 291.8x with 0 footer bytes fetched.
+
 ## great-library / epistemics/contradiction-rot / tier 1 / reasoned
 
 - `great-library.epistemics.claim-contradiction-rot` Cross-Graph Claim Verification, Citation-Rot Watcher & Temporal Contradiction Detector — Stops agents from citing retracted papers, dead URLs, reversed speaker stances, or mutually contradictory shards by continuously auditing normalized claim triples and archive snapshots across World Graph, People Graph, Declassified records, and Great Library shards.
+
+## great-library / foundry/deterministic-mining / tier 1 / admitted
+
+- `great-library.foundry.zero-llm-speaker-pivot-and-graveyard-first-mining` Zero-LLM Speaker-Pivot Entity Foundry (27,800 claims/s) & Graveyard-First Live Dataset Probing — Unlocks hidden high-signal speakers from existing multi-guest corpora at $0 in 9.61 s (zero scraping, zero LLM tokens) while blocking dead, auth-walled, and non-permissive APIs permanently in an append-only graveyard before cataloging.
 
 ## great-library / graph/bitemporal-identity / tier 1 / reasoned
 
@@ -288,10 +472,50 @@
 
 - `great-library.knowledge.single-binary-search-sovereign-lenses-and-radar` 2026 Single-Binary Hybrid Search/Storage, Two-Stroke HTTP-206 Sovereign Lenses, Codegraphd & OSS Radar — Replaces sprawling search/vector/wiki stacks with single-binary Rust hybrid engines (1.1 ms codegraph find), cuts live primary-record wire transfer 416,845x via zero-auth HTTP-206 Range lenses (<1.1s, <25 KB), and automates paired-benchmark OSS upgrades.
 
+## great-library / routing/partition-filters / tier 1 / reasoned
+
+- `great-library.routing.binary-fuse-filter-partition-routing` Binary Fuse Filter Partition Routing (97.68% Reads Avoided) & Shadow-Audit Verification Pattern — Replaces broadcast/prefix fan-out across sharded knowledge partitions with a compact 44 KB Binary Fuse filter (2.3 KB prefix gzip + 44 KB fuse), eliminating 97.68% of false referrals with zero mismatches vs exact 152 KB directory.
+
 ## great-library / ui-bank/behavioral-extractor / tier 1 / reasoned
 
 - `great-library.ui-bank.visual-behavioral-extractor` Automated Visual/Behavioral UI Component Extractor, A11y/Perf Scorer & MIT Registry Compiler — Upgrades static metadata scraping into a verified UI component factory that renders MIT candidates in headless Chrome, extracts ARIA/keyboard state machines and Design DNA tokens, scores WCAG 2.2 AA and Core Web Vitals, and compiles only strictly usable components into registry.json — lifting usable yield from 43% to >=85%.
 
+## great-library / zero-disk/dataset-census / tier 1 / reasoned
+
+- `great-library.zero-disk.verified-petabyte-lake-and-hidden-datasets` Honest Size-Tagged 44.65 PB Remote Dataset Census, 79 Hidden Zero-Disk Sources & API Shutdown Alerts — Replaces unmeasured round-number petabyte claims (8.10 PB overlapping guesses) with a strict `V|V-lb|D|E|U` subset-deduped census (**20.30 PB measured/derived**, **44.65 PB incl. publisher-reported**, **0 B downloaded**), 79 verified hidden high-value APIs/Parquet sources, and critical Dec 2026 API breakage alerts (OSSInsight 410, PatentsView 403, PwC redirect).
+
+## great-library / zero-disk/oss-stack / tier 1 / reasoned
+
+- `great-library.zero-disk.oss-columnar-and-entity-stack` Benchmarked Zero-Disk Columnar, Lakehouse & Entity-Resolution OSS Stack (MIT/Apache-2.0) — Replaces 25ms-per-query CLI spawns and bespoke ER/lineage code with `@duckdb/node-api` (115x faster: 11ms vs 1,273ms for 50 queries), pure-JS zero-dep `hyparquet` (99 B column slice), DuckLake snapshots, and MIT Fellegi-Sunter / FollowTheMoney schemas — while saving weeks via explicit rejections (`kuzu` archived, `duckpgq` broken on 2.0.1).
+
+## great-library / zero-disk/public-drivers / tier 1 / reasoned
+
+- `great-library.zero-disk.12-keyless-public-query-drivers` Live-Verified Roster of 12 Keyless Public Query Engines (Plus 20 Bench & 13 Dropped) — Turns 11.2B GitHub events, 129.35M Wikidata entities, 189.7M Crossref works, 3.52M LEIs, 100.7M HN items, and global package/CVE graphs into sub-second zero-auth HTTPS API calls with 0 local storage — complete with exact rate-limit traps and 13 failed endpoints so nobody wastes weeks re-probing dead APIs.
+
+## agency-os / product/discovery-factory / tier 2 / reasoned
+
+- `agency-os.product.persona-panel-discovery-factory` Public-Source Composite Persona-Panel Product-Discovery Matrix — Replaces gut-feel software roadmaps and privacy-risky customer-data mining with a repeatable, citation-backed N-persona x M-idea scoring matrix built strictly from public sources — surfacing highest-leverage product builds with audit-ready row-level evidence.
+
 ## agent-os / observability/metering / tier 2 / reasoned
 
 - `agent-os.observability.pace-tick-ux-and-monotonic-ledger` Zero-Bloat Quota Observability ViewModel, Lifetime Monotonic Ledger & Local OTLP SQLite — Replaces heavy multi-daemon Grafana/Prometheus/ClickHouse/Langfuse stacks (whose OTel token totals correlate at |r| < 0.3 with real subscription quotas!) with a single zero-dep ViewModel, an exact-sum multi-machine token ledger, and local zero-cloud OTLP tracing.
+
+## bedrock / architecture/project-os / tier 2 / reasoned
+
+- `bedrock.architecture.project-os-24-area-capability-taxonomy` 24-Area Reusable Agent Project-OS Capability Coverage & Disposition Taxonomy — Prevents missing operating concerns or accidental cross-layer coupling by requiring every reusable repo capability to declare one explicit disposition: install, depend, project_local, adapter, or omit.
+
+## bedrock / governance/repo-readiness / tier 2 / reasoned
+
+- `bedrock.governance.agent-ready-12-practice-repo-audit` 12-Practice Static Agent-Readiness Repo Audit Gate & Filtered Fleet-Clone Fallback — Zero-install static gate (--min n) stops autonomous factories from running on unready repos by scoring 12 concrete practices (own vs inherited monorepo config) in milliseconds before executing any repo code.
+
+## bedrock / media/code-made-films / tier 2 / reasoned
+
+- `bedrock.content.code-made-films-asset-packs-and-hyperframes` Code-Made Films (HyperFrames + Three.js), CC0 Asset Packs, Agent Editing (+20 pts) & Media License Traps — Turns video/explainer production into deterministic zero-AI-render-cost code pipelines ($0-$0.29/film after kit setup) with machine visual checks (2s vs 90-280s) and verified CC0/commercial asset sources.
+
+## bedrock / verification/topology / tier 2 / reasoned
+
+- `bedrock.verification.single-canonical-repo-map-and-census` Single Generated System-to-Repo Census Map Eliminating Hand-Kept Drift — Eliminates N drifting repo maps and redundant finders (measured audit: 15 maps and 9 finders where hand-kept lists had 3/10 to 5/11 false facts, 10/10 stale doc paths, 2/8 archived repos listed live, and 75% missed org repos) by generating every view from one machine-checked registry.
+
+## great-library / media/story-retention / tier 2 / reasoned
+
+- `great-library.media.true-stories-retention-and-record-bank` Primary-Record True-Story Retention Research, Headline Curiosity-Gap Data & Verified Software Case Files — Replaces guesswork in technical storytelling with headline-test data (8,977 + 22,743 trials), retention mechanics, and clock-stamped primary-record software case files (xz utils, CyberSuperMan, Euler Finance, Moltbook, curl).

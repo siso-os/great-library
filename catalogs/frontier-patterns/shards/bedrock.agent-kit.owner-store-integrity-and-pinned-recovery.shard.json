@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An audit loops only over readdir entries, initializes slots by unconditional rename, stores the expected commit head inside the same mutable folder under test, or treats a null proof digest as complete.",
+  "id": "bedrock.agent-kit.owner-store-integrity-and-pinned-recovery",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Reproduced SLOT_MISSING bug: deleting a required slot file (decisions.json) caused direct reads and list to fail, yet root and named-owner audits BOTH passed exit 0 with zero findings because they only iterated surviving directory entries! Fix: compare the COMPLETE required inventory against disk BEFORE validating surviving files; flag missing/stray/nonregular/multiply-linked/malformed entries as hard SLOT_MISSING.",
+    "Exclusive initialization & write safety: initialize only missing slots using exclusive hard links so concurrent writers cannot overwrite populated files with empty templates. Reject writes exceeding reader JSON limits or changing under canonical round-trip before atomic rename.",
+    "Opt-in 4-phase recovery protocol (Initialized | Planning | Active | Archived): private journal binds owner, run, lane, attempt, candidate, exact proof bytes, canonical contents of all 5 docs, and preceding head. Trusted caller retains the returned head OUTSIDE the store/evidence directory (preventing self-consistent tampering!). Atomic same-filesystem directory rename publishes revisions; identical lost-ack replays return old head with published:false; conflicting body/stale head/missing predecessor/mismatched live slot stay pending. Manual retry requires explicit decision bound to prior proof + pinned failure.",
+    "Compute-placement binding: independent requested environment, driver, provider, model, and effort must match both request and observation, with available provider and no transport override. Verified on 9 planted faults (100% caught), 100% line/function coverage, and 4-process cold replay exiting 75, 75, 0, 0."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "distilled legacy engineering pattern",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "agent-kit/state-recovery",
+  "success_criteria": "Deleting any required slot causes exit 1 SLOT_MISSING; concurrent init never clobbers populated files; mid-write/pre-rename/post-rename kills recover cleanly from external head; identical lost-ack replays return published:false; all 9 planted faults caught.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "SLOT_MISSING State-Store Audit Fix & 4-Phase External-Head Crash Recovery Protocol",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Closes a silent corruption class where directory-iteration audits pass exit 0 after required state files vanish, and provides crash-safe local checkpoint/resume using exclusive hard links and external pinned heads.",
+  "wired_in": []
+}

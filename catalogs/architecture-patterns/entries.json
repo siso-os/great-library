@@ -125,7 +125,7 @@
       "shelf": "architecture-patterns",
       "pillar": "bedrock",
       "title": "VOID verdict and sabotage-verified evidence pinning",
-      "summary": "Select evidence by semantic key and digest. Report missing, ambiguous and digest_mismatch separately. Independently derive the tested subject. Mark wrong-subject evidence VOID. Before accepting a negative control, verify that the intended mutation took effect and triggered the expected check.",
+      "summary": "Select evidence by semantic key and digest. Report missing, ambiguous and digest_mismatch separately. Independently derive the tested subject. Mark wrong-subject evidence VOID. Before accepting a negative control, verify that the intended mutation took effect and triggered the expected check. Zero-check crash refusal: parse strict structured transcript lines (`PASS <id>: ...` / `FAIL <id>: ...`) from black-box conformance exams; if parsed check count === 0 (stack crashed before running a single check), refuse to write a receipt file, print an explicit error, and exit 1 — because a receipt that outlived a crashed run is a lie. Per-part tally breakdown: group counts deterministically by `<part>.` prefix sorted lexicographically, bounding failure detail text (400 chars) and exiting 0 only when failed === 0 AND runner exitCode === 0.",
       "tags": [
         "bedrock",
         "key-selector",

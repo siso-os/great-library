@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A repo with 10+ read-only runtime phantom tables or an unmounted worker entrypoint still passes at grade B/CLEAN or reports zero P0 blockers.",
+  "id": "bedrock.verification.eight-seam-xray-and-anti-gaming-scorer",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Seam 3 (DB producer-consumer static graph): resolves views down to base tables, classifies every table into phantom (read in prod, 0 writers via SQL, function, or trigger), seed-only (must be allow-listed), dead-write (written in prod, 0 readers), orphan (0 writers, 0 readers), or uncalled SQL writer function.",
+    "Seam 3 (column drift): validates production INSERT column lists and UPDATE SET targets against parsed migrations — catching unknown columns, missing NOT NULL columns without defaults, and dangling schema-qualified relations before runtime.",
+    "Seam 4 (reachability & event/queue/worker coverage): traces runtime entrypoints and supervisor units across import/re-export/dynamic-import edges to expose unplugged production islands, missing declared entrypoints (never skip silently), events produced with no consumer, consumers with no producer, and workers never started.",
+    "Rewrite dropped-producer P0 gate: in a legacy-to-new rewrite, any money-event, alert-kind, or outbox producer present in the legacy tree and missing in the new tree (with no explicit retirement entry) raises a blocking P0.",
+    "Seam 9 (anti-gaming scorer reform): caps neatness/style category weight at <=10% (measured failure: 27.3% neatness scoring 87.3-97.1 masked reality categories scoring 8.2-23), enforces a reality floor (any reality category >=12 weight scoring <50 caps grade at D / 69), and forbids raising max-severity below P0 on wiring/SQL/parity checks (measured failure: 6 of 14 checks capped at P1/P2 made phantom tables structurally unable to trigger a P0 block).",
+    "Anti-ratchet and pin-liveness detectors: flags size caps raised in the same change that adds code, flags >20% of files clustered in the top 10% under a cap, and flags hash-pinning tests that verify bytes without ever starting the server that serves them (identity is not availability).",
+    "Zero-scope safety cap: if a seam detector is configured with zero entrypoints, zero migration globs, or zero scope files, cap the grade at D (INCONCLUSIVE) instead of reporting zero findings.",
+    "Real-DB prod-mode runtime probes (Seams 2, 5, 6, 8): boots the real production binary against freshly migrated ephemeral PostgreSQL 16 (dev vs prod mode divergence, upgrade migration replay, cross-service/WS wiring, and test-double missing-method 500s) and checks byte-identical determinism across 2 consecutive runs with 0 leftover processes or temp dirs."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from full-stack static/runtime seam audit methodology (357 tables, 1,563 prod files, 465 migrations; 469 static + 5 live runtime deficits detected with zero LLM calls).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "verification/seam-xray",
+  "success_criteria": "Synthetic repo scoring 100 across all neatness categories with 1 red blocking seam check is capped at grade F (score <=59, verdict BLOCKED).; Two consecutive runs of the runtime seam probes emit identical finding IDs, severities, and normalized observations with 0 orphaned processes or temp directories.; Every phantom table, uncalled SQL writer function, missing entrypoint, and dropped rewrite producer is flagged deterministically with zero mock databases.",
+  "target_consumers": [
+    "siso-ecosystem/superscript",
+    "bedrock/verify-gates",
+    "agency-os/ci"
+  ],
+  "tier": 0,
+  "title": "Eight-Seam Full-Stack X-Ray & Anti-Gaming Quality Scorer Reform",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Exposes phantom tables, unplugged production modules, dropped rewrite producers, and gamed B-grade scorecards in one zero-AI static + real-DB pass — preventing rewrites from scoring green while core runtime paths have zero writers or callers.",
+  "wired_in": []
+}

@@ -2,7 +2,9 @@
 
 Start with the [unwired backlog](backlog.md), ranked from tier 0 upward. Open a matching [shard](shards/) for its reasoning, sources, success criteria and falsifier. The [index](index.json) groups the full records by pillar, sub-pillar, tier and stage.
 
-The December 28 sweeps supplied 39 and 35 public records. The [ledger](DISTILL-LEDGER.jsonl) identifies the input batch and SHA-256 of each original file. Batch names describe where a record came from. Use its `pillar` for ownership under ADR-0031. All 74 started at `reasoned` with no recorded callers. A target consumer is a proposal.
+The December 28 sweeps supplied 74 public records. The December 29 legacy harvest added 56 and enriched 25 of the original records. All 130 lack recorded callers. A target consumer is a proposal.
+
+The [ledger](DISTILL-LEDGER.jsonl) identifies the batch and SHA-256 of each original file. Several inputs can contribute to one shard. Use its `pillar` for ownership under ADR-0031.
 
 Run these commands at the repository root to search, validate and regenerate the two views offline.
 

@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Per-tenant cron polling blows the KV write cap, HTML differs by User-Agent (cloaking risk), Worker CPU exceeds 1 ms avg, or click attribution drops tracking codes/leaks sensitive referrers.",
+  "id": "agency-os.edge.zero-cost-multitenant-link-hub-and-attribution",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Verified free-tier unit economics: 100,000 Workers req/day (10 ms CPU cap; this engine runs <0.5 ms/req), 5M D1 row reads/day, 100,000 D1 row writes/day (~2 write units/click = ~50,000 clicks/day; ~120 bytes/row -> ~4.1M raw clicks in 500 MB free DB before rollup/pruning), 1,000 KV writes/day, 100 free SaaS custom hostnames. Modeled at 2.0 Worker req/visit -> 50,000 visits/day ceiling (~116 mid-tier tenants @ 300 visits/day with 30% buffer, or 60 mixed tenants @ 22k visits/day = 44% utilization = $0/mo).",
+    "Two-tier read cache cuts DB/KV reads >99%: Layer 1 per-isolate in-memory Map (15-30s TTL) + Layer 2 edge Cache API caches.default (60s TTL for tenant manifests, 30s TTL for live status) with zero external CDNs or runtime JS.",
+    "KV write-explosion avoidance: NEVER poll live status into KV on a cron per tenant (10 tenants x 2/min = 28,800 writes/day -> blows the 1,000/day free cap by 28.8x). Instead push ONE combined live_map_v1 key only on state transitions (~80 writes/day for 20 tenants) and cache reads 30s in caches.default.",
+    "Anti-cloaking & zero-JS compliance disclosure gate: return byte-identical link targets and HTML to desktop, mobile, WebView, and social-platform crawlers (zero UA-based cloaking); implement age/consent gates with semantic zero-JS <details><summary> disclosure elements.",
+    "In-app WebView breakout & opaque click-to-revenue attribution: social-app WebViews drop saved browser cookies/Apple Pay/Google Pay (causing 30-50% checkout drop-off), so include safe browser-open guidance; map outbound /go/<slug>/<dest> redirects through first-party D1 click logs to scarce opaque destination tracking codes (rather than leaky plain UTM strings) while stripping unsafe referrers and blocking open redirects / link shorteners.",
+    "Domain hygiene & 30s manifest provisioning: separate neutral routing domains from corporate/brand domains for rapid D1-config rotation (<60s); provision new tenants via a single validated JSON manifest + optimized <40 KB WebP avatar uploaded to unlimited-bandwidth Static Assets."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "TAKE-CODE: pure-CSS link-hub visual base. | license=MIT",
+      "ref": "https://github.com/sethcottle/littlelink",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: link-hub layout patterns. | license=Apache-2.0",
+      "ref": "https://github.com/MichaelBarney/LinkFree",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: minimal CSS link card. | license=MIT",
+      "ref": "https://github.com/johnggli/linktree",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: lightweight edge router option. | license=MIT",
+      "ref": "https://github.com/honojs/hono",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: minimal redirect reference. | license=CC0-1.0",
+      "ref": "https://github.com/4ev-link/4ev.link",
+      "type": "url"
+    },
+    {
+      "note": "TAKE-CODE: edge worker shortener pattern. | license=MIT",
+      "ref": "https://github.com/xyTom/Url-Shorten-Worker",
+      "type": "url"
+    },
+    {
+      "note": "READ-ONLY trap: do not copy/vendor. | license=AGPL-3.0",
+      "ref": "https://github.com/miantiao-me/Sink",
+      "type": "url"
+    },
+    {
+      "note": "READ-ONLY trap: GitHub SPDX reports NOASSERTION; verified AGPL-3.0 in LICENSE.md. | license=AGPL-3.0 + Proprietary EE",
+      "ref": "https://github.com/dubinc/dub.link",
+      "type": "url"
+    },
+    {
+      "note": "READ-ONLY trap: copyleft. | license=AGPL-3.0",
+      "ref": "https://github.com/LinkStackOrg/LinkStack",
+      "type": "url"
+    },
+    {
+      "note": "READ-ONLY trap: copyleft. | license=GPL-3.0",
+      "ref": "https://github.com/keksiqc/shako",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "edge/link-hub-attribution",
+  "success_criteria": "Worker bundle <35 KB minified, <0.5 ms CPU/req, zero client-side JS, byte-identical HTML across crawler and browser user agents.; Steady-state KV writes remain <10% of the 1,000/day free cap via transition-only single-key updates + 30s Cache API.; Open-redirect, referrer-leak, and shortener-destination adversarial tests pass 100%.",
+  "target_consumers": [
+    "agency-os/hosting",
+    "agency-os/attribution"
+  ],
+  "tier": 1,
+  "title": "Zero-Cost Multi-Tenant Serverless Link-Hub & Opaque Click-to-Revenue Attribution Engine",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Serves ~50,000 visits/day (1.5M/month, 60 mixed-tier tenants at 44% utilization) for $0/mo on serverless edge free tier using <35 KB zero-JS HTML, two-tier caching (>99% DB read reduction), transition-only status writes, and opaque tracking attribution.",
+  "wired_in": []
+}

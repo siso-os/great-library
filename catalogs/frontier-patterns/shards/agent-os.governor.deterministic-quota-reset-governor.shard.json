@@ -10,7 +10,10 @@
     "Exact crossing semantics: sort by read_at (reject future skew >300s), jitter tolerance <=60s (<=600s drift, <-600s requires 2nd agreeing read), key strictly by (provider, underlying_account, bucket, window_min) — never folder name or array position. Classify crossings as scheduled | early | redeemed | in_place | unmeasured.",
     "Hard STALE_UNKNOWN invariant: an elapsed resets_at without a newer reading (or age >120m) is ALWAYS STALE_UNKNOWN, NEVER 0% — auto-zeroing manufactures phantom MOST ROOM capacity. Never sum across providers or mix 5h sub-windows into 7d waste totals.",
     "Dual-window & asymmetric hysteresis: flip immediately to DRAIN_URGENT when 7d.resets_at <= 5h.resets_at (claude-pacer, MIT); subtract 14-day hour_of_day daytime foreground demand (nightshift, MIT) and in-flight dispatched work (slack infimum + fast-suppress / slow-recover +1 worker/tick, koordinator Apache-2.0); never fire HOT on early-reset-prone plans below 80%; escalate immediately, de-escalate after 4-8 agreeing 15m ticks.",
-    "Monotonic stage-latched receipts (CodexBar, MIT): reserve receipt before sending and latch all lower stages on wake to prevent wake storms; log explicit 'nothing' abstention as conscious restraint (preventing autonomous slop rinsing when no ranked oracle-gated task exists). Corroborate via $0 public early-reset feeds (resetbeacon.com, willcodexquotareset.com, codex.lunarwerx.com + Statuspage JSON/RSS); never apply wipe timers to bonus/banked resets."
+    "Monotonic stage-latched receipts (CodexBar, MIT): reserve receipt before sending and latch all lower stages on wake to prevent wake storms; log explicit 'nothing' abstention as conscious restraint (preventing autonomous slop rinsing when no ranked oracle-gated task exists). Corroborate via $0 public early-reset feeds (resetbeacon.com, willcodexquotareset.com, codex.lunarwerx.com + Statuspage JSON/RSS); never apply wipe timers to bonus/banked resets.",
+    "Verified outcomes/day = min(T/tau, S/sigma, H/eta) (T tokens, S worker slot-hours, H human review minutes). Agent count is NOT a term — extra agents only lengthen the queue in front of H. T0 determinism lowers all three denominators simultaneously.",
+    "T0-T5 routing ladder: T0 deterministic, T1 open-weight non-sensitive, T2 small fan-out, T3 mid, T4 owner judgment, T5 cross-family second opinion. Climb only on evidence; importance alone never escalates.",
+    "Rinse-vs-conserve rule: rinse ONLY within ~90 min of reset when projected free share > p90 demand + margin, long window ends with slack (unknown = conserve), job has a T0 finish predicate, touches zero client data, and never during soak windows."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -43,9 +46,15 @@
       "note": "Public 78-event reset ledger + Brier calibration",
       "ref": "https://codex.lunarwerx.com/api/v1/forecast",
       "type": "url"
+    },
+    {
+      "note": "sha256=0a61f001b2166280783393e476dc61b5c2e3d4ffaebb7703c004fee687ce47ea | kind=stratum",
+      "ref": "corpus/strata/stratum-15 (S10-006)",
+      "type": "file"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "governor/quota-reset",
   "success_criteria": "Replaying 377-reading historical fixture yields exact 7 crossings, 0 duplicate closures on re-run, 0 false HOT alerts below 80%, STALE_UNKNOWN on all elapsed unread windows, and <=3 deduplicated notices per (meter, reset_boundary).",
   "target_consumers": [
@@ -55,7 +64,7 @@
   "tier": 0,
   "title": "Deterministic $0 Quota-Reset Governor: Early-Reset Detection, Notices, Hysteresis & STALE_UNKNOWN",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Closes a gap 0 of 14 open-source agent orchestrators solve — live steering around expiring/early-resetting subscription quota windows (measured Dec logs: 6/7 resets arrived 24-164h early, up to 1.77 plan-weeks at risk; one notice-driven rinse lifted utilization 1% -> 95% in 4h).",
   "wired_in": []
 }

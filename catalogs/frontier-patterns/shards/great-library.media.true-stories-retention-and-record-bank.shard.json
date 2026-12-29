@@ -1,0 +1,48 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Judging a new technical media channel after 1 video, shipping fabricated/unopened secondary summaries as fact, or chasing daily Shorts volume expecting breakout views.",
+  "id": "great-library.media.true-stories-retention-and-record-bank",
+  "kind": "research",
+  "pillar": "great-library",
+  "reasoning": [
+    "Format & baseline findings: true stories rebuilt from real records strongly beat abstract explainers/puzzles (File X: 4.4M vs 4k-75k; Kevin Fang: 22/22 true-disaster films beat puzzle films). New software-story channels rarely break out immediately (56 channels opened since Sept: 4 >10k views, median 7 -> budget 6 films / 90 days before judging). Daily Shorts dead-end: 28-day public test got 282 and 138 views. On X, 61-120s launch videos beat 31-60s by 1.64x views (vendor count); X revenue share requires 500 verified followers.",
+    "Headline & retention evidence: 8,977 headline tests show ONE clear curiosity gap beats both vague and complete; 22,743 trials show each negative word lifts clicks +2.3%, though clickbait cuts sharing. Side facts lower recall in narrated video; 'crying victim' openings failed 2024 replication. Strong makers open with the sharpest moment and open a new question roughly every 2 minutes.",
+    "Verified primary-record software/AI stories with exact clues & caveats: (1) xz utils backdoor — 483 commits, 10 with wrong clock, 9 saved on someone else's machine, 1 on the author's own (clue, not proof); (2) CyberSuperMan (Group-IB) — AI agent 54-hour break-in, 2,192 files timestamped to the second (name no victim, omit repeatable steps); (3) Euler Finance — $197M/$240M exploit recovery where attacker apologized and returned funds (disclose discrepancy); (4) Moltbook study (arxiv:2602.07432, preprint) — 15.3% of 'AI society' looked self-run; (5) curl bug-bounty shutdown (2026-01-26) over fabricated AI bug reports."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "CyberSuperMan: an AI agent's 54-hour break-in",
+      "ref": "https://www.group-ib.com/blog/cybersuperman-ai-agent/",
+      "type": "url"
+    },
+    {
+      "note": "Euler Finance: the thief who said sorry",
+      "ref": "https://www.euler.finance/blog/war-peace-behind-the-scenes-of-eulers-240m-exploit-recovery",
+      "type": "url"
+    },
+    {
+      "note": "The Moltbook Illusion: were the AIs really alone?",
+      "ref": "https://arxiv.org/abs/2602.07432",
+      "type": "url"
+    },
+    {
+      "note": "curl and the flood of made-up AI bug reports",
+      "ref": "https://daniel.haxx.se/blog/2026/01/26/the-end-of-the-curl-bug-bounty/",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "media/story-retention",
+  "success_criteria": "Technical stories cite opened primary records (never unverified search summaries), distinguish clues from proof, omit exploit-reproduction steps, and evaluate distribution over >=6 releases / 90 days.",
+  "target_consumers": [
+    "great-library"
+  ],
+  "tier": 2,
+  "title": "Primary-Record True-Story Retention Research, Headline Curiosity-Gap Data & Verified Software Case Files",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces guesswork in technical storytelling with headline-test data (8,977 + 22,743 trials), retention mechanics, and clock-stamped primary-record software case files (xz utils, CyberSuperMan, Euler Finance, Moltbook, curl).",
+  "wired_in": []
+}

@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Any query router returns false negatives (missed partition), falls back silently to broadcast without telemetry, or ships a reader untested against synthetic absent keys.",
+  "id": "great-library.routing.binary-fuse-filter-partition-routing",
+  "kind": "benchmark",
+  "pillar": "great-library",
+  "reasoning": [
+    "Measured benchmark on 29,729 keys across 32 simulated venue partitions (2,000 present + 2,000 synthetic absent; 350 unknown venue; 0 lost on round-trip): broadcast = 128,000 reads / 126,000 falseReferrals; prefix (2,279 B gzip) = 101,268 reads / 99,268 falseReferrals; Binary Fuse (44,000 B) = 2,447 reads / 447 falseReferrals; prefixFuse = 2,348 reads / 348 falseReferrals (**97.68% reads avoided vs prefix**, 0 mismatches, 2,000/2,000 confirmed); exactDirectory (152,303 B gzip) = 2,000 reads / 0 falseReferrals; staleFallback = 128,000 reads.",
+    "Design implication: when exact directories exceed edge/memory budgets or churn frequently, pairing a tiny prefix index (~2.3 KB) with per-partition Binary Fuse filters (~44 KB total for ~30k keys) captures 99.6% of exact-directory savings at ~29% of compressed directory bytes while preserving 0 false negatives.",
+    "Shadow-audit pattern: always compare live reader output against an independent shadow projection on a systematic sample (n=100 present + n=100 synthetic absent). In the audited snapshot, this immediately caught a silent total reader defect (0/100 title hits vs 100/100 shadow exact, 100/100 abstentions on absent synthetic titles) and verified mutation refusal (3,462/3,462 rejected, 0 external publication allowed)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Binary Fuse Filters: Fast and Smaller Than Xor Filters (Graf & Lemire)",
+      "ref": "https://arxiv.org/abs/2201.01174",
+      "type": "url"
+    },
+    {
+      "note": "NumPy Nature paper (audited linkage test entity)",
+      "ref": "https://doi.org/10.1038/s41586-020-2649-2",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "routing/partition-filters",
+  "success_criteria": "Partitioned indexes using prefix+Binary Fuse achieve >=97% read reduction vs prefix-only with 0 false negatives and 100% abstention on synthetic absent keys under shadow-audit replay.",
+  "target_consumers": [
+    "great-library",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Binary Fuse Filter Partition Routing (97.68% Reads Avoided) & Shadow-Audit Verification Pattern",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces broadcast/prefix fan-out across sharded knowledge partitions with a compact 44 KB Binary Fuse filter (2.3 KB prefix gzip + 44 KB fuse), eliminating 97.68% of false referrals with zero mismatches vs exact 152 KB directory.",
+  "wired_in": []
+}

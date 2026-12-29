@@ -8,7 +8,10 @@
     "atlas-check/identity.py, engines/people-graph/identity_v3/, and world-graph/packages/identity/ currently maintain separate merge rules, risking collective-credit contamination and duplicate person/org clusters.",
     "Recording every merge/split with both valid_time (real-world affiliation window) and transaction_time (when the graph learned/changed the link) makes career moves, acquisitions, and bad-merge reversals 100% auditable.",
     "Combining exact hard-key joins (ORCID, Wikidata QID, ROR, LEI, GitHub numeric ID) with calibrated Fellegi-Sunter probabilistic scoring prevents false name collapses while boosting recall across books, papers, repos, and talks.",
-    "Sharing one canonical Arrow/SQLite identity artifact across all knowledge repos eliminates cross-repo identity drift."
+    "Sharing one canonical Arrow/SQLite identity artifact across all knowledge repos eliminates cross-repo identity drift.",
+    "Measured graph-audit evidence (snapshot atlas-f43748a9..., 2,315,350 entities / 4,589,727 edges / 4,318,239 idents / 267,524 claims / 559,194 claim_about / 8,284 sources): 31,173 null-kind DOI work rows; 30,428 distinct unclassified entities with BOTH DOI and OpenAlex (699 held for identity review, 29,729 discovery candidates).",
+    "Organisation dual-ID gap: 317 orgs total, 48 with both IDs, 39 with one of each ID. Model/product seed-only kinds: 172 models (172 seed-only), 122 products (122 seed-only). NumPy directional paper->repo and downstream edges both 0 in both directions.",
+    "Reader vs shadow systematic sample (n=100 present + n=100 synthetic absent): current reader scored 0/100 title hits (100 no-match), while shadow projection scored 100/100 exact with dated DOI edge, 0 wrong IDs, and 100/100 abstentions on synthetic absent titles."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -26,9 +29,15 @@
       "note": "Zero-copy columnar entity/cluster interchange format (Apache-2.0).",
       "ref": "https://github.com/apache/arrow",
       "type": "url"
+    },
+    {
+      "note": "NumPy Nature paper (audited linkage test entity)",
+      "ref": "https://doi.org/10.1038/s41586-020-2649-2",
+      "type": "url"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:50:00Z",
   "sub_pillar": "graph/bitemporal-identity",
   "success_criteria": "Unified identity ledger passes 100% replay determinism (build_twice_equal), holds collective-credit contamination <=0.5% on 200-node stratified audits, and achieves >=98% precision and >=90% recall on labeled hard-key and ambiguous pairs.",
   "target_consumers": [
@@ -39,7 +48,7 @@
   "tier": 1,
   "title": "Deterministic Bi-Temporal Entity Resolution & Identity Evolution Ledger",
   "ttl_days": 60,
-  "updated_at": "2026-12-28T23:50:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Replaces fragmented per-repo alias tables and fragile name-only matching with one deterministic Fellegi-Sunter + hard-key bi-temporal identity ledger supporting full merge/split reversibility and historical time-travel across People Graph, World Graph, and Atlas.",
   "wired_in": []
 }

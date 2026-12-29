@@ -1,0 +1,43 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Two parallel branches adding disjoint packages still conflict on a shared root registry file, or forward vs reverse compilation produces different registry bytes.",
+  "id": "bedrock.ci.per-package-meta-fragments",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "When parallel agent lanes all modify shared root registries (`shape-budget.json`, `layers.json`, `knip.json`, `REPO-MAP.md`, `package.json`), every pair of concurrent package-adding branches collides (`45/45` pairwise conflicts for 10 parallel lanes).",
+    "Forbid leaf branches from editing the 5 shared root files; each package owns a single local fragment `packages/<pkg>/pkg.meta.json` describing its exports, layer, budget slice, map summary, and entrypoints.",
+    "Compile all fragments once deterministically inside the integration merge train (`sync-meta`) into the root registries, enforcing identical output bytes regardless of branch merge order (forward == reverse permutation).",
+    "Guard the integration train with a pre-cleanup dirty-leaf re-check so untracked/dirty files are never dropped during worktree teardown.",
+    "Pair with a lock-keyed immutable `node_modules` store and Copy-on-Write worktree lease pool (APFS `clonefile` / Btrfs `--reflink=always`, 8 slots, warm batch p95 <200ms, <=8 MiB physical delta vs 1,682 MiB projected unpooled 8x copy bloat) plus host scope locks allowing exactly 1 winner on overlapping scope claims."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "POSIX / Linux copy_file_range & Btrfs reflink concepts",
+      "ref": "https://man7.org/linux/man-pages/man2/ioctl_ficlonerange.2.html",
+      "type": "url"
+    },
+    {
+      "note": "macOS clonefile(2) Copy-on-Write filesystem primitive",
+      "ref": "https://developer.apple.com/library/archive/documentation/System/Conceptual/ManPages_iPhoneOS/man2/clonefile.2.html",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "ci/parallel-merge",
+  "success_criteria": "10 concurrent package-adding leaf branches land with 0 root-file merge conflicts in 1 verification pass; compiled root registries are byte-identical in forward and reverse merge order; 8-slot CoW pool batch p95 <200ms and <=8 MiB physical delta.",
+  "target_consumers": [
+    "monorepos",
+    "merge-trains",
+    "multi-agent-fleets",
+    "worktree-managers"
+  ],
+  "tier": 1,
+  "title": "Zero-Conflict Per-Package Metadata Fragments Compiled Once at Integration",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Eliminates 45/45 pairwise merge conflicts across parallel package-adding agent branches by forbidding leaf edits to shared root registries and compiling per-package `pkg.meta.json` fragments once deterministically at integration time.",
+  "wired_in": []
+}

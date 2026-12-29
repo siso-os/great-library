@@ -1,0 +1,39 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Vault index drifts out of sync with disk files, accumulates >50-line prose dumps or duplicate auto-memory copies, or `meditate` spawns redundant Reviewer calls on clean vaults.",
+  "id": "agent-os.memory.brainmaxxing-reflexive-vault-loop",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Zero-LLM Hook Plumbing (`MIT`): `SessionStart` (`startup|resume`) runs `inject-brain.sh` injecting ONLY the compact link-only `brain/index.md` (agents read notes lazily); `PostToolUse` (`brain/`) runs `auto-index-brain.sh`, diffing sorted `.md` paths on disk vs extracted `[[wikilink]]` targets, exiting immediately on match, and rewriting bare `- [[section/file]]` indexes with NO LLM-generated descriptions (zero token cost, zero prose drift).",
+    "Strict Vault Hygiene Rules: one topic per file (~50 lines max, split if longer), bullets over prose, plain `# Title` without YAML frontmatter, lowercase hyphenated slugs, every file reachable from root `index.md`.",
+    "3-Way Durability Test & Structural Routing (`reflect` skill): before writing to `brain/`, ask 'Would I include this in a prompt for a *different* task?' AND check structural enforcement first (if a lint rule, script, metadata flag, or runtime check can encode it, do that and SKIP the brain note!). Route plan-specific items to plans, skill issues to `SKILL.md` directly, follow-ups to backlog todos.",
+    "Two-Stage `meditate` Audit-and-Evolve Pipeline: (1) read-only `Auditor` parses one single concatenated snapshot (`=== path ===` headers via `snapshot.sh`) to flag outdated/redundant/low-value/verbose/orphaned notes, bloated `CLAUDE.md` sections, and stale auto-memory entries; **early-exit gate**: if `<3` actionable items, skip step 2! (2) read-only `Reviewer` combines **Synthesis** (missing wikilinks, principle boundary tensions — never merge intentionally independent principles), **Distillation** (new principles MUST be independent + evidenced by >=2 separate notes + actionable), and **Skill Review** (frontmatter description context-bloat trimming + structural enforcement gaps).",
+    "Batch Archive Mining (`ruminate` skill): extract JSONL history with Python into `~1 batch per 20 conversations` (min 2, max 10), spawn parallel read-only miners passing the snapshot + list of *already-captured* topics so they skip known items; filter aggressively on frequency (patterns, not one-off incidents), factual accuracy fixes, and repeat-waste impact; always quote exact user corrections.",
+    "Companion `plan` & `review` ergonomics: `plan` enforces small phase sizing (1 function/type + tests or 1 bug fix, max 2-3 files, prefer 8-10 small phases over 3-4 large, split if >5 tests or >3 functions, mandatory alternatives sketch + static/runtime proof); `review` auto-sizes mode (`BIG`: >=50 LOC or >=3 files, max 4 issues/section vs `SMALL`: 1/section), numbers issues with severity + lettered A/B/C options (including 'do nothing'), and ends in `Accept | Accept with notes | Revise`."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "poteto/brainmaxxing (MIT persistent markdown vault, skills & hooks) | license=MIT",
+      "ref": "https://github.com/poteto/brainmaxxing",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "memory/reflexive-vault",
+  "success_criteria": "0 LLM calls used to maintain vault indexes; 100% of vault files reachable from `brain/index.md` under ~50 lines each; `meditate` skips Reviewer pass when Auditor flags <3 items; 0 structural-enforceable rules duplicated as prose notes.",
+  "target_consumers": [
+    "coding-agents",
+    "claude-code-hooks",
+    "skill-authors",
+    "knowledge-management"
+  ],
+  "tier": 1,
+  "title": "Brainmaxxing 4-Skill Reflexive Vault Loop, Zero-LLM Auto-Indexer & Early-Exit Meditate Pipeline",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Compounds durable agent memory in plain Markdown/Obsidian with 0-token index maintenance (bash PostToolUse comparing on-disk files vs bare `[[wikilinks]]`), prevents vault bloat via a 3-way durability gate + early-exit Auditor->Reviewer pruning pipeline, and mines past transcripts in parallel without repeating captured topics.",
+  "wired_in": []
+}

@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Spawning one full runtime VM/process per idle agent without pooling, relying on `nice` to deprioritize macOS VMs, or allowing fail-closed security hooks to fail-open when a daemon is down.",
+  "id": "bedrock.fleet.shared-process-cli-pooling-and-hook-daemon",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Shared-process CLI pooling: multiplexing multiple concurrent CLI sessions through one pooled process reduced measured RAM from 154 MB per active agent to 31 MB (5.0x reduction), with automatic idle shutdown ~5 min after last session. Known trade-off: a single shared-process crash drops up to 8 concurrent sessions, which must resume cleanly (compare Codex app-server: 1 process, 124 threads, 89 MB).",
+    "Resident hook daemon vs subprocess spawn: invoking 4 separate hook processes per shell tool call cost ~1,300 ms of waiting. Serving the identical decision from an already-running local daemon took 1.1 ms (~1,180x latency reduction). Critical safety caveat: fail-closed BLOCKING security guards CANNOT rely solely on a daemon that allows calls through when unreachable.",
+    "OS-level isolation & scheduling realities: (1) set OOMPolicy=continue on developer/agent service units so a runaway test suite OOM does not kill its parent agent; (2) on macOS, `nice 10` DOES NOT lower virtual-machine thread priority (threads carry their own QoS) — only `taskpolicy -b` works, and it also throttles disk I/O; (3) never write wall-clock duration assertions in tests running on contended CI hosts — assert CPU time or behavioral outcomes instead.",
+    "Single-writer config installer rule: enforce exactly ONE program writing seat/skill configs, backed by byte snapshots and one-command rollback; concurrent background updaters silently overwrite canary configs."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "distilled legacy engineering pattern",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "fleet/process-density",
+  "success_criteria": "Pooled CLI workers stay <=40 MB/agent with clean session resume on crash; non-blocking hooks execute via resident daemon <5 ms while fail-closed guards remain fail-closed; OOM test drills leave parent agents alive; tests avoid flaky wall-clock thresholds.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Shared-Process Agent CLI Pooling (154->31 MB), Resident Hook Daemon (1,300->1.1 ms) & OS-Level OOM/VM Priority Controls",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Cuts per-agent CLI RAM 5.0x via shared pooling (154->31 MB) and cuts per-tool-call hook overhead ~1,180x (1,300->1.1 ms) via a resident daemon — dramatically increasing concurrent agent density on existing hardware.",
+  "wired_in": []
+}

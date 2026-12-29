@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An autonomous agent modifying a Red-zone auth/billing/permissions module without human pairing, or claiming a perf fix without a captured profile.",
+  "id": "agent-os.methodology.brownfield-zone-maps-and-pstack-eval-hygiene",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Brownfield Zone Map (drawn by a human, NEVER the agent — agents left to choose start in the scariest file): Green (well-tested, isolated -> tight autonomous loop), Yellow (mixed quality -> characterization tests first; graduates to Green only after owner reviews first changes), Red (auth, billing, permissions, payroll -> human pairing every step or no-go). Autonomy follows blast radius, observability, and recoverability — never model confidence.",
+    "Subagent kickoff discipline (worker.md pattern): prohibit workers from inventing extra checks, gates, sign-offs, or review rounds above the kickoff bar.",
+    "Finish predicate law: a duration is NEVER a finish condition for an autonomous loop — supply a checkable pass/fail predicate.",
+    "Independent head verification (autopilot-full pattern): no PR owner merges on its own verdict; fresh verifiers audit the code-ready head once; later rebase or minor fix gets one fresh verifier.",
+    "Visual parity: verify pixel-exact equivalence via image diff against a frozen baseline the agent is forbidden to edit, never by eye.",
+    "Runtime forensics: capture live CPU profiles, heap snapshots, or CDP traces and prove the mechanism before theorizing from source."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "kind=public_article",
+      "ref": "public engineering essay: brownfield-agentic-engineering (2026-09-14)",
+      "type": "file"
+    },
+    {
+      "note": "pstack v0.15.51, commit ac570a8, MIT | kind=public_repo",
+      "ref": "https://github.com/cursor/plugins",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "methodology/brownfield-and-hygiene",
+  "success_criteria": "Legacy repo plans label every touched module Green/Yellow/Red prior to dispatch.; Yellow changes include characterization tests committed before behavior changes.; Perf/memory fixes attach a live profile or trace proving root cause.",
+  "target_consumers": [
+    "agent-os",
+    "agency-os"
+  ],
+  "tier": 1,
+  "title": "Brownfield Human-Drawn Green/Yellow/Red Zone Maps, Anti-Extra-Gate Worker Bar & Runtime Forensics",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Replaces unbounded agent autonomy on legacy codebases with human-drawn blast-radius zone maps, halts speculative gate-invention loops in subagents, and forces live runtime profiles before source-code theorizing.",
+  "wired_in": []
+}

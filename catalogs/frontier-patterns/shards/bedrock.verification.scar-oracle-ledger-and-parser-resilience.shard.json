@@ -1,0 +1,38 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An unproven scar is counted green, an &nbsp; or nested JSON field flips live status to offline, an absurd memory limit is accepted, or a human-action alert disappears across restart.",
+  "id": "bedrock.verification.scar-oracle-ledger-and-parser-resilience",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Explicit AMBER unproven-scar accounting: pin historical incident IDs and severities by commit/blob in a fixture ledger; split strictly into exercised (driven against real code) vs unproven (no runnable surface found -> printed AMBER with exact missing component, NEVER counted as passing). 3 consecutive runs must be byte-deterministic.",
+    "Whitespace and DOM element-break marker resilience: compiling multi-word status matchers with one literal space fails whenever pages render &nbsp; (\\u00a0) or line breaks via innerText, causing false-offline / false-down signals when an unrelated negative phrase matches elsewhere on the page. Always compile with [\\s\\u00a0]+ and normalize whitespace first.",
+    "Parse structured JSON/JSON-LD instead of raw-text regex: context-free regexes over raw JSON break on key reordering and falsely match nested child fields (e.g., chat.isOnline:false overriding top-level isOnline:true). For schema.org BroadcastEvent JSON-LD, explicit isLiveBroadcast:true must take precedence over a scheduled endDate string.",
+    "Bounded resource-ceiling parsing: enforcing only a minimum floor (e.g., >=512 MB) without an upper ceiling allows a typo like 9007199254740991 MB to silently disable cgroup/RSS limits and starve every sibling tenant. Always enforce a sane upper cap (e.g., host totalmem).",
+    "Filter-flag denylist + durable restart-surviving alerts: media CLI argv guards that inspect only -i/-f/loop flags miss -vf/-af/-filter_complex/-lavfi injections (movie=, testsrc=, drawtext=); allowlist pass-through flags explicitly. Human-intervention alerts (e.g., CAPTCHA/challenge pins) stored only in an in-process Map vanish on restart — persist them durably and reload on boot.",
+    "State-scoped vs page-global trigger words: offering/upsell text on a public page (e.g., 'Start a Private Session') must never trigger a state transition intended only for an active private-state DOM element."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Generalized from a 209ms loopback chaos/scar-oracle suite (66 deterministic tests, 27 historical S1 scars indexed, 11 distinct parser/safety/restart defects caught).",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "verification/scar-oracles",
+  "success_criteria": "Smoke board finishes in <=10s with 0 nondeterminism across 3 consecutive runs and clearly separates GREEN, RED, and AMBER (unproven scar) counts.; All multi-word status matchers handle \\u00a0/\\n/\\t, all JSON status readers parse structured AST/objects, and all memory-limit parsers reject values exceeding host capacity.; Human-required alert pins survive simulated process restart under 10x ring-buffer pressure.",
+  "target_consumers": [
+    "bedrock/verification",
+    "bedrock/immune-system",
+    "agent-os/evals"
+  ],
+  "tier": 1,
+  "title": "Historical-Scar Oracle Ledger (AMBER Unproven Gaps) & External-Page Parser Resilience Rules",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops rewrites from falsely claiming parity when historical incident scars lack runnable test surfaces, and codifies five recurring external-scraping/process-safety bug classes discovered under 200ms loopback chaos testing.",
+  "wired_in": []
+}

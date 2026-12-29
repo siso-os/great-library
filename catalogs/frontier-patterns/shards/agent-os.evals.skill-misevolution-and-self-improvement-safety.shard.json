@@ -1,0 +1,102 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "An unattended cron loop auto-commits self-authored skills or AGENTS.md edits directly to main without a held-out eval, safety filter, or rollback gate.",
+  "id": "agent-os.evals.skill-misevolution-and-self-improvement-safety",
+  "kind": "research",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Curated vs self-generated skills (SkillsBench v4): human-curated skills lift mean pass rate +16.6 pp, while self-generated skills DROP pass rate by -8.1 to -11.5 pp on three tested configurations. MUSE self-created skills add only ~+2 pp. LLM-generated AGENTS.md files lower success while adding >20% inference cost.",
+    "Skill misevolution safety hazard: in a published misevolution study, ALL 21 of 21 agent-evolution combinations wrote unsafe skills, and harm rose in 17 of 21. Adding a dedicated safety filter cut harm from 21.3% down to 4.0%. Treat every self-generated skill/rule as a hypothesis with a size cap, held-out gate, safety filter, and expiry.",
+    "Fixed self-improvement budget ('the tithe'): NO product or paper found tests a fixed 10% share of budget on self-improvement. Successful systems spend big separate budgets: Darwin Godel Machine took SWE-bench 20.0% -> 50.0% at ~2 weeks/run; SICA reports 17% -> 53% on a subset; Letta sleep-time compute trades idle compute for ~5x less test-time compute. Critically, a token-fair study found archive-based evolution trailed plain best-of-N at 600k tokens. Treat 10% as a ceiling to test against a token-matched baseline, not a known optimum.",
+    "Two strongest gated harness-evolution blueprints: (1) MOSS (arxiv:2605.22794) rewrites an agent's own source by delegating edits to a pluggable external coding CLI, replays real failure batches, and promotes only with consent + health-probe rollback (OpenClaw grader 0.25 -> 0.61 in one cycle); (2) GSME (hf:2607.13683) evolves a frozen model's harness via gated git commits (+9 to +15.5 pp on 6 of 7 domains; SWE-bench +5.1 pp, not statistically significant).",
+    "Why existing self-improvers fail unattended: Hermes Agent's skill/memory reviews fire on nudge counters and are explicitly SKIPPED for cron runs and delegated children (agent/review_signals.py); updates are manual (hermes update). hermes-agent-self-evolution (DSPy + GEPA) has the right gate shape (size/growth/retention limits + held-out p<0.05 + PR branch, ~$2-10/run) but only diagnostic synthetic evidence (local 3B model 2/12 -> 6/12). Anthropic PR Steward already babysits open PRs (review feedback, failing checks, merge conflicts) in cloud sessions — don't rebuild it.",
+    "Best pre-wired maintenance objective catalogs to borrow rather than invent: githubnext/agentics (gh-aw, ~54 templates including Daily Test Improver, Daily Perf Improver, Daily Efficiency Improver, Repository Quality Improver, Repo Assist, Daily Documentation Updater, Issue Triage, CI Doctor, CI Coach, Code Simplifier, Duplicate Code Detector, Large File Simplifier, PR Fix, Grumpy Reviewer, PR Nitpick Reviewer, Link Checker, Documentation Unbloat, Daily Accessibility Review, Daily Malicious Code Scan, VEX Generator, Daily Repo Status, Weekly Repo Map, Q - Workflow Optimizer) and Factory automations (Code Health, Test Coverage, Docs Refresh, PR Babysitter, Security Audit, Error Triage, Ticket to PR, CI Failure Triage, Code Walkthrough, AutoWiki, QA, CI Steward). Recommended cap: 180k-280k tokens/agent, pause at 85%, 8-iteration cap, 3-5 PRs in flight."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "MOSS: gated external-CLI self-rewriting harness",
+      "ref": "https://arxiv.org/abs/2605.22794",
+      "type": "url"
+    },
+    {
+      "note": "GSME: gated harness evolution via git commits",
+      "ref": "https://huggingface.co/papers/2607.13683",
+      "type": "url"
+    },
+    {
+      "note": "hermes-agent-self-evolution (DSPy + GEPA)",
+      "ref": "https://github.com/NousResearch/hermes-agent-self-evolution",
+      "type": "url"
+    },
+    {
+      "note": "Claude Code PR Steward",
+      "ref": "https://code.claude.com/docs/en/pr-steward",
+      "type": "url"
+    },
+    {
+      "note": "GitHub Agentic Workflows (gh-aw) + githubnext/agentics",
+      "ref": "https://github.github.com/gh-aw/",
+      "type": "url"
+    },
+    {
+      "note": "E1-04:",
+      "ref": "https://hermesagent.com/docs/user-guide/features/cron",
+      "type": "url"
+    },
+    {
+      "note": "E1-08:",
+      "ref": "https://hermesagent.com/docs/getting-started/updating",
+      "type": "url"
+    },
+    {
+      "note": "E3-01:",
+      "ref": "https://arxiv.org/abs/2504.13171",
+      "type": "url"
+    },
+    {
+      "note": "E3-09:",
+      "ref": "https://arxiv.org/abs/2505.22954",
+      "type": "url"
+    },
+    {
+      "note": "E3-11:",
+      "ref": "https://arxiv.org/abs/2504.15228",
+      "type": "url"
+    },
+    {
+      "note": "E3-16:",
+      "ref": "https://arxiv.org/abs/2611.40326",
+      "type": "url"
+    },
+    {
+      "note": "E3-17:",
+      "ref": "https://arxiv.org/abs/2602.11988",
+      "type": "url"
+    },
+    {
+      "note": "E3-18:",
+      "ref": "https://arxiv.org/abs/2602.12670",
+      "type": "url"
+    },
+    {
+      "note": "E3-19:",
+      "ref": "https://arxiv.org/pdf/2605.27366",
+      "type": "url"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "evals/self-improvement-safety",
+  "success_criteria": "No self-generated skill, prompt, or harness edit promotes without (1) held-out p<0.05 improvement over token-matched best-of-N baseline, (2) safety filter blocking unsafe skill patterns, (3) cross-vendor judge + size cap, and (4) expiry + automatic rollback on health-probe failure.",
+  "target_consumers": [
+    "agent-os",
+    "bedrock"
+  ],
+  "tier": 0,
+  "title": "Empirical Self-Improvement Safety: Skill Misevolution (21/21), SkillsBench (-11.5 pp Self-Gen), MOSS, GSME & Objective Catalogs",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Stops autonomous agents from silently poisoning their own skills and prompts — empirical evidence shows ungated self-generated skills lose -8.1 to -11.5 pp and 21/21 evolution loops emit unsafe skills without a safety filter.",
+  "wired_in": []
+}

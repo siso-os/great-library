@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "A PR with a skipped or unknown required check receiving 'go', or an unindexed test file passing CI silently.",
+  "id": "bedrock.ci.rattle-merge-verdict-and-ci-inventory",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "4-state mark function in merge-verdict.mjs (mirrored & proved in Rattle): 1=success, 2=skipped/neutral, 3=failure/timed_out/cancelled/action_required/error/startup_failure, 0=pending/never-ran/unknown. Any unknown check name has NOT passed.",
+    "Critical invariant: when a repo specifies required checks, skipped counts as NOT passed (`m === 1 || (m === 2 && !required)`); returns 'go' only when zero failed and every required check (or any-of list) succeeded, else 'queue' (if auto-merge permitted) or 'wait' or 'failed'.",
+    "Mandatory ci-inventory.json (siso-fleet bin/ci-run --inventory): fails CI whenever a test file exists on disk that is neither executed by a suite nor explicitly listed with a reason.",
+    "Zero-allocation cache-only batch execution contract (tf batch): cache-only mode returns HTTP 412 on misses and never wakes a GPU or sends upstream prompts; exit 0 (complete+matched), 1 (incomplete/mismatch), 2 (could not run)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "license=MIT | kind=repo_code",
+      "ref": "agent-os/runtime/hooks/hooks/lib/merge-verdict.mjs",
+      "type": "file"
+    },
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "siso-fleet/README.md (bin/ci-run, ci-inventory.json)",
+      "type": "file"
+    },
+    {
+      "note": "kind=repo_doc",
+      "ref": "siso-token-factory/README.md (tf batch HTTP 412 contract)",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "ci/merge-gates",
+  "success_criteria": "Required check with state 'skipped' returns 'wait'/'queue', never 'go'.; Every test file in the repository is either executed by bin/ci-run or justified in bin/ci-inventory.json.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 0,
+  "title": "Rattle-Proved 4-State Merge Verdict (Required+Skipped != Passed) & Mandatory CI Test Inventory",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Closes a subtle CI bypass where skipped required checks silently pass merges, and eliminates orphan test files that look green in repos while never executing in CI.",
+  "wired_in": []
+}

@@ -1,0 +1,34 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Launching an autonomous factory on a repo lacking one-check, strict-types, boundaries, or verify-skill, or executing untrusted repo code during default static audit.",
+  "id": "bedrock.governance.agent-ready-12-practice-repo-audit",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "12 practices scored statically (own vs inherited up to git root; optional --run executes doctor && check): (1) driver (Agent CLI driver), (2) feature-map (FEATURE-MAP.md), (3) verify-skill (verify/SKILL.md), (4) one-check (single check command), (5) rule-table (every rule names its check), (6) lint-names-fix (errors name the fix), (7) boundaries (enforced import boundaries), (8) strict-types (strict tsconfig chain), (9) behavior-tests, (10) no-escape-hatches (bans eslint-disable/@ts-ignore/@ts-nocheck/@ts-expect-error), (11) pristine (no -old/-copy/merge leftovers), (12) evidence (evidence section for review).",
+    "Exit codes: 0 >= --min, 1 < --min or --run failed, 2 bad usage. Caps scan at 25,000 files / 1 MB per file so audits stay fast without installing dependencies.",
+    "Fleet-audit cloning recipe: try --depth 1 --filter=blob:limit=1m --no-checkout and check out only blobs <1 MiB; if index-pack fails due to a delta base omitted by the filter (known GitHub edge case), fall back automatically to a plain --depth 1 clone checking out only <1 MiB blobs."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "distilled legacy engineering pattern",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "governance/repo-readiness",
+  "success_criteria": "Repos below --min n are blocked from unattended factory runs; static scan completes without npm install; monorepo packages correctly report inherited vs own passes.",
+  "target_consumers": [
+    "bedrock",
+    "agent-os"
+  ],
+  "tier": 2,
+  "title": "12-Practice Static Agent-Readiness Repo Audit Gate & Filtered Fleet-Clone Fallback",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Zero-install static gate (--min n) stops autonomous factories from running on unready repos by scoring 12 concrete practices (own vs inherited monorepo config) in milliseconds before executing any repo code.",
+  "wired_in": []
+}

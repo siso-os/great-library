@@ -8,7 +8,19 @@
     "Queue-first reality: removing all warm cached checks saved 0s wall time across 367 real runs, while adding 1 free worker cut wait 8.5x (12x with heavy main checks moved off the quick queue). Batch ONLY already-green changes (2.3% red rate -> 0.25-0.29 checks/landing = 3.5x-4x cheaper), NEVER unproven changes (36% red rate -> 2.10-2.22 checks/landing, strictly worse than solo 1.56!). Use Zuul adaptive window (+1 green, halve on red) + Uber SubmitQueue (ICSE-SEIP 2025: -53% CI resource) + Kueue first-check fairness (age from initial submit across rebases, reserve slot at 60s) + batched releases (5.4x cheaper than 1:1).",
     "Generated-file collision killer (siso-ecosystem#604): hashing ONLY semantic inputs instead of a 305k-char generated digest dropped merge collisions 78% -> 0.9% and jumped sequential landings 2 -> 14 (7x!). Pair with Relative-to-Main ratchets (broke 75 seat-hours of 0-commit deadlock on red main -> 44 commits in 2.5h) and live HEAD^1 ratchet diffs (blood/t3code MIT).",
     "Sub-second CI physics: git update-index -q --refresh post-worktree cuts diff-files 858ms -> 7ms (120x) and status 932ms -> 21ms (44x) (t3code#21341); OverlayFS test sandboxes cut 7,700-file copy 738-986ms -> 24-35ms (28x); in-process pure test batching cuts startup 32ms -> 0.3ms (100x) and warm Node spawn pool runs 2.13x wall / 6.42x short cmds with 0/1,500 diffs; tmpfs PG with deadlock_timeout='50ms' flags deadlocks in 50ms instead of 20m hangs; production React in component tests cuts CPU 148 -> 97s catching identical faults.",
-    "Strict shard completeness gate (anomalyco/nightmail, MIT): downstream CI asserts expected-shard list AND sum(ran) == total so missing shards or silent skipIf files can NEVER turn CI green. Wire siso-ecosystem:packages/testloop (7,605 LOC, 28 test suites): LD_PRELOAD WarpClock virtual time, seccomp ftrace, Ed25519-signed trunk CAS (siso.ci-proof/2), prove-fix, and --compact agent output. Never trust fanotify/bpftrace for cache skips (dropped events)."
+    "Strict shard completeness gate (anomalyco/nightmail, MIT): downstream CI asserts expected-shard list AND sum(ran) == total so missing shards or silent skipIf files can NEVER turn CI green. Wire siso-ecosystem:packages/testloop (7,605 LOC, 28 test suites): LD_PRELOAD WarpClock virtual time, seccomp ftrace, Ed25519-signed trunk CAS (siso.ci-proof/2), prove-fix, and --compact agent output. Never trust fanotify/bpftrace for cache skips (dropped events).",
+    "Measured two-clock I/O taint breakdown (`ATOM-BX-004`): `11` pure `test:fast` files vs `151` I/O-tainted `test:heavy` files (`93.2%` taint, incl. a `260.1s` self-mutant test sitting on default path), yielding only `6.76%` selective skip. Decoupling FS reads from a single shared contract module cleared 14 closures; fixing salt/parent-dir hashing + Linux `--trace=on` read-set caching targets `>=70%` skip (`>=114/162`) and `<250ms` p95 1-file edit-to-verdict.",
+    "Whole-tree cache-key tax & contention telemetry (`speed.json`): `859s` of `1,791s` cached test time remained keyed on the whole tree instead of subtree/read-set hashes; running CI on a shared interactive laptop throttled a 5-minute run to 40 minutes and caused 40 crowding-induced red builds; heavy CI burned `90s` pure setup (`apt`, `docker`, `npm -g`) inside a `152s` run.",
+    "[measured-metric] pure_vs_tainted_tests",
+    "[measured-metric] skip_rate_floor_pct",
+    "[measured-metric] skip_rate_target_pct",
+    "[measured-metric] whole_tree_keyed_test_s",
+    "[measured-metric] shared_laptop_throttle",
+    "[measured-metric] ci_setup_burn_s",
+    "Two subtle CI-queue failure modes from 14-day audit: (1) fixed 300s kill timers convert slow/contended runners into false check failures even when the underlying test is clean; (2) GitHub Actions blocks re-running failed jobs until the entire workflow run finishes, so queued tail jobs amplify flake recovery latency.",
+    "OS-held test-slot lock pattern: holding a machine-wide test-slot lock via the OS guarantees automatic slot release when a test runner is killed/crashes — eliminating deadlocked slot files and suite timeouts.",
+    "Observe inputs rather than declaring them (S12-001); key passes on content hash rather than commit SHA so rebase/squash/revert/merge reuse proofs (S12-002); remote proof store miss/outage never blocks (S12-003); one test file = one receipt (S12-004); name volatility classes explicitly (S12-005).",
+    "Affected-only PR gates fail to full suite, never to green (S12-006); red-main recovery via first-parent bisect from last green, revert via PR only (S12-007); deploy newest passing commit not tip, never cancel trunk run (S12-027); confirm planted fault was caught for the exact planted reason (S12-033)."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -51,9 +63,15 @@
       "note": "LD_PRELOAD discrete-event virtual clock",
       "ref": "siso-ecosystem:packages/testloop/warpclock.ts",
       "type": "file"
+    },
+    {
+      "note": "kind=stratum",
+      "ref": "corpus/strata/12-harness-ci-and-ops-patterns.json (S12-001..S12-008, S12-027..S12-033)",
+      "type": "file"
     }
   ],
   "stage": "reasoned",
+  "stage_entered_at": "2026-12-28T23:45:00Z",
   "sub_pillar": "ci/scheduling-and-speed",
   "success_criteria": "Median first-check wait <=60s; green batches run <=0.35 checks/landing; generated inventory conflicts <2%; git diff-files <20ms post-checkout; 0 silent skipped shards (sum(ran)==total); 0 unsigned CAS proof hits.",
   "target_consumers": [
@@ -63,7 +81,7 @@
   "tier": 0,
   "title": "Queue-First CI Redesign (Green-Only Batching, Two Clocks) & Sub-Second CI Physics Primitives",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:00:28Z",
   "why_10x": "Cuts average CI wait 8.5x-12x (88% of first-check latency was waiting: 2,255s wait vs 165s run!), cuts re-checks 3.5x-4x via green-only batching, unlocks 7x sequential landings via semantic-only inventory hashing, and stacks 20x-120x local CI physics speedups.",
   "wired_in": []
 }

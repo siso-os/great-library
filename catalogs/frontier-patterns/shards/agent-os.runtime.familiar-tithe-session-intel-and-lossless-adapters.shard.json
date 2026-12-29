@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:00:28Z",
+  "falsifier": "Recursive tithe spawn (depth > 0), raw prompt content reaching aggregate telemetry ledger, or Headroom mutating client tool order/JSON-Schema annotations.",
+  "id": "agent-os.runtime.familiar-tithe-session-intel-and-lossless-adapters",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Familiar v1 autopilot pipeline (init -> preflight -> radar -> snapshot -> guard-check -> ship-pr -> sync-outcomes -> tithe-check): uses real probes, oracle monotonicity, cross-vendor judge, and evidence-only tithe (<=10% ceiling, default 5% subtractive) waking ONLY on a scar or >=3 scalar echoes at depth === 0.",
+    "Offline zero-dep Session Intelligence: ingests explicit Claude/Codex JSONL files idempotently, strips raw payloads/creds/emails/home paths before SQLite persist, classifies 8 dimensions, and scores deterministically via importance = 0.4 * exp(-0.005 * age_hours) + 0.3 * log1p(recurrence)/log1p(max_recurrence) + 0.3 * source_weight (goals 1.00, decisions 0.95, wins 0.85, intentions 0.80, tasks 0.75, failures 0.70, friction 0.70, ideas 0.55).",
+    "Lossless Headroom 0.32.0 adapter discoveries: even in lossless mode Headroom 0.32.0 flattens list-form/multi-block tool results and alters client tool order + JSON-Schema annotations; safe sidecar must pass list-form tool results untouched and wrap behind a version-pinned fail-closed entrypoint. Loopback-only (127.0.0.1:18790), stateless, telemetry/learning/memory/CCR disabled.",
+    "Context Firewall shadow stage (127.0.0.1:18791): forwards request/SSE octets byte-identically (max 32 MiB, rejects WebSocket upgrades), logs only closed-enum model buckets and numeric projected savings to rotated 16 MiB JSONL ledger — zero prompt persistence.",
+    "Responses <-> Messages streaming adapter (codex-claude-adapter): 6 exponential-jitter retries before first byte with SSE keepalives, multi-segment continuation on max_tokens or mid-stream drop (up to 16 segments; discards partial tool_use and requests re-issue once), base64 signed thinking round-trip inside reasoning.encrypted_content, and cache breakpoints on last tool + last system block."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "siso-agent-stack/spells/familiar/SPELL.md & REPO-MAP.md",
+      "type": "file"
+    },
+    {
+      "note": "license=MIT | kind=repo_code",
+      "ref": "agent-os/runtime/sessions/src/siso_session_intelligence/scoring.py",
+      "type": "file"
+    },
+    {
+      "note": "license=MIT | kind=repo_doc",
+      "ref": "agent-os/runtime/integrations/packages/{context-firewall,headroom,codex-claude-adapter}/README.md",
+      "type": "file"
+    }
+  ],
+  "stage": "admitted",
+  "stage_entered_at": "2026-12-29T01:00:28Z",
+  "sub_pillar": "runtime/adapters-and-autopilot",
+  "success_criteria": "Familiar tithe wakes strictly on scar or >=3 scalar echoes at depth === 0 and stays <=10% of run budget.; Session Intelligence SQLite stores zero raw transcripts, emails, secrets, or absolute paths.; Shadow/lossless adapters pass isolated byte-passthrough, SSE chunking, invalid-JSON fail-open, and sentinel non-disclosure smokes.",
+  "target_consumers": [
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Familiar v1 Evidence-Only Tithe Autopilot, Zero-Dep Session Intelligence Scoring & Lossless Protocol Adapters",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:00:28Z",
+  "why_10x": "Packages three concrete runtime primitives: a bounded subtractive self-improvement tithe (<=10% ceiling, default 5%), zero-dep redacted session recall scoring, and production-hardened loopback adapters bridging OpenAI Responses <-> Anthropic Messages and lossless Headroom compaction.",
+  "wired_in": []
+}
