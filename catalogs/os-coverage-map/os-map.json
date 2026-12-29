@@ -4,9 +4,9 @@
   "maturity_rule": "1 mapped: subdomains named. 2 sourced: a library shelf supplies evidence. 3 partly in code: at least one subdomain has public runnable code. 4 code in every subdomain, which can still be partial. 5 drilled: every subdomain also has a dated drill receipt. Levels 1 to 4 are computed from evidence paths.",
   "evidence_rule": "A path shows that public code or reference material exists for part of a subdomain. It does not show full coverage, or that a client uses it. Private work is not counted.",
   "evidence_revisions": {
-    "siso-ecosystem": "723aeaee6488d2261f78ff5b1e67bc439fb32622",
-    "bedrock-machine": "3bf476ecac31930d391f5e1818275a2b80981dd8",
-    "agent-os": "4f874a3b747981c735d15ca32a04cd736ffe2f4c"
+    "siso-ecosystem": "d507ac5b4d817d2fc17aec2919736127a3c1f913",
+    "bedrock-machine": "960e7b87b87c0c5d5c189884d6091dc9628f706d",
+    "agent-os": "4c6f450f0a91101e01a9cd283dcdee82862dab05"
   },
   "systems": [
     {
@@ -52,7 +52,9 @@
           "name": "Cryptographic misuse requirements",
           "owner": "identity-auth-secrets-os",
           "evidence": [
-            "great-library:catalogs/security-os/shards"
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/security-os/webhook-sig.ts",
+            "bedrock-machine:core/disk_os/release_receiver/ed25519.py"
           ]
         },
         {
@@ -154,10 +156,10 @@
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 12,
-        "with_runnable_evidence": 11
+        "with_runnable_evidence": 12
       },
       "blindspots": [
         "No public gate asserts CSP, Trusted Types and isolation headers in a real browser on every response class.",
@@ -221,7 +223,8 @@
           "name": "SLOs, budgets and burn-rate alerts",
           "owner": "observability-sre-os",
           "evidence": [
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "siso-ecosystem:packages/host/slo-engine.ts"
           ]
         },
         {
@@ -229,7 +232,12 @@
           "name": "OpenTelemetry signals and context",
           "owner": "observability-sre-os",
           "evidence": [
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/telemetry.py",
+            "bedrock-machine:core/disk_os/sre_live_collect.py",
+            "bedrock-machine:ops/client_health.py",
+            "siso-ecosystem:packages/host/incident-packet.ts",
+            "siso-ecosystem:packages/trace-compile/compiler.ts"
           ]
         },
         {
@@ -252,7 +260,10 @@
             "great-library:catalogs/observability-sre-os/shards",
             "bedrock-machine:core/disk_os/cgroup_walls.py",
             "bedrock-machine:core/disk_os/sre_guards.py",
-            "bedrock-machine:core/disk_os/sre_live_collect.py"
+            "bedrock-machine:core/disk_os/sre_live_collect.py",
+            "bedrock-machine:core/disk_os/autonomic.py",
+            "bedrock-machine:bin/siso-autonomic",
+            "bedrock-machine:core/disk_os/tmpwatch.py"
           ]
         },
         {
@@ -319,19 +330,21 @@
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
             "siso-ecosystem:packages/scar-promote",
-            "siso-ecosystem:packages/flywheel/bug-to-scar.ts"
+            "siso-ecosystem:packages/flywheel/bug-to-scar.ts",
+            "agent-os:bin/siso-scar",
+            "agent-os:runtime/hooks/hooks/scar-distill.mjs"
           ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 11,
-        "with_runnable_evidence": 9
+        "with_runnable_evidence": 11
       },
       "blindspots": [
-        "No public SLO file or generated burn-rate rule exists yet.",
-        "Trace context is not checked across queues and background jobs.",
+        "Multi-window burn-rate evaluation exists in slo-engine.ts, but no compiled SLO YAML-to-alert-rule generator exists yet.",
+        "Local telemetry, live SRE probes, and trace compilation exist, but OpenTelemetry/W3C traceparent/OTLP context propagation is not checked across queues and background jobs.",
         "Alert delivery is not proven to a human on two independent channels.",
         "Recovery after overload is not tested once the trigger is removed."
       ],
@@ -446,20 +459,24 @@
           "id": "accessibility",
           "name": "Accessibility conformance",
           "owner": "compliance-privacy-sovereignty-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/compliance-os/accessibility-gate.ts"
+          ]
         },
         {
           "id": "breach-notice",
           "name": "Breach assessment and notice deadlines",
           "owner": "compliance-privacy-sovereignty-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/compliance-os/breach-notice-gate.ts"
+          ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 8,
-        "with_runnable_evidence": 6
+        "with_runnable_evidence": 8
       },
       "blindspots": [
         "No executable data map compares declared personal data with a live schema.",
@@ -554,7 +571,10 @@
           "owner": "identity-auth-secrets-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "great-library:catalogs/identity-auth-os"
+            "great-library:catalogs/identity-auth-os",
+            "agent-os:work/task_grants",
+            "agent-os:work/task_grants/grants.py",
+            "siso-ecosystem:packages/security-os/provenance-attest.ts"
           ]
         },
         {
@@ -590,10 +610,10 @@
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 7,
-        "with_runnable_evidence": 6
+        "with_runnable_evidence": 7
       },
       "blindspots": [
         "Account recovery is often weaker than sign-in and has no shared test.",
@@ -683,7 +703,9 @@
           "id": "replication-failover",
           "name": "Replication and failover",
           "owner": "data-storage-resilience-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/db/replication-failover.ts"
+          ]
         },
         {
           "id": "storage-lifecycle",
@@ -699,13 +721,17 @@
           "id": "data-quality",
           "name": "Data quality and reconciliation",
           "owner": "data-storage-resilience-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/db/data-quality-contracts.ts"
+          ]
         },
         {
           "id": "sync-offline",
           "name": "Local-first and offline sync",
           "owner": "data-storage-resilience-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/db/sync-offline-gate.ts"
+          ]
         },
         {
           "id": "portability",
@@ -717,10 +743,10 @@
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 8,
-        "with_runnable_evidence": 5
+        "with_runnable_evidence": 8
       },
       "blindspots": [
         "Restores are not shown to meet an objective on a schedule in public receipts.",
@@ -849,15 +875,16 @@
           "name": "Fault injection on running systems",
           "owner": "testing-verification-chaos-os",
           "evidence": [
-            "great-library:catalogs/observability-sre-os/shards"
+            "great-library:catalogs/observability-sre-os/shards",
+            "siso-ecosystem:packages/truth/fault-injection.ts"
           ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 8,
-        "with_runnable_evidence": 7
+        "with_runnable_evidence": 8
       },
       "blindspots": [
         "Fault injection stops at simulation in public code.",
@@ -931,7 +958,10 @@
             "bedrock-machine:core/disk_os/cgroup_walls.py",
             "bedrock-machine:core/disk_os/cgroup_swap_guard.py",
             "great-library:catalogs/observability-sre-os/shards",
-            "bedrock-machine:core/disk_os/sre_guards.py"
+            "bedrock-machine:core/disk_os/sre_guards.py",
+            "bedrock-machine:core/disk_os/autonomic.py",
+            "bedrock-machine:bin/siso-autonomic",
+            "bedrock-machine:core/disk_os/tmpwatch.py"
           ]
         },
         {
@@ -943,7 +973,8 @@
             "bedrock-machine:bin/siso-disk",
             "great-library:catalogs/observability-sre-os/shards",
             "bedrock-machine:core/disk_os/sre_guards.py",
-            "bedrock-machine:core/disk_os/cow_invariants.py"
+            "bedrock-machine:core/disk_os/cow_invariants.py",
+            "bedrock-machine:core/disk_os/tmpwatch.py"
           ]
         },
         {
@@ -975,20 +1006,26 @@
           "id": "patching",
           "name": "Operating-system patching and reboot",
           "owner": "machine-compute-infra-os",
-          "evidence": []
+          "evidence": [
+            "bedrock-machine:core/disk_os/patch_and_edge.py",
+            "bedrock-machine:bin/siso-patch-edge"
+          ]
         },
         {
           "id": "edge-devices",
           "name": "Shop-floor and edge devices",
           "owner": "machine-compute-infra-os",
-          "evidence": []
+          "evidence": [
+            "bedrock-machine:core/disk_os/patch_and_edge.py",
+            "bedrock-machine:bin/siso-patch-edge"
+          ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 8,
-        "with_runnable_evidence": 6
+        "with_runnable_evidence": 8
       },
       "blindspots": [
         "Certificate and domain expiry has no shared deadline check.",
@@ -1103,26 +1140,35 @@
           "id": "feature-flags",
           "name": "Feature flags and configuration rollout",
           "owner": "supply-chain-release-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/kit/release-lifecycle.ts",
+            "siso-ecosystem:packages/kit/bin/siso-lifecycle-gate.ts"
+          ]
         },
         {
           "id": "fork-upkeep",
           "name": "Fork and upstream upkeep",
           "owner": "supply-chain-release-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/kit/release-lifecycle.ts",
+            "siso-ecosystem:packages/kit/bin/siso-lifecycle-gate.ts"
+          ]
         },
         {
           "id": "end-of-life",
           "name": "Deprecation and end of life",
           "owner": "supply-chain-release-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/kit/release-lifecycle.ts",
+            "siso-ecosystem:packages/kit/bin/siso-lifecycle-gate.ts"
+          ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 8,
-        "with_runnable_evidence": 5
+        "with_runnable_evidence": 8
       },
       "blindspots": [
         "SBOMs are not tied to every released artifact's digest in public receipts.",
@@ -1224,7 +1270,9 @@
           "id": "tax-einvoicing",
           "name": "Tax and e-invoicing",
           "owner": "finops-billing-money-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/finops-os/tax-einvoice-gate.ts"
+          ]
         },
         {
           "id": "cloud-model-cost",
@@ -1241,14 +1289,16 @@
           "id": "revenue-close",
           "name": "Revenue recognition and close",
           "owner": "finops-billing-money-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/finops-os/revenue-close-gate.ts"
+          ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 7,
-        "with_runnable_evidence": 5
+        "with_runnable_evidence": 7
       },
       "blindspots": [
         "Tax and e-invoicing rules differ by country and are not held as dated data.",
@@ -1312,7 +1362,9 @@
           "name": "Shared inbox across channels",
           "owner": "comms-inbox-client-os",
           "evidence": [
-            "great-library:catalogs/vertical-atlas"
+            "great-library:catalogs/vertical-atlas",
+            "siso-ecosystem:packs/business-starter/store/support-inbox-adapter.ts",
+            "siso-ecosystem:packs/business-starter/store/whatsapp-inbox-adapter.ts"
           ]
         },
         {
@@ -1320,7 +1372,9 @@
           "name": "Client record and relationship history",
           "owner": "comms-inbox-client-os",
           "evidence": [
-            "great-library:catalogs/vertical-atlas"
+            "great-library:catalogs/vertical-atlas",
+            "siso-ecosystem:packs/business-starter/store/revenue/crm-adapter.ts",
+            "bedrock-machine:ops/client_enroll.py"
           ]
         },
         {
@@ -1343,13 +1397,17 @@
           "id": "support",
           "name": "Support cases and service promises",
           "owner": "comms-inbox-client-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/comms-gate/support-meeting-gate.ts"
+          ]
         },
         {
           "id": "meetings",
           "name": "Meetings, calls and transcripts",
           "owner": "comms-inbox-client-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/comms-gate/support-meeting-gate.ts"
+          ]
         },
         {
           "id": "send-approval",
@@ -1363,10 +1421,10 @@
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 7,
-        "with_runnable_evidence": 3
+        "with_runnable_evidence": 7
       },
       "blindspots": [
         "No public check covers SPF, DKIM, DMARC alignment and one-click unsubscribe together.",
@@ -1578,7 +1636,9 @@
           "name": "Sales, quoting and onboarding",
           "owner": "business-trade-product-os",
           "evidence": [
-            "great-library:catalogs/vertical-atlas/agency.json"
+            "great-library:catalogs/vertical-atlas/agency.json",
+            "siso-ecosystem:packs/business-starter/packs/discovery-intake.ts",
+            "siso-ecosystem:packs/business-starter/store/revenue/invoicing-adapter.ts"
           ]
         },
         {
@@ -1586,14 +1646,19 @@
           "name": "Scheduling, stock and fulfilment",
           "owner": "business-trade-product-os",
           "evidence": [
-            "great-library:catalogs/vertical-atlas/shop-retail.json"
+            "great-library:catalogs/vertical-atlas/shop-retail.json",
+            "siso-ecosystem:packs/business-starter/store/booking-adapter.ts",
+            "siso-ecosystem:packs/business-starter/store/revenue/commerce-adapter.ts",
+            "siso-ecosystem:bin/audit/operations.ts"
           ]
         },
         {
           "id": "content-distribution",
           "name": "Content, search and distribution",
           "owner": "business-trade-product-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/truth/product-integrity.ts"
+          ]
         },
         {
           "id": "design-system",
@@ -1609,26 +1674,33 @@
           "id": "analytics",
           "name": "Business metrics and decisions",
           "owner": "business-trade-product-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/truth/product-integrity.ts",
+            "siso-ecosystem:packs/business-starter/store/growth/product-analytics-adapter.ts"
+          ]
         },
         {
           "id": "localization",
           "name": "Language, currency and local practice",
           "owner": "business-trade-product-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/truth/product-integrity.ts"
+          ]
         },
         {
           "id": "regulated-trades",
           "name": "Regulated trade requirements",
           "owner": "business-trade-product-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/truth/product-integrity.ts"
+          ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 8,
-        "with_runnable_evidence": 2
+        "with_runnable_evidence": 8
       },
       "blindspots": [
         "Only two trades have a public capability map.",
@@ -1707,7 +1779,9 @@
           "owner": "agent-eval-factory-os",
           "evidence": [
             "agent-os:fleet/tools/policy-cages",
-            "agent-os:runtime/hooks"
+            "agent-os:runtime/hooks",
+            "agent-os:work/taint_guard",
+            "agent-os:work/task_grants"
           ]
         },
         {
@@ -1717,7 +1791,9 @@
           "evidence": [
             "agent-os:work/evals",
             "agent-os:work/rinse_queue/queue.py",
-            "agent-os:work/rinse_queue/failure_to_gate.py"
+            "agent-os:work/rinse_queue/failure_to_gate.py",
+            "agent-os:bin/siso-scar",
+            "agent-os:runtime/hooks/hooks/scar-distill.mjs"
           ]
         },
         {
@@ -1746,7 +1822,9 @@
             "agent-os:fleet/bin",
             "siso-ecosystem:packages/fleet",
             "agent-os:fleet/org.py",
-            "agent-os:fleet/thread_health.py"
+            "agent-os:fleet/thread_health.py",
+            "agent-os:fleet/watchdog.py",
+            "agent-os:bin/siso-fleet-watchdog"
           ]
         },
         {
