@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If a distilled claim is admitted without an exact verbatim substring match or if an unknown-licence source has its full text redistributed.",
+  "id": "great-library.ui-bank.quote-grounded-design-research-library",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "5-stage evidence pipeline: sources/*.jsonl (URL, org, SPDX/licence, core vs floor tier, quantitative finding) -> claims/*.jsonl (one-sentence imperative agent rule + exact <=30-word verbatim quote + must/should/may strength) -> cross-org clusters.json consensus -> promoted principles/P#### -> white papers citing rule IDs only.",
+    "Verbatim-quote admission gate: automated distillation retains a claim ONLY when its exact quote appears word-for-word in the fetched source text, preventing paraphrased drift or fabricated citations.",
+    "Two-tier _unverified/ quarantine: lines whose URL or title could not be verified (guessed links or bot-walled JS pages logged to _text/_thin.txt) are excluded from the compiled library until confirmed via a real browser pass.",
+    "Dual-layer DOS-AND-DONTS precedence: compact product house rules (15 rules) always outrank consensus research rules (92 rules, 107 total), resolving disagreements deterministically while preserving quantitative benchmarks (e.g., 3 vs 4 vs 9 clicks = 61% vs 48% vs 7% conversion; skeletons vs spinners = -32% bounce; specific errors = +27% form completion).",
+    "Licence-aware release rule: links and our own distilled claims ship for every source, while full mirrored text ships ONLY where the recorded licence permits (e.g., CC-BY-4.0, OGL-3.0, public-domain)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "research/README.md, research/CONSENSUS.md, principles/DOS-AND-DONTS.md, papers/INDEX.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui-bank/research",
+  "success_criteria": "100% of compiled claims pass exact-substring quote verification against cached source text, 0 unverified/bot-walled records leak into library.json, and every published white-paper claim cites a valid rule ID.",
+  "target_consumers": [
+    "great-library",
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 2,
+  "title": "Quote-Grounded Multi-Org UI Principles Pipeline with _unverified Quarantine & Dual-Layer Rule Precedence",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces vague design folklore and hallucinated UX advice with an auditable evidence compiler where every agent-actionable rule traces to an exact <=30-word verbatim quote, SPDX/licence metadata, and multi-organization consensus clusters.",
+  "wired_in": []
+}

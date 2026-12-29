@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "An updated xai-org/x-algorithm release assigns non-zero weight to PostVideoWeight/bookmarks, OR a self-hosted OSS hub natively links LinkedIn/Meta/X without developer app registration.",
+  "id": "agency-os.distribution.x-phoenix-ranker-and-social-tos-risk-matrix",
+  "kind": "research",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Verified `xai-org/x-algorithm` engagement weights (`home-mixer/params/param.rs`, Dec 2026): `ShareViaCopyLinkWeight: 20.0`, `ReplyWeight: 5.0`, `QuoteWeight: 5.0`, `ShareViaDmWeight: 5.0`, `FollowAuthorWeight: 4.0`, `ShareWeight: 2.118`, `RetweetWeight: 1.0`, `FavoriteWeight: 0.708`, `BidirectionalFollowReplyWeightBoost: 15.0`. Notably `PostVideoWeight`, `CompletionWeight`, `VideoOpenWeight`, and `ProfileClickWeight` are `0.0` (bookmarks absent from file). Negative weights dominate: `BlockAuthorWeight: -31.2`, `NotInterestedWeight: -55.72`, `MuteAuthorWeight: -58.8`, `ReportWeight: -234.0`.",
+    "X cold-start audition (`author_cold_start.rs`): accounts under `50,000` followers receive a `7,200s` (2-hour), `200`-impression audition at feed slots `15/16` driven by Thompson Sampling (`alpha=0.75, beta=49.25 ≈ 1.5%` prior). Early copy-link shares and bidirectional replies determine breakout; raw likes barely move ranking.",
+    "X Articles policy & rate shift (Dec 2026): free-account publishing rolled out 25 Dec 2026 (replacing older paid-only help docs). Observed API scheduler caps sit at `10` draft calls and `5` publish calls per user per 24h (failed attempts count); editing a published article temporarily unpublishes it.",
+    "LinkedIn cookie-replay ban risk: User Agreement §8.2 prohibits automation; Proxycurl shut down 4 Jul 2025 following LinkedIn's lawsuit, and *Ganan v. LinkedIn* ('BrowserGate', Apr 2026) revealed `chunk.905` probes `6,222` Chrome extension IDs and fingerprints while idle. Never replay cookies for bulk reads/sends; use official `w_member_social` (60-day token, $0) or free Buffer (3 channels, 10 queued/channel).",
+    "Meta IG Business / FB Page zero-review official path: instead of brittle `sessionid` replay risking May 2025–May 2026 IP/device cascade bans across linked private accounts, keep a Meta app in **Development Mode** inside a Meta Business Portfolio and mint an Admin System User token (`Expires: Never`) — `$0`, zero App Review for owned Business Pages/IG publishing + insights.",
+    "OSS social-hub reality check (Dec 2026): self-hosting Postiz, Mixpost, Brightbean, or TryPost (AGPL-3.0 for Mixpost/Brightbean/TryPost) STILL requires registering a developer app for LinkedIn, Meta, X, YouTube, and TikTok; only 10 decentralized/blog networks (Bluesky, Lemmy, Nostr, Medium, Dev.to, Hashnode, WordPress, Listmonk, Moltbook, Skool) require zero setup. Never conflate 'one-click UX' with 'cookie-replay transport'."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Apache-2.0 source inspected 2026-12-11 (home-mixer/params/param.rs, author_cold_start.rs)",
+      "ref": "https://github.com/xai-org/x-algorithm",
+      "type": "url"
+    },
+    {
+      "note": "Ganan v. LinkedIn BrowserGate extension probing (Apr 2026)",
+      "ref": "https://browsergate.eu",
+      "type": "url"
+    },
+    {
+      "note": "Verified self-host OAuth developer-app requirement per platform",
+      "ref": "https://docs.postiz.com/self-host/providers/overview.md",
+      "type": "url"
+    },
+    {
+      "note": "docs/X-ALGORITHM-PHOENIX-PLAYBOOK.md, articles/RESEARCH.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "research/2026-12-22-social-repos/04-redteam.md, 03-showcase.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "distribution",
+  "success_criteria": "All owned-account distribution flows use approved zero-ban transports (Meta Dev-Mode System User, LinkedIn official/Buffer, isolated approve-queue for X) and optimize content structure for share-by-copy-link and substantive first-hour replies rather than video-length myths.",
+  "target_consumers": [
+    "agency-os",
+    "social-os",
+    "growth"
+  ],
+  "tier": 2,
+  "title": "X Phoenix Ranker Weights (Apache-2.0 Source), Platform ToS/BrowserGate Risk Matrix & OSS Hub Reality Check",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces folklore social-growth myths with exact Apache-2.0 ranker weights from xai-org/x-algorithm and prevents permanent account/brand bans by exposing LinkedIn BrowserGate extension probing, Meta cascade bans, and OSS hub developer-app requirements before automation is built.",
+  "wired_in": []
+}

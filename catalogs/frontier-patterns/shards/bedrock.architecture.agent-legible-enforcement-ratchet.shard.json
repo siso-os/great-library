@@ -1,0 +1,59 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If developers/agents routinely loosen baseline files or append fake `dep-rationale:` lines, or if `hook-trace.jsonl` merge conflicts create enough friction that teams disable the trace.",
+  "id": "bedrock.architecture.agent-legible-enforcement-ratchet",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Gate the delta, not the absolute (ADR-003): freeze every structural metric at today's measured baseline so pre-existing debt never blocks commits, while any new regression fails immediately. Tighten the committed baseline monotonically via `--write-baseline` whenever debt drops; never loosen it.",
+    "Flip a rule from `warn` to `error` strictly when its violation count equals zero (ADR-005). While violations remain, keep the rule at `warn` + delta ratchet and record the single blocking violation inline next to the rule so the graduation path is explicit and clean dimensions lock permanently.",
+    "Emit a deterministic, calibrated 0-100 legibility KPI (ADR-004) so refactors and structural drift are measurable trends rather than subjective reviews, paired with domain/feature-sliced trees (ADR-001) and executable layout rules (ADR-002).",
+    "Mandate terse machine-readable self-orienting unit headers (`id/layer/status`, `purpose`, `contract`, `agent-note`) coverage-gated at >=91% of source files and compiled into a queryable `CODE-CONTEXT-GRAPH.json` (ADR-013)—dropping verbose narrative prose headers that rot.",
+    "Detect rot cheaply and never auto-run expensive repairs (ADR-016): on every commit run deterministic checks (git-diff, mtime, regex); when derived docs drift, write an explicit 'STALE' banner plus refresh command into the file. Anchor proofs to `commit + depends-on paths` so freshness reduces to a `git` check.",
+    "Assume hooks will be evaded and instrument for it (ADR-016): because reflog cannot observe `git commit --no-verify`, every hook invocation appends a positive record of the vetted HEAD SHA to `hook-trace.jsonl`; CI diffs `hook-trace.jsonl` against `git log` to expose bypassed commits after the fact.",
+    "Enforce delta provenance on dependencies and ops scripts (ADR-018): every new top-level dependency requires a same-commit `dep-rationale: <pkg> - <why our code can't do it>` line (version bumps/removals pass free), and every script must be reachable or listed in a shrinking-only orphan allowlist with a written reason."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Delta-gating ratchet preventing --no-verify collapse",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Graduate warn -> error strictly at 0 violations",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Machine context block compiled to CODE-CONTEXT-GRAPH.json at >=91% coverage",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Cheap staleness banners, git-falsifiable proofs, and hook-trace.jsonl bypass detection",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "dep-rationale provenance gate and shrinking-only ops-script orphan allowlist",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "architecture",
+  "success_criteria": "Legacy repos onboard all structural checks on day one with zero `--no-verify` bypasses, 100% of bypassed commits caught via `hook-trace.jsonl` diff, and zero new undocumented top-level dependencies or orphan scripts admitted.",
+  "target_consumers": [
+    "bedrock",
+    "ci-gates",
+    "brownfield-repos",
+    "coding-agents"
+  ],
+  "tier": 0,
+  "title": "GQ-001 Agent-Legible Architecture Enforcement Stack (ADR-001..018): Delta Ratchets, Warn-to-Error-at-Zero & Self-Instrumenting Hooks",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Converts unenforceable absolute code-quality rules on messy brownfield repos into day-one monotonic enforcement that agents cannot silently bypass—preventing the `--no-verify` collapse that turns structural gates into warn-only theater.",
+  "wired_in": []
+}

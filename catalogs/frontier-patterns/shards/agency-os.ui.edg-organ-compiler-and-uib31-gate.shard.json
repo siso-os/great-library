@@ -44,7 +44,7 @@
   "tier": 1,
   "title": "3-JSON Compiler-Bound UI Organ Bank (EDG v2 + Brand DNA + Screen Spec), Line-1 SHA-256 Seals & Self-Testing UIB-01..31 Gate",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Eliminates dead external UI shelves (13,684 files = 0 imports) and hand-written CRUD drift by compiling three tiny JSON files into script-free HTML previews and SHA-256-sealed React 19 modules with zero runtime dependencies and WCAG-contrast-enforcing tokens.",
   "wired_in": []
 }

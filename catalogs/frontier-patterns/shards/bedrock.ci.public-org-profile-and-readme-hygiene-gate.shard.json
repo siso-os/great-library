@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "A planted CGNAT address, local home path, or raw video tag passes CI exit code 0.",
+  "id": "bedrock.ci.public-org-profile-and-readme-hygiene-gate",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Zero-dep CI hygiene contract (`check-profile.py`): validates public GitHub org profile/README files across six checks without network calls or LLMs.",
+    "Privacy & internal-network leak regexes: detects macOS/Linux/Windows local user home directory paths, tailnet MagicDNS hostnames, RFC 6598 Tailscale CGNAT address blocks, loopback/RFC1918 private LAN URLs, and standard GitHub/AI/Slack/AWS API-token prefixes.",
+    "GitHub sanitizer & deprecated syntax wall: rejects deprecated `#gh-dark-mode-only` / `#gh-light-mode-only` fragments (in favor of `<picture>` + `prefers-color-scheme`) and raw `<video>` tags (stripped silently by GitHub's Markdown sanitizer).",
+    "Referential & framing integrity: enforces a line-count budget (`<=140` lines), checks every referenced local relative asset and self-hosted org raw-asset path exists on disk, enforces well-formed HTTPS URLs in tables, and blocks configurable retired URLs/copy."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public GitHub org profile repo",
+      "ref": "https://github.com/siso-os/.github",
+      "type": "url"
+    },
+    {
+      "note": "scripts/check-profile.py, scripts/test_check_profile.py, .github/workflows/ci.yml",
+      "ref": "siso-os/.github",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ci",
+  "success_criteria": "Unit test suite passes planted leaks (CGNAT IP, local home path, video tag, deprecated theme fragment, missing asset, retired URL) and runs in <1s in CI on every PR.",
+  "target_consumers": [
+    "bedrock",
+    "oss-repos",
+    "docs-ci"
+  ],
+  "tier": 3,
+  "title": "Deterministic $0 Public Org Profile & README Hygiene Validator (Leak, Stale-Copy & GitHub Media Fence)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents embarrassing public README regressions — Tailscale CGNAT IPs, local home paths, broken relative images, deprecated GitHub theme fragments, stripped `<video>` tags, and stale positioning copy — with a single zero-dep Python CI script running in milliseconds.",
+  "wired_in": []
+}

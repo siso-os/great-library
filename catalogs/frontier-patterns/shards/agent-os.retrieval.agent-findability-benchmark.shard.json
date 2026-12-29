@@ -1,0 +1,36 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Docs/map changes claim improved discoverability based solely on manual inspection or fail to measure unanswerable controls and tool-call tails.",
+  "id": "agent-os.retrieval.agent-findability-benchmark",
+  "kind": "benchmark",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Protocol (`retrieval-precision`): freeze `questions.json` BEFORE running (`12` questions x `2` fresh cheap-model subagent runs = `24` runs, including 1 intentionally unanswerable control question Q12 to test honest abstention).",
+    "Baseline measured across 24 fresh Haiku runs: accuracy `20/24 (83%)` (`20/22 = 91%` excluding unanswerable Q12), median `3.5` tool calls (`p90 = 10`), median `30,034` tokens/run (`p90 = 35,844`), median `11.1 s` wall (`p90 = 32.5 s`, max `83.5 s`).",
+    "Ambiguity Tax discovery: **22 of 24 runs (92%)** explicitly encountered a duplicate copy, retired twin, or stale checkout — proving estate hygiene and canonical pointers directly drive tail latency and wasted search calls.",
+    "Strict pre-registered pass/fail discipline: after remediation, accuracy climbed from `20/24` to **`23/24 (96%)`** (Q10 & Q12 jumped `0/2 -> 2/2`), yet the benchmark honestly reported **`FAIL (1 of 3 receiving conditions met)`** because median tool calls stayed `3.5` and one previously green question regressed (`2/2 -> 1/2`)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Baseline and post-change 24-run Haiku findability benchmark with full token/latency/ambiguity table",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "retrieval/findability-bench",
+  "success_criteria": "Estate reorganization passes findability ONLY when accuracy, median tool calls, AND regression-free per-question gates ALL pass on frozen fresh-agent runs.",
+  "target_consumers": [
+    "repo-taxonomy",
+    "agent-onboarding",
+    "monorepo-dx",
+    "eval-suites"
+  ],
+  "tier": 1,
+  "title": "Cheap-Agent Estate Findability Benchmark (30k-Token Discovery Tax & 92% Twin-Ambiguity Signal)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Directly measures how fast and cheaply a fresh small model locates the canonical repo/path in a sprawling estate — exposing hidden 30k-token discovery taxes and duplicate-twin confusion that accuracy-only evals miss.",
+  "wired_in": []
+}

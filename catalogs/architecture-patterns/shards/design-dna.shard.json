@@ -1,13 +1,9 @@
 {
-  "schema": "siso.shard/1",
+  "created_at": "2026-12-28T14:36:00Z",
+  "falsifier": "A rejected palette wins by default or donor variables leak into the document root.",
   "id": "agency-os.ui.design-dna",
-  "title": "P07 DesignDNA token binding and P06 four-up preference trials",
   "kind": "pattern",
   "pillar": "agency-os",
-  "sub_pillar": "ui/design-tokens",
-  "tier": 2,
-  "stage": "reasoned",
-  "why_10x": "A finite pack library lets every preference round reuse prior accessibility checks.",
   "reasoning": [
     "Use B1 native, B2 source-owned, B3 token-driven, B4 selector fallback or B5 isolated-origin binding.",
     "Scope variables to the mount and convert encodings.",
@@ -16,20 +12,24 @@
     "Aim for 8–12 rounds with a floor of 5 and cap of 15.",
     "Select a validated immutable pack."
   ],
+  "schema": "siso.shard/1",
   "sources": [
     {
-      "type": "url",
+      "note": "Accessibility criteria. Background reference only.",
       "ref": "https://www.w3.org/TR/WCAG22/",
-      "note": "Accessibility criteria. Background reference only."
+      "type": "url"
     }
   ],
+  "stage": "reasoned",
+  "sub_pillar": "ui/design-tokens",
   "success_criteria": "Each offered pack passes contrast and mode checks. Choosing None records no winner. In a two-mount test, changing one pack leaves the other unchanged.",
-  "falsifier": "A rejected palette wins by default or donor variables leak into the document root.",
   "target_consumers": [
     "agency-os"
   ],
-  "wired_in": [],
-  "created_at": "2026-12-28T14:36:00Z",
-  "updated_at": "2026-12-28T14:36:00Z",
-  "ttl_days": 30
+  "tier": 2,
+  "title": "P07 DesignDNA token binding and P06 four-up preference trials",
+  "ttl_days": 30,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "A finite pack library lets every preference round reuse prior accessibility checks.",
+  "wired_in": []
 }

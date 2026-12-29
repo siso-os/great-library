@@ -1,0 +1,69 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If single-writer file-spine contention blocks parallel agents at >50 concurrent writers/hour or if git-history search misses dynamic runtime/plugin dependency edges.",
+  "id": "bedrock.architecture.volatility-sharded-spine-and-certainty-gradient",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Boot documents point, never assert volatile status (ADR-007): keep the root agent map as a one-question-one-destination router holding only timeless invariants, pushing dated or mutable status into append-only ledgers so boot context never rots or contradicts itself.",
+    "Shard planning/state by volatility class—never one mega-doc and never over-fragmented ceremonial folders (ADR-008): separate slow Requirements, medium Roadmap, and fast append-oriented State so status churn can never corrupt requirements.",
+    "Files are canonical; databases and dashboards are rebuildable read mirrors (ADR-009): enforce a single writer to the git-native file spine so diffs falsify truth and the SQLite/index mirror can always be wiped and regenerated.",
+    "Enforce a directory-level Certainty Gradient (ADR-015): pick exactly one first-read map system per repo (never two competing maps), and enforce that draft plans in an orchestration/scratch folder remain HYPOTHESES—workers are forbidden to execute them until promoted to a canonical TASK-ID.",
+    "Migrate paths via describe -> bridge -> move, and gate invariants rather than moves (ADR-014/P20): append siblings instead of reorganizing, keep a bridge during transitions, and permanently stop recurring misplacements with an existence gate that fails if the forbidden path exists at all.",
+    "Replace planner decrees with Land Titles and Automated Law (estate ADR-0017/0018): assign every repo to a CODEOWNERS-style seat (unclaimed = state land) and encode routine hygiene fixes as autonomous policy. Empirical observation showed prose map instructions reached 8% of sessions whereas explicit seat ownership achieved 11/11 compliant worktrees; exclude automated tidying commits when computing active/warm/dormant repo liveness.",
+    "Separate intra-repo LLM reading from cross-repo graph edges: small models reliably summarize inside a single repo (inputs, outputs, slop) but cannot see external consumers—compute incoming dependency edges deterministically via cross-repo search/index, never LLM inference."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Router-not-status-board boot doc contract",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Volatility-class sharding with over-fragmentation caveat",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Single-writer files-canonical, DB-mirror architecture",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "describe->bridge->move and existence-gate invariant",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "One map rule and hypothesis-vs-TASK-ID certainty gradient",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "8% decree vs 11/11 seat-ownership observation and non-tidying liveness",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Deterministic cross-repo incoming-edge computation",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "architecture",
+  "success_criteria": "Cold-start orientation lands in <5k tokens, zero workers execute unpromoted hypothesis plans, broken cited paths drop toward zero, and repo liveness ignores automated maintenance commits.",
+  "target_consumers": [
+    "bedrock",
+    "monorepo-owners",
+    "agent-orchestrators",
+    "platform-teams"
+  ],
+  "tier": 1,
+  "title": "Volatility-Sharded Planning Spine, Certainty Gradient & Land-Title Governance",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates multi-repo doc rot (measured up to 124/784 stale cited paths) and lifts rule compliance from ~8% (prose decrees) to ~100% (owned land titles + structural gates) while keeping cold agent pickup under 5k tokens.",
+  "wired_in": []
+}

@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Any ingestion script fuzzy-matches person names across sources, emits dropped biographical metrics, or feeds `research-only` contributor logins into outbound messaging.",
+  "id": "great-library.governance.people-data-lawful-basis-and-minimization",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "Legitimate-interests scoping: restrict public professional identity graphs strictly to open, openly licensed registries individuals or publishers chose to populate (CC0 Wikidata, DBLP, OpenAlex) to analyze organizations, fields, and public linkages — never automated decisions about individuals.",
+    "Identifier-only join invariant: link records to people or organizations **strictly through shared persistent identifiers** (`QID`, `ORCID`, `DBLP pid`, `OpenAlex id`, GitHub account ID) — **NEVER join by name string**, preventing false merges and reputational harm.",
+    "Explicit purpose & pre-publish column drop-list: every retained column requires a documented purpose in `MANIFEST.json`. Before publishing, strip birth year/date, citation counts, h-index, publication counts, free-text affiliations, and all sensitive attributes (gender, ethnicity, religion, health, politics).",
+    "GitHub contributor fencing: label every public contributor/owner row `research-only` (research and archival use ONLY; explicitly prohibited for outreach/solicitation) and maintain a documented individual removal mechanism."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Legitimate-interests assessment, field drop-list, and removal policy",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "ID-only GitHub account linking and research-only labeling",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "governance/people-data-minimization",
+  "success_criteria": "100% of cross-source person edges cite a shared persistent ID, zero excluded personal/sensitive fields appear in published Parquet schemas, and outreach consumers reject `research-only` rows fail-closed.",
+  "target_consumers": [
+    "knowledge-graphs",
+    "people-indexes",
+    "data-compliance",
+    "etl-pipelines"
+  ],
+  "tier": 1,
+  "title": "Public People-Graph Lawful Basis: Identifier-Only Joins, Pre-Publish Drop-List & Research-Only Fencing",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents identity corruption (name-collision merges) and legal/GDPR exposure across million-row public contributor/researcher graphs by enforcing persistent-ID-only joins and dropping unnecessary personal columns before publishing shards.",
+  "wired_in": []
+}

@@ -11,7 +11,9 @@
     "Surfacing unresolved epistemic conflicts directly inside search responses keeps downstream agents grounded in current truth.",
     "Measured maker-edge provenance gap (1,154 raw assertions, 1,133 work-org pairs): current reader returned 0 nonempty sourceRefs and 0 event/observation dates. Shadow projection retained 703 dated GitHub pointers (480 ownerObserved, 223 repositoryCreated, 451 undatedSeed), 1,154/1,154 readBack, 3,462/3,462 mutations rejected.",
     "Cross-pack primary-source re-verification rates: re-opening 160 cited rows caught 137 true / 16 false / 7 unreached (agent-iteration-loop); re-opening 307 quotes found 34 absent from cited page (media-factory); checking 66 builder disputes found 16 counting the same person on both sides (what-to-film).",
-    "Explicit cross-pack correction chain discipline: coding-harnesses issued 5 formal corrections to earlier packs (e.g., harness variance 2.5 pp -> 11-12 pp, Anthropic OAuth binary-hosting nuance, Conductor Meta acquisition); t3-native-autopilot issued 4 corrections (T3 workflows, Nightshift, Hermes cron skip, PR Steward); OME pack falsified an earlier manual-retry slice row."
+    "Explicit cross-pack correction chain discipline: coding-harnesses issued 5 formal corrections to earlier packs (e.g., harness variance 2.5 pp -> 11-12 pp, Anthropic OAuth binary-hosting nuance, Conductor Meta acquisition); t3-native-autopilot issued 4 corrections (T3 workflows, Nightshift, Hermes cron skip, PR Steward); OME pack falsified an earlier manual-retry slice row.",
+    "Concrete failure magnitude from archived siso-evidence-audit: a catalog storing computed tier alongside measured score drifted to 96.6% contradiction — proving labels must be derived on read and continuously checked via auditDerivedVerdicts (`contradictionRate`, `missing_evidence`, `unknown_verdict`, `scorer_collapse`).",
+    "Reference closed epistemic vocabularies from archived public research repos: (a) 7-state formal/SAT math ladder (`exploration`, `candidate`, `certified-finite`, `candidate-proof`, `kernel-checked`, `externally-verified`, `blocked`) from erdos-647/23/848/742, and (b) 6-state empirical claim ledger (`documented_record`, `reported_positive`, `reported_negative`, `contested`, `not_established`, `unknown` + `methodological_rule`) with pre-registration freeze from siso-stargate-library."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -34,6 +36,21 @@
       "note": "Crossref retraction and correction metadata API (MIT).",
       "ref": "https://github.com/crossref/rest-api-doc",
       "type": "url"
+    },
+    {
+      "note": "7-state formal/computational math evidence ladder",
+      "ref": "https://github.com/sisodias/erdos-647",
+      "type": "url"
+    },
+    {
+      "note": "6-state empirical claim-ledger status vocabulary and pre-registration protocol",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "96.6% stored-tier contradiction rate receipt",
+      "ref": "archived-ecosystem:skills/siso-evidence-audit/SKILL.md",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -45,12 +62,14 @@
     "world-graph/packages/graph/graph.evidence.ts",
     "people-graph/positions",
     "great-library/catalogs/declassified",
-    "great-library/catalogs/architecture-patterns/shards"
+    "great-library/catalogs/architecture-patterns/shards",
+    "great-library",
+    "bedrock"
   ],
   "tier": 1,
   "title": "Cross-Graph Claim Verification, Citation-Rot Watcher & Temporal Contradiction Detector",
   "ttl_days": 60,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Stops agents from citing retracted papers, dead URLs, reversed speaker stances, or mutually contradictory shards by continuously auditing normalized claim triples and archive snapshots across World Graph, People Graph, Declassified records, and Great Library shards.",
   "wired_in": []
 }

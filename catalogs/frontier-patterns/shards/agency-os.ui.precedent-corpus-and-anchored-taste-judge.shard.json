@@ -1,0 +1,35 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If generation briefs ignore recorded review-state critiques, if taste scoring lacks a fixed calibration anchor causing score drift across rounds, or if exporting a tenant dna.md strips front-matter metadata into mid-sentence prose.",
+  "id": "agency-os.ui.precedent-corpus-and-anchored-taste-judge",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "HTML-as-clay -> React graduation loop: agents forge N self-contained zero-build .html files, render them inside a hot-refreshing scaled-iframe grid, accept plain-English human feedback + parentId lineage tracking (v1 -> v2 score deltas), and port only the blessed winner pixel-for-pixel into production React.",
+    "Precedent memory loop (precedent.mjs --lessons): reads every judged variation's score, worst axis, first-sentence rejection critique, and blessed flag, then auto-injects weakest-axis tallies and blessed references into brief.mjs BEFORE the next forge so agents never repeat already-rejected patterns.",
+    "Explicit layer precedence contract: tenant dna.md overrides universal principles, which override default palettes; when a principle and tenant DNA conflict, agents must flag the disagreement rather than silently obeying either.",
+    "Calibration-anchored vision taste judge (rubric.mjs / judge.mjs): grades rendered screenshots on weighted axes (e.g., warmth 1.0, clarity 1.0, craft 1.2, coherence 1.3) relative to one universally agreed ~9/10 reference surface anchor, encoding concrete anti-AI-tell anchors (off-round hand-tuned metrics, single-ink opacity ladder, bare text vs bordered-pill clutter).",
+    "Bidirectional dna.md <-> OpenDesign DESIGN.md sync (opendesign/sync.mjs): keeps one taste source-of-truth across internal agents and external design-system tooling using explicit HTML-comment front-matter (<!-- opendesign: title=\"...\" description=\"...\" -->) to avoid fragile H1/blockquote auto-summarization."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "README.md, brief.mjs, precedent.mjs, pipeline/rubric.mjs, pipeline/judge.mjs, opendesign/sync.mjs",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui/taste-loop",
+  "success_criteria": "New forge briefs automatically include prior weakest axes and blessed HTML precedents, reducing recurrence of previously rejected defects across subsequent iteration rounds; DESIGN.md exports are idempotent.",
+  "target_consumers": [
+    "agency-os",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "HTML-as-Clay Precedent Corpus, Calibration-Anchored Vision Taste Judge & OpenDesign DESIGN.md Sync",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Turns ephemeral design critiques into a compounding, uncloneable (html, score, critique, blessed) precedent moat fed into every future generation brief, cutting repeated AI-slop regressions while keeping zero-build HTML ideation decoupled from production React.",
+  "wired_in": []
+}

@@ -6,7 +6,7 @@
   "state": "held-here",
   "licence": "MIT",
   "ships_to_clients": false,
-  "entries": 130,
+  "entries": 174,
   "unit": "shards",
   "sources": ["great-library"],
   "pii_audit": "pass"

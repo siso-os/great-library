@@ -20,7 +20,11 @@
     "Two subtle CI-queue failure modes from 14-day audit: (1) fixed 300s kill timers convert slow/contended runners into false check failures even when the underlying test is clean; (2) GitHub Actions blocks re-running failed jobs until the entire workflow run finishes, so queued tail jobs amplify flake recovery latency.",
     "OS-held test-slot lock pattern: holding a machine-wide test-slot lock via the OS guarantees automatic slot release when a test runner is killed/crashes — eliminating deadlocked slot files and suite timeouts.",
     "Observe inputs rather than declaring them (S12-001); key passes on content hash rather than commit SHA so rebase/squash/revert/merge reuse proofs (S12-002); remote proof store miss/outage never blocks (S12-003); one test file = one receipt (S12-004); name volatility classes explicitly (S12-005).",
-    "Affected-only PR gates fail to full suite, never to green (S12-006); red-main recovery via first-parent bisect from last green, revert via PR only (S12-007); deploy newest passing commit not tip, never cancel trunk run (S12-027); confirm planted fault was caught for the exact planted reason (S12-033)."
+    "Affected-only PR gates fail to full suite, never to green (S12-006); red-main recovery via first-parent bisect from last green, revert via PR only (S12-007); deploy newest passing commit not tip, never cancel trunk run (S12-027); confirm planted fault was caught for the exact planted reason (S12-033).",
+    "Exact 1,000-run CI share decomposition (re-aggregated from `60-machine-time-runs.json`): `verify` consumed `94.8%` (`348.46 / 367.64 m-h`), split across `PR 44.4%` (`587,355 s`), `queue 29.6%` (`392,293 s`), `push 15.1%` (`200,162 s`), `cert 5.6%` (`74,658 s`); `fail+cancel` burned `28.5%` (`377,068 s`).",
+    "Live cryptographic CI-proof (`siso.ci-proof/2`) + `2%` cold audit cuts GitHub Actions runner spend by **`-97.9%` to `-100%`** (`1,433-2,545 -> 0-29 m-s/land`); live `ubuntu-24.04` test rejected **`6/6` tampers in `0.151 ms`**.",
+    "Four silent cross-machine cache-death bugs uncovered in audit: (1) container image built & pushed with `0` pulls in verify workflow; (2) remote-cache/proof-store modules had `0` workflow callers; (3) per-checkout random HMAC key (`.git/siso-cache-key`) disabled all cross-machine cache hits; (4) embedding UTC `day` in mutation cache keys poisoned 100% of entries every midnight.",
+    "Advisory co-edit test-discovery replay (`self-hosted inference factory` `bench/REPLAY.md`, frozen plan SHA-256 `8d3dfe24...`): across 40 historical edits (20 each from two repos, capped at 5 suggestions), combining prior co-edits + names + module proximity with static imports retrieved all co-edited tests in `25/40` cases vs `16/40` static-import baseline (and >=1 test in `33/40` vs `21/40`, precision `40/178` vs `23/138`). Use strictly as advisory 'inspect first' hints — never to skip required CI checks."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -68,6 +72,21 @@
       "note": "kind=stratum",
       "ref": "corpus/strata/12-harness-ci-and-ops-patterns.json (S12-001..S12-008, S12-027..S12-033)",
       "type": "file"
+    },
+    {
+      "note": "1,000-run CI share breakdown and live siso.ci-proof/2 verification",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Random HMAC key, UTC midnight cache poisoning, and unwired container/cache layers",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "bench/REPLAY.md, bin/tf-test-discovery.ts, bench/test-discovery.receipt.json",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -76,12 +95,14 @@
   "success_criteria": "Median first-check wait <=60s; green batches run <=0.35 checks/landing; generated inventory conflicts <2%; git diff-files <20ms post-checkout; 0 silent skipped shards (sum(ran)==total); 0 unsigned CAS proof hits.",
   "target_consumers": [
     "bedrock",
-    "agent-os"
+    "agent-os",
+    "testloop",
+    "ci"
   ],
   "tier": 0,
   "title": "Queue-First CI Redesign (Green-Only Batching, Two Clocks) & Sub-Second CI Physics Primitives",
   "ttl_days": 30,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Cuts average CI wait 8.5x-12x (88% of first-check latency was waiting: 2,255s wait vs 165s run!), cuts re-checks 3.5x-4x via green-only batching, unlocks 7x sequential landings via semantic-only inventory hashing, and stacks 20x-120x local CI physics speedups.",
   "wired_in": []
 }

@@ -1,0 +1,53 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "A corpus where metadata-only references suffer silent link rot faster than legally cleared content-addressed archiving can mitigate, or where zero-copy extraction proves impossible without full payload storage.",
+  "id": "great-library.epistemics.four-truth-archival-record-contract",
+  "kind": "contract",
+  "pillar": "great-library",
+  "reasoning": [
+    "Enforce four strictly separated truth layers: (1) Record Truth (literal bytes, markings, dates, signatures, enclosures, redactions, stamps), (2) Custody & Release Truth (creator, transfer history, review mechanism, release state, withdrawal/supersession), (3) Source-Asserted Truth (claims/allegations/judgments made inside the document), and (4) Research Conclusion (corroborated synthesis after cross-document criticism). Never silently promote layer 3 to layer 4.",
+    "Model every item with a 5-layer identity: historical document identity, document family (enclosures/attachments/later versions), public release version (declassification/FOIA/MDR/statutory/archival), digital object (specific scan, PDF, OCR derivative, or finding aid), and observation (what was seen at one locator on one date). Deduplicate via external IDs, markings, page structure, and byte hashes—never by title or URL alone.",
+    "Separate `origin` (creating/receiving body) from `custody` (current holder, record group, series, box, folder, item) and require 7 distinct typed dates with precision and basis: historical document date, publication date, classification date, declassification date, public release date, repository ingest date, and retrieval date.",
+    "Normalize release states without conflating legal orthogonality: `public_online` != `declassified` != `FOIA-released` != `public_domain`. Preserve raw source markings and field names before normalization, and require a pinned source-snapshot contract (time window, pagination, rate limits, parser version, exclusions) before asserting collection completeness.",
+    "Enforce a 17-field JSON Schema (`schema_version`, `record_type`, `id`, `title`, `record_kind`, `identity`, `origin`, `custody`, `dates`, `release`, `digital_objects`, `description`, `relationships`, `provenance`, `rights`, `safety_review`, `research_state`) with typed prefixes (`DOC-`, `OBJ-`, `SRC-`, `COLL-`) and 8 claim evidence classes (`record existence`, `literal document statement`, `source allegation`, `official judgment`, `corroborated fact`, `contested interpretation`, `not established`, `unknown`).",
+    "Default publication posture is metadata + provenance + summary + official locator (never bulk-copying payloads into Git). Require item-level rights clearance (separating government work from embedded contractor/foreign/news material) and living-person privacy/reputational minimization, preserving exculpatory and null findings."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Four-truth model, layered architecture A-E, and scope taxonomy",
+      "ref": "siso-os/siso-declassified-records:research/declassified-government-records/department-charter.md",
+      "type": "repo"
+    },
+    {
+      "note": "5-layer identity, 17-field contract, origin vs custody, and 7-date model",
+      "ref": "siso-os/siso-declassified-records:research/declassified-government-records/catalog-contract.md",
+      "type": "repo"
+    },
+    {
+      "note": "10-step source-critical workflow, snapshot contract, and 8 claim evidence classes",
+      "ref": "siso-os/siso-declassified-records:research/declassified-government-records/research-playbook.md",
+      "type": "repo"
+    },
+    {
+      "note": "Rights separation and living-person minimization rules",
+      "ref": "siso-os/siso-declassified-records:research/declassified-government-records/rights-safety-and-ethics.md",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "epistemics",
+  "success_criteria": "Every archived primary-record dossier passes schema validation over all 17 required sections, tags 100% of claims with one of the 8 evidence classes plus object/page locators, and stores zero unreviewed binary payloads in Git.",
+  "target_consumers": [
+    "great-library",
+    "research-agents",
+    "fact-checkers",
+    "evidence-pipelines"
+  ],
+  "tier": 1,
+  "title": "Four-Truth Archival Record Model & 5-Layer Identity/Custody Contract",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents LLM research pipelines from collapsing raw primary records, agency allegations, FOIA release status, and synthesized conclusions into a single hallucinated truth—turning fragmented archival portals into auditable, versioned evidence graphs.",
+  "wired_in": []
+}

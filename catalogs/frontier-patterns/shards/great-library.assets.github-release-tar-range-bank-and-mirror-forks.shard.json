@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If GitHub stops honoring HTTP Range headers on release asset octet-stream redirects, if an unverified byte slice replaces the destination file, or if a plain .tar bundle exceeds 2 GiB.",
+  "id": "great-library.assets.github-release-tar-range-bank-and-mirror-forks",
+  "kind": "pattern",
+  "pillar": "great-library",
+  "reasoning": [
+    "Bypassing GitHub Releases' 1,000-asset HTTP-422 ceiling: pack thousands of small assets (e.g., 5,271 PBR textures/models/skies totaling ~77 GB) whole inside ~1 GB plain uncompressed .tar bundles with an index storing {release, asset, offset, size, sha256} per item.",
+    "Single-item HTTP Range extraction (bank_get.py): issues gh api -H 'Accept: application/octet-stream' -H 'Range: bytes=offset-(offset+size-1)' straight against the release asset ID, streaming to .part and verifying SHA-256 before atomic os.replace — moving only that item's bytes instead of downloading multi-GB bundles.",
+    "Streaming split-on-compress for >2 GB assets: GitHub enforces a 2 GB per-asset cap, so large snapshots pipe .tar.zst directly into .part-aa/.part-ab splits while skipping LFS smudge (GIT_LFS_SKIP_SMUDGE=1) so CI runners never exhaust disk before splitting.",
+    "Lazy private mirror-forking (bank_fork.py): because GitHub forbids private forks of public repos, create private mirror repos on demand ONLY when rewriting starts (preventing hundreds of idle forks), pushing refs/heads/* and refs/tags/* exclusively (excluding refs/pull/*, which GitHub rejects) and guarding local disks with a 1 GB ceiling.",
+    "5-way licensing verdict matrix with conflict history: separate code_license from art_license and assign copy | port | keep-separate (MPL/EPL unchanged files) | read-only (GPL/AGPL/source-available/NC) | never; preserve superseded researcher verdicts in conflicts[] and re-verify live API terms rather than trusting stale search snippets (e.g., verifying live commercial-use API terms directly)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "tools/bank_get.py, tools/bank_fork.py, NUANCES.md, web/AGENTS.md",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "First concrete lazy private mirror-fork (MIT upstream swift502/Sketchbook)",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "GitHub Releases 2 GiB file limit and 1,000-asset release cap",
+      "ref": "https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "storage/asset-banks",
+  "success_criteria": "Fetching a single catalogued asset moves only its exact byte slice (<100 ms RTT overhead) and fails closed on any SHA-256 mismatch; >2 GB archives split cleanly without disk exhaustion; mirror forks push cleanly with zero refs/pull rejections.",
+  "target_consumers": [
+    "great-library",
+    "bedrock"
+  ],
+  "tier": 1,
+  "title": "Zero-Cost Multi-Hundred-GB Asset Bank on GitHub Releases: Uncompressed .tar Bundles, HTTP Range Fetch & Lazy Mirror-Forking",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Stores 496.9 GB of open-source repos, CC0 art, datasets, and commercial-safe AI models at $0 hosting cost on GitHub Releases — bypassing the 1,000-file/release HTTP-422 wall via plain .tar bundles while enabling single-item SHA-256-verified HTTP Range extraction and zero-idle-fork private mirroring.",
+  "wired_in": []
+}

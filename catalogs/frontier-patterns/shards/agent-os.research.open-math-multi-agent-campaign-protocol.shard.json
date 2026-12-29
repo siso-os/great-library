@@ -1,0 +1,52 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If automated theorem-proving harnesses achieve end-to-end Lean kernel verification fast enough that manual fallback cohorts and separate novelty audits become negligible overhead.",
+  "id": "agent-os.research.open-math-multi-agent-campaign-protocol",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Split portfolio selection by objective instead of conflating significance and throughput: deep flagship campaigns (e.g., Erdős #41 B3 density) optimize long-horizon significance, while parallel automated fleets optimize finite, decidable, falsifiable, and verifiable cohorts (from 1,217 structured problems audited: 608 open, 9 decidable, 27 falsifiable, 7 verifiable, 106 prized, 593 Lean-formalized, 210 Lean-solved).",
+    "Lock canonical statement fidelity by exact commit hash BEFORE proof search: compare Formal Conjectures Lean declarations line by line against the intended mathematical definition (e.g., allowing repetitions in B3 multisets vs distinct-triple variants). A proof of a restricted variant may never be represented as solving the canonical problem.",
+    "Enforce a ranked 6-tier source discipline (`teorth/erdosproblems` structured metadata -> human statement context -> commit-pinned Lean formalization -> prior-AI-attempt provenance -> OEIS computational sequences -> primary arXiv/MathOverflow literature). Database label `open` alone never establishes novelty.",
+    "Isolate every solver on its own branch/workspace with a fallback target if the primary proves stale/solved, and separate novelty verification into an independent web-literature audit—solvers without web access cannot self-certify world-first results.",
+    "Mandate an explicit partial-result verdict ladder forbidding fabricated wins: acceptable rigorous artifacts include counterexamples, finite closures (e.g., exact target proved for 147 orders <=200, first open order 43), exact witnesses, proof certificates, improved bounds, formally verified special cases, or sharply identified obstructions (explicitly blocking non-exact SDP iterates, finite sampling, or retracted flag-algebra runs)."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "1,217-problem operational audit and flagship vs throughput portfolio split",
+      "ref": "siso-os/siso-unsolveable-mathematics:docs/erdos-campaign-source-synthesis-2026-08-07.md",
+      "type": "repo"
+    },
+    {
+      "note": "Branch-isolated 10-agent solver protocol, fallback lanes, and novelty gate",
+      "ref": "siso-os/siso-unsolveable-mathematics:docs/erdos-10-agent-master-prompt.md",
+      "type": "repo"
+    },
+    {
+      "note": "B3 canonical statement-fidelity lock and known-theory reconstruction",
+      "ref": "siso-os/siso-unsolveable-mathematics:docs/erdos-41-flagship-campaign-dossier.md",
+      "type": "repo"
+    },
+    {
+      "note": "Model rigorous partial-result verdict flagging unresolved obstruction",
+      "ref": "siso-os/siso-unsolveable-mathematics:docs/campaigns/erdos-10-2026-08-07/agents/09-23/verdict.md",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "research",
+  "success_criteria": "100% of candidate claims pin exact formal statement commit hashes, ship independent exact checkers/certificates, state the strongest unresolved objection plainly, and pass external novelty review before promotion.",
+  "target_consumers": [
+    "agent-os",
+    "formal-verification",
+    "automated-math-fleets",
+    "research-labs"
+  ],
+  "tier": 2,
+  "title": "Multi-Agent Open-Mathematics Campaign Protocol: Statement-Fidelity Pinning & Finite-Closure Portfolios",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Prevents multi-agent mathematical/formal research fleets from wasting compute proving misstated variants, claiming retracted/false novelty, or stalling on unapproachable flagship conjectures—maximizing independently checkable verified artifacts per agent-hour.",
+  "wired_in": []
+}

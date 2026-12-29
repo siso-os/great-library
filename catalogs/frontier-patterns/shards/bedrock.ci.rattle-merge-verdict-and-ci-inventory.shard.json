@@ -8,7 +8,9 @@
     "4-state mark function in merge-verdict.mjs (mirrored & proved in Rattle): 1=success, 2=skipped/neutral, 3=failure/timed_out/cancelled/action_required/error/startup_failure, 0=pending/never-ran/unknown. Any unknown check name has NOT passed.",
     "Critical invariant: when a repo specifies required checks, skipped counts as NOT passed (`m === 1 || (m === 2 && !required)`); returns 'go' only when zero failed and every required check (or any-of list) succeeded, else 'queue' (if auto-merge permitted) or 'wait' or 'failed'.",
     "Mandatory ci-inventory.json (siso-fleet bin/ci-run --inventory): fails CI whenever a test file exists on disk that is neither executed by a suite nor explicitly listed with a reason.",
-    "Zero-allocation cache-only batch execution contract (tf batch): cache-only mode returns HTTP 412 on misses and never wakes a GPU or sends upstream prompts; exit 0 (complete+matched), 1 (incomplete/mismatch), 2 (could not run)."
+    "Zero-allocation cache-only batch execution contract (tf batch): cache-only mode returns HTTP 412 on misses and never wakes a GPU or sends upstream prompts; exit 0 (complete+matched), 1 (incomplete/mismatch), 2 (could not run).",
+    "Mutation-proof expansion (`oxlint` resident lane): after closing 4 test-coverage gaps (tool-ignored filenames, absolute paths pointing into ignored directories, and in-place `node_modules/package.json` rewrites), live CI caught **`55 of 55` planted mistakes (`0 LIVED`)** across 60 cases x 2 and `1,600` randomized edits (`0` diffs).",
+    "False-green heuristics killed (`IDEA-028` & `IDEA-036`): inferring `NOT_RUN` from `<10 s` elapsed CI duration misclassified a genuine **6-second lint failure** as ready to merge; `node --test` exits `0` when discovering `0` tests or all-skipped suites, so exit code `0` alone is never valid proof."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -26,6 +28,16 @@
       "note": "kind=repo_doc",
       "ref": "siso-token-factory/README.md (tf batch HTTP 412 contract)",
       "type": "file"
+    },
+    {
+      "note": "55/55 planted-mistake catch proof and 4 missing test-case categories",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "IDEA-028 (6s lint failure) and IDEA-036 (node --test 0-test exit 0)",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "admitted",
@@ -39,7 +51,7 @@
   "tier": 0,
   "title": "Rattle-Proved 4-State Merge Verdict (Required+Skipped != Passed) & Mandatory CI Test Inventory",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Closes a subtle CI bypass where skipped required checks silently pass merges, and eliminates orphan test files that look green in repos while never executing in CI.",
   "wired_in": []
 }

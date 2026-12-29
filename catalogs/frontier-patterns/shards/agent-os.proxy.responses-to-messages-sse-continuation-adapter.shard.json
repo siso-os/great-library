@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If upstream APIs forbid replayed continuation segments, change encrypted thinking-signature schemas, or break prompt-cache hit rates across continuation boundaries.",
+  "id": "agent-os.proxy.responses-to-messages-sse-continuation-adapter",
+  "kind": "pattern",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Model one client turn (OpenAI Responses SSE stream) as 1..N upstream Anthropic Messages calls ('segments'), passing unrelated models through untouched via a loopback adapter.",
+    "Handle pre-content faults (408/429/5xx, connect errors) with up to 6 exponential-jitter attempts honoring `Retry-After` while emitting SSE keepalive comments so the client CLI's idle timeout never fires prematurely.",
+    "Perform live streaming block translation from `content_block_*` events to `reasoning`, `message`, `function_call`, `custom_tool_call`, and `tool_search_call` items with monotonic `output_index` bookkeeping.",
+    "Continue transparently on `stop_reason=max_tokens` or post-content upstream drops (up to a configurable cap, e.g., 16 segments): append replayable blocks (text, signed thinking, completed `tool_use`) as an assistant message plus a marker user message, discard any truncated partial tool call while instructing a single re-issue, and persist segment boundaries inside `reasoning.encrypted_content` for exact multi-turn replay.",
+    "Round-trip cryptographic thinking signatures by base64-encoding thinking blocks + signatures into `reasoning` items re-sent via `include: [\"reasoning.encrypted_content\"]`, and place automatic cache breakpoints on the last tool, last system block, and top level (optional `1h` TTL).",
+    "Ship a deterministic fault-injection mock upstream tee (`pass|429once|529twice|500once|dropmid`) alongside JSON completion logs (`segments`, `continuations`, `attempts`, `response_status`, `stop_reason`, `usage`, `max_tokens`) so adapter resilience is proven offline."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Complete segmented SSE translation, signed-thinking round-trip, and fault-injection tee design",
+      "ref": "siso-os/siso-agent-integrations:packages/codex-claude-adapter/README.md",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "proxy",
+  "success_criteria": "Multi-segment turns pass all 5 fault-injection modes (`pass`, `429once`, `529twice`, `500once`, `dropmid`) with zero corrupted partial tool calls and intact signed-thinking verification across follow-up turns.",
+  "target_consumers": [
+    "agent-os",
+    "llm-proxies",
+    "multi-model-harnesses"
+  ],
+  "tier": 2,
+  "title": "Streaming Responses-to-Messages Protocol Adapter with Signed-Thinking Round-Trip & Continuation Segments",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Lets one hardened CLI harness (with its compact boot, compaction, and tool stack) run cross-family reasoning models transparently—surviving transient 429/529/5xx errors, mid-stream drops, and `max_tokens` cutoffs inside a single logical turn without losing signed thinking state.",
+  "wired_in": []
+}

@@ -8,7 +8,9 @@
     "Only TWO open-source control planes score 5/5 on the multi-lab/remote/parallel rubric: (1) T3 Code (pingdotgg/t3code, MIT, 104,491 stars, 2,926 PRs merged/week, 29,555 commits/12 wks, ~5,565 bot commits, 972 releases, ~497 linked + 1,289 unlinked contributors; ships durable ~/.t3/workflows with agent/code steps, schedules, webhooks, PR triggers, ask() approvals, delegate_task across machines/worktrees, /mcp endpoint, ACP + Claude/Codex/Antigravity/OpenCode/Pi). Maintainer-claimed ~28-36.5T tokens/day (unaudited; '200B/mo' unverified). Risks: 2,071 open issues, 3,303 open PRs, top author wrote 14,359/34,107 commits, CONTRIBUTING discourages external PRs, Nov 2026 telemetry controversy, mobile is remote-control only (host must stay on). (2) herdr (Apache-2.0 Rust terminal multiplexer, 55,828 stars, 2.84M downloads): owns unmodified interactive terminals (23 agents screen-read, 5 self-reporting), detach/reattach, spans SSH hosts, socket API for spawn/prompt — slower cadence (last stable 2026-10-14, last push 2026-12-05).",
     "Nearest autonomous codebase-improvement products (none hit 5/5): Hive (hivecommons/hive, 4/5: 24/7 governor, trust ladder, config packs, hold labels/CI, audit log; lacks LLM lead & gated self-improvement), Gas Town (gastownhall/gastown, 4/5, ~19k stars: Mayor + Witness + Deacon + Beads issue tracking; lacks pre-wired objectives), Compound Engineering plugin (EveryInc, 4/5: pre-wired pipeline + learning loop; lacks gated self-improvement & Gemini), kodo (ikamensh/kodo, MIT, ~140 stars, 4/5: Claude/Codex/Gemini cycles with separate architect+tester), Threebot (swk-tools/threebot, MIT, 124 stars, created 2026-11-02: T3-native long-lived bot threads, zero-token gates, synced .bot/skills/), Nightshift (marcus/nightshift, MIT, 1,106 stars: overnight subscription runner, 20+ tasks, PR output), CORAL (Human-Agent-Society/CORAL, ~1.2k stars: graded evolution loop), Everything Claude Code (affaan-m/ECC, ~323k stars), Agentic Harness Engineering (china-qijizhifeng/agentic-harness-engineering), karpathy/autoresearch + uditgoenka/autoresearch.",
     "Compete vs adopt verdict: ADOPT native harnesses (Claude Code, OpenAI Codex Apache-2.0 139k stars, Antigravity), T3 Code / herdr control planes, and ACP. BUILD evals, routing, budgets, governance, and vertical workflows ABOVE the control plane. AVOID building new harnesses, IDE forks, or standalone control-surface businesses (which repeatedly get acquired/shut down).",
-    "Note on 'HUDA' / 'Cursor Glass' folklore: no product named HUDA exists (nearest match is herdr); Cursor Glass is not an official product."
+    "Note on 'HUDA' / 'Cursor Glass' folklore: no product named HUDA exists (nearest match is herdr); Cursor Glass is not an official product.",
+    "Multi-machine federation empirical finding from the archived T3 Code fork: single-laptop spawns reached p95 26 s send wait under CPU/checkpoint contention; running an identical peer T3 server bound to tailnet IP (never 0.0.0.0) with direct browser IndexedDB pairing eliminates proxying and keeps upstream merges clean via isolated custom dirs + single-line mount seams + nightly halt-on-conflict sync.",
+    "Codex MCP memory fix verified on 0.156.1 and 0.159.3: launching Codex app-server with `-c thread_unload_delay_secs=0` removes the duplicate 60 s grace period keeping idle MCP children alive once T3 already owns the idle unsubscribe timer, paired with a pre-registered Deferred waiter retrying resume once on `thread/closed`."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -221,6 +223,16 @@
       "note": "addyosmani/agent-skills (~125k stars)",
       "ref": "https://github.com/addyosmani/agent-skills",
       "type": "url"
+    },
+    {
+      "note": "MIT upstream base for multi-environment tailnet pairing",
+      "ref": "https://github.com/pingdotgg/t3code",
+      "type": "url"
+    },
+    {
+      "note": "Verified thread_unload_delay_secs=0 + close-wait retry on Codex 0.156.1/0.159.3",
+      "ref": "archived-t3-fork:apps/server/src/siso/codexLifecycle.ts",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -229,12 +241,13 @@
   "success_criteria": "New agent orchestrators run above T3 Code (GUI/durable workflows) or herdr (unmodified terminal policy safety) rather than reimplementing harness loops, and maintain an exit plan against upstream churn.",
   "target_consumers": [
     "agent-os",
-    "great-library"
+    "great-library",
+    "t3-control-plane"
   ],
   "tier": 1,
   "title": "2026 Multi-CLI Control Planes (T3 Code, herdr) & Autonomous Codebase-Agent OSS Catalog",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Replaces reinvented orchestrators and control surfaces with a verified Dec 2026 comparison of T3 Code (GUI/remote/durable workflows, 104k stars), herdr (Apache-2.0 Rust terminal multiplexer, 55k stars), and 20+ autonomous runners.",
   "wired_in": []
 }

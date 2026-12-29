@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Revenue model assumes >$4 AdSense RPM outside proven high-RPM categories or relies on templated repetitive visuals lacking unique factual substance.",
+  "id": "great-library.media.niche-compiler-economics-and-ypp-physics",
+  "kind": "research",
+  "pillar": "great-library",
+  "reasoning": [
+    "99-niche empirical screen: **34 of 99 niches** passed >=4/5 tests where channels `<100k` subscribers won `100k+`-view long-form (`>3 min`) faceless explainers within 30 days (clustering into 7 reusable compiler families: code/science, how things work, space/Earth, archive history, finance/fraud, official-report disasters, lab topics).",
+    "Extreme power-law hit economics: a tiny winning channel's *typical* upload earns **`~3,000` views** while **`~1 in 9` (~11%)** breaks `100k+` — optimizing per-video rendering margin beats chasing volume only when every episode injects fresh primary data.",
+    "Measured RPM reality vs creator hype: typical RPM is **`~$2.3`** across most niches; only **Education & Science (`~$10`)** and **Transport (`$5.69`, n=7)** cleared `$4` — meaning durable economics come from breakout outliers, multilingual dubbing, and owned funnels rather than raw account count.",
+    "Portfolio contagion risk: platform policy explicitly warns a repetitive/mass-produced breach *\"may apply to all of your existing channels\"* — one low-survival slop format (sleep sounds, binaural, 10-hour loops) endangers high-value channels.",
+    "Hard 2026-2027 scaling constraints: `100` channels/Google Account, `2` channels/phone number/year, `1` AdSense/publisher, `100` uploads/day/Cloud project, and an **`8,000`-hour YPP entry bar** for new applicants effective `2027-02-01`."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "99-niche scoring, scaling limits, YPP 2027-02-01 bar, and RPM measurements",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "34 winning niches, 3k median / 1-in-9 breakout economics, and anti-template moat analysis",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "media/niche-compiler-economics",
+  "success_criteria": "Every media pipeline injects unique primary source data per episode (e.g., official investigation reports, open Earth/space telemetry, runnable code repos), targets Education/Science or funnel-backed niches, and keeps zero low-survival slop channels linked.",
+  "target_consumers": [
+    "content-engines",
+    "media-automation",
+    "creator-strategy"
+  ],
+  "tier": 2,
+  "title": "Measured Faceless Niche-Compiler Economics (99 Niches, 1-in-9 Outlier Law, $2.3 RPM & 8k-Hr YPP Bar)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces YouTube automation myths with a 99-niche empirical audit: the video renderer is NOT the moat (generated visuals cost cents and LLM templates trigger demonetization); primary data per episode + outlier topic selection captures the 1-in-9 hit distribution.",
+  "wired_in": []
+}

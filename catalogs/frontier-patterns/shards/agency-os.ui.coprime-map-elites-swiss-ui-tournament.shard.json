@@ -1,0 +1,42 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If two runs with identical inputs yield different variant sets/rankings, if a judge with exact rational kappa 0.8996 passes calibration, or if the generated ballot contains executable JS or displays two previews simultaneously.",
+  "id": "agency-os.ui.coprime-map-elites-swiss-ui-tournament",
+  "kind": "pattern",
+  "pillar": "agency-os",
+  "reasoning": [
+    "Deterministic coprime-stride sampling: iterates index i in [0..49] with stride i * 47 % 216 across the Cartesian product (2 polarities x 3 densities x 3 radii x 3 elevations x 4 type-scale ratios), guaranteeing zero RNG variance and zero duplicate phenotypes across 50 generated variants.",
+    "Geometry-only survival scoring (scoreRuns): disqualifies any variant with hard failures, apcaFailures != 0, tabularFailures != 0, or copyFailures != 0; scores survivors strictly on verticalRails (10x penalty), inkRatio outside [0.08, 0.55] (1000x penalty), and quadrantBalance excess above 3.5 (10x penalty) — never timing or screenshot hashes.",
+    "MAP-Elites niche archiving (cull): buckets surviving variants by polarity x density x radius and retains the top score per niche (refilling from runners-up to 8 finalists), preventing collapse onto a single visually monotonous family.",
+    "Exact minimum-gap 3-round Swiss tournament (swiss): pairs 8 distinct finalists across 3 rounds with zero rematches and zero byes by recursively minimizing sum((score(a) - score(b))^2).",
+    "Exact BigInt rational Cohen's kappa calibration gate (validateCalibration): verifies n >= 73n && denominator > 0n && numerator * 10n >= denominator * 9n BEFORE float rounding so 0.8999 never rounds up to pass a 0.90 judge gate; also enforces unique pair IDs and promptHash pinning.",
+    "Zero-JS CSS-radio sandboxed ballot (renderRound): emits a single self-contained HTML file with no scripts or external assets using <input type=\"radio\"> + <iframe sandbox srcdoc=\"...\"> so reviewers see only one isolated screen at a time with zero cross-contamination or script execution."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "packages/crucible/tournament.core.ts",
+      "ref": "siso-os/siso-ui-bank",
+      "type": "repo"
+    },
+    {
+      "note": "Inter-rater agreement statistic definition",
+      "ref": "https://en.wikipedia.org/wiki/Cohen%27s_kappa",
+      "type": "url"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ui/evaluation",
+  "success_criteria": "50 deterministic variants evaluate in parallel lanes (shareRuns modulo partitioning) yielding order-invariant scores, 8 diverse niche elites, a valid 3-round Swiss bracket, and a calibrated judge (exact rational kappa >= 9/10 on >=73 pairs).",
+  "target_consumers": [
+    "agency-os",
+    "agent-os",
+    "ui-crucible"
+  ],
+  "tier": 1,
+  "title": "Coprime-Stride MAP-Elites UI Tournament, Exact BigInt Kappa Judge Gate & Zero-JS Sandboxed Pairwise Ballot",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Systematically explores 216 Design DNA combinations in 50 non-duplicate deterministic renders, preserves aesthetic diversity via MAP-Elites niches, eliminates judge-rounding fraud with exact BigInt rational Cohen's kappa, and renders tamper-proof zero-JS pairwise A/B ballots for human review.",
+  "wired_in": []
+}

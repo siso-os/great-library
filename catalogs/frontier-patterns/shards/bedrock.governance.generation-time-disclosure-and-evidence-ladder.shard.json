@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "If a private entry leaks via client-side filtering instead of build-time removal, if an absent status passes qualification, if a stored tier diverges from its underlying score, or if a finite SAT/search check is labeled as a general proof without kernel-checked replay.",
+  "id": "bedrock.governance.generation-time-disclosure-and-evidence-ladder",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Generation-time disclosure projection: build public/client front-door views (`estate.json`, `state.json`, public static sites) by removing private entries AT GENERATION TIME rather than hiding them at read time, so public totals match internal ground truth by construction instead of error-prone manual transcription.",
+    "Allowlist-read qualification and admission funnel: track assets through strict monotonic states (`discovered -> triaged -> rated -> forked -> built -> qualified -> admitted`). Read `qualified` and `admitted` strictly by allowlist (absent/unrecognized status never qualifies); exclude stars, tags, age, and README claims as evidence; scope admission to a named `(host, tenant)` pair, never globally.",
+    "Store evidence, derive verdicts (closing the 96.6% drift trap): never persist computed tiers/verdicts alongside raw scores as authoritative truth. Run an automated `auditDerivedVerdicts` check comparing stored labels against measured bands and emitting `contradictionRate`, `missing_evidence`, `unknown_verdict`, and `scorer_collapse` flags.",
+    "Formal/mathematics verification ladder (7 closed states): restrict theorem and computational claims strictly to `exploration`, `candidate`, `certified-finite`, `candidate-proof`, `kernel-checked`, `externally-verified`, or `blocked`. Finite checks never promote to general theorems; SAT lanes require exact CNF identity + solver version + proof log + independent replay + decoded graph; Lean lanes require fresh-clone build + axiom audit + informal-to-formal statement-fidelity check.",
+    "Empirical research claim ledger (6 states + methodological_rule): classify every claim as `documented_record`, `reported_positive`, `reported_negative`, `contested`, `not_established`, `unknown`, or `methodological_rule` — separating institutional existence records from efficacy conclusions.",
+    "Pre-registration freeze before first run: freeze hypothesis, primary outcome, sample size, stop rule, target universe, and randomization seed/receipt policy before any viewer/evaluator sees the first target.",
+    "Immutable SHA-256 raw custody manifest: treat raw primary inputs as immutable ground truth pinned by `{sourceId, bytes, sha256}` so distilled JSON strata remain re-derivable views tagged with `sourceSha256` and `distilledByModel`."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "7-state formal/computational evidence ladder and modular certificate replay boundary",
+      "ref": "https://github.com/sisodias/erdos-647",
+      "type": "url"
+    },
+    {
+      "note": "Fresh-clone Lean reproduction, axiom audit, and statement-fidelity verification protocol",
+      "ref": "https://github.com/sisodias/erdos-848",
+      "type": "url"
+    },
+    {
+      "note": "Proof-logging SAT CNF/solver/proof-log/replay provenance contract",
+      "ref": "https://github.com/sisodias/erdos-742",
+      "type": "url"
+    },
+    {
+      "note": "6-state empirical claim-ledger vocabulary and pre-registration freeze contract",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Generation-time disclosure projection and allowlist-read funnel (3,010->695->103->2->2->0->0)",
+      "ref": "archived-actionist-appsdk:state.json",
+      "type": "repo"
+    },
+    {
+      "note": "Empirical 96.6% stored-tier contradiction audit and auditDerivedVerdicts contract",
+      "ref": "archived-ecosystem:skills/siso-evidence-audit/SKILL.md",
+      "type": "repo"
+    },
+    {
+      "note": "SHA-256 raw custody manifest invariant for re-derivable distilled views",
+      "ref": "archived-corpus:raw/custody-manifest.json",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "governance",
+  "success_criteria": "Public disclosure projections contain zero private keys by build-time exclusion; `auditDerivedVerdicts` reports 0.0% contradiction across admitted catalogs; unrecognized status values evaluate to non-qualified; every formal/research claim maps to a valid closed-set label with provenance hash.",
+  "target_consumers": [
+    "bedrock",
+    "great-library",
+    "agent-os"
+  ],
+  "tier": 1,
+  "title": "Generation-Time Disclosure Projection, Derive-on-Read Verdict Audits & Closed Epistemic Ladders",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Eliminates silent status inflation, accidental private-entry leakage, and stored-label drift (observed 96.6% contradiction when catalogs stored tier beside score) by stripping private rows at build time, deriving verdicts strictly from measured evidence, and constraining every research/proof claim to a closed epistemic vocabulary.",
+  "wired_in": []
+}

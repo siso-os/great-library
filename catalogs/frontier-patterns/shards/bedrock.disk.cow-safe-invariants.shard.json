@@ -18,7 +18,11 @@
     "INV-40 (Automatic Safe Archive): Unsaved work archives to private refs/archive/ only after gitleaks passes; files >25 MB, data, private, or flagged stay local; secrets in commits/modified files abort the save.",
     "INV-41 (Byte-Verified CoW Deduplication): Deduplicate tracked files >=4 KiB, built dirs >=16 KiB, and folder blobs >=64 KiB via CoW clones only after exact byte comparison (git object hash only hints); skip open files, recent <30m edits (macOS), databases, L0 roots, and preserve group ownership.",
     "INV-42 (Job CPU/Mem Accounting): Record 14-day per-job CPU seconds and memory (unseen time shown explicitly, never spread); deprioritize background timer jobs exceeding threshold (e.g., 3 CPUs at >=90% load) via taskpolicy -B without ever stopping services or agents.",
-    "INV-43 (Signed Release Receiver): Verify signatures from non-revoked keys (never trust host), burn monotonic sequence number before unpacking (never reused), run migrations on a copy, write OUTBOUND_PAUSED.json before DB flip, forbid rolling old code onto unreadable schema; power-cut tested at every write."
+    "INV-43 (Signed Release Receiver): Verify signatures from non-revoked keys (never trust host), burn monotonic sequence number before unpacking (never reused), run migrations on a copy, write OUTBOUND_PAUSED.json before DB flip, forbid rolling old code onto unreadable schema; power-cut tested at every write.",
+    "Close the INV-11..38 gap omitted from the initial shard: enforce resource-bounded scans (`--fast` <5s / 384M max, 6h incremental mtime cache 512M max, INV-11), strict zero-copy cloning only (`cp -a --reflink=always` / macOS `clonefile(2)` with `CLONE_NOFOLLOW`, never `cp -c` or `.venv`, INV-12), and local-only SQLite compaction proving zero open FDs/mmaps, `locking_mode=EXCLUSIVE`, `wal_checkpoint(TRUNCATE)` (`busy=0`), and >=2.2x local free space (INV-13).",
+    "Enforce byte-exact deduplication via kernel-verified clones only (`FIDEDUPERANGE` on Linux; `fclonefileat` from fenced FD preserving mode/times on macOS, INV-16), `<=1024B` zero-leak allowlist heartbeats separating raw free space from transient swap/VM (INV-14, INV-28), and git temp-pack abandonment proofs keyed by dead PID (INV-17).",
+    "Gate admission & scheduling on measured physics rather than noisy averages: require 6 distinct readings per rate window for forecasts (INV-21), serialize live check + claim publication (INV-22), measure idle + claimed processors instead of load average (INV-31), keep `wait` strictly fail-open so waiting never deadlocks jobs (INV-32), and judge worktree idleness strictly on per-lane signals excluding shared `packed-refs`/`FETCH_HEAD`/`ORIG_HEAD` (INV-26).",
+    "Harden fleet storage hygiene across Linux & macOS: require independent byte-identical readback before cold purge (INV-29), live remote commit check before dropping linked worktrees (INV-33), `git repack --geometric` only where `gc.auto=0` (INV-34), scoped `fseventsd` restart on macOS (INV-35), in-place Btrfs compression only on non-shared quiet files (INV-36), `blob:none`-only thin clones (INV-37), and 1-hour alarm pause below the first threshold (INV-38)."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -31,6 +35,11 @@
       "note": "license=MIT | kind=repo_doc",
       "ref": "siso-disk-os/ARCHITECTURE.md",
       "type": "file"
+    },
+    {
+      "note": "Full INV-11..38 invariant specifications recovered from archived source",
+      "ref": "siso-os/siso-disk-os:INVARIANTS.md",
+      "type": "repo"
     }
   ],
   "stage": "admitted",
@@ -39,12 +48,15 @@
   "success_criteria": "Every invariant INV-01..43 has an automated regression test against real filesystem / loopback-Btrfs adversarial fixtures.; Re-plan equality verified between dry-run and apply to defeat TOCTOU races.; Release receiver survives simulated power cuts at every write without data loss or schema rollback corruption.",
   "target_consumers": [
     "bedrock",
-    "agent-os"
+    "agent-os",
+    "workstation-ops",
+    "linux-btrfs-fleets",
+    "macos-agent-hosts"
   ],
   "tier": 0,
   "title": "CoW-Safe Disk Governance Invariants (INV-01..10, INV-39..43): Reflink Sharing, Ignored-Secret Blocks & Signed Release Receiver",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Prevents irreversible data loss, secret destruction, and Btrfs/APFS telemetry lies during parallel agent worktree cleanup while reclaiming disk via byte-verified CoW reflinks and safe L1.5 build-dir hibernation.",
   "wired_in": []
 }

@@ -1,0 +1,37 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "A provider guarantees atomic hardware allocation failure (never silent CPU fallback) and preserves SSE stability on ephemeral quick tunnels across 100 consecutive streaming runs.",
+  "id": "agent-os.compute.free-gpu-pool-readiness-and-non-destructive-guards",
+  "kind": "contract",
+  "pillar": "agent-os",
+  "reasoning": [
+    "Never trust external job status as hardware proof (`S-016`): a TPU-requested Kaggle kernel ran on `TFRT_CPU_0` with zero internet egress while reporting status `COMPLETE`. Require an in-notebook self-report (`provenance === 'inside_notebook'`) checked for device class, `deviceCount >= 1`, `internetOk === true`, `completionTokens > 0`, freshness (`<= 180s`), and clock skew (`<= 30s`).",
+    "Regex word-boundary bug on accelerator strings: `/\\bcpu\\b/` misses `TFRT_CPU_0` because `_` is a word character. Use non-alpha boundary matching `/(?:^|[^a-z])cpu(?:[^a-z]|$)/i` (and similarly for `tpu`/`gpu` device tokens).",
+    "Named-tunnel-only SSE invariant (`S-017`): ephemeral quick tunnels (`*.trycloudflare.com`) drop Server-Sent Events and break streaming agent sessions. Reject quick-tunnel URLs deterministically before attaching any bus route.",
+    "Non-destructive worker stop (`S-018`): `kaggle kernels delete` permanently destroys the notebook and cancel-by-slug returns HTTP 403. Allowlist only safe CLI verbs and rely on in-notebook idle self-shutdown timers to reclaim quota cleanly.",
+    "Single-identity & Grade-C data-class fence (`S-019`): ban multi-account rings and rotating proxies; enforce that personal/non-commercial (`Grade C`) free compute pools accept `public` data class only and reject restricted/regulated payloads on every row.",
+    "Loopback SSH ProxyCommand over slow exec IPC (`S-001`): running multi-turn tool loops across cloud `exec` file IPC wastes `30-60s/turn` (`~0.57 CU` for zero output). Forward a loopback tunnel (`127.0.0.1:18433 -> 127.0.0.1:18080`) using the provider's official SSH proxy mode instead of banned third-party tunnels."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "docs/FREE-COMPUTE-POOL.md, packages/token-factory/kaggle.core.ts, ledger/SCARS.json (S-001, S-016..S-019)",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "compute",
+  "success_criteria": "100% of external GPU pool drivers validate inside-notebook readiness reports, reject quick tunnels and destructive stop commands, and enforce data-class allowlists in unit tests with planted failure payloads.",
+  "target_consumers": [
+    "agent-os",
+    "token-factory",
+    "compute-pool"
+  ],
+  "tier": 2,
+  "title": "Free/Prepaid GPU Pool Readiness Contract, Silent-CPU-Downgrade Guard & Non-Destructive Control",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Turns silent free-GPU failures (CPU downgrades reported as COMPLETE, dead SSE quick tunnels, destructive notebook deletes, and account-ring bans) into deterministic pure-function guards that eliminate wasted quota and account loss.",
+  "wired_in": []
+}

@@ -10,7 +10,10 @@
     "GitHub read paths & agent clones: anonymous REST 60/h/IP, authenticated 5,000/h, GITHUB_TOKEN 1,000/h/repo; secondary 100 concurrent, 80/min content-creation; anonymous clones & raw.githubusercontent throttled since May 2025; Contents API full <=1 MB, blobs <=100 MB; <=15 git reads/s recommended. Agent read path: --filter=blob:none + cone-mode sparse-checkout (DefinitelyTyped pattern).",
     "Proven JSON-in-git scaling blueprints: cvelistV5 (3.6 GB) shards cves/<year>/<Nxxx>/ + ships daily baseline & hourly delta zips as Release assets; advisory-database (3.6 GB) shards by status/year/month; OSV exports per-ecosystem all.zip; Homebrew shards by first letter; cdnjs froze 69 GB asset repo & kept a 5.9 MB JSON registry separate; GH Archive leaves git entirely (hourly json.gz over HTTP + BigQuery). GitHub Releases allow 2 GiB/asset with no stated bandwidth cap (subject to AUP throttling).",
     "Free storage alternatives: Hugging Face free (100 GB private, <100k files/repo, 10k files/dir, 500 GB/file, history counts toward quota / squash ~36 h, 5,000 resolver req/5 min, DuckDB hf:// headless); Cloudflare R2 (10 GB-mo free, requires card/checkout, 1 write/s/key, rising to $0.0185/GB-mo in 2027); Zenodo (50 GB/100 files, 200 GB on request, immutable open-dissemination only, 60-100 req/min).",
-    "Free compute workers & ToS matrix (Dec 2026): Public-repo GitHub-hosted runners (4 vCPU/16 GB, arm64 too) are FREE & UNLIMITED — but self-hosted runners should almost never serve public repos! Private-repo Free plan gets $12/mo (~2,000 Linux 2-core min, 2 vCPU/8 GB, 500 MB artifacts, 10 GB cache, stops at quota with no card). Self-hosted runners remain $0 in private repos today (planned $0.002/min charge postponed indefinitely). Hosted runners restrict work to software project CI/deploy (no unrelated batch work, mining, CDN, serverless, remote desktop). DEAD-ENDS / CARD-REQUIRED: Google Colab free (ToS bars SSH/remote control/automation/workers), HF Docker/Gradio Spaces (PRO $9/mo only; cpu-basic sleeps 48h, persistent storage removed; Jobs paid $0.01/h), Deno Deploy (shutting down 6 months post-Cloudflare notice!), Oracle A1 Always Free (2 OCPU/12 GB, 200 GB, 10 TB egress, idle reclaim if CPU p95 <20% over 7d, card+phone), GCP e2-micro/Cloud Run 240k vCPU-s/Cloud Build 2,500m (card), Modal Starter $30/mo (card), Workers Free (100k req/day glue only), Kaggle kernels push (30h/wk GPU, internet off default, grey ToS)."
+    "Free compute workers & ToS matrix (Dec 2026): Public-repo GitHub-hosted runners (4 vCPU/16 GB, arm64 too) are FREE & UNLIMITED — but self-hosted runners should almost never serve public repos! Private-repo Free plan gets $12/mo (~2,000 Linux 2-core min, 2 vCPU/8 GB, 500 MB artifacts, 10 GB cache, stops at quota with no card). Self-hosted runners remain $0 in private repos today (planned $0.002/min charge postponed indefinitely). Hosted runners restrict work to software project CI/deploy (no unrelated batch work, mining, CDN, serverless, remote desktop). DEAD-ENDS / CARD-REQUIRED: Google Colab free (ToS bars SSH/remote control/automation/workers), HF Docker/Gradio Spaces (PRO $9/mo only; cpu-basic sleeps 48h, persistent storage removed; Jobs paid $0.01/h), Deno Deploy (shutting down 6 months post-Cloudflare notice!), Oracle A1 Always Free (2 OCPU/12 GB, 200 GB, 10 TB egress, idle reclaim if CPU p95 <20% over 7d, card+phone), GCP e2-micro/Cloud Run 240k vCPU-s/Cloud Build 2,500m (card), Modal Starter $30/mo (card), Workers Free (100k req/day glue only), Kaggle kernels push (30h/wk GPU, internet off default, grey ToS).",
+    "Measured disk-physics trap: in-place SQLite `VACUUM` on a `5 MB/s` USB vault drive took **`377 s`** vs **`3.67 s`** building on local SSD (**`102.7x` slower**).",
+    "Measured cloud-CI burn trap: persistent STOP-action cloud CI VMs with keep-warm timers burned **`$55-$133/mo`** against a `$40/mo` free-credit ceiling; switched to ephemeral on-demand runners.",
+    "Measured runner-arch & filter traps: `ubuntu-24.04-arm` silently broke a `linux-amd64`-only DuckDB installer script; `paths-ignore` on required PR checks is forbidden due to skipped-check false-green merge bypass."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -133,6 +136,11 @@
       "note": "G3-01:",
       "ref": "https://github.com/CVEProject/cvelistV5",
       "type": "url"
+    },
+    {
+      "note": "Measured IDEA-029, IDEA-030, IDEA-031, IDEA-032 infrastructure failure receipts",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -146,7 +154,7 @@
   "tier": 1,
   "title": "GitHub JSON-in-Git Shape Walls, Key-Bucket Sharding Blueprints & $0 Compute/Storage ToS Matrix (Dec 2026)",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Prevents hitting GitHub directory/object walls, Git LFS billing traps, and ToS-banned free compute workers by encoding exact Dec 2026 quotas, cvelistV5-style sharding, and Release-asset off-git channels.",
   "wired_in": []
 }

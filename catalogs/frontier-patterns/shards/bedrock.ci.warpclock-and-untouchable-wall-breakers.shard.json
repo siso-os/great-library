@@ -1,0 +1,49 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Any real-deadline worker/exec test fails nondeterministically, any negative-control timing test passes falsely, or target suite shows <2x wall gain after excluding cold startup.",
+  "id": "bedrock.ci.warpclock-and-untouchable-wall-breakers",
+  "kind": "benchmark",
+  "pillar": "bedrock",
+  "reasoning": [
+    "WarpClock v5 solves multi-process/multi-thread clock-warp races via a `pending_spawns` barrier and per-thread `gettid()`/`futex` guard inside an `LD_PRELOAD` C shim, ensuring parent clocks do not jump past live worker or exec deadlines.",
+    "Live GitHub Actions `ubuntu-24.04` proof (Node 24.22.3): 20/20 independent Node workers returned exact `scrypt` digests before a 5 s deadline, then a subsequent 3 s timer jumped 2,996.9 ms (`1.448 s` total wall).",
+    "Slow-exec gate: 20/20 shell children slept 50 ms and exec'd before a 30 s deadline (`1.131 s` total wall, exact output, clean stderr), followed by a 2,996.9 ms jump.",
+    "Negative-control falsifier: short pause, reversed timer order, and missing backoff ALL failed with `ERR_ASSERTION` (3/3 failures, exit 1, zero false greens).",
+    "FFmpeg real `-re` pacing (8 s at 10 fps): `7.539 s -> 0.278 s` wall (`27.1x` speedup), reaching exact frame 80 and final PTS `7.900 s` across 74 clock jumps.",
+    "PostgreSQL 16 single-user backend real `pg_sleep(30)`: `30.161 s -> 0.028 s` wall (`1,077x` speedup), reporting SQL elapsed `30.030744 s -> 30.000755 s` with zero WAL switch.",
+    "Honest negative result preserved: Ghost-Exec (`LD_PRELOAD execvp` + `SCM_RIGHTS` zygote) passed all correctness checks in the same CI run yet FAILED both performance thresholds, preventing wasted runtime investment."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "Public GitHub Actions CI proof for WarpClock v5 (5/5 pass) and Ghost-Exec negative perf result",
+      "ref": "https://github.com/siso-os/siso-ecosystem/actions/runs/51743575446",
+      "type": "url"
+    },
+    {
+      "note": "Measured wall-clock, frame/PTS, SQL elapsed, and negative-control tables",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Design of Postgres, clock, FFmpeg, and browser wall breakers",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "found",
+  "sub_pillar": "ci/time-warp",
+  "success_criteria": "All time-dependent unit/integration suites run under WarpClock with >=10x wall speedup on sleep/pacing tests, 100% pass rate on negative-control assertions, and zero timer-order false greens.",
+  "target_consumers": [
+    "ci-runners",
+    "test-harnesses",
+    "media-pipeline-tests",
+    "postgres-integration-tests"
+  ],
+  "tier": 1,
+  "title": "WarpClock v5 Monotonic Time-Warp (27x FFmpeg, 1,077x PG16) & Ghost-Exec Negative Result",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Replaces real wall-clock sleeps, media -re pacing, and DB pg_sleep waits with a barrier-synchronized LD_PRELOAD clock shim verified with zero false greens: 27.1x speedup on FFmpeg -re pacing and 1,077x on PostgreSQL 16 pg_sleep(30), while preserving Ghost-Exec's honest perf-threshold failure.",
+  "wired_in": []
+}

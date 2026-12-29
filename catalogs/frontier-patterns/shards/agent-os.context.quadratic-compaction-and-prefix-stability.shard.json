@@ -10,7 +10,10 @@
     "Cache-warm speculative background compaction (anomalyco/opencode, MIT) begins summarizing 60k tokens before ceiling ONLY while the live prompt cache still has >30s TTL remaining, keeping the summary out-of-band without mutating the active prefix; on tool overflows, shrink older turns across 4 progressive steps [0.85, 0.70, 0.50, 0.35] while preserving <subagents> and <background-work> tags.",
     "Prefix stabilization & quantized epoch pruning: normalize cache_control TTLs (max 4 breakpoints, rolling breakpoint >=1,024-1,200 tokens / ~4,500 English chars), deterministically sort tool schemas, prune stale tool inputs/images in quantized batches of 8 turns (sliday/tamp, MIT; tahaghafuri/ctxproxy, MIT) rather than mutating every turn, and proactively migrate sticky sessions at 95% window (yp201/agent-router, MIT).",
     "Diagnose every cache_creation spike via hash-only prefix fingerprinting (prompt-cache-lens / phantomhit, MIT: DYNAMIC_TIMESTAMP_IN_PREFIX, TOOL_ORDER_PERMUTATION, CRLF_DRIFT, TTL_EXPIRED, BELOW_1024_TOKEN_MIN) and compute carrying-cost leaderboards (tool_result.bytes x remaining_turns x cache_read_price).",
-    "Never flip 1h -> 5m TTL blindly: 1h write costs 1.6x 5m write; replaying real 5-60 min inter-turn gaps showed blind 5m switching saved $57 in writes but added $156 in cold rewrites — require log-replay proof (>=5% saving) before TTL changes. Prefer observation masking (Complexity Trap: -50.9% to -57.1% cost; arXiv:2605.18854: -8.6% tokens vs LLM summarization +23.6%)."
+    "Never flip 1h -> 5m TTL blindly: 1h write costs 1.6x 5m write; replaying real 5-60 min inter-turn gaps showed blind 5m switching saved $57 in writes but added $156 in cold rewrites — require log-replay proof (>=5% saving) before TTL changes. Prefer observation masking (Complexity Trap: -50.9% to -57.1% cost; arXiv:2605.18854: -8.6% tokens vs LLM summarization +23.6%).",
+    "Live worktree instruction-file prompt bomb measured on a multi-worktree dev box: `478` worktrees accumulated **`758,951 B`** of duplicated `AGENTS.md` files; **`16` copies** were injected into a single agent session, evicting higher-priority rule files and busting KV prefix caches whenever worktrees were created or deleted.",
+    "Stage external context-compression sidecars (e.g., Headroom) strictly as loopback-only, opt-in pilots (`127.0.0.1:18790`)—never enabling global `wrap`, implicit MCP registration, or history auto-learning before blinded cost+accuracy parity is proved.",
+    "Pair compaction heuristics with the empirical step-decay warning (arXiv:2609.01660): blanket context capping steepened geometric degradation on long-horizon tasks, favoring advisory agent-timed compaction pings over forced mid-turn truncation."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -53,6 +56,21 @@
       "note": "Explicit worker vs interactive 100k/120k budget contract",
       "ref": "agent-os:work/lander/lander/budget.py",
       "type": "file"
+    },
+    {
+      "note": "Measured 478-worktree duplicate instruction-file prompt bomb and KV-cache invalidation",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Safe loopback-only opt-in sidecar pilot posture",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Geometric per-step decay worsened by blanket context truncation",
+      "ref": "arXiv:2609.01660",
+      "type": "paper"
     }
   ],
   "stage": "reasoned",
@@ -60,12 +78,14 @@
   "success_criteria": "Fresh boot floor <=23.5k tokens; headless worker hard cap 120k (interactive exempt); warm multi-turn cache-read hit rate >=85%; every cache_creation spike logs an exact hashed root-cause code; zero overflow crashes.",
   "target_consumers": [
     "agent-os",
-    "bedrock"
+    "bedrock",
+    "context-engineers",
+    "proxy-maintainers"
   ],
   "tier": 1,
   "title": "Quadratic Context Economics, Speculative Cache-Warm Compaction & Prefix Stabilization",
   "ttl_days": 30,
-  "updated_at": "2026-12-28T23:45:00Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Cuts daily multi-turn agent spend 2.3x-2.9x (avg ctx 201k -> 138k, max 976k -> 297k) and prevents 25x-40x prompt-cache rewrite cliffs by attacking calls x carried_context rather than naive output truncation.",
   "wired_in": []
 }

@@ -1,0 +1,45 @@
+{
+  "created_at": "2026-12-29T01:53:25Z",
+  "falsifier": "Warm materialized view disagrees with cold full run on any planted edit/rename/package-swap case (false green), or RAM footprint exceeds 2x the sum of unique compressed source blobs.",
+  "id": "bedrock.incremental.shared-memory-dbsp-brain",
+  "kind": "pattern",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Measured multi-worktree duplication baseline: `2,303,638` code files across `65` worktrees contained only `~105,000` unique content blobs (`22x` pure duplication). Multiplying by 8+ separate tools (typecheck, lint, AST search, dead-code, secret scan, codegraph, impact graph, guards) yields `~176x` redundant parsing.",
+    "Parse-once invariant: store immutable content-addressed AST/symbol atoms in a single zero-copy `MmapTable` slab (`~1.1-1.5 GB` RSS total for all 65 worktrees) keyed by content hash, never by worktree path.",
+    "Maintain every static check as an incremental DBSP/Salsa materialized view with a 3-tier early-cutoff hash (`body_hash`, `iface_hash`, `env_hash`) so body-only edits do not invalidate downstream type or contract dependents.",
+    "Think-time pre-settling: filesystem watch events recompute dirty deltas in `15-49 ms` while the LLM agent is still thinking (`10-60 s` before the check command fires), collapsing invocation latency to a memory read.",
+    "Hot dylib rule reload (`std.hot` pattern) updates linter/guard logic without evicting the warm AST/symbol RAM slab, eliminating cold-restart storms during platform upgrades.",
+    "Cross-machine warm snapshots: ship compact `MmapTable` + `.tsbuildinfo` snapshots across CI and dev boxes with `main`-only write fencing so cold box startup drops from `~24 CPU s` to `<0.05 CPU s`.",
+    "Model-checked soundness: exhaustively verify multi-view delta propagation, burst-save coalescing, cross-machine sync, and hot-reload invariants to prevent stale-cache false greens."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "note": "22x/176x duplication audit, 3-tier early-cutoff DBSP/Salsa design, and warm vs cold latency breakdown",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Cross-machine synthesis showing why isolated fast tools fail to compound",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "incremental/dbsp-brain",
+  "success_criteria": "Resident daemon holds >=95% cache hit rate across concurrent worktrees, settles single-file edits in <50 ms, matches cold tool diagnostics bit-for-bit on 1,000+ randomized edits, and cuts warm check wall time by >=50x.",
+  "target_consumers": [
+    "monorepo-ci",
+    "multi-agent-worktrees",
+    "typecheckers",
+    "linters",
+    "codegraph-daemons"
+  ],
+  "tier": 0,
+  "title": "Parse-Once Content-Addressed RAM Brain & Live DBSP/Salsa Check Views (176x Redundancy Collapse)",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T01:53:25Z",
+  "why_10x": "Across 65 parallel agent worktrees sharing ~105k unique blobs (22x duplication) and 8+ cold-starting static tools (~176x redundant parsing), parsing once per content hash and maintaining DBSP/Salsa materialized check views settles edits in 15-49 ms during agent think time (10-60 s before invocation).",
+  "wired_in": []
+}

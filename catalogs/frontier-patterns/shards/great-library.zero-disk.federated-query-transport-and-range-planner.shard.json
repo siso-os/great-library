@@ -12,7 +12,11 @@
     "Measured live reference oracle: OpenAlex 2016-06-24 shard (`322,063 B`, ETag `\"55f43980175910c53a2ba7c6cfc7e860\"`) fetched trailer `322055-322062` (8 B), footer `265973-322054` (56,082 B, SHA-256 `626eb9beb9145954b9701de82c2c0ebd1cde56e64cb70168af13f04247c9b9ac`), and Snappy `id` column `4-5411` (5,408 B) = **61,498 B total**, matching `https://openalex.org/W1001888705` once at physical zero-based row 397. Note: ClickHouse Play readonly profile rejects caller `max_execution_time` with HTTP 500 code 164 — use fixed indexed SQL shapes with bound `?param_*` values.",
     "Explicit 17-state `Outcome` enum (`ok`, `empty`, `unsupported-plan`, `unverified`, `licence-denied`, `auth-required`, `rate-limited`, `circuit-open`, `timeout`, `budget`, `schema-drift`, `range-refused`, `version-changed`, `host-denied`, `unavailable`, `suppressed`, `invalid-response`); breaker opens 30s after 3 consecutive transient failures with 1 half-open canary. Exit codes: 0 for `ok`/`degraded` hits, 1 for `absent`/save failure, 2 for invalid invocation. An empty checked page never asserts 'entity does not exist'.",
     "Tier 2 (Identity & Licence-First Fusion): apply licence taint lattice `mit-ok < attribution < share-alike < nc < unknown` BEFORE identity resolution, deduplication, ranking, and serialization (an internal bridge must never merge two MIT-visible rows or leak via score/count!). Deterministic integer rank v1 (cap 9,500): match `0..5,000` + authority `0|1,000|2,000` + recency `0|250|500|1,000` (500 neutral for immutable identity) + corroboration `0|750|1,500` across independent *origin families* (3 mirrors of HN count as 1 origin!). Separate attention (stars/points) and empirical utility fields so popularity never alters ordering. Preserve case-sensitive versioned PURLs (do not generically lowercase PURLs).",
-    "Tier 3 (Opt-In Gold Publication, strictly <50,000,000 bytes/release): batch cohort cap selects top `floor(N / 100_000)` (<=0.001%) qualified distinct facts (N=99,999 -> 0, N=100,000 -> 1, N=200,000 -> 2; <=2,048 narrow rows/req, 10m/256 req/64 MiB batch budget, 200k fact-hash cap), writes ZSTD Parquet via constant-SQL DuckDB CLI with zero network/spill, stages privately, re-checks takedown epoch, publishes draft manifest last."
+    "Tier 3 (Opt-In Gold Publication, strictly <50,000,000 bytes/release): batch cohort cap selects top `floor(N / 100_000)` (<=0.001%) qualified distinct facts (N=99,999 -> 0, N=100,000 -> 1, N=200,000 -> 2; <=2,048 narrow rows/req, 10m/256 req/64 MiB batch budget, 200k fact-hash cap), writes ZSTD Parquet via constant-SQL DuckDB CLI with zero network/spill, stages privately, re-checks takedown epoch, publishes draft manifest last.",
+    "Measured RaBitQ 1-bit quantization physics (1024-d): `32x` smaller than float32, achieving **`0.91` Recall@10** vs `0.845` for naive sign-bit BQ at identical byte budget; `0.9452` of pairs fell inside `eps0 = 1.9` (matching Gaussian prediction `0.943`).",
+    "Measured static chunked BM25 over HTTP Range: with hash-bucket dictionary root cached, queries fetched **`0.2494%`** of the index on average across `2.55` Range requests while matching exhaustive BM25 top-k on **`200/200`** queries.",
+    "Measured two-stage cascade routing: Stage-1 summaries (Bloom, zone maps, centroids) pruned **`96.8%` of 1,000 shards** (top 32 kept), fetching **`0.7789%`** of the pack at 1024-d; rankings fuse via RRF (`k = 60`).",
+    "Immutable Ed25519-signed Standing Edition baseline (`2026-12`): `64,747` entities, `34,087` edges, `35,569` named relations, `24,399` companies, `10,000` repos, `19,997` people, `4,070` labs, `1,000` models, `1,000` datasets, `576` multi-source joins — built from zero-auth public APIs with recorded receipt SHA-256s."
   ],
   "schema": "siso.shard/1",
   "sources": [
@@ -40,6 +44,16 @@
       "note": "DuckDB HTTPFS partial HTTPS reads",
       "ref": "https://duckdb.org/docs/lts/core_extensions/httpfs/https",
       "type": "url"
+    },
+    {
+      "note": "Measured RaBitQ, chunked BM25, cascade pruning, and RRF numbers",
+      "ref": "siso-os/great-library",
+      "type": "repo"
+    },
+    {
+      "note": "Ed25519-signed Standing Edition 2026-12 entity/edge counts",
+      "ref": "siso-os/great-library",
+      "type": "repo"
     }
   ],
   "stage": "reasoned",
@@ -55,7 +69,7 @@
   "tier": 0,
   "title": "Zero-Disk Live Federated Query Architecture, DNS-Pinned Transport & Two-Stroke HTTP-206 Parquet Planner",
   "ttl_days": 90,
-  "updated_at": "2026-12-29T01:00:28Z",
+  "updated_at": "2026-12-29T01:53:25Z",
   "why_10x": "Answers live queries across global public SQL, SPARQL, registry APIs, and remote Parquet objects from a clean clone with 0 DB and 0 application bytes written to disk — proven at 61,498 bytes read on a 322,063-byte OpenAlex shard (single exact row hit) and <5 MB committed Git routing control plane.",
   "wired_in": []
 }
