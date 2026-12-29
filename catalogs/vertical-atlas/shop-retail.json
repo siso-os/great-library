@@ -1,0 +1,449 @@
+{
+  "schema": "siso.vertical-atlas/1",
+  "id": "shop-retail",
+  "title": "Multi-Store Retail & Wholesale Operations",
+  "summary": "White-label capability blueprint for multi-branch retail and wholesale merchants covering offline-first POS, inventory ledgers, landed cost, multi-currency FX, statutory e-invoicing, carrier shipping, bank reconciliation, customer debts, storefronts, offline PWA sync, thermal printing, and margin BI.",
+  "industry_slugs": [
+    "retail",
+    "shop-retail",
+    "vn-retail-shop",
+    "wholesale"
+  ],
+  "licence": "MIT",
+  "capabilities": [
+    {
+      "job_id": "job.retail.pos-checkout",
+      "domain": "pos-checkout",
+      "title": "Offline-First Point-of-Sale Checkout & Shift Register",
+      "summary": "Fast counter checkout with barcode scanning, split tender, discount guardrails, cash drawer shift open/close counts, and offline queue durability.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "proprietary-cloud-pos",
+        "legacy-cash-register-terminals"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "electric-sql/pglite",
+          "url": "https://github.com/electric-sql/pglite",
+          "role": "embedded-local-postgres",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "dexie/Dexie.js",
+          "url": "https://github.com/dexie/Dexie.js",
+          "role": "indexeddb-offline-store",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "zxing-js/library",
+          "url": "https://github.com/zxing-js/library",
+          "role": "barcode-qr-scanner",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.sync.offline-pos-engine.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.inventory-ledger",
+      "domain": "inventory-ledger",
+      "title": "Multi-Warehouse Double-Entry Inventory Ledger",
+      "summary": "Append-only stock movements across branches and warehouses with FIFO/weighted-average lots, inter-store transfers, stocktake adjustments, and negative-stock guards.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "spreadsheet-stock-trackers",
+        "legacy-erp-inventory"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "tigerbeetle/tigerbeetle",
+          "url": "https://github.com/tigerbeetle/tigerbeetle",
+          "role": "double-entry-accounting-engine",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "drizzle-team/drizzle-orm",
+          "url": "https://github.com/drizzle-team/drizzle-orm",
+          "role": "typed-sql-ledger-schema",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "electric-sql/pglite",
+          "url": "https://github.com/electric-sql/pglite",
+          "role": "local-edge-ledger-replica",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.finance.bitemporal-double-entry-ledger.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.landed-cost",
+      "domain": "landed-cost",
+      "title": "Import Shipment & Unit Landed Cost Allocation",
+      "summary": "Purchase orders, supplier bills, freight, customs duties, and handling fees allocated deterministically across SKU lots for exact unit COGS and margin.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-import-costing-spreadsheets",
+        "proprietary-erp-landed-cost"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "mikemcl/decimal.js",
+          "url": "https://github.com/mikemcl/decimal.js",
+          "role": "arbitrary-precision-allocation",
+          "licence": "MIT"
+        },
+        {
+          "repo": "dinerojs/dinero.js",
+          "url": "https://github.com/dinerojs/dinero.js",
+          "role": "immutable-minor-unit-money",
+          "licence": "MIT"
+        },
+        {
+          "repo": "duckdb/duckdb-wasm",
+          "url": "https://github.com/duckdb/duckdb-wasm",
+          "role": "margin-variance-analytics",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.bi.embedded-semantic-olap.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.multi-currency-fx",
+      "domain": "multi-currency-fx",
+      "title": "Multi-Currency Pricing & FX Revaluation Ledger",
+      "summary": "Supplier and wholesale pricing across multiple currencies with timestamped FX rate snapshots, zero-float integer minor-unit arithmetic, and realized FX gain/loss postings.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-fx-rate-sheets",
+        "single-currency-pos-tools"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "dinerojs/dinero.js",
+          "url": "https://github.com/dinerojs/dinero.js",
+          "role": "currency-safe-money-math",
+          "licence": "MIT"
+        },
+        {
+          "repo": "mikemcl/decimal.js",
+          "url": "https://github.com/mikemcl/decimal.js",
+          "role": "fx-conversion-rounding",
+          "licence": "MIT"
+        },
+        {
+          "repo": "date-fns/date-fns",
+          "url": "https://github.com/date-fns/date-fns",
+          "role": "fx-effective-date-windows",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/sit-on-top-atlas/entries.json",
+        "catalogs/frontier-patterns/shards/agency-os.finance.bitemporal-double-entry-ledger.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.vat-einvoice",
+      "domain": "vat-einvoice",
+      "title": "Statutory VAT Calculation & E-Invoice XML/PDF Pipeline",
+      "summary": "Configurable VAT rate tables, sequential tax-authority invoice numbering, structured XML payload generation, signed PDF receipts, and credit-note adjustments.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-tax-portal-entry",
+        "proprietary-einvoice-connectors"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "NaturalIntelligence/fast-xml-parser",
+          "url": "https://github.com/NaturalIntelligence/fast-xml-parser",
+          "role": "einvoice-xml-builder-validator",
+          "licence": "MIT"
+        },
+        {
+          "repo": "Hopding/pdf-lib",
+          "url": "https://github.com/Hopding/pdf-lib",
+          "role": "pdf-invoice-generator",
+          "licence": "MIT"
+        },
+        {
+          "repo": "colinhacks/zod",
+          "url": "https://github.com/colinhacks/zod",
+          "role": "tax-payload-schema-validation",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.workflow.durable-business-sagas.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.shipping-carriers",
+      "domain": "shipping-carriers",
+      "title": "Multi-Carrier Shipping, AWB Labels & COD Settlement",
+      "summary": "Domestic and regional parcel booking, barcode shipping labels, idempotent carrier status webhooks, failed-delivery returns, and cash-on-delivery payout matching.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-carrier-portals",
+        "fragmented-shipping-aggregators"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "honojs/hono",
+          "url": "https://github.com/honojs/hono",
+          "role": "carrier-webhook-edge-router",
+          "licence": "MIT"
+        },
+        {
+          "repo": "dbos-inc/dbos-transact-ts",
+          "url": "https://github.com/dbos-inc/dbos-transact-ts",
+          "role": "durable-dispatch-cod-sagas",
+          "licence": "MIT"
+        },
+        {
+          "repo": "bwipp/bwip-js",
+          "url": "https://github.com/bwipp/bwip-js",
+          "role": "shipping-label-barcode-renderer",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.workflow.durable-business-sagas.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.bank-reconciliation",
+      "domain": "bank-reconciliation",
+      "title": "Bank Statement & QR Transfer Reconciliation",
+      "summary": "Automated CSV/OFX/instant-transfer feed ingestion, deterministic order-reference matching, partial settlement splits, and variance audit queues.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-bank-statement-ticking",
+        "proprietary-treasury-matchers"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "mholt/PapaParse",
+          "url": "https://github.com/mholt/PapaParse",
+          "role": "streaming-bank-csv-parser",
+          "licence": "MIT"
+        },
+        {
+          "repo": "dinerojs/dinero.js",
+          "url": "https://github.com/dinerojs/dinero.js",
+          "role": "settlement-variance-math",
+          "licence": "MIT"
+        },
+        {
+          "repo": "electric-sql/pglite",
+          "url": "https://github.com/electric-sql/pglite",
+          "role": "deterministic-reconciliation-sql",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.finance.bitemporal-double-entry-ledger.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.customer-crm-debts",
+      "domain": "crm-debts",
+      "title": "Customer CRM, Credit Limits & AR/AP Debt Statements",
+      "summary": "Unified retail and wholesale account profiles with credit limit checks, aging balances, printable customer debt statements, and purchase history.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "paper-debt-notebooks",
+        "legacy-crm-add-ons"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "TanStack/table",
+          "url": "https://github.com/TanStack/table",
+          "role": "aging-ledger-data-grid",
+          "licence": "MIT"
+        },
+        {
+          "repo": "drizzle-team/drizzle-orm",
+          "url": "https://github.com/drizzle-team/drizzle-orm",
+          "role": "customer-credit-schema",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "cedar-policy/cedar",
+          "url": "https://github.com/cedar-policy/cedar",
+          "role": "credit-limit-override-policy",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.compiler.business-spec-fullstack.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.storefront-order-intake",
+      "domain": "storefront-orders",
+      "title": "Mobile-First Storefront & Wholesale Order Intake",
+      "summary": "White-label product catalog, B2B/B2C price tiers, quick-order cart intake, live order status links, and edge attribution without marketplace commissions.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "hosted-saas-storefronts",
+        "chat-screenshot-order-taking"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "honojs/hono",
+          "url": "https://github.com/honojs/hono",
+          "role": "edge-storefront-api",
+          "licence": "MIT"
+        },
+        {
+          "repo": "shadcn-ui/ui",
+          "url": "https://github.com/shadcn-ui/ui",
+          "role": "accessible-storefront-components",
+          "licence": "MIT"
+        },
+        {
+          "repo": "tailwindlabs/tailwindcss",
+          "url": "https://github.com/tailwindlabs/tailwindcss",
+          "role": "responsive-design-system",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.edge.zero-cost-multitenant-link-hub-and-attribution.shard.json",
+        "catalogs/ui-hub/looks.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.offline-pwa",
+      "domain": "offline-pwa",
+      "title": "Installable Offline PWA Shell & Delta Sync Engine",
+      "summary": "Service-worker cached application shell with local SQL write-ahead outbox, idempotent replay on reconnect, and conflict-free branch synchronization.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "online-only-web-pos",
+        "platform-locked-native-pos-apps"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "vite-pwa/vite-plugin-pwa",
+          "url": "https://github.com/vite-pwa/vite-plugin-pwa",
+          "role": "offline-service-worker-bundle",
+          "licence": "MIT"
+        },
+        {
+          "repo": "electric-sql/pglite",
+          "url": "https://github.com/electric-sql/pglite",
+          "role": "browser-embedded-sql-engine",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "dexie/Dexie.js",
+          "url": "https://github.com/dexie/Dexie.js",
+          "role": "persistent-outbox-storage",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.sync.offline-pos-engine.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.thermal-printing",
+      "domain": "thermal-printing",
+      "title": "ESC/POS Thermal Receipt & Barcode Label Printing",
+      "summary": "58mm and 80mm ESC/POS receipt formatting, UTF-8 diacritic codepage rendering, QR payment slips, and barcode stickers over WebUSB, WebSerial, or LAN bridge.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "proprietary-printer-driver-daemons",
+        "vendor-locked-pos-peripherals"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "NielsLeenheer/ReceiptPrinterEncoder",
+          "url": "https://github.com/NielsLeenheer/ReceiptPrinterEncoder",
+          "role": "escpos-command-encoder",
+          "licence": "MIT"
+        },
+        {
+          "repo": "bwipp/bwip-js",
+          "url": "https://github.com/bwipp/bwip-js",
+          "role": "thermal-barcode-rasterizer",
+          "licence": "MIT"
+        },
+        {
+          "repo": "soldair/node-qrcode",
+          "url": "https://github.com/soldair/node-qrcode",
+          "role": "receipt-qr-payment-generator",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.sync.offline-pos-engine.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.retail.analytics-margin-bi",
+      "domain": "analytics-bi",
+      "title": "Embedded Retail P&L, SKU Velocity & Dead-Stock BI",
+      "summary": "Sub-second store P&L, gross-margin by category, SKU turn rate, and slow-mover alerts powered by immutable Parquet snapshots and governed semantic metrics.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "external-bi-saas-seats",
+        "slow-oltp-summary-queries"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "duckdb/duckdb-wasm",
+          "url": "https://github.com/duckdb/duckdb-wasm",
+          "role": "in-browser-columnar-olap",
+          "licence": "MIT"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "role": "interactive-retail-charts",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "TanStack/table",
+          "url": "https://github.com/TanStack/table",
+          "role": "sku-pivot-data-table",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.bi.embedded-semantic-olap.shard.json"
+      ]
+    }
+  ]
+}

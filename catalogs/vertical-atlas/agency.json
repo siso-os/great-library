@@ -1,0 +1,412 @@
+{
+  "schema": "siso.vertical-atlas/1",
+  "id": "agency",
+  "title": "Digital, Creative & Operations Agency",
+  "summary": "White-label capability blueprint for multi-client digital, creative, and operations agencies covering client intake, projects and milestones, deliverable approvals, expense claims, retainers and revshare, KPI targets, room automations, client drive files, video/content edits, billing/invoicing, and role-based portals.",
+  "industry_slugs": [
+    "agency",
+    "creative-agency",
+    "digital-agency",
+    "ops-agency"
+  ],
+  "licence": "MIT",
+  "capabilities": [
+    {
+      "job_id": "job.agency.client-intake",
+      "domain": "client-intake",
+      "title": "Structured Client Intake & Workspace Provisioning",
+      "summary": "Guided onboarding questionnaires, scope capture, contract checklists, and automated tenant workspace provisioning with deterministic readiness checks.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "ad-hoc-onboarding-forms",
+        "manual-account-setup-checklists"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "react-hook-form/react-hook-form",
+          "url": "https://github.com/react-hook-form/react-hook-form",
+          "role": "multi-step-intake-forms",
+          "licence": "MIT"
+        },
+        {
+          "repo": "colinhacks/zod",
+          "url": "https://github.com/colinhacks/zod",
+          "role": "intake-contract-validation",
+          "licence": "MIT"
+        },
+        {
+          "repo": "honojs/hono",
+          "url": "https://github.com/honojs/hono",
+          "role": "onboarding-workflow-api",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.runtime.autonomous-cases-t3lint-blocks-and-47s-onboarding.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.projects-milestones",
+      "domain": "projects-milestones",
+      "title": "Multi-Client Projects, Tasks & Milestone Tracker",
+      "summary": "Client-scoped boards, sprint deliverables, milestone dependency chains, SLA due-date alerts, and operator workload capacity planning.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "per-seat-project-management-saas",
+        "fragmented-task-spreadsheets"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "TanStack/table",
+          "url": "https://github.com/TanStack/table",
+          "role": "milestone-backlog-grid",
+          "licence": "MIT"
+        },
+        {
+          "repo": "clauderic/dnd-kit",
+          "url": "https://github.com/clauderic/dnd-kit",
+          "role": "accessible-kanban-drag-drop",
+          "licence": "MIT"
+        },
+        {
+          "repo": "drizzle-team/drizzle-orm",
+          "url": "https://github.com/drizzle-team/drizzle-orm",
+          "role": "typed-project-milestone-db",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.compiler.business-spec-fullstack.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.approvals-signoff",
+      "domain": "approvals",
+      "title": "Deliverable Approvals, Step-Up Sign-Offs & Audit Trail",
+      "summary": "Versioned creative and operational sign-off queues with policy-gated human approvals, shareable review links, and cryptographically anchored audit receipts.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "email-thread-approvals",
+        "chat-message-signoffs"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "cedar-policy/cedar",
+          "url": "https://github.com/cedar-policy/cedar",
+          "role": "approval-authority-policy-engine",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "openfga/openfga",
+          "url": "https://github.com/openfga/openfga",
+          "role": "fine-grained-reviewer-grants",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "dbos-inc/dbos-transact-ts",
+          "url": "https://github.com/dbos-inc/dbos-transact-ts",
+          "role": "durable-approval-state-machine",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.ai.tenant-isolated-action-runtime.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.claims-expenses",
+      "domain": "claims-expenses",
+      "title": "Staff & Contractor Expense Claims & Pass-Throughs",
+      "summary": "Receipt upload, expense categorization, manager approval routing, reimbursement batch exports, and client billable pass-through tagging.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-expense-spreadsheets",
+        "per-user-expense-saas"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "dinerojs/dinero.js",
+          "url": "https://github.com/dinerojs/dinero.js",
+          "role": "exact-currency-claim-totals",
+          "licence": "MIT"
+        },
+        {
+          "repo": "mholt/PapaParse",
+          "url": "https://github.com/mholt/PapaParse",
+          "role": "card-statement-csv-import",
+          "licence": "MIT"
+        },
+        {
+          "repo": "colinhacks/zod",
+          "url": "https://github.com/colinhacks/zod",
+          "role": "expense-policy-validation",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.finance.bitemporal-double-entry-ledger.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.revshare-retainers",
+      "domain": "retainers-revshare",
+      "title": "Retainer Schedules & Bitemporal Revshare Splits",
+      "summary": "Monthly retainer schedules, tiered performance commissions, partner revshare waterfalls, and auditable payout statements backed by a double-entry ledger.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "fragile-commission-spreadsheets",
+        "manual-partner-payout-calculators"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "tigerbeetle/tigerbeetle",
+          "url": "https://github.com/tigerbeetle/tigerbeetle",
+          "role": "immutable-split-ledger",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "dinerojs/dinero.js",
+          "url": "https://github.com/dinerojs/dinero.js",
+          "role": "penny-exact-split-allocation",
+          "licence": "MIT"
+        },
+        {
+          "repo": "mikemcl/decimal.js",
+          "url": "https://github.com/mikemcl/decimal.js",
+          "role": "tiered-commission-math",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.finance.bitemporal-double-entry-ledger.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.targets-kpis",
+      "domain": "targets-kpi",
+      "title": "Account Targets, Utilization & Governed KPI Scorecards",
+      "summary": "Weekly revenue pacing, team utilization targets, client retention scorecards, and consistent semantic BI metrics across dashboards and exports.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "disconnected-kpi-slide-decks",
+        "per-seat-bi-dashboards"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "duckdb/duckdb-wasm",
+          "url": "https://github.com/duckdb/duckdb-wasm",
+          "role": "fast-kpi-parquet-query-engine",
+          "licence": "MIT"
+        },
+        {
+          "repo": "apache/echarts",
+          "url": "https://github.com/apache/echarts",
+          "role": "pacing-scorecard-visualizations",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "TanStack/table",
+          "url": "https://github.com/TanStack/table",
+          "role": "account-kpi-matrix",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.bi.embedded-semantic-olap.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.room-automations",
+      "domain": "room-automations",
+      "title": "Workspace Room Automations & Durable SLA Escalations",
+      "summary": "Event-driven workspace channels, automated daily digests, missed-SLA escalations, and idempotent webhook bots with zero duplicate alerts.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "brittle-zapier-webhook-chains",
+        "manual-status-chasing"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "dbos-inc/dbos-transact-ts",
+          "url": "https://github.com/dbos-inc/dbos-transact-ts",
+          "role": "idempotent-automation-workflows",
+          "licence": "MIT"
+        },
+        {
+          "repo": "honojs/hono",
+          "url": "https://github.com/honojs/hono",
+          "role": "room-event-webhook-ingress",
+          "licence": "MIT"
+        },
+        {
+          "repo": "cedar-policy/cedar",
+          "url": "https://github.com/cedar-policy/cedar",
+          "role": "automation-action-guardrails",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.workflow.durable-business-sagas.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.client-drive-files",
+      "domain": "client-drive",
+      "title": "Tenant-Isolated Client Drive & Resumable Asset Vault",
+      "summary": "Client-scoped media and document drive with resumable multipart uploads, presigned object links, versioned folders, and strict cross-tenant isolation.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "unstructured-shared-cloud-drives",
+        "expiring-file-transfer-links"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "transloadit/uppy",
+          "url": "https://github.com/transloadit/uppy",
+          "role": "resumable-multipart-uploader",
+          "licence": "MIT"
+        },
+        {
+          "repo": "aws/aws-sdk-js-v3",
+          "url": "https://github.com/aws/aws-sdk-js-v3",
+          "role": "s3-r2-presigned-object-storage",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "openfga/openfga",
+          "url": "https://github.com/openfga/openfga",
+          "role": "folder-and-asset-access-control",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.ai.tenant-isolated-action-runtime.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.video-content-edits",
+      "domain": "content-media",
+      "title": "Video & Content Edit Review, Timecodes & Delivery Queue",
+      "summary": "Frame-accurate HLS proxy playback, timecode-pinned revision comments, version stacks, and final asset export checklists for creative teams.",
+      "tier": 1,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "per-seat-video-review-saas",
+        "timestamp-notes-in-chat"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "video-dev/hls.js",
+          "url": "https://github.com/video-dev/hls.js",
+          "role": "browser-adaptive-video-player",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "algesten/str0m",
+          "url": "https://github.com/algesten/str0m",
+          "role": "sans-io-webrtc-review-transport",
+          "licence": "MIT"
+        },
+        {
+          "repo": "harlanc/xiu",
+          "url": "https://github.com/harlanc/xiu",
+          "role": "low-latency-media-relay",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/rust-db-media/entries.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.billing-invoicing",
+      "domain": "billing-invoicing",
+      "title": "Client Billing, Branded PDF Invoices & AR Ledger Sync",
+      "summary": "Automated retainer and milestone invoice drafting, tax line calculations, branded PDF rendering, payment status tracking, and ledger reconciliation.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "manual-pdf-invoicing",
+        "disconnected-billing-portals"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "Hopding/pdf-lib",
+          "url": "https://github.com/Hopding/pdf-lib",
+          "role": "branded-pdf-invoice-builder",
+          "licence": "MIT"
+        },
+        {
+          "repo": "dinerojs/dinero.js",
+          "url": "https://github.com/dinerojs/dinero.js",
+          "role": "invoice-line-tax-arithmetic",
+          "licence": "MIT"
+        },
+        {
+          "repo": "drizzle-team/drizzle-orm",
+          "url": "https://github.com/drizzle-team/drizzle-orm",
+          "role": "ar-invoice-ledger-store",
+          "licence": "Apache-2.0"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/frontier-patterns/shards/agency-os.finance.bitemporal-double-entry-ledger.shard.json"
+      ]
+    },
+    {
+      "job_id": "job.agency.role-portals",
+      "domain": "role-portals",
+      "title": "Role-Based Client, Contractor & Operator Portals",
+      "summary": "White-label multi-role web portals isolating client views, contractor queues, and operator controls with ReBAC permissions and curated design tokens.",
+      "tier": 0,
+      "status": "ready",
+      "licence": "MIT",
+      "replaces": [
+        "proprietary-client-portal-builders",
+        "shared-internal-admin-views"
+      ],
+      "recommended_packages": [
+        {
+          "repo": "openfga/openfga",
+          "url": "https://github.com/openfga/openfga",
+          "role": "tenant-role-relationship-authz",
+          "licence": "Apache-2.0"
+        },
+        {
+          "repo": "shadcn-ui/ui",
+          "url": "https://github.com/shadcn-ui/ui",
+          "role": "white-label-portal-components",
+          "licence": "MIT"
+        },
+        {
+          "repo": "radix-ui/primitives",
+          "url": "https://github.com/radix-ui/primitives",
+          "role": "accessible-ui-primitives",
+          "licence": "MIT"
+        }
+      ],
+      "evidence_paths": [
+        "catalogs/ui-hub/looks.json",
+        "catalogs/frontier-patterns/shards/agency-os.ui.edg-organ-compiler-and-uib31-gate.shard.json"
+      ]
+    }
+  ]
+}

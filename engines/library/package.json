@@ -1,0 +1,6 @@
+{
+  "name": "great-library-engine",
+  "private": true,
+  "license": "MIT",
+  "type": "module"
+}

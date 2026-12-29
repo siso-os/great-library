@@ -23,7 +23,7 @@ ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json"
 FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
-    "architecture-patterns", "frontier-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas",
+    "architecture-patterns", "frontier-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas", "vertical-atlas",
 }
 CODE = {".py", ".ts", ".tsx", ".js", ".mjs", ".cjs", ".sh"}
 BINARY = {".png", ".webp", ".gif", ".jpg", ".jpeg", ".woff2", ".ico"}
@@ -256,6 +256,21 @@ def check_entries(root, files):
             expected = json.loads((root / "catalogs" / shelf / "manifest.json").read_text())["entries"]
             if len(items) != expected:
                 found.append(f"{shelf} manifest says {expected}; entries.json holds {len(items)}")
+    parts_graph_path = root / "catalogs/parts-graph.json"
+    if parts_graph_path.is_file():
+        job_schema = schema.load("job-id.schema.json")
+        pg = json.loads(parts_graph_path.read_text())
+        jobs = pg.get("jobs", [])
+        if pg.get("schema") != "siso.parts-graph/1" or not isinstance(jobs, list):
+            found.append("catalogs/parts-graph.json: invalid schema or missing jobs list")
+        else:
+            seen_jobs = set()
+            for i, job in enumerate(jobs):
+                found += [f"catalogs/parts-graph.json[{i}] {e}" for e in schema.errors(job, job_schema)]
+                jid = job.get("id")
+                if jid in seen_jobs:
+                    found.append(f"catalogs/parts-graph.json[{i}] duplicate job id {jid!r}")
+                seen_jobs.add(jid)
     return found
 
 

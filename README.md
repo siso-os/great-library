@@ -53,7 +53,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | Distilled reasoning bullets | **1,109** bullets across active permissive shards |
 | Licence-checked reusable catalog modules | **733** entries across 7 curated source shelves (0 excluded) |
 | Background shard references | **0** permissive references; **922** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
-| Collections (shelves) | **17** shelves (14 held-here, 2 pointer, 1 template) |
+| Collections (shelves) | **18** shelves (15 held-here, 2 pointer, 1 template) |
 | Offline engines | **8** engines: [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
 | Strict permissive licence allowlist | **7** allowed SPDX (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD`, `CC0-1.0`); **1** reference-only (`MPL-2.0`) |
 
@@ -75,6 +75,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | [Sit-On-Top Internet Data Atlas](catalogs/sit-on-top-atlas/README.md) | `held-here` | `MIT` | 462 licence-checked modules |
 | [Software Hub](catalogs/software-hub/README.md) | `pointer` | `CC-BY-4.0` | 0 copied here (pointer only) |
 | [UI Hub](catalogs/ui-hub/README.md) | `held-here` | `MIT` | 133 curated looks |
+| [Vertical Market Atlas](catalogs/vertical-atlas/README.md) | `held-here` | `MIT` | 2 white-label catalogs (23 capabilities) |
 | [World Graph](catalogs/world-graph/README.md) | `pointer` | `MIT` | 0 copied here (pointer only) |
 <!-- frontdoor-counts:end -->
 
