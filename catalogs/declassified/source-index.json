@@ -1406,6 +1406,407 @@
       "rights_note": "Dedicated to the public domain under CC0-1.0 per open.fda.gov license terms.",
       "safety_note": "Aggregate safety telemetry only; never use as medical advice.",
       "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-ODNI-ICD203",
+      "name": "ODNI Intelligence Community Directive 203 (Analytic Standards)",
+      "owner": "ODNI",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.dni.gov/files/documents/ICD/ICD-203-Analytic-Standards.pdf",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Official U.S. Intelligence Community analytic tradecraft standard governing estimative language, sourcing, and competing hypotheses."
+      },
+      "use_for": [
+        "analytic_tradecraft",
+        "epistemic_calibration",
+        "intelligence_standards"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-SEC-EDGAR-BULK",
+      "name": "SEC EDGAR Bulk Submissions, CompanyFacts JSON, FSDS & FTD",
+      "owner": "SEC",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.sec.gov/edgar/sec-api-documentation",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Zero-key bulk zips (companyfacts.zip, submissions.zip) and XBRL Financial Statement Data Sets requiring only a compliant User-Agent header."
+      },
+      "use_for": [
+        "corporate_filings",
+        "financial_forensics",
+        "capital_allocation"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government public filing data (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-FDIC-BANKFIND",
+      "name": "FDIC BankFind Suite API and Historical Failed Bank List",
+      "owner": "FDIC",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://banks.data.fdic.gov/docs/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Open REST API and bulk CSVs covering bank financials, call reports, and every U.S. bank failure since 2000."
+      },
+      "use_for": [
+        "banking_forensics",
+        "liquidity_risk",
+        "systemic_failure"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-CFPB-COMPLAINTS",
+      "name": "CFPB Consumer Complaint Database (Bulk CSV/JSON)",
+      "owner": "CFPB",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.consumerfinance.gov/data-research/consumer-complaints/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Millions of anonymized consumer financial complaints with company responses and narratives for market-failure and product-friction analysis."
+      },
+      "use_for": [
+        "consumer_friction",
+        "market_failure",
+        "compliance_risk"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government public dataset (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-USCODE-USLM",
+      "name": "Office of the Law Revision Counsel — U.S. Code USLM XML Bulk",
+      "owner": "US-Congress-OLRC",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://uscode.house.gov/download/download.shtml",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Complete statutory text of all 54 Titles of the United States Code in structured USLM XML release points."
+      },
+      "use_for": [
+        "statutory_law",
+        "regulatory_ground_truth",
+        "compliance"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-ECFR-API",
+      "name": "Electronic Code of Federal Regulations (eCFR) Versioned API v1",
+      "owner": "NARA-OFR",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.ecfr.gov/developers/documentation/api/v1",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Machine-readable XML/JSON API for daily-updated federal regulations across all 50 CFR Titles."
+      },
+      "use_for": [
+        "federal_regulations",
+        "compliance",
+        "regulatory_change"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-TREASURY-FISCAL",
+      "name": "U.S. Treasury Fiscal Data Open API",
+      "owner": "US-Treasury",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://fiscaldata.treasury.gov/api-documentation/",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Zero-key JSON/CSV API covering federal debt, daily Treasury statements, interest rates, and government cash flows."
+      },
+      "use_for": [
+        "macro_liquidity",
+        "fiscal_physics",
+        "sovereign_debt"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-FOMC-TRANSCRIPTS",
+      "name": "Federal Reserve FOMC Public Transcripts, Minutes, and Tealbooks",
+      "owner": "Federal-Reserve",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.federalreserve.gov/monetarypolicy/fomc_historical.htm",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Verbatim historical FOMC meeting transcripts (5-year lag) and monetary policy deliberations."
+      },
+      "use_for": [
+        "monetary_policy",
+        "macro_decision_making",
+        "crisis_response"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government public records (note: distinct from FRED third-party licensed series).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-OPENFEMA",
+      "name": "FEMA OpenFEMA Bulk Disaster Declarations and Recovery Datasets",
+      "owner": "FEMA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.fema.gov/about/openfema/data-sets",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Zero-key JSON/CSV/Parquet bulk downloads of federal disaster declarations, hazard mitigation, and infrastructure recovery."
+      },
+      "use_for": [
+        "disaster_response",
+        "resilience",
+        "tail_risk"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-PHMSA-INCIDENTS",
+      "name": "DOT PHMSA Pipeline and Hazardous Materials Incident Data",
+      "owner": "DOT-PHMSA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.phmsa.dot.gov/data-and-statistics/pipeline/distribution-transmission-gathering-lng-and-liquid-accident-and-incident-data",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Multi-decade bulk CSV accident and failure-mode records for pipeline and hazardous materials infrastructure."
+      },
+      "use_for": [
+        "industrial_forensics",
+        "infrastructure_failure",
+        "safety_engineering"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-OSHA-INSPECTIONS",
+      "name": "DOL OSHA Enforcement, Inspection, and Fatality Bulk Data",
+      "owner": "DOL-OSHA",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://enforcedata.dol.gov/views/data_catalogs.php",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "bulk"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Bulk CSV archives of workplace inspections, violations, and severe injury/fatality investigations."
+      },
+      "use_for": [
+        "operational_safety",
+        "human_factors",
+        "incident_forensics"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government work (17 U.S.C. 105).",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
+    },
+    {
+      "id": "DGR-SRC-OSTI-DOE",
+      "name": "DOE OSTI.GOV Public Energy and National Laboratory Reports API",
+      "owner": "DOE-OSTI",
+      "jurisdiction": "US",
+      "source_class": "official_archive",
+      "authority": "primary_official",
+      "custody_role": "originating_agency",
+      "official": true,
+      "locator": "https://www.osti.gov/api/v1/docs",
+      "locator_status": "verified",
+      "update_model": "rolling",
+      "access_modes": [
+        "web",
+        "api"
+      ],
+      "release_mechanisms": [
+        "official"
+      ],
+      "machine_access": {
+        "status": "documented",
+        "notes": "Open metadata and full-text public technical reports from U.S. Department of Energy national laboratories."
+      },
+      "use_for": [
+        "frontier_science",
+        "energy_systems",
+        "national_lab_research"
+      ],
+      "limitations": "Verify release point and item-level provenance before citing in production.",
+      "rights_note": "U.S. federal government metadata and public-access reports; check item-level contractor rights.",
+      "safety_note": "Public official data only; no private PII.",
+      "observed_at": "2026-12-29"
     }
   ]
 }

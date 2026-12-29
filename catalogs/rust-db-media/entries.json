@@ -194,6 +194,75 @@
         "commit": "b7a54be58ad84131f8262897171d2618da36ad03",
         "locator": "branch:main"
       }
+    },
+    {
+      "id": "rust-db-media/sqlite-vec",
+      "shelf": "rust-db-media",
+      "title": "asg017/sqlite-vec",
+      "summary": "Zero-dependency SQLite extension for SIMD int8/float vector search runnable anywhere SQLite runs; use it for local single-file semantic memory without external vector servers.",
+      "tags": [
+        "sqlite",
+        "vector-search",
+        "simd",
+        "int8",
+        "local-first",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/asg017/sqlite-vec",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "04d28bd21773981e2d266bbf6aa4efbd011eb4f6",
+        "locator": "branch:main (dual Apache-2.0/MIT; Apache-2.0 elected)"
+      }
+    },
+    {
+      "id": "rust-db-media/sherpa-onnx",
+      "shelf": "rust-db-media",
+      "title": "k2-fsa/sherpa-onnx",
+      "summary": "Unified offline ONNX speech stack (ASR, TTS, VAD, speaker diarization) running fast on ARM64 CPUs and edge hosts without cloud APIs or PyTorch runtime bloat.",
+      "tags": [
+        "audio",
+        "asr",
+        "tts",
+        "vad",
+        "diarization",
+        "onnx",
+        "arm64",
+        "offline",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/k2-fsa/sherpa-onnx",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "46cd86d3a925ef7b6e7acad0a12832d5f933615b",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "rust-db-media/silero-vad",
+      "shelf": "rust-db-media",
+      "title": "snakers4/silero-vad",
+      "summary": "Compact enterprise-grade voice activity detector (ONNX/PyTorch) for slicing silence before Whisper transcription and preventing ASR hallucination loops.",
+      "tags": [
+        "audio",
+        "vad",
+        "speech",
+        "whisper",
+        "onnx",
+        "branch:master",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/snakers4/silero-vad",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "446da2ad95fc90d67a3b12e12ea3f5410b9b3ec4",
+        "locator": "branch:master"
+      }
     }
   ]
 }

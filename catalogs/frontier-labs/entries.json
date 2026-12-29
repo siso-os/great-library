@@ -5217,6 +5217,260 @@
         "commit": "81635fa343827dc4f2692023a27d32ac3ceb1d8d",
         "locator": "branch:main"
       }
+    },
+    {
+      "id": "frontier-labs/pymc-devs/pymc",
+      "shelf": "frontier-labs",
+      "title": "pymc-devs/pymc",
+      "summary": "Probabilistic programming framework in Python for Bayesian inference, hierarchical forecasting, and quantified decision uncertainty.",
+      "tags": [
+        "domain:decision-science",
+        "bayesian",
+        "forecasting",
+        "statistics",
+        "python",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/pymc-devs/pymc",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "f89c7ea666848fd467aff7b1e2a1b6cb7cd70310",
+        "locator": "branch:main (LICENSE: Apache-2.0 (includes MIT AePPL))"
+      }
+    },
+    {
+      "id": "frontier-labs/py-why/dowhy",
+      "shelf": "frontier-labs",
+      "title": "py-why/dowhy",
+      "summary": "Causal inference library enforcing explicit causal graphs, identification, estimation, and refutation tests before acting on observational correlations.",
+      "tags": [
+        "domain:decision-science",
+        "causal-inference",
+        "refutation",
+        "strategy",
+        "python",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/py-why/dowhy",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "95ceb7a4296d1236699c8fd7c60b2072b4ac1491",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/mesa/mesa",
+      "shelf": "frontier-labs",
+      "title": "mesa/mesa",
+      "summary": "Agent-based modeling framework in Python for simulating emergent multi-actor dynamics, market competition, and strategic wargaming.",
+      "tags": [
+        "domain:decision-science",
+        "wargaming",
+        "simulation",
+        "agent-based-modeling",
+        "python",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/mesa/mesa",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "7d2930536ef1e0cc1fb9298e19cff6b404ad297b",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/axelrod-python/axelrod",
+      "shelf": "frontier-labs",
+      "title": "Axelrod-Python/Axelrod",
+      "summary": "Canonical iterated prisoner's dilemma tournament library encoding 200+ game-theoretic strategies for testing cooperation, defection, and mechanism design.",
+      "tags": [
+        "domain:decision-science",
+        "game-theory",
+        "mechanism-design",
+        "python",
+        "mode:adopt-code",
+        "branch:dev",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Axelrod-Python/Axelrod",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "f3036f1d49c3aa081a6ad0875b7eb59ac0649efe",
+        "locator": "branch:dev (LICENSE.txt: The MIT License (MIT))"
+      }
+    },
+    {
+      "id": "frontier-labs/crewaiinc/crewai",
+      "shelf": "frontier-labs",
+      "title": "crewAIInc/crewAI",
+      "summary": "Role-based multi-agent orchestration engine for structured task delegation, tool binding, and deterministic workflow flows.",
+      "tags": [
+        "domain:multi-agent",
+        "agents",
+        "orchestration",
+        "python",
+        "mode:study-pattern",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/crewAIInc/crewAI",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "7122963e4f05905a6c9581f8669830f362b4c5a6",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/openai/openai-agents-python",
+      "shelf": "frontier-labs",
+      "title": "openai/openai-agents-python",
+      "summary": "Minimalist production SDK for agent handoffs, typed input/output guardrails, and structured execution tracing without framework bloat.",
+      "tags": [
+        "domain:multi-agent",
+        "agents",
+        "guardrails",
+        "handoffs",
+        "tracing",
+        "python",
+        "mode:study-pattern",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/openai/openai-agents-python",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "86d3b7358c9c1a08aa1b15361ce2f89bd613eb51",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/pydantic/pydantic-ai",
+      "shelf": "frontier-labs",
+      "title": "pydantic/pydantic-ai",
+      "summary": "Type-safe Python agent framework combining Pydantic schema validation, dependency injection, and deterministic structured outputs.",
+      "tags": [
+        "domain:multi-agent",
+        "agents",
+        "typed",
+        "validation",
+        "python",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/pydantic/pydantic-ai",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "c407c285579c7d2d18de7143ec304bace83e0781",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/d3/d3",
+      "shelf": "frontier-labs",
+      "title": "d3/d3",
+      "summary": "Foundational JavaScript data-binding and visualization math library (scales, layouts, geo, force graphs) for bespoke high-density analytical charts.",
+      "tags": [
+        "domain:ui-design-prose",
+        "visualization",
+        "charts",
+        "svg",
+        "javascript",
+        "mode:adopt-code",
+        "branch:main",
+        "spdx:isc"
+      ],
+      "citation": {
+        "url": "https://github.com/d3/d3",
+        "retrieved_at": "2026-12-29",
+        "licence": "ISC",
+        "commit": "04628441044a8259892ea722146872eb7c58a41e",
+        "locator": "branch:main"
+      }
+    },
+    {
+      "id": "frontier-labs/apache/echarts",
+      "shelf": "frontier-labs",
+      "title": "apache/echarts",
+      "summary": "Enterprise Canvas/WebGL charting engine for dense multi-series dashboards, financial candlesticks, and interactive visual analytics.",
+      "tags": [
+        "domain:ui-design-prose",
+        "visualization",
+        "charts",
+        "canvas",
+        "webgl",
+        "typescript",
+        "mode:adopt-code",
+        "branch:master",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/apache/echarts",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "61b75dc7795a78056ba6296446084fafa0b82665",
+        "locator": "branch:master"
+      }
+    },
+    {
+      "id": "frontier-labs/uswds/uswds",
+      "shelf": "frontier-labs",
+      "title": "uswds/uswds",
+      "summary": "U.S. Web Design System providing public-domain WCAG/Section 508 accessibility standards, contrast floors, typography ergonomics, and high-trust UX patterns.",
+      "tags": [
+        "domain:ui-design-prose",
+        "design-system",
+        "accessibility",
+        "wcag",
+        "us-gov-pd",
+        "mode:adopt-code",
+        "branch:develop",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/uswds/uswds",
+        "retrieved_at": "2026-12-29",
+        "licence": "CC0-1.0",
+        "commit": "5775d507a62a81bfa28015746bcdce17bd083f8a",
+        "locator": "branch:develop (LICENSE.md: US Gov PD/CC0-1.0 (+ Apache-2.0 Google Material Icons))"
+      }
+    },
+    {
+      "id": "frontier-labs/vale-cli/vale",
+      "shelf": "frontier-labs",
+      "title": "vale-cli/vale",
+      "summary": "Syntax-aware, deterministic prose and style linter in Go; ideal zero-token OSS engine for enforcing rhetoric, clarity, and anti-slop rules in CI.",
+      "tags": [
+        "domain:ui-design-prose",
+        "prose-linter",
+        "style",
+        "rhetoric",
+        "ci",
+        "go",
+        "mode:adopt-code",
+        "branch:v3",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/vale-cli/vale",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "44ce076df12e2a7303d91567d925fac7ea2c9da0",
+        "locator": "branch:v3"
+      }
     }
   ]
 }

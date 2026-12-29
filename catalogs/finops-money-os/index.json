@@ -20,10 +20,10 @@
   ],
   "summary": {
     "standards_and_papers": 10,
-    "permissive_oss_repos": 21,
+    "permissive_oss_repos": 25,
     "public_thinkers": 6,
     "engineering_blueprints": 6,
-    "total_entries": 43
+    "total_entries": 47
   },
   "standards_and_papers": [
     {
@@ -414,6 +414,54 @@
       "why_10x": "Enables hardware-level FinOps and power-per-workload attribution on bare-metal and self-hosted fleets.",
       "siso_domain": "bedrock",
       "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-qlib",
+      "repo": "microsoft/qlib",
+      "url": "https://github.com/microsoft/qlib",
+      "licence": "MIT",
+      "commit": "8a165037314818e6d6b93dc165841e5582063a74",
+      "category": "quant-research-platform",
+      "what": "AI-oriented quantitative investment platform providing point-in-time market data pipelines, factor modeling, and realistic backtesting.",
+      "why_10x": "Prevents lookahead leakage and gives Agency/FinOps a battle-tested MIT framework for quantitative time-series evaluation.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
+    },
+    {
+      "id": "fmo-oss-quantlib",
+      "repo": "lballabio/QuantLib",
+      "url": "https://github.com/lballabio/QuantLib",
+      "licence": "BSD-3-Clause",
+      "commit": "0f65db6d3e41212263c786ac19080fcab8153f48",
+      "category": "quantitative-pricing-risk",
+      "what": "Canonical open-source C++/Python library for fixed-income pricing, yield curves, Monte Carlo simulation, and financial risk modeling.",
+      "why_10x": "Replaces ad-hoc spreadsheet pricing formulas with institutional-grade BSD-3-Clause financial mathematics.",
+      "siso_domain": "agency-os",
+      "verification_note": "Verified BSD-3-Clause in LICENSE.TXT"
+    },
+    {
+      "id": "fmo-oss-quantstats",
+      "repo": "ranaroussi/quantstats",
+      "url": "https://github.com/ranaroussi/quantstats",
+      "licence": "Apache-2.0",
+      "commit": "d1a214fb906e76f974f45cdccf923b601c67a756",
+      "category": "portfolio-risk-analytics",
+      "what": "Portfolio analytics library computing Sharpe, Sortino, drawdown, Value-at-Risk, Kelly sizing, and HTML tear-sheets.",
+      "why_10x": "Directly pairs with Kelly-ruin risk audits to evaluate capital allocation and downside tails quantitatively.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified Apache-2.0 via GitHub API"
+    },
+    {
+      "id": "fmo-oss-pyportfolioopt",
+      "repo": "PyPortfolio/PyPortfolioOpt",
+      "url": "https://github.com/PyPortfolio/PyPortfolioOpt",
+      "licence": "MIT",
+      "commit": "a6638d2e06dae6f444fd022cfd4b3c528902a85b",
+      "category": "portfolio-optimization",
+      "what": "Convex portfolio optimization implementing mean-variance, Black-Litterman, hierarchical risk parity, and shrinkage estimators.",
+      "why_10x": "Enables disciplined capital allocation and concentration-risk minimization across business lines and reserves.",
+      "siso_domain": "agency-os",
+      "verification_note": "SPDX verified MIT via GitHub API"
     }
   ],
   "public_thinkers": [
