@@ -28,11 +28,20 @@ jobs:
         with:
           fetch-depth: 1
 
+      - name: Cache apt archives for FFmpeg fallback
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ${{ runner.temp }}/apt-cache
+          key: apt-ffmpeg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/readme-media.yml') }}
+          restore-keys: |
+            apt-ffmpeg-${{ runner.os }}-${{ runner.arch }}-
+
       - name: Ensure FFmpeg is available
         run: |
           if ! command -v ffmpeg >/dev/null 2>&1; then
+            mkdir -p "$RUNNER_TEMP/apt-cache/partial"
             sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg
+            sudo apt-get -o "dir::cache::archives=$RUNNER_TEMP/apt-cache" install -y -qq ffmpeg
           fi
           ffmpeg -version | head -n 2
 
