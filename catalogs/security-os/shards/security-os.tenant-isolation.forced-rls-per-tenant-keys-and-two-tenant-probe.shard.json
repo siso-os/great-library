@@ -1,0 +1,64 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "A table exists that the probe did not visit, or a pooled connection serves one tenant's rows to another.",
+  "id": "security-os.tenant-isolation.forced-rls-per-tenant-keys-and-two-tenant-probe",
+  "kind": "contract",
+  "pillar": "agency-os",
+  "reasoning": [
+    "In PostgreSQL, superusers, BYPASSRLS roles and normally the table owner skip row-level security. The application uses a separate role and every tenant table has FORCE ROW LEVEL SECURITY.",
+    "Policies carry both USING and WITH CHECK, so a tenant can neither read nor write across the wall. RLS enabled with no policy denies all rows, which is the safe starting state.",
+    "Tenant context is set per transaction from the verified session. A session-level setting on a pooled connection leaks into the next request. A missing context returns no rows.",
+    "The gate enumerates the live catalogue. For every table with tenant data, tenant A must see and change zero of tenant B's rows. A new table without a policy fails automatically.",
+    "Views, security-definer functions, foreign keys, sequences, unique-violation messages, search indexes, caches, queues, object paths and exports are separate leak paths and need their own probe.",
+    "Per-tenant data keys make a cross-tenant read return ciphertext, and destroying the key gives tenant-wide erasure.",
+    "Sovereign tenants get their own database or machine. Support access is time-limited, approved by the tenant and logged where the operator cannot edit it.",
+    "Tenants also share capacity. Bound queries, connections and queue share so one tenant cannot starve another."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+      "note": "RLS bypass rules, USING and WITH CHECK."
+    },
+    {
+      "type": "url",
+      "ref": "https://research.google/pubs/macaroons-cookies-with-contextual-caveats-for-decentralized-authorization-in-the-cloud/",
+      "note": "Attenuable credentials for narrow delegation."
+    },
+    {
+      "type": "url",
+      "ref": "https://web.mit.edu/Saltzer/www/publications/protection/",
+      "note": "Least privilege and complete mediation."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/openfga/openfga",
+      "note": "Apache-2.0 relationship authorization."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/open-policy-agent/opa",
+      "note": "Apache-2.0 policy engine."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/cerbos/cerbos",
+      "note": "Apache-2.0 authorization service."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/tenant-isolation",
+  "success_criteria": "The two-tenant probe covers 100% of tenant tables found in the live catalogue plus each non-table path, with zero cross-tenant reads or writes, and a planted table without a policy fails it.",
+  "target_consumers": [
+    "agency-os/tenant-defaults",
+    "bedrock/packages/db",
+    "bedrock/packages/contract"
+  ],
+  "tier": 0,
+  "title": "Forced row-level security, per-tenant keys and a two-tenant probe on every table",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "One missed WHERE clause leaks a customer. Isolation in the database, proven table by table with two synthetic tenants, holds for queries nobody has written yet.",
+  "wired_in": []
+}

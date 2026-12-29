@@ -1,0 +1,1713 @@
+{
+  "schema": "great-library.os-map/1",
+  "reviewed_at": "2026-12-29",
+  "maturity_rule": "1 mapped: subdomains named. 2 sourced: a library shelf supplies evidence. 3 partly in code: at least one subdomain has public runnable code. 4 code in every subdomain, which can still be partial. 5 drilled: every subdomain also has a dated drill receipt. Levels 1 to 4 are computed from evidence paths.",
+  "evidence_rule": "A path shows that public code or reference material exists for part of a subdomain. It does not show full coverage, or that a client uses it. Private work is not counted.",
+  "evidence_revisions": {
+    "siso-ecosystem": "68487e15c2ec3997ad83eb14f3d0ad25be996dd6",
+    "bedrock-machine": "6a7fe09539786b3e4d321eafa5c3dcc29fe82d05",
+    "agent-os": "1c6b92f8ddd7bc1ce15f9a80a83535522b121d3d"
+  },
+  "systems": [
+    {
+      "number": 1,
+      "id": "security-os",
+      "name": "Security OS",
+      "owns": "Threat models, attack classes and the adversarial requirements every other OS must pass.",
+      "does_not_own": "Running identity, keys, releases, hosts or tenant databases. Those OSes implement the requirement and Security OS attacks it.",
+      "adr0031_homes": {
+        "great-library": [
+          "security-os"
+        ],
+        "bedrock": "Security gates, sandbox and planted-bug crucible",
+        "agency-os": "Secure web, tenant and money defaults",
+        "agent-os": "Tool policy and taint rules for agents"
+      },
+      "subdomains": [
+        {
+          "id": "appsec",
+          "name": "AppSec and web/API security",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/app-checks",
+            "siso-ecosystem:packages/boundary-contract"
+          ]
+        },
+        {
+          "id": "security-identity",
+          "name": "Identity attack requirements",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "security-crypto",
+          "name": "Cryptographic misuse requirements",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "security-supply-chain",
+          "name": "Build and dependency attack requirements",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/teeth/ci-supply-gate.ts",
+            "siso-ecosystem:packages/teeth/supply-lock.ts"
+          ]
+        },
+        {
+          "id": "security-agentic",
+          "name": "Prompt injection and tool abuse",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/llm-fence",
+            "agent-os:fleet/tools/policy-cages"
+          ]
+        },
+        {
+          "id": "security-network",
+          "name": "Cloud, network and container security",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:crates/siso-sandbox"
+          ]
+        },
+        {
+          "id": "security-privacy",
+          "name": "Privacy attack requirements",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:crates/siso-leak-scan"
+          ]
+        },
+        {
+          "id": "security-financial",
+          "name": "Money-path attack requirements",
+          "owner": "finops-billing-money-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/gates/gates/float-money.ts"
+          ]
+        },
+        {
+          "id": "offensive-verification",
+          "name": "Vulnerability queue and offensive verification",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/teeth"
+          ]
+        },
+        {
+          "id": "detection-response",
+          "name": "Detection, response and forensics",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "bedrock-machine:core/native/log-scrub"
+          ]
+        },
+        {
+          "id": "browser-client",
+          "name": "Browser and client security",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "tenant-isolation",
+          "name": "Multi-tenant and sovereign isolation",
+          "owner": "security-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/contract/policy-rls.ts",
+            "siso-ecosystem:packages/db/grants-matrix-check.ts"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 12,
+        "with_runnable_evidence": 9
+      },
+      "blindspots": [
+        "No public gate asserts CSP, Trusted Types and isolation headers in a real browser on every response class.",
+        "Request-smuggling and DNS-rebinding fixtures are described but not run in public code.",
+        "No recorded drill measures how long revocation takes to reach every enforcement point.",
+        "Threat models are not tied to the routes and data they describe."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Generate a cross-principal authorization matrix from the route table",
+          "status": "proposed",
+          "shard": "security-os.appsec.request-authorization-and-parser-agreement"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Probe every tenant table with two tenants under forced RLS",
+          "status": "proposed",
+          "shard": "security-os.tenant-isolation.forced-rls-per-tenant-keys-and-two-tenant-probe"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Plant one bug per gate through the installed pipeline",
+          "status": "proposed",
+          "shard": "security-os.offensive-verification.planted-bug-crucibles-and-exploitability-queue"
+        },
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Egress proxy that resolves, checks and connects to the same address",
+          "status": "proposed",
+          "shard": "security-os.cloud-network.deny-by-default-egress-and-kernel-sandboxes"
+        }
+      ],
+      "next_research_targets": [
+        "Authorization-matrix generation from route and schema metadata",
+        "Post-quantum migration inventory for stored data and long-lived traffic",
+        "Adaptive prompt-injection evaluation with utility reported beside attack rate"
+      ]
+    },
+    {
+      "number": 2,
+      "id": "observability-sre-os",
+      "name": "Observability & SRE OS",
+      "owns": "Signals, objectives, alerting, overload behaviour and incident learning.",
+      "does_not_own": "Host limits, backup mechanics and release tooling, which it measures but does not operate.",
+      "adr0031_homes": {
+        "great-library": [
+          "observability-sre-os"
+        ],
+        "bedrock": "Deadman, rule tests, silent-failure probes and log scrubbing",
+        "agency-os": "Default objectives and tenant-safe telemetry",
+        "agent-os": "Fleet health signals and incident-to-check conversion"
+      },
+      "subdomains": [
+        {
+          "id": "slo",
+          "name": "SLOs, budgets and burn-rate alerts",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        },
+        {
+          "id": "telemetry",
+          "name": "OpenTelemetry signals and context",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        },
+        {
+          "id": "alerting",
+          "name": "Routing, deadman and delivery proof",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/pg_plan/out_of_band_alert.py"
+          ]
+        },
+        {
+          "id": "sre-host-pressure",
+          "name": "Host pressure signals",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/cgroup_walls.py"
+          ]
+        },
+        {
+          "id": "sre-capacity",
+          "name": "Capacity signals",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/capacity.py"
+          ]
+        },
+        {
+          "id": "overload",
+          "name": "Overload, retries and metastable failure",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "siso-ecosystem:packages/formal/backoff-core"
+          ]
+        },
+        {
+          "id": "gray-failure",
+          "name": "Gray failure and success-shaped errors",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "siso-ecosystem:packages/truth"
+          ]
+        },
+        {
+          "id": "sre-release-safety",
+          "name": "Canary judgement",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "siso-ecosystem:packages/deploy"
+          ]
+        },
+        {
+          "id": "sre-restore",
+          "name": "Restore objectives",
+          "owner": "data-storage-resilience-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/disk_os/pg_recovery"
+          ]
+        },
+        {
+          "id": "telemetry-hygiene",
+          "name": "Cardinality, cost and scrubbing",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "bedrock-machine:core/native/log-scrub"
+          ]
+        },
+        {
+          "id": "incident-learning",
+          "name": "Incident practice and learning",
+          "owner": "observability-sre-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards",
+            "siso-ecosystem:packages/scar-promote",
+            "siso-ecosystem:packages/flywheel/bug-to-scar.ts"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 11,
+        "with_runnable_evidence": 9
+      },
+      "blindspots": [
+        "No public SLO file or generated burn-rate rule exists yet.",
+        "Trace context is not checked across queues and background jobs.",
+        "Alert delivery is not proven to a human on two independent channels.",
+        "Recovery after overload is not tested once the trigger is removed."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Compile an objective into burn-rate rules and test them with synthetic series",
+          "status": "proposed",
+          "shard": "observability-sre-os.slo.multiwindow-burn-rate-from-one-objective"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Stop the detector and time the human receipt on each channel",
+          "status": "proposed",
+          "shard": "observability-sre-os.alerting.independent-deadman-with-delivery-receipts"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Negative canary for 401, login page and zero-work success",
+          "status": "proposed",
+          "shard": "observability-sre-os.gray-failure.negative-canaries-for-success-shaped-errors"
+        },
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Retry budget with deadline propagation",
+          "status": "proposed",
+          "shard": "observability-sre-os.overload.retry-budgets-load-shedding-and-metastability"
+        }
+      ],
+      "next_research_targets": [
+        "Burn-rate alerts for low-traffic services",
+        "Retroactive trace collection on small hosts",
+        "Metastability tests that run in simulation"
+      ]
+    },
+    {
+      "number": 3,
+      "id": "compliance-privacy-sovereignty-os",
+      "name": "Compliance, Privacy & Sovereignty OS",
+      "owns": "Data inventory, lawful use, residency, erasure, control evidence and accessibility duties.",
+      "does_not_own": "Attack testing and key storage.",
+      "adr0031_homes": {
+        "great-library": [
+          "security-os"
+        ],
+        "bedrock": "Data-map, residency and evidence checks",
+        "agency-os": "Consent, retention and export defaults per region",
+        "agent-os": null
+      },
+      "subdomains": [
+        {
+          "id": "data-inventory",
+          "name": "Data map and records of processing",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": []
+        },
+        {
+          "id": "retention-erasure",
+          "name": "Retention and provable erasure",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "residency",
+          "name": "Residency and cross-border transfer",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": []
+        },
+        {
+          "id": "consent-rights",
+          "name": "Consent and data-subject requests",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": []
+        },
+        {
+          "id": "control-evidence",
+          "name": "Control mapping and audit evidence",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": [
+            "siso-ecosystem:packages/truth/evidence-ledger"
+          ]
+        },
+        {
+          "id": "licence-duties",
+          "name": "Licence and content rights",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": [
+            "great-library:engines/library/check.py",
+            "siso-ecosystem:packages/radar/license-deny.api.ts"
+          ]
+        },
+        {
+          "id": "accessibility",
+          "name": "Accessibility conformance",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": []
+        },
+        {
+          "id": "breach-notice",
+          "name": "Breach assessment and notice deadlines",
+          "owner": "compliance-privacy-sovereignty-os",
+          "evidence": []
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 8,
+        "with_runnable_evidence": 2
+      },
+      "blindspots": [
+        "No executable data map compares declared personal data with a live schema.",
+        "Regional rules are not encoded as versioned, dated data with a source for each.",
+        "Erasure from backups, embeddings and model memory has no drill.",
+        "Accessibility conformance has no single owner."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Fail the build on an undeclared personal-data column",
+          "status": "proposed",
+          "shard": "security-os.data-privacy.data-map-minimization-and-provable-erasure"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Erase a synthetic subject, restore a backup and search every store",
+          "status": "proposed",
+          "shard": "security-os.data-privacy.data-map-minimization-and-provable-erasure"
+        },
+        {
+          "kind": "runtime",
+          "home": "agency-os",
+          "what": "Region allowlist enforced where data leaves",
+          "status": "proposed"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Emit dated control evidence when the control runs",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Versioned rule data for EU, UK, US state, Australian and South-East Asian privacy law",
+        "Machine-readable control catalogues such as OSCAL and their reuse terms",
+        "Erasure from embeddings and fine-tuned models"
+      ]
+    },
+    {
+      "number": 4,
+      "id": "identity-auth-secrets-os",
+      "name": "Identity, Auth & Secrets OS",
+      "owns": "Who a person, service or agent is, what they may do, and the life of every key.",
+      "does_not_own": "Tenant data policy and attack simulation.",
+      "adr0031_homes": {
+        "great-library": [
+          "security-os"
+        ],
+        "bedrock": "Token, policy and secret checks",
+        "agency-os": "Passkey sign-in, roles and invitations",
+        "agent-os": "Scoped, short-lived agent credentials"
+      },
+      "subdomains": [
+        {
+          "id": "human-auth",
+          "name": "Passkeys, sign-in and recovery",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/truth/bin/siso-sign-in-drill.ts"
+          ]
+        },
+        {
+          "id": "sessions-tokens",
+          "name": "Sessions, OAuth and token binding",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "authorization",
+          "name": "Roles, relationships and capabilities",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/contract/capability.ts",
+            "siso-ecosystem:packages/gates/gates/capability-not-role.ts"
+          ]
+        },
+        {
+          "id": "workload-identity",
+          "name": "Service, machine and agent identity",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "secret-storage",
+          "name": "Secret storage and injection",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "bedrock-machine:bin/siso-vault-serve"
+          ]
+        },
+        {
+          "id": "key-lifecycle",
+          "name": "Key rotation, escrow and destruction",
+          "owner": "identity-auth-secrets-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "joiner-leaver",
+          "name": "Access review, joiners and leavers",
+          "owner": "identity-auth-secrets-os",
+          "evidence": []
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 7,
+        "with_runnable_evidence": 3
+      },
+      "blindspots": [
+        "Account recovery is often weaker than sign-in and has no shared test.",
+        "Agents need delegated authority that is narrower than their user's.",
+        "Off-boarding is not timed across every connected service.",
+        "Key loss and escrow have no rehearsed recovery."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Replay a captured token without its key and expect refusal",
+          "status": "proposed",
+          "shard": "security-os.identity.sender-constrained-tokens-and-revocation"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Disable an identity and time refusal at each enforcement point",
+          "status": "proposed",
+          "shard": "security-os.identity.sender-constrained-tokens-and-revocation"
+        },
+        {
+          "kind": "runtime",
+          "home": "agent-os",
+          "what": "Issue per-task credentials that can only be narrowed",
+          "status": "proposed"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Restrict cryptographic imports to an approved list and run public vectors",
+          "status": "proposed",
+          "shard": "security-os.crypto-secrets.misuse-resistant-crypto-and-key-lifecycle"
+        }
+      ],
+      "next_research_targets": [
+        "Continuous access evaluation signals between services",
+        "Delegation and attenuation for agents acting for people",
+        "Passkey recovery that resists social engineering"
+      ]
+    },
+    {
+      "number": 5,
+      "id": "data-storage-resilience-os",
+      "name": "Data, Storage & Resilience/DR OS",
+      "owns": "Schemas, migrations, durable storage, backup, restore and data quality.",
+      "does_not_own": "Money semantics and privacy law.",
+      "adr0031_homes": {
+        "great-library": [
+          "rust-db-media",
+          "observability-sre-os"
+        ],
+        "bedrock": "Database checks, recovery and disk control",
+        "agency-os": "Default schema, sync and export",
+        "agent-os": null
+      },
+      "subdomains": [
+        {
+          "id": "schema-migrations",
+          "name": "Schema and migration safety",
+          "owner": "data-storage-resilience-os",
+          "evidence": [
+            "siso-ecosystem:packages/db",
+            "siso-ecosystem:packages/gates/gates/migrations-forward.ts"
+          ]
+        },
+        {
+          "id": "transactions",
+          "name": "Transactions, isolation and concurrency",
+          "owner": "data-storage-resilience-os",
+          "evidence": [
+            "siso-ecosystem:packages/dst"
+          ]
+        },
+        {
+          "id": "backup-restore",
+          "name": "Backup, point-in-time restore and proof",
+          "owner": "data-storage-resilience-os",
+          "evidence": [
+            "bedrock-machine:core/disk_os/pg_recovery",
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        },
+        {
+          "id": "replication-failover",
+          "name": "Replication and failover",
+          "owner": "data-storage-resilience-os",
+          "evidence": []
+        },
+        {
+          "id": "storage-lifecycle",
+          "name": "File and object storage lifecycle",
+          "owner": "data-storage-resilience-os",
+          "evidence": [
+            "bedrock-machine:core/disk_os/archive.py",
+            "bedrock-machine:core/disk_os/dedupe.py"
+          ]
+        },
+        {
+          "id": "data-quality",
+          "name": "Data quality and reconciliation",
+          "owner": "data-storage-resilience-os",
+          "evidence": []
+        },
+        {
+          "id": "sync-offline",
+          "name": "Local-first and offline sync",
+          "owner": "data-storage-resilience-os",
+          "evidence": []
+        },
+        {
+          "id": "portability",
+          "name": "Import, export and shadow migration",
+          "owner": "data-storage-resilience-os",
+          "evidence": [
+            "siso-ecosystem:packages/shadow"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 8,
+        "with_runnable_evidence": 5
+      },
+      "blindspots": [
+        "Restores are not shown to meet an objective on a schedule in public receipts.",
+        "Failover and split-brain behaviour have no drill.",
+        "Data quality has no contract between producer and consumer.",
+        "Offline conflict handling is chosen per app."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Restore the off-site copy on an empty machine and time it",
+          "status": "proposed",
+          "shard": "observability-sre-os.resilience.steady-state-chaos-and-timed-restore-drills"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Run old and new application versions against the expanded schema",
+          "status": "proposed",
+          "shard": "observability-sre-os.release-safety.canary-with-automatic-reversible-abort"
+        },
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Reserve peak disk use before a job starts",
+          "status": "proposed",
+          "shard": "observability-sre-os.capacity.staging-tmpfs-and-disk-headroom-admission"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Reconcile totals and checksums between source and copy",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Single-node PostgreSQL recovery objectives by data size",
+        "Conflict semantics for offline sales and bookings",
+        "Ransomware-resistant backup credentials on small budgets"
+      ]
+    },
+    {
+      "number": 6,
+      "id": "testing-verification-chaos-os",
+      "name": "Testing, Verification & Chaos OS",
+      "owns": "Evidence that software is right: tests, proofs, simulation, mutation and fault injection.",
+      "does_not_own": "Deciding business rules or releasing code.",
+      "adr0031_homes": {
+        "great-library": [
+          "formal-verif",
+          "ast-gates",
+          "dst-ci-sandbox"
+        ],
+        "bedrock": "Test loop, proofs, simulation, mutation and gates",
+        "agency-os": "Acceptance journeys for each default",
+        "agent-os": "Verification step in every agent task"
+      },
+      "subdomains": [
+        {
+          "id": "static-gates",
+          "name": "Static and structural gates",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/gates",
+            "siso-ecosystem:packages/lint",
+            "siso-ecosystem:packages/scan"
+          ]
+        },
+        {
+          "id": "fast-tests",
+          "name": "Test selection and execution",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/testloop",
+            "siso-ecosystem:packages/ci"
+          ]
+        },
+        {
+          "id": "mutation",
+          "name": "Mutation testing and planted bugs",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/teeth",
+            "siso-ecosystem:packages/truth/bin/siso-mutants-on-diff.ts"
+          ]
+        },
+        {
+          "id": "simulation",
+          "name": "Deterministic simulation",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/dst"
+          ]
+        },
+        {
+          "id": "formal",
+          "name": "Model checking and proof",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/formal",
+            "siso-ecosystem:packages/formal-lean"
+          ]
+        },
+        {
+          "id": "differential",
+          "name": "Differential and shadow testing",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/shadow",
+            "siso-ecosystem:packages/equiv"
+          ]
+        },
+        {
+          "id": "visual",
+          "name": "Browser and visual verification",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "siso-ecosystem:packages/ui-verify",
+            "siso-ecosystem:packages/screen-check"
+          ]
+        },
+        {
+          "id": "fault-injection",
+          "name": "Fault injection on running systems",
+          "owner": "testing-verification-chaos-os",
+          "evidence": [
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 8,
+        "with_runnable_evidence": 7
+      },
+      "blindspots": [
+        "Fault injection stops at simulation in public code.",
+        "There is no single map from business promise to the test that defends it.",
+        "Flaky-test cost and escaped-bug rate are not reported together.",
+        "Accessibility and performance budgets are separate from correctness."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Require each promise to name a test that fails when it is broken",
+          "status": "proposed"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Run latency, disconnect and full-disk faults against a steady-state measure",
+          "status": "proposed",
+          "shard": "observability-sre-os.resilience.steady-state-chaos-and-timed-restore-drills"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Fail any suite with an empty denominator",
+          "status": "proposed",
+          "shard": "observability-sre-os.gray-failure.negative-canaries-for-success-shaped-errors"
+        },
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Replay a failing simulation seed locally",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Finding untested promises from production events",
+        "Cheap simulation for ordinary TypeScript and PostgreSQL apps",
+        "Measuring what each test layer uniquely catches"
+      ]
+    },
+    {
+      "number": 7,
+      "id": "machine-compute-infra-os",
+      "name": "Machine, Compute & Infra OS",
+      "owns": "Hosts, disks, memory, networks, containers and the cost of compute capacity.",
+      "does_not_own": "Application release logic and service objectives.",
+      "adr0031_homes": {
+        "great-library": [
+          "dst-ci-sandbox",
+          "observability-sre-os"
+        ],
+        "bedrock": "Disk OS, slices, sandbox and machine doctor",
+        "agency-os": null,
+        "agent-os": "Fleet scheduling and machine choice"
+      },
+      "subdomains": [
+        {
+          "id": "provisioning",
+          "name": "Provisioning and drift",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "bedrock-machine:bin/siso-machine-doctor"
+          ]
+        },
+        {
+          "id": "host-pressure",
+          "name": "CPU, memory and I/O isolation",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "bedrock-machine:core/disk_os/cgroup_walls.py",
+            "bedrock-machine:core/disk_os/cgroup_swap_guard.py",
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        },
+        {
+          "id": "capacity",
+          "name": "Disk and staging capacity",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "bedrock-machine:core/disk_os/capacity.py",
+            "bedrock-machine:bin/siso-disk",
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        },
+        {
+          "id": "sandboxing",
+          "name": "Process and container isolation",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "siso-ecosystem:crates/siso-sandbox"
+          ]
+        },
+        {
+          "id": "private-network",
+          "name": "Private networking, DNS and certificates",
+          "owner": "machine-compute-infra-os",
+          "evidence": []
+        },
+        {
+          "id": "job-placement",
+          "name": "Job placement and burst compute",
+          "owner": "machine-compute-infra-os",
+          "evidence": [
+            "siso-ecosystem:packages/ci"
+          ]
+        },
+        {
+          "id": "patching",
+          "name": "Operating-system patching and reboot",
+          "owner": "machine-compute-infra-os",
+          "evidence": []
+        },
+        {
+          "id": "edge-devices",
+          "name": "Shop-floor and edge devices",
+          "owner": "machine-compute-infra-os",
+          "evidence": []
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 8,
+        "with_runnable_evidence": 5
+      },
+      "blindspots": [
+        "Certificate and domain expiry has no shared deadline check.",
+        "Unattended patching and reboot recovery are not rehearsed.",
+        "Edge devices have no common enrolment, update and wipe path.",
+        "Configuration drift between machines is not reported as one difference."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Contain batch work so the database keeps its latency",
+          "status": "proposed",
+          "shard": "observability-sre-os.host-pressure.cgroup-slices-psi-and-protected-control-plane"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Alert on certificate, domain and token expiry from one inventory",
+          "status": "proposed"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Rebuild a host from its declaration and reboot it unattended",
+          "status": "proposed"
+        },
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Admit staging work by peak bytes and inodes",
+          "status": "proposed",
+          "shard": "observability-sre-os.capacity.staging-tmpfs-and-disk-headroom-admission"
+        }
+      ],
+      "next_research_targets": [
+        "Pressure thresholds on hosts with little or no swap",
+        "Immutable host images for a small fleet",
+        "Remote attestation and update for edge devices"
+      ]
+    },
+    {
+      "number": 8,
+      "id": "supply-chain-release-os",
+      "name": "Supply-Chain & Release OS",
+      "owns": "Dependencies, builds, provenance, licences of parts, deploy and rollback.",
+      "does_not_own": "The tests a release must pass and the machine it lands on.",
+      "adr0031_homes": {
+        "great-library": [
+          "merge-vcs",
+          "security-os"
+        ],
+        "bedrock": "Pin checks, provenance, release receiver and CI engine",
+        "agency-os": "Client release train and upgrade path",
+        "agent-os": "Landing queue for agent changes"
+      },
+      "subdomains": [
+        {
+          "id": "dependency-intake",
+          "name": "Dependency intake, age and pinning",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/teeth/supply-lock.ts"
+          ]
+        },
+        {
+          "id": "workflow-security",
+          "name": "CI workflow security",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "great-library:catalogs/security-os/shards",
+            "siso-ecosystem:packages/teeth/ci-supply-gate.ts"
+          ]
+        },
+        {
+          "id": "provenance",
+          "name": "Provenance, signing and SBOM",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "siso-ecosystem:bin/siso-provenance.ts",
+            "siso-ecosystem:packages/kit/provenance-gate.ts",
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "merge-landing",
+          "name": "Merge queue and landing",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "agent-os:work/lander",
+            "great-library:catalogs/merge-vcs"
+          ]
+        },
+        {
+          "id": "deploy-rollback",
+          "name": "Deploy, canary and rollback",
+          "owner": "supply-chain-release-os",
+          "evidence": [
+            "siso-ecosystem:packages/deploy",
+            "bedrock-machine:core/disk_os/release_receiver",
+            "great-library:catalogs/observability-sre-os/shards"
+          ]
+        },
+        {
+          "id": "feature-flags",
+          "name": "Feature flags and configuration rollout",
+          "owner": "supply-chain-release-os",
+          "evidence": []
+        },
+        {
+          "id": "fork-upkeep",
+          "name": "Fork and upstream upkeep",
+          "owner": "supply-chain-release-os",
+          "evidence": []
+        },
+        {
+          "id": "end-of-life",
+          "name": "Deprecation and end of life",
+          "owner": "supply-chain-release-os",
+          "evidence": []
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 8,
+        "with_runnable_evidence": 5
+      },
+      "blindspots": [
+        "SBOMs are not tied to every released artifact's digest in public receipts.",
+        "Feature flags and configuration bypass the staged release path.",
+        "Old client versions have no published support end.",
+        "Fork drift from upstream security fixes is not measured."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Refuse mutable action refs, widened tokens and too-new releases",
+          "status": "proposed",
+          "shard": "security-os.supply-chain.provenance-pinned-and-reachable-dependencies"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Verify provenance names the expected source and builder",
+          "status": "proposed",
+          "shard": "security-os.supply-chain.provenance-pinned-and-reachable-dependencies"
+        },
+        {
+          "kind": "drill",
+          "home": "bedrock",
+          "what": "Abort a planted bad canary and read back the serving digest",
+          "status": "proposed",
+          "shard": "observability-sre-os.release-safety.canary-with-automatic-reversible-abort"
+        },
+        {
+          "kind": "runtime",
+          "home": "bedrock",
+          "what": "Receive only signed releases and keep the previous one ready",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Reachability ranking for TypeScript dependencies",
+        "Minimum-age rules with a safe emergency path",
+        "Automatic upstream security sync for forks"
+      ]
+    },
+    {
+      "number": 9,
+      "id": "finops-billing-money-os",
+      "name": "FinOps, Billing & Money OS",
+      "owns": "Invoices, payments, ledgers, tax, reconciliation and the cost of cloud and models.",
+      "does_not_own": "Pricing strategy and sales pipeline.",
+      "adr0031_homes": {
+        "great-library": [
+          "vertical-atlas",
+          "security-os"
+        ],
+        "bedrock": "Ledger proofs, money types and cost ledger",
+        "agency-os": "Invoices, payments, approval and reconciliation",
+        "agent-os": "Token meter and spending limits"
+      },
+      "subdomains": [
+        {
+          "id": "ledger",
+          "name": "Double-entry ledger",
+          "owner": "finops-billing-money-os",
+          "evidence": [
+            "siso-ecosystem:packages/formal/ledger-core",
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "billing-payments",
+          "name": "Billing, payments and refunds",
+          "owner": "finops-billing-money-os",
+          "evidence": [
+            "siso-ecosystem:packages/truth/bin/siso-pay-drill.ts"
+          ]
+        },
+        {
+          "id": "approvals",
+          "name": "Maker-checker approvals",
+          "owner": "finops-billing-money-os",
+          "evidence": [
+            "siso-ecosystem:packages/approvals",
+            "great-library:catalogs/security-os/shards"
+          ]
+        },
+        {
+          "id": "reconciliation",
+          "name": "Provider and bank reconciliation",
+          "owner": "finops-billing-money-os",
+          "evidence": []
+        },
+        {
+          "id": "tax-einvoicing",
+          "name": "Tax and e-invoicing",
+          "owner": "finops-billing-money-os",
+          "evidence": []
+        },
+        {
+          "id": "cloud-model-cost",
+          "name": "Cloud and model cost",
+          "owner": "finops-billing-money-os",
+          "evidence": [
+            "agent-os:work/token-meter",
+            "siso-ecosystem:packages/flywheel/cost-ledger.ts"
+          ]
+        },
+        {
+          "id": "revenue-close",
+          "name": "Revenue recognition and close",
+          "owner": "finops-billing-money-os",
+          "evidence": []
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 7,
+        "with_runnable_evidence": 4
+      },
+      "blindspots": [
+        "Tax and e-invoicing rules differ by country and are not held as dated data.",
+        "Provider reconciliation is not a shared component.",
+        "Cloud, model and people cost are not joined per client outcome.",
+        "Chargebacks and failed payments have no common recovery flow."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Attack the ledger role directly with five planted money faults",
+          "status": "proposed",
+          "shard": "security-os.financial-integrity.maker-checker-ledger-and-replay-safe-webhooks"
+        },
+        {
+          "kind": "drill",
+          "home": "agency-os",
+          "what": "Drop, duplicate and reorder provider webhooks, then reconcile",
+          "status": "proposed",
+          "shard": "security-os.financial-integrity.maker-checker-ledger-and-replay-safe-webhooks"
+        },
+        {
+          "kind": "runtime",
+          "home": "agency-os",
+          "what": "Bind approval to a hash of payee, amount and currency",
+          "status": "proposed",
+          "shard": "security-os.financial-integrity.maker-checker-ledger-and-replay-safe-webhooks"
+        },
+        {
+          "kind": "check",
+          "home": "agent-os",
+          "what": "Stop a task at its declared spending limit",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "E-invoicing mandates and test services by country",
+        "Open cost data formats such as FOCUS",
+        "Local payment methods and their webhook guarantees"
+      ]
+    },
+    {
+      "number": 10,
+      "id": "comms-inbox-client-os",
+      "name": "Comms, Inbox & Client OS",
+      "owns": "Email, chat, calls, notifications, meetings, support and the client record.",
+      "does_not_own": "Marketing strategy and invoicing.",
+      "adr0031_homes": {
+        "great-library": [
+          "vertical-atlas",
+          "ui-hub"
+        ],
+        "bedrock": "Outbound approval and delivery checks",
+        "agency-os": "Shared inbox, client record, notifications and support",
+        "agent-os": "Drafting under a human send rule"
+      },
+      "subdomains": [
+        {
+          "id": "shared-inbox",
+          "name": "Shared inbox across channels",
+          "owner": "comms-inbox-client-os",
+          "evidence": [
+            "great-library:catalogs/vertical-atlas"
+          ]
+        },
+        {
+          "id": "client-record",
+          "name": "Client record and relationship history",
+          "owner": "comms-inbox-client-os",
+          "evidence": [
+            "great-library:catalogs/vertical-atlas"
+          ]
+        },
+        {
+          "id": "deliverability",
+          "name": "Email authentication and deliverability",
+          "owner": "comms-inbox-client-os",
+          "evidence": []
+        },
+        {
+          "id": "notifications",
+          "name": "Notification preference and delivery",
+          "owner": "comms-inbox-client-os",
+          "evidence": []
+        },
+        {
+          "id": "support",
+          "name": "Support cases and service promises",
+          "owner": "comms-inbox-client-os",
+          "evidence": []
+        },
+        {
+          "id": "meetings",
+          "name": "Meetings, calls and transcripts",
+          "owner": "comms-inbox-client-os",
+          "evidence": []
+        },
+        {
+          "id": "send-approval",
+          "name": "Outbound approval and undo",
+          "owner": "comms-inbox-client-os",
+          "evidence": [
+            "siso-ecosystem:packages/llm-fence",
+            "siso-ecosystem:packages/approvals"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 7,
+        "with_runnable_evidence": 1
+      },
+      "blindspots": [
+        "No public check covers SPF, DKIM, DMARC alignment and one-click unsubscribe together.",
+        "A sent message is not reconciled with delivery and reply.",
+        "Consent to record and retain calls varies by place.",
+        "Contact identity across channels has no merge and undo contract."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Verify domain mail authentication and unsubscribe headers before sending",
+          "status": "proposed"
+        },
+        {
+          "kind": "drill",
+          "home": "agency-os",
+          "what": "Send a synthetic message on each channel and require its receipt",
+          "status": "proposed",
+          "shard": "observability-sre-os.alerting.independent-deadman-with-delivery-receipts"
+        },
+        {
+          "kind": "runtime",
+          "home": "agency-os",
+          "what": "Hold agent-written messages until a named human approves the exact text",
+          "status": "proposed",
+          "shard": "security-os.ai-agentic.taint-tracked-agents-without-the-trifecta"
+        },
+        {
+          "kind": "check",
+          "home": "agency-os",
+          "what": "Read back provider state after each send",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Bulk-sender rules of major mailbox providers",
+        "Permissive shared-inbox building blocks",
+        "Cross-channel identity merge with reversible history"
+      ]
+    },
+    {
+      "number": 11,
+      "id": "knowledge-research-compiler-os",
+      "name": "Knowledge & Research Compiler Meta-OS",
+      "owns": "Finding, licensing, checking and compiling outside knowledge into parts the other OSes run.",
+      "does_not_own": "Running those parts in production.",
+      "adr0031_homes": {
+        "great-library": [
+          "os-coverage-map",
+          "frontier-patterns",
+          "architecture-patterns",
+          "god-questions",
+          "books",
+          "declassified",
+          "people-graph",
+          "world-graph",
+          "sit-on-top-atlas",
+          "frontier-labs",
+          "ideas"
+        ],
+        "bedrock": "Lesson records and promotion of findings into checks",
+        "agency-os": null,
+        "agent-os": "Library lookup skill and research tasks"
+      },
+      "subdomains": [
+        {
+          "id": "source-intake",
+          "name": "Source intake and licence decision",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": [
+            "great-library:engines/library/check.py",
+            "siso-ecosystem:packages/radar"
+          ]
+        },
+        {
+          "id": "retrieval",
+          "name": "Offline search and retrieval benchmark",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": [
+            "great-library:engines/library/library.py",
+            "great-library:docs/receipts/library-bench.json"
+          ]
+        },
+        {
+          "id": "claim-verification",
+          "name": "Claim and quotation checks",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": [
+            "great-library:engines/atlas-check",
+            "great-library:engines/verified-pages"
+          ]
+        },
+        {
+          "id": "shard-lifecycle",
+          "name": "Idea lifecycle and retirement",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": [
+            "great-library:engines/library/shards.py",
+            "siso-ecosystem:packages/wiring-gate"
+          ]
+        },
+        {
+          "id": "compilation",
+          "name": "Compiling a finding into a check",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": [
+            "siso-ecosystem:packages/scar-promote",
+            "siso-ecosystem:packages/trace-compile",
+            "great-library:engines/clean-room-compiler"
+          ]
+        },
+        {
+          "id": "source-freshness",
+          "name": "Source change and freshness",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": []
+        },
+        {
+          "id": "coverage",
+          "name": "Coverage map and gap finding",
+          "owner": "knowledge-research-compiler-os",
+          "evidence": [
+            "great-library:catalogs/os-coverage-map"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 7,
+        "with_runnable_evidence": 5
+      },
+      "blindspots": [
+        "Most shards have no recorded caller, so research runs ahead of use.",
+        "Changes to a cited standard do not reopen the shards that rely on it.",
+        "Negative results are recorded less often than proposals.",
+        "This map records public evidence only, so private work is invisible in it."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "great-library",
+          "what": "Recompute maturity from evidence paths and reject a hand-edited score",
+          "status": "proposed"
+        },
+        {
+          "kind": "check",
+          "home": "great-library",
+          "what": "Report cited sources whose version changed since the shard was reviewed",
+          "status": "proposed"
+        },
+        {
+          "kind": "drill",
+          "home": "great-library",
+          "what": "Answer fixed questions offline within a token budget",
+          "status": "proposed"
+        },
+        {
+          "kind": "runtime",
+          "home": "agent-os",
+          "what": "Return cited, licence-checked parts for a job ID",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Detecting superseded standards from their publishers' metadata",
+        "Measuring which shards change shipped code",
+        "Ranking research by the check it would create"
+      ]
+    },
+    {
+      "number": 12,
+      "id": "business-trade-product-os",
+      "name": "Business & Trade Product OS",
+      "owns": "The sector products clients use: sales, scheduling, stock, projects, content and trade rules.",
+      "does_not_own": "Shared money, messaging, identity and data mechanisms.",
+      "adr0031_homes": {
+        "great-library": [
+          "vertical-atlas",
+          "ui-hub",
+          "software-hub"
+        ],
+        "bedrock": "Screen, contract and parity checks",
+        "agency-os": "Trade packs, onboarding and white-label screens",
+        "agent-os": "Build recipes for client apps"
+      },
+      "subdomains": [
+        {
+          "id": "trade-maps",
+          "name": "Trade workflow maps",
+          "owner": "business-trade-product-os",
+          "evidence": [
+            "great-library:catalogs/vertical-atlas",
+            "great-library:engines/vertical-atlas"
+          ]
+        },
+        {
+          "id": "sales-onboarding",
+          "name": "Sales, quoting and onboarding",
+          "owner": "business-trade-product-os",
+          "evidence": [
+            "great-library:catalogs/vertical-atlas/agency.json"
+          ]
+        },
+        {
+          "id": "operations",
+          "name": "Scheduling, stock and fulfilment",
+          "owner": "business-trade-product-os",
+          "evidence": [
+            "great-library:catalogs/vertical-atlas/shop-retail.json"
+          ]
+        },
+        {
+          "id": "content-distribution",
+          "name": "Content, search and distribution",
+          "owner": "business-trade-product-os",
+          "evidence": []
+        },
+        {
+          "id": "design-system",
+          "name": "Design system and screens",
+          "owner": "business-trade-product-os",
+          "evidence": [
+            "great-library:catalogs/ui-hub",
+            "siso-ecosystem:packages/ui-recipes",
+            "siso-ecosystem:packages/app"
+          ]
+        },
+        {
+          "id": "analytics",
+          "name": "Business metrics and decisions",
+          "owner": "business-trade-product-os",
+          "evidence": []
+        },
+        {
+          "id": "localization",
+          "name": "Language, currency and local practice",
+          "owner": "business-trade-product-os",
+          "evidence": []
+        },
+        {
+          "id": "regulated-trades",
+          "name": "Regulated trade requirements",
+          "owner": "business-trade-product-os",
+          "evidence": []
+        }
+      ],
+      "current_maturity": {
+        "level": 3,
+        "label": "partly in code",
+        "subdomains": 8,
+        "with_runnable_evidence": 2
+      },
+      "blindspots": [
+        "Only two trades have a public capability map.",
+        "Metrics can be defined differently on each screen.",
+        "Right-to-left layout, Vietnamese input and local formats lack a common test.",
+        "Regulated trades need dated rules with an accountable reviewer."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "agency-os",
+          "what": "Compile each trade map into required screens, events and tests",
+          "status": "proposed"
+        },
+        {
+          "kind": "check",
+          "home": "bedrock",
+          "what": "Compute each business metric from one definition on every screen",
+          "status": "proposed"
+        },
+        {
+          "kind": "drill",
+          "home": "agency-os",
+          "what": "Complete one full trade day with synthetic orders and a network loss",
+          "status": "proposed"
+        },
+        {
+          "kind": "runtime",
+          "home": "agency-os",
+          "what": "Load locale and trade rules as versioned data",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Capability maps for hospitality, field service, professional services and clinics",
+        "Permissive semantic metric layers",
+        "Point-of-sale and booking behaviour during network loss"
+      ]
+    },
+    {
+      "number": 13,
+      "id": "agent-eval-factory-os",
+      "name": "Agent & Eval Factory OS",
+      "owns": "Building, routing, limiting and measuring agents and their skills.",
+      "does_not_own": "The policy content they must obey, which each owning OS supplies.",
+      "adr0031_homes": {
+        "great-library": [
+          "god-questions",
+          "frontier-patterns"
+        ],
+        "bedrock": "Fences and proof that agent changes are correct",
+        "agency-os": "Agent features with a tenant boundary",
+        "agent-os": "Skills, fleet, sessions, evals and task system"
+      },
+      "subdomains": [
+        {
+          "id": "task-system",
+          "name": "Task intake, ownership and handover",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:work/task-os"
+          ]
+        },
+        {
+          "id": "skills",
+          "name": "Skills and signed packs",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:runtime/skills"
+          ]
+        },
+        {
+          "id": "agent-policy",
+          "name": "Tool policy, sandbox and budget enforcement",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:fleet/tools/policy-cages",
+            "agent-os:runtime/hooks"
+          ]
+        },
+        {
+          "id": "evals",
+          "name": "Evaluations and regression sets",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:work/evals"
+          ]
+        },
+        {
+          "id": "model-routing",
+          "name": "Model choice, cost and fallback",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:work/token-meter",
+            "siso-ecosystem:packages/radar"
+          ]
+        },
+        {
+          "id": "memory-context",
+          "name": "Memory and context control",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:fleet/tools/context_diet",
+            "agent-os:runtime/sessions"
+          ]
+        },
+        {
+          "id": "fleet-operations",
+          "name": "Parallel work, leases and recovery",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "agent-os:fleet/bin",
+            "siso-ecosystem:packages/fleet"
+          ]
+        },
+        {
+          "id": "human-oversight",
+          "name": "Human approval and accountability",
+          "owner": "agent-eval-factory-os",
+          "evidence": [
+            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/llm-fence"
+          ]
+        }
+      ],
+      "current_maturity": {
+        "level": 4,
+        "label": "code in every subdomain",
+        "subdomains": 8,
+        "with_runnable_evidence": 8
+      },
+      "blindspots": [
+        "Passing an evaluation is not yet tied to fewer production faults.",
+        "Memory can carry hostile instructions into later sessions.",
+        "Model changes can alter behaviour with no code change.",
+        "Agent work is counted by volume more easily than by outcome."
+      ],
+      "zero_token_compilation_targets": [
+        {
+          "kind": "check",
+          "home": "agent-os",
+          "what": "Track taint across tools, files, memory and sub-agents",
+          "status": "proposed",
+          "shard": "security-os.ai-agentic.taint-tracked-agents-without-the-trifecta"
+        },
+        {
+          "kind": "drill",
+          "home": "agent-os",
+          "what": "Run a planted-injection suite and report benign utility beside it",
+          "status": "proposed",
+          "shard": "security-os.ai-agentic.taint-tracked-agents-without-the-trifecta"
+        },
+        {
+          "kind": "check",
+          "home": "agent-os",
+          "what": "Convert each incident into a check that fails before the fix",
+          "status": "proposed",
+          "shard": "observability-sre-os.incident-learning.incident-to-executable-check"
+        },
+        {
+          "kind": "runtime",
+          "home": "agent-os",
+          "what": "Hold, resume and transfer work with an expiring lease",
+          "status": "proposed"
+        }
+      ],
+      "next_research_targets": [
+        "Evaluation sets that predict production faults",
+        "Capability-based tool policy with small utility loss",
+        "Provenance for memory and learned skills"
+      ]
+    }
+  ]
+}

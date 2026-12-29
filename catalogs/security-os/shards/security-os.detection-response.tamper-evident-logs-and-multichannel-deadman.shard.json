@@ -1,0 +1,63 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The host owner rewrites history unnoticed, or the detector and its watcher both go quiet from one shared cause.",
+  "id": "security-os.detection-response.tamper-evident-logs-and-multichannel-deadman",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Hash-chain or Merkle-tree records and publish the head somewhere the log's own host cannot write. A local chain alone can be recomputed by whoever controls the host.",
+    "Verify consistency between successive heads, not only inclusion. Inclusion proves an entry exists, consistency proves none was removed.",
+    "Scrub secrets and personal data before the write, with bounded work per line. A pathological input must not stall the logger or hang a backtracking expression. Oversized records are truncated with a visible marker.",
+    "A deadman inverts the alarm: the detector sends a heartbeat and an independent watcher alerts when it stops. The watcher must not share the host, network, account or credential of what it watches.",
+    "Delivery is confirmed per channel. An accepted API call is not a delivered page, so send a synthetic alert through every channel on a schedule and require a receipt.",
+    "Zero subscribers or an expired push credential is a failure state of the alarm itself.",
+    "Practise containment: revoke a credential, isolate a host and preserve evidence, with the time to each recorded. Copy evidence before rebuilding."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://csrc.nist.gov/pubs/sp/800/61/r3/final",
+      "note": "Incident response recommendations."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.rfc-editor.org/info/rfc9162/",
+      "note": "Merkle inclusion and consistency proofs."
+    },
+    {
+      "type": "url",
+      "ref": "https://attack.mitre.org/",
+      "note": "ATT&CK technique catalogue for detection coverage."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/transparency-dev/tessera",
+      "note": "Apache-2.0 tile-based transparency log library."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/google/timesketch",
+      "note": "Apache-2.0 forensic timelines."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/falcosecurity/falco",
+      "note": "Apache-2.0 runtime detection."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/detection-response",
+  "success_criteria": "Deleting or editing one historical record is detected from the external head, stopping the detector raises an alert on two independent channels within its bound, and a planted secret never reaches storage.",
+  "target_consumers": [
+    "bedrock-machine/core/native/log-scrub",
+    "bedrock/packages/security-os",
+    "bedrock-machine/ops"
+  ],
+  "tier": 1,
+  "title": "Tamper-evident logs, bounded scrubbing and a multi-channel deadman",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Silence looks the same as safety. External checkpoints and an inverted alarm make missing evidence and a dead detector visible.",
+  "wired_in": []
+}

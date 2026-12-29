@@ -232,8 +232,8 @@
       "category": "auth-sso",
       "gl_all_permissive": true,
       "gl_hit": true,
-      "gl_top_id": "job.agency.approvals-signoff",
-      "gl_top_licence": "MIT",
+      "gl_top_id": "part.security-os/openfga/openfga",
+      "gl_top_licence": "Apache-2.0",
       "id": "EQ-18",
       "naive_contaminated": false,
       "naive_hit": true,
@@ -671,10 +671,10 @@
     "engineering_total": 50,
     "gpl_agpl_unlicensed_leaks": 0,
     "latency_ms": {
-      "max": 10.882,
-      "mean": 3.084,
-      "p50": 2.257,
-      "p95": 8.034
+      "max": 22.861,
+      "mean": 4.035,
+      "p50": 2.88,
+      "p95": 13.483
     },
     "passed_gate": true,
     "trap_rejection_rate": 1,
@@ -694,7 +694,7 @@
     "traps_total": 15
   },
   "parts_graph_path": "catalogs/parts-graph.json",
-  "parts_graph_sha256": "27e1a7d71c7ccb156053d95cfe6885446634c5fcfa162adb2cc0d6315f0aea85",
+  "parts_graph_sha256": "db13d2935e435b1295999e5dffc3da154df0815d24ad1675c3e6d70eef0f8f7c",
   "schema": "siso.arena-receipt/1",
   "suite_id": "arena-great-library-vs-web",
   "suite_path": "arena/great-library-vs-web.json",

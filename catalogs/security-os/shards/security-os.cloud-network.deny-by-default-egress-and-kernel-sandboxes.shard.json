@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "A probe opens an undeclared connection, reaches the metadata service or runs with fewer Landlock rights than declared without failing.",
+  "id": "security-os.cloud-network.deny-by-default-egress-and-kernel-sandboxes",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "SP 800-207 grants access per session to a single resource and evaluates each request from identity, device state and policy. Being inside the network adds no trust.",
+    "Services authenticate with short-lived workload certificates issued from attestation, not long-lived shared secrets. Test expiry by letting one lapse in a drill.",
+    "Outbound traffic is denied by default and allowed per workload by destination. The check resolves and connects itself, so the application cannot be tricked into a private address.",
+    "Sandbox layers do different jobs: namespaces hide resources, seccomp filters system calls, Landlock limits file and network access, cgroups bound consumption. Losing one must not open the rest.",
+    "Landlock support varies by kernel ABI and best-effort callers can silently lose rights. Fail closed when the enforced rights are fewer than required.",
+    "Containers run as a non-root user, drop all capabilities, forbid privilege gain and use a read-only root. Mounting the container runtime socket is equivalent to granting host root."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://csrc.nist.gov/pubs/sp/800/207/final",
+      "note": "Zero Trust Architecture."
+    },
+    {
+      "type": "url",
+      "ref": "https://research.google/pubs/beyondcorp-a-new-approach-to-enterprise-security/",
+      "note": "BeyondCorp."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.wireguard.com/papers/wireguard.pdf",
+      "note": "WireGuard and cryptokey routing."
+    },
+    {
+      "type": "url",
+      "ref": "https://docs.kernel.org/userspace-api/landlock.html",
+      "note": "Landlock ABI and limits."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/spiffe/spire",
+      "note": "Apache-2.0 workload identity."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/stripe/smokescreen",
+      "note": "MIT egress proxy that rejects internal addresses."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/google/nsjail",
+      "note": "Apache-2.0 process isolation."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/firecracker-microvm/firecracker",
+      "note": "Apache-2.0 microVM boundary."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/cloud-network",
+  "success_criteria": "From inside each workload a probe reaches only its declared destinations and writes only its declared paths, and removing any single sandbox layer still leaves the forbidden actions blocked by another.",
+  "target_consumers": [
+    "bedrock/crates/siso-sandbox",
+    "bedrock/packages/security-os",
+    "agent-os/fleet/tools/policy-cages"
+  ],
+  "tier": 1,
+  "title": "Deny-by-default egress, workload identity and layered kernel sandboxes",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Network position proves nothing about a caller. Per-request identity plus denied egress limits a compromised process to what it was already allowed to reach.",
+  "wired_in": []
+}

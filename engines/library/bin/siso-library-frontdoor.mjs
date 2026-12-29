@@ -241,6 +241,19 @@ export function computeCounts(root = DEFAULT_ROOT) {
       if (s.excludedShards > 0) {
         heldSummary += ` (${fmt(s.excludedShards)} excluded)`;
       }
+      // architecture-patterns uses entries.json as the index of its shards. Other shard shelves list repositories there.
+      if (shelfId !== 'architecture-patterns' && existsSync(join(shelfDir, 'entries.json'))) {
+        const e = countEntriesShelf(join(shelfDir, 'entries.json'), allowedSet);
+        modulesTotal.shelves += 1;
+        modulesTotal.total += e.total;
+        modulesTotal.reusable += e.reusable;
+        modulesTotal.excluded += e.excluded;
+        detail.modules = e;
+        heldSummary += `, ${fmt(e.reusable)} licence-checked modules`;
+        if (e.excluded > 0) {
+          heldSummary += ` (${fmt(e.excluded)} excluded)`;
+        }
+      }
     } else if (existsSync(join(shelfDir, 'entries.json'))) {
       const e = countEntriesShelf(join(shelfDir, 'entries.json'), allowedSet);
       modulesTotal.shelves += 1;
@@ -292,6 +305,11 @@ export function computeCounts(root = DEFAULT_ROOT) {
       detail.catalogs = catFiles.length;
       detail.capabilities = capabilities;
       heldSummary = `${fmt(catFiles.length)} white-label catalogs (${fmt(capabilities)} capabilities)`;
+    } else if (shelfId === 'os-coverage-map' && existsSync(join(shelfDir, 'os-map.json'))) {
+      const { systems } = readJson(join(shelfDir, 'os-map.json'));
+      detail.systems = systems.length;
+      detail.subdomains = systems.reduce((n, system) => n + system.subdomains.length, 0);
+      heldSummary = `${fmt(detail.systems)} operating systems (${fmt(detail.subdomains)} subdomains)`;
     } else if (state === 'pointer') {
       detail.copiedHere = 0;
       heldSummary = '0 copied here (pointer only)';

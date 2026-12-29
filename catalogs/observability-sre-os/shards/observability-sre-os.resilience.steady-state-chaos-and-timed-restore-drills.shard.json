@@ -1,0 +1,61 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The restore needs an undocumented secret, production credentials can erase every backup, or the drill has not run inside its interval.",
+  "id": "observability-sre-os.resilience.steady-state-chaos-and-timed-restore-drills",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "State the steady-state user measure first, inject one real-world fault, then try to disprove that the measure holds. Limit the blast radius and have a tested stop.",
+    "Restore to an isolated machine from the off-site copy with only the documented credentials. Compare row counts, checksums and application reads.",
+    "Recovery point is measured from the last durable record recovered, and recovery time from the decision to a passing user check. Record both beside their objectives.",
+    "Replication copies deletions and corruption. Keep versioned backups with separate credentials that production cannot erase.",
+    "Test dependency loss, slow responses, clock jumps, full disks and expired certificates. Slowness usually finds more than a clean stop.",
+    "Begin in simulation or development. Production drills need an owner, a window and an automatic abort."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://principlesofchaos.org/",
+      "note": "Principles of Chaos Engineering."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/data-integrity/",
+      "note": "Restore testing and layered recovery."
+    },
+    {
+      "type": "url",
+      "ref": "https://how.complexsystems.fail/",
+      "note": "Latent failures in complex systems."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/chaos-mesh/chaos-mesh",
+      "note": "Apache-2.0 fault injection for Kubernetes."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/Shopify/toxiproxy",
+      "note": "MIT network conditions for tests."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/restic/restic",
+      "note": "BSD-2-Clause encrypted backups with repository checks."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/resilience",
+  "success_criteria": "A scheduled drill restores the latest off-site backup on an empty machine, passes application checks and records recovery point and time within objective, and each injected fault ends with steady state restored.",
+  "target_consumers": [
+    "bedrock-machine/core/disk_os/pg_recovery",
+    "bedrock/packages/truth"
+  ],
+  "tier": 0,
+  "title": "Steady-state fault injection and timed restore drills",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "A backup is a claim until it is restored. Small scheduled drills turn recovery objectives into measurements.",
+  "wired_in": []
+}

@@ -1,0 +1,782 @@
+{
+  "groups": [
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The same incident class returns with no check failing first, or an action closes with only a document change.",
+          "id": "observability-sre-os.incident-learning.incident-to-executable-check",
+          "kind": "contract",
+          "pillar": "agent-os",
+          "reasoning": [
+            "Declare early, name one commander and keep a timestamped record of observations and actions. Mitigate users' harm before searching for cause.",
+            "The review is blameless and looks for several contributing conditions. A single root cause usually hides the ones still present.",
+            "Each corrective action is a check, drill, limit or removal with an owner and date. 'Be more careful' is not an action.",
+            "The new check must fail on the pre-fix state and pass afterwards. Otherwise it has not been shown to detect the incident.",
+            "Measure detection time separately from repair time. A slow detection needs a monitor, not a faster repair.",
+            "Track toil and pages per shift. A noisy rota predicts missed alerts."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Blameless postmortems.",
+              "ref": "https://sre.google/sre-book/postmortem-culture/",
+              "type": "url"
+            },
+            {
+              "note": "Why one root cause is rarely enough.",
+              "ref": "https://how.complexsystems.fail/",
+              "type": "url"
+            },
+            {
+              "note": "Toil limits.",
+              "ref": "https://sre.google/sre-book/eliminating-toil/",
+              "type": "url"
+            },
+            {
+              "note": "Recovery measures.",
+              "ref": "https://dora.dev/guides/dora-metrics-four-keys/",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/incident-learning",
+          "success_criteria": "Every closed incident links to a check shown failing on the incident state and passing on the fix, and its detection and repair times are recorded separately.",
+          "target_consumers": [
+            "agent-os/work/evals",
+            "bedrock/packages/scar-promote",
+            "bedrock/packages/flywheel"
+          ],
+          "tier": 1,
+          "title": "Incidents that end in an executable check",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "An incident review that ends in advice relies on memory. One that ends in a failing-then-passing check prevents the same class again.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "agent-os",
+      "stage": "reasoned",
+      "sub_pillar": "sre/incident-learning",
+      "tier": 1,
+      "unwired": [
+        "observability-sre-os.incident-learning.incident-to-executable-check"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "Any single account, host or network failure silences both the monitored system and its watcher.",
+          "id": "observability-sre-os.alerting.independent-deadman-with-delivery-receipts",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "An always-firing alert travels the full path to an outside watcher. The watcher alerts when it stops, which covers rule evaluation, routing and delivery together.",
+            "The watcher uses a different host, network, account and credential. Two channels through one provider count as one channel.",
+            "A send is recorded as accepted, delivered and acknowledged separately. Provider acceptance does not show that a person was reached.",
+            "Zero subscribers, a revoked push token or an empty on-call rota fails the health check before the next incident.",
+            "Every scheduled job sends start, success and failure. A deadline catches the job that never started, which its own error handling cannot report.",
+            "Page only for urgent, user-visible and actionable conditions. Group by cause, deduplicate and inhibit downstream alerts, but never inhibit the deadman.",
+            "Run the drill end to end on a schedule: stop the detector, measure time to a human receipt on each channel, then restore."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Alert on symptoms and monitor the monitoring.",
+              "ref": "https://prometheus.io/docs/practices/alerting/",
+              "type": "url"
+            },
+            {
+              "note": "Grouping, inhibition and silences.",
+              "ref": "https://prometheus.io/docs/alerting/latest/alertmanager/",
+              "type": "url"
+            },
+            {
+              "note": "Expected-ping monitoring for jobs.",
+              "ref": "https://healthchecks.io/docs/",
+              "type": "url"
+            },
+            {
+              "note": "Paging philosophy and the four golden signals.",
+              "ref": "https://sre.google/sre-book/monitoring-distributed-systems/",
+              "type": "url"
+            },
+            {
+              "note": "BSD-3-Clause deadman service.",
+              "ref": "https://github.com/healthchecks/healthchecks",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 alert routing.",
+              "ref": "https://github.com/prometheus/alertmanager",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 elected push delivery.",
+              "ref": "https://github.com/binwiederhier/ntfy",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/alerting",
+          "success_criteria": "Stopping the detector, its host or one alert provider still yields a human receipt on an independent channel inside the declared bound, and zero subscribers is reported as unhealthy.",
+          "target_consumers": [
+            "bedrock-machine/ops",
+            "bedrock-machine/core/disk_os/pg_plan/out_of_band_alert.py"
+          ],
+          "tier": 0,
+          "title": "Independent deadman with a delivery receipt on two channels",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "A broken monitor and a healthy system look identical from the dashboard. An expected heartbeat makes silence loud.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/alerting",
+      "tier": 0,
+      "unwired": [
+        "observability-sre-os.alerting.independent-deadman-with-delivery-receipts"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "Two individually acceptable jobs together fill the disk or memory, or a cleanup removes files still in use.",
+          "id": "observability-sre-os.capacity.staging-tmpfs-and-disk-headroom-admission",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Admission checks peak bytes and inodes before work starts: current use, reservations by running jobs, this job's peak and a reserve that never gets spent.",
+            "Peak is larger than final size. Extraction, database rewrites and atomic replacement can hold the old and new copies together.",
+            "tmpfs pages live in memory or swap and are charged to a memory cgroup. The kernel default size is half of physical RAM per mount, so several mounts can together promise more than exists.",
+            "The kernel documentation warns that oversized tmpfs instances can deadlock the machine because the OOM handler cannot free that memory. Give each mount an explicit size and inode limit.",
+            "Staging sits on the same filesystem as its destination if the final step must be an atomic rename. A cross-device move is a copy that can stop halfway.",
+            "Set staging location explicitly. Inheriting a temporary directory can silently move a large build from disk into memory.",
+            "Alert on predicted time to full as well as percent used. Copy-on-write filesystems need their own allocation report since ordinary free-space output can mislead.",
+            "Cleanup proves ownership, age and absence of open handles before removal. A cleaner that guesses becomes the outage."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Size, inode limits, swap and the deadlock warning.",
+              "ref": "https://docs.kernel.org/filesystems/tmpfs.html",
+              "type": "url"
+            },
+            {
+              "note": "Memory charging.",
+              "ref": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+              "type": "url"
+            },
+            {
+              "note": "Defence in depth for stored data.",
+              "ref": "https://sre.google/sre-book/data-integrity/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 filesystem and inode metrics.",
+              "ref": "https://github.com/prometheus/node_exporter",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/capacity",
+          "success_criteria": "With a planted small filesystem, a job whose peak cannot fit is refused before writing, concurrent reservations never exceed the reserve, and an interrupted stage leaves the old version serving.",
+          "target_consumers": [
+            "bedrock-machine/core/disk_os/capacity.py",
+            "bedrock-machine/core/disk_os/release_receiver"
+          ],
+          "tier": 0,
+          "title": "Admission control for staging, tmpfs and disk headroom",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Full disks break databases, deploys and logs at once, and tmpfs turns a file problem into a memory problem. Refusing a job that cannot fit is cheaper than recovering from it.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/capacity",
+      "tier": 0,
+      "unwired": [
+        "observability-sre-os.capacity.staging-tmpfs-and-disk-headroom-admission"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A revoked token leaves a job reporting success with zero work, or a check still passes with its target removed.",
+          "id": "observability-sre-os.gray-failure.negative-canaries-for-success-shaped-errors",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Gray failure is differential observability: the health check says fine while the application's users see failure. Probe from the user's side of the boundary.",
+            "Assert meaning, not status. HTTP 200 with a login page, an error object or an empty list is a failure if data was expected.",
+            "A credentialed job must distinguish an authentication failure from no work. 401 and 403 are terminal and alert, while an empty successful answer needs an expected minimum or a known sentinel record.",
+            "Pair each check with a negative canary, a request that must be refused or a sentinel that must be missing. If it passes, the check is not looking.",
+            "Report the denominator. Zero rows processed, zero tests run and zero hosts scanned are failures unless zero was declared.",
+            "Freshness is a signal. Alert on the age of the newest good result, since a cached success can hide a dead producer.",
+            "Error handling code needs its own tests. In a study of 198 failures in distributed data systems, most catastrophic ones came from mishandled errors the software had already signalled."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Gray failure and differential observability.",
+              "ref": "https://www.microsoft.com/en-us/research/publication/gray-failure-achilles-heel-cloud-scale-systems/",
+              "type": "url"
+            },
+            {
+              "note": "Simple Testing Can Prevent Most Critical Failures.",
+              "ref": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan",
+              "type": "url"
+            },
+            {
+              "note": "Black-box and white-box monitoring.",
+              "ref": "https://sre.google/sre-book/practical-alerting/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 outside-in probes with body checks.",
+              "ref": "https://github.com/prometheus/blackbox_exporter",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 health checks with content conditions.",
+              "ref": "https://github.com/TwiN/gatus",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/gray-failure",
+          "success_criteria": "An expired credential, a login page served with 200, an empty data source and a stale cache each turn the check red with a distinct reason, and the negative canary proves the probe can fail.",
+          "target_consumers": [
+            "bedrock/packages/truth",
+            "bedrock-machine/ops"
+          ],
+          "tier": 0,
+          "title": "Negative canaries for silent 401s and other success-shaped errors",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "The longest outages are often reported as green. A probe that asserts the right answer, and a second that must fail, checks the check.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/gray-failure",
+      "tier": 0,
+      "unwired": [
+        "observability-sre-os.gray-failure.negative-canaries-for-success-shaped-errors"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The batch job causes an OOM kill or missed probe in the serving or control slice, or its own OOM kill is reported as a generic exit.",
+          "id": "observability-sre-os.host-pressure.cgroup-slices-psi-and-protected-control-plane",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Put serving, control and batch work in separate cgroup v2 slices. Limits apply to the whole subtree, so child processes cannot escape them.",
+            "memory.high throttles and reclaims, memory.max is the hard limit that can invoke the OOM killer. Set high below max to leave room to react.",
+            "Protect the database and remote access with memory.low or memory.min. Protection must also be granted by every ancestor or it has no effect.",
+            "Use pressure stall information, not only free memory. PSI shows time lost waiting, while a full page cache is normal.",
+            "systemd-oomd acts on cgroup pressure or swap before the kernel does. Without swap a machine can livelock before it reacts, as its manual warns. Opt batch slices in and keep critical slices out.",
+            "Set memory.oom.group when a half-killed service is worse than a restarted one.",
+            "Read memory.events after a run. An OOM kill of a child often appears to the parent only as an unexplained failure.",
+            "Bound process count, file descriptors, CPU weight and I/O too. Fork and disk storms bypass a memory limit."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Memory controller and protection semantics.",
+              "ref": "https://docs.kernel.org/admin-guide/cgroup-v2.html",
+              "type": "url"
+            },
+            {
+              "note": "Pressure stall information.",
+              "ref": "https://docs.kernel.org/accounting/psi.html",
+              "type": "url"
+            },
+            {
+              "note": "systemd-oomd requirements, including swap.",
+              "ref": "https://www.freedesktop.org/software/systemd/man/latest/systemd-oomd.service.html",
+              "type": "url"
+            },
+            {
+              "note": "Unit resource settings.",
+              "ref": "https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html",
+              "type": "url"
+            },
+            {
+              "note": "Mixing priority classes on shared machines.",
+              "ref": "https://research.google/pubs/large-scale-cluster-management-at-google-with-borg/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 cgroup-aware resource history.",
+              "ref": "https://github.com/facebookincubator/below",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/host-pressure",
+          "success_criteria": "A planted memory hog, fork storm and disk-heavy job in the batch slice are contained while the database answers its probe inside its latency bound and remote login still works.",
+          "target_consumers": [
+            "bedrock-machine/core/disk_os/cgroup_walls.py",
+            "bedrock-machine/core/disk_os/cgroup_swap_guard.py"
+          ],
+          "tier": 0,
+          "title": "Workload slices with pressure-based shedding and a protected control plane",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "On a shared host one runaway job can kill the database or the login service. Explicit slices decide in advance who gives way.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/host-pressure",
+      "tier": 0,
+      "unwired": [
+        "observability-sre-os.host-pressure.cgroup-slices-psi-and-protected-control-plane"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The service stays degraded with the trigger gone, or retries multiply across layers.",
+          "id": "observability-sre-os.overload.retry-budgets-load-shedding-and-metastability",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "A metastable failure has a trigger and a sustaining effect. Retries, cold caches and queue backlogs can hold a system down after the trigger is removed.",
+            "Retry at one layer. Three layers with three attempts each can turn one request into 27 at the bottom.",
+            "Budget retries as a fraction of requests, use exponential backoff with jitter, and never retry a permanent error or a non-idempotent call without a key.",
+            "Propagate the caller's deadline. Work whose caller has gone is load with no value.",
+            "Every queue has a bound. Under overload reject early and cheaply, serve critical classes first and prefer fresh requests over ones that already timed out.",
+            "Health checks must not remove every overloaded instance at once, which would push all load onto the survivors.",
+            "Hedged requests reduce tail latency only with a cap and cancellation. Uncapped hedging adds load when the service is slowest."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Metastable Failures in Distributed Systems.",
+              "ref": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf",
+              "type": "url"
+            },
+            {
+              "note": "Metastable Failures in the Wild.",
+              "ref": "https://www.usenix.org/conference/osdi22/presentation/huang-lexiang",
+              "type": "url"
+            },
+            {
+              "note": "Cascading failure and retry amplification.",
+              "ref": "https://sre.google/sre-book/addressing-cascading-failures/",
+              "type": "url"
+            },
+            {
+              "note": "Client throttling and criticality.",
+              "ref": "https://sre.google/sre-book/handling-overload/",
+              "type": "url"
+            },
+            {
+              "note": "Tail latency and hedged requests.",
+              "ref": "https://research.google/pubs/the-tail-at-scale/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 proxy with retry budgets and overload control.",
+              "ref": "https://github.com/envoyproxy/envoy",
+              "type": "url"
+            },
+            {
+              "note": "MIT network fault injection.",
+              "ref": "https://github.com/Shopify/toxiproxy",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/overload",
+          "success_criteria": "After a planted overload trigger is removed, goodput returns to baseline inside the declared time without a restart, and total attempts stay inside the retry budget.",
+          "target_consumers": [
+            "bedrock/packages/formal",
+            "bedrock/packages/dst",
+            "agency-os/runtime-defaults"
+          ],
+          "tier": 1,
+          "title": "Retry budgets and load shedding that recover after the trigger is gone",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Some outages keep themselves going after their cause is fixed. Testing recovery, and not only peak load, finds that loop before customers do.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/overload",
+      "tier": 1,
+      "unwired": [
+        "observability-sre-os.overload.retry-budgets-load-shedding-and-metastability"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The canary passes with too few samples, or rollback fails because the schema or configuration moved forward only.",
+          "id": "observability-sre-os.release-safety.canary-with-automatic-reversible-abort",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Compare canary with a control running the old version at the same time. Comparing against yesterday mixes in traffic changes.",
+            "Declare metrics, minimum sample, observation time and abort limits before release. Too little data means continue waiting or stop, never pass.",
+            "Database changes expand first and contract later, so the old and new versions both work during the overlap. An irreversible migration cannot be part of a canary.",
+            "Rollback is exercised in the real pipeline and timed. An untested rollback is a hope.",
+            "The running artifact's digest is read back from the target and compared with the approved release. A successful deploy command does not show what is serving.",
+            "Configuration, feature flags, certificates and data go through the same staged path. They cause outages too."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Canary design and evaluation.",
+              "ref": "https://sre.google/workbook/canarying-releases/",
+              "type": "url"
+            },
+            {
+              "note": "Delivery and recovery measures.",
+              "ref": "https://dora.dev/guides/dora-metrics-four-keys/",
+              "type": "url"
+            },
+            {
+              "note": "Microreboot: cheap recovery.",
+              "ref": "https://www.usenix.org/legacy/event/osdi04/tech/full_papers/candea/candea.pdf",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 weighted routing.",
+              "ref": "https://github.com/envoyproxy/envoy",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/release-safety",
+          "success_criteria": "A planted bad release is stopped automatically inside its exposure limit, the prior digest serves again within the stated time, and data written during the canary remains readable by the old version.",
+          "target_consumers": [
+            "bedrock/packages/deploy",
+            "bedrock-machine/core/disk_os/release_receiver"
+          ],
+          "tier": 1,
+          "title": "Canary with an automatic, rehearsed and reversible abort",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Change is a common trigger of outages. A small exposed share and an automatic stop turn a bad release into a short, bounded event.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/release-safety",
+      "tier": 1,
+      "unwired": [
+        "observability-sre-os.release-safety.canary-with-automatic-reversible-abort"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The restore needs an undocumented secret, production credentials can erase every backup, or the drill has not run inside its interval.",
+          "id": "observability-sre-os.resilience.steady-state-chaos-and-timed-restore-drills",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "State the steady-state user measure first, inject one real-world fault, then try to disprove that the measure holds. Limit the blast radius and have a tested stop.",
+            "Restore to an isolated machine from the off-site copy with only the documented credentials. Compare row counts, checksums and application reads.",
+            "Recovery point is measured from the last durable record recovered, and recovery time from the decision to a passing user check. Record both beside their objectives.",
+            "Replication copies deletions and corruption. Keep versioned backups with separate credentials that production cannot erase.",
+            "Test dependency loss, slow responses, clock jumps, full disks and expired certificates. Slowness usually finds more than a clean stop.",
+            "Begin in simulation or development. Production drills need an owner, a window and an automatic abort."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Principles of Chaos Engineering.",
+              "ref": "https://principlesofchaos.org/",
+              "type": "url"
+            },
+            {
+              "note": "Restore testing and layered recovery.",
+              "ref": "https://sre.google/sre-book/data-integrity/",
+              "type": "url"
+            },
+            {
+              "note": "Latent failures in complex systems.",
+              "ref": "https://how.complexsystems.fail/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 fault injection for Kubernetes.",
+              "ref": "https://github.com/chaos-mesh/chaos-mesh",
+              "type": "url"
+            },
+            {
+              "note": "MIT network conditions for tests.",
+              "ref": "https://github.com/Shopify/toxiproxy",
+              "type": "url"
+            },
+            {
+              "note": "BSD-2-Clause encrypted backups with repository checks.",
+              "ref": "https://github.com/restic/restic",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/resilience",
+          "success_criteria": "A scheduled drill restores the latest off-site backup on an empty machine, passes application checks and records recovery point and time within objective, and each injected fault ends with steady state restored.",
+          "target_consumers": [
+            "bedrock-machine/core/disk_os/pg_recovery",
+            "bedrock/packages/truth"
+          ],
+          "tier": 0,
+          "title": "Steady-state fault injection and timed restore drills",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "A backup is a claim until it is restored. Small scheduled drills turn recovery objectives into measurements.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/resilience",
+      "tier": 0,
+      "unwired": [
+        "observability-sre-os.resilience.steady-state-chaos-and-timed-restore-drills"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "A planted outage spends 2% of a 30-day budget in an hour with no page, or a stopped exporter reads as healthy.",
+          "id": "observability-sre-os.slo.multiwindow-burn-rate-from-one-objective",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "An SLI is good events divided by valid events, measured as close to the user as possible. Host load is a cause to investigate, not a promise to a user.",
+            "For a 99.9% objective over 30 days, the SRE Workbook's starting point pages at 14.4x burn over 1 hour (2% of budget) and 6x over 6 hours (5%), and opens a ticket at 1x over 3 days (10%).",
+            "Each long window is joined with a short window about one twelfth as long. The long one gives significance and the short one makes the alert stop soon after recovery.",
+            "Generate the rules from the objective and test them with synthetic series. Test a fast burn, a slow burn, a recovered incident and no traffic.",
+            "Low-traffic services break ratio alerts because one failure can look like total loss. Add synthetic requests, pool related services or state a minimum event count.",
+            "No data is not success. A missing SLI series raises its own alert.",
+            "A budget policy agreed beforehand states what stops when the budget is spent. Without that consequence, the SLO is only a chart."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Multiwindow, multi-burn-rate alerts.",
+              "ref": "https://sre.google/workbook/alerting-on-slos/",
+              "type": "url"
+            },
+            {
+              "note": "Example budget policy.",
+              "ref": "https://sre.google/workbook/error-budget-policy/",
+              "type": "url"
+            },
+            {
+              "note": "SLI and SLO definitions.",
+              "ref": "https://sre.google/sre-book/service-level-objectives/",
+              "type": "url"
+            },
+            {
+              "note": "Rule unit tests.",
+              "ref": "https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 SLO rule generator.",
+              "ref": "https://github.com/slok/sloth",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 objective format.",
+              "ref": "https://github.com/OpenSLO/OpenSLO",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/slo",
+          "success_criteria": "Synthetic series for fast burn, slow burn, recovery and missing data each produce exactly the expected page, ticket, reset and no-data alert, and the generated rules match the reviewed objective.",
+          "target_consumers": [
+            "bedrock-machine/ops",
+            "bedrock/packages/truth"
+          ],
+          "tier": 1,
+          "title": "Multiwindow burn-rate alerts compiled from one objective file",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Alert on how fast users are losing the promised service. One reviewed objective replaces scattered threshold alerts and says when to page, ticket or do nothing.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/slo",
+      "tier": 1,
+      "unwired": [
+        "observability-sre-os.slo.multiwindow-burn-rate-from-one-objective"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "The trace splits at the queue, an attribute rename silently empties an alert, or a collector outage breaks user requests.",
+          "id": "observability-sre-os.telemetry.trace-context-and-stable-attribute-contract",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Use the W3C traceparent header across HTTP and carry the same context in job and message metadata. The queue hop is the usual break.",
+            "Attribute names follow OpenTelemetry semantic conventions at a pinned version. Treat a rename as a breaking change for dashboards and alerts.",
+            "Logs carry trace and span IDs, so an alert can lead to one request without guessing by time.",
+            "Send OTLP to a collector you operate. Applications then do not know the storage vendor, and redaction, sampling and routing happen in one place.",
+            "Tail sampling can keep errors and slow traces, but all spans of a trace must reach the same decision point. Count what sampling dropped.",
+            "Incoming trace context is untrusted. Limit its size, never use it for authorization, and avoid forwarding baggage that holds personal data to third parties.",
+            "Telemetry failure must not fail the request. Export runs in the background with bounded queues and counts its drops."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Trace Context header format.",
+              "ref": "https://www.w3.org/TR/trace-context/",
+              "type": "url"
+            },
+            {
+              "note": "OpenTelemetry specification.",
+              "ref": "https://opentelemetry.io/docs/specs/otel/",
+              "type": "url"
+            },
+            {
+              "note": "Semantic conventions.",
+              "ref": "https://opentelemetry.io/docs/specs/semconv/",
+              "type": "url"
+            },
+            {
+              "note": "Dapper.",
+              "ref": "https://research.google/pubs/dapper-a-large-scale-distributed-systems-tracing-infrastructure/",
+              "type": "url"
+            },
+            {
+              "note": "Hindsight: retroactive sampling for edge cases.",
+              "ref": "https://www.usenix.org/conference/nsdi23/presentation/zhang-lei",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 collector.",
+              "ref": "https://github.com/open-telemetry/opentelemetry-collector",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/telemetry",
+          "success_criteria": "One synthetic request crosses HTTP, a queue and a worker as a single trace, its error log links to it, and stopping the collector leaves request success and latency within the stated bound.",
+          "target_consumers": [
+            "bedrock/packages/ci",
+            "agency-os/telemetry-defaults"
+          ],
+          "tier": 1,
+          "title": "Trace context and a stable attribute contract across every hop",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "A trace is useful only if it survives queues, retries and vendor changes. Checking the instrumentation contract keeps the evidence there before an incident needs it.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/telemetry",
+      "tier": 1,
+      "unwired": [
+        "observability-sre-os.telemetry.trace-context-and-stable-attribute-contract"
+      ]
+    },
+    {
+      "entries": [
+        {
+          "created_at": "2026-12-29T19:30:00Z",
+          "falsifier": "One new label multiplies stored series unnoticed, or a synthetic secret can be found in any telemetry store.",
+          "id": "observability-sre-os.telemetry-hygiene.cardinality-budgets-and-bounded-scrubbing",
+          "kind": "contract",
+          "pillar": "bedrock",
+          "reasoning": [
+            "Metric labels hold bounded sets such as route template, method and status class. User IDs, raw URLs and error text belong in traces or logs.",
+            "The series count is roughly the product of label values. Test the worst case at review and enforce a per-target limit at ingestion.",
+            "Redact by allowlist at the collector, before queues and storage. A pattern-only denylist misses the next secret format.",
+            "Scrubbing runs in linear time with a maximum record size. A regular expression that backtracks lets a log line stop the pipeline.",
+            "Set retention by purpose. Personal data in logs has the same erasure duty as personal data in tables.",
+            "Count accepted, sampled, dropped and refused records. Quiet loss makes absence look like health."
+          ],
+          "schema": "siso.shard/1",
+          "sources": [
+            {
+              "note": "Label cardinality warning.",
+              "ref": "https://prometheus.io/docs/practices/naming/",
+              "type": "url"
+            },
+            {
+              "note": "Instrumentation guidance.",
+              "ref": "https://prometheus.io/docs/practices/instrumentation/",
+              "type": "url"
+            },
+            {
+              "note": "Handling sensitive data in telemetry.",
+              "ref": "https://opentelemetry.io/docs/security/handling-sensitive-data/",
+              "type": "url"
+            },
+            {
+              "note": "Gorilla time-series compression.",
+              "ref": "https://www.vldb.org/pvldb/vol8/p1816-teller.pdf",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 redaction and sampling processors.",
+              "ref": "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+              "type": "url"
+            },
+            {
+              "note": "Apache-2.0 columnar event storage.",
+              "ref": "https://github.com/ClickHouse/ClickHouse",
+              "type": "url"
+            }
+          ],
+          "stage": "reasoned",
+          "sub_pillar": "sre/telemetry-hygiene",
+          "success_criteria": "A planted unbounded label is refused at its budget, a planted secret and personal field never reach storage, and a hostile log line is processed within a fixed time bound.",
+          "target_consumers": [
+            "bedrock-machine/core/native/log-scrub",
+            "bedrock/packages/security-os"
+          ],
+          "tier": 1,
+          "title": "Cardinality budgets with bounded scrubbing before storage",
+          "ttl_days": 90,
+          "updated_at": "2026-12-29T19:30:00Z",
+          "why_10x": "Telemetry can leak customer data and cost more than the service it watches. Budgets at the collector prevent both before anything is stored.",
+          "wired_in": []
+        }
+      ],
+      "pillar": "bedrock",
+      "stage": "reasoned",
+      "sub_pillar": "sre/telemetry-hygiene",
+      "tier": 1,
+      "unwired": [
+        "observability-sre-os.telemetry-hygiene.cardinality-budgets-and-bounded-scrubbing"
+      ]
+    }
+  ]
+}

@@ -19,8 +19,10 @@ def read(path):
 
 def catalog(root):
     """Read the same active shards as the backlog, plus curated architecture tags and citations."""
-    for shelf in ("frontier-patterns", "architecture-patterns"):
+    for shelf in ("frontier-patterns", "architecture-patterns", "security-os", "observability-sre-os"):
         directory = root / "catalogs" / shelf
+        if not (directory / "manifest.json").is_file():
+            continue
         licence = read(directory / "manifest.json").get("licence")
         curated = None
         if shelf == "architecture-patterns":

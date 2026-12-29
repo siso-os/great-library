@@ -1,0 +1,746 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "observability-sre-os",
+  "retrieved_at": "2026-12-29",
+  "entries": [
+    {
+      "id": "observability-sre-os/binwiederhier/ntfy",
+      "shelf": "observability-sre-os",
+      "title": "binwiederhier/ntfy",
+      "summary": "Push notifications by HTTP to phones and desktops, with a self-hosted server.",
+      "tags": [
+        "domain:alerting",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/binwiederhier/ntfy",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "4141fcd59f8f2bf62c11022c1194ee6160704bab",
+        "locator": "Offered under Apache-2.0 or GPL-2.0. Apache-2.0 elected"
+      }
+    },
+    {
+      "id": "observability-sre-os/bpftrace/bpftrace",
+      "shelf": "observability-sre-os",
+      "title": "bpftrace/bpftrace",
+      "summary": "High-level tracing language for Linux eBPF investigation.",
+      "tags": [
+        "domain:host-pressure",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/bpftrace/bpftrace",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "bbb76577d4fa50bc1424b048c359785065b56d42"
+      }
+    },
+    {
+      "id": "observability-sre-os/chaos-mesh/chaos-mesh",
+      "shelf": "observability-sre-os",
+      "title": "chaos-mesh/chaos-mesh",
+      "summary": "Fault injection for Kubernetes covering network, disk, time, process and kernel faults.",
+      "tags": [
+        "domain:resilience",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/chaos-mesh/chaos-mesh",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "c2ced55c8121877ed4f5b9c9089e222159c045aa"
+      }
+    },
+    {
+      "id": "observability-sre-os/clickhouse/clickhouse",
+      "shelf": "observability-sre-os",
+      "title": "ClickHouse/ClickHouse",
+      "summary": "Columnar analytics database widely used to store logs, traces and events.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/ClickHouse/ClickHouse",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "3a552e0f77a78e60c37a4dd4201ffec8a2e94d0d"
+      }
+    },
+    {
+      "id": "observability-sre-os/cortexproject/cortex",
+      "shelf": "observability-sre-os",
+      "title": "cortexproject/cortex",
+      "summary": "Horizontally scalable, multi-tenant Prometheus-compatible storage.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/cortexproject/cortex",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "a76706d06569efad78f0f9c3709b6e6975e65f55"
+      }
+    },
+    {
+      "id": "observability-sre-os/envoyproxy/envoy",
+      "shelf": "observability-sre-os",
+      "title": "envoyproxy/envoy",
+      "summary": "Proxy with outlier detection, retry budgets, overload control, weighted routing and detailed telemetry.",
+      "tags": [
+        "domain:overload",
+        "domain:release-safety",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/envoyproxy/envoy",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "66f759bb083321b51631ba013822462a462fb602"
+      }
+    },
+    {
+      "id": "observability-sre-os/facebookincubator/below",
+      "shelf": "observability-sre-os",
+      "title": "facebookincubator/below",
+      "summary": "Records and replays Linux resource history by cgroup, including pressure data.",
+      "tags": [
+        "domain:host-pressure",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/facebookincubator/below",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "5418b4e304cdc27d1f9ce8b703be57b359688735"
+      }
+    },
+    {
+      "id": "observability-sre-os/fluent/fluent-bit",
+      "shelf": "observability-sre-os",
+      "title": "fluent/fluent-bit",
+      "summary": "Small log, metric and trace forwarder written in C, with filters and buffering.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/fluent/fluent-bit",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "e7117a6d3b8dbec1bc51e73d56793377e80e5fc1"
+      }
+    },
+    {
+      "id": "observability-sre-os/fluent/fluentd",
+      "shelf": "observability-sre-os",
+      "title": "fluent/fluentd",
+      "summary": "Log collector with a large plug-in set and buffered delivery.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/fluent/fluentd",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "39d9277e68435b061cf71e28185a66fb480e312e"
+      }
+    },
+    {
+      "id": "observability-sre-os/google/cadvisor",
+      "shelf": "observability-sre-os",
+      "title": "google/cadvisor",
+      "summary": "Resource use and performance metrics for running containers.",
+      "tags": [
+        "domain:host-pressure",
+        "domain:capacity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/google/cadvisor",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "e7ac1ef01ef00f37ada9ee6ca523bc7ce41ea6aa",
+        "locator": "LICENSE notice read directly, GitHub could not classify it"
+      }
+    },
+    {
+      "id": "observability-sre-os/grafana/beyla",
+      "shelf": "observability-sre-os",
+      "title": "grafana/beyla",
+      "summary": "Automatic application instrumentation using eBPF. Apache-2.0, unlike the AGPL Grafana server.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/grafana/beyla",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "4de6b46643e278553d2bafae063ea94b76bdde90"
+      }
+    },
+    {
+      "id": "observability-sre-os/healthchecks/healthchecks",
+      "shelf": "observability-sre-os",
+      "title": "healthchecks/healthchecks",
+      "summary": "Deadman service for scheduled jobs: each job must ping before its deadline.",
+      "tags": [
+        "domain:alerting",
+        "spdx:bsd-3-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/healthchecks/healthchecks",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-3-Clause",
+        "commit": "5be35706cf0a054fab1aff4d52ec3aa1e9a97ebc"
+      }
+    },
+    {
+      "id": "observability-sre-os/influxdata/telegraf",
+      "shelf": "observability-sre-os",
+      "title": "influxdata/telegraf",
+      "summary": "Plug-in agent for collecting and forwarding metrics.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/influxdata/telegraf",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "d90e59ab2b900efaecc496a803a6428366130238"
+      }
+    },
+    {
+      "id": "observability-sre-os/iovisor/bcc",
+      "shelf": "observability-sre-os",
+      "title": "iovisor/bcc",
+      "summary": "Toolkit of eBPF tools for performance and network analysis. Individual kernel programs can declare GPL for the kernel, so check files before copying.",
+      "tags": [
+        "domain:host-pressure",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/iovisor/bcc",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "1d4f9478a8e98e42bb1dfaa921cc061a89f010cc"
+      }
+    },
+    {
+      "id": "observability-sre-os/jaegertracing/jaeger",
+      "shelf": "observability-sre-os",
+      "title": "jaegertracing/jaeger",
+      "summary": "Distributed tracing backend and interface built on the OpenTelemetry collector.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/jaegertracing/jaeger",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "00594bcdb2701879bf12974017369c0dc5699c4c"
+      }
+    },
+    {
+      "id": "observability-sre-os/kubernetes/kube-state-metrics",
+      "shelf": "observability-sre-os",
+      "title": "kubernetes/kube-state-metrics",
+      "summary": "Exposes Kubernetes object state as metrics.",
+      "tags": [
+        "domain:capacity",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/kubernetes/kube-state-metrics",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "496549ae8e6f5f88aad3ce44747872cbac40aa4a"
+      }
+    },
+    {
+      "id": "observability-sre-os/litmuschaos/litmus",
+      "shelf": "observability-sre-os",
+      "title": "litmuschaos/litmus",
+      "summary": "Chaos experiments and probes for Kubernetes with a control plane.",
+      "tags": [
+        "domain:resilience",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/litmuschaos/litmus",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "7a7a4ebb9e20ae443cde072ec069dc6ab8eb94aa"
+      }
+    },
+    {
+      "id": "observability-sre-os/louislam/uptime-kuma",
+      "shelf": "observability-sre-os",
+      "title": "louislam/uptime-kuma",
+      "summary": "Self-hosted uptime monitoring with many notification channels and push monitors.",
+      "tags": [
+        "domain:gray-failure",
+        "domain:alerting",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/louislam/uptime-kuma",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "45eaf9d33836029ea6376b68468a2e744824db23"
+      }
+    },
+    {
+      "id": "observability-sre-os/netflix/chaosmonkey",
+      "shelf": "observability-sre-os",
+      "title": "Netflix/chaosmonkey",
+      "summary": "Randomly terminates instances to check that services tolerate the loss. Its last push was in January 2025.",
+      "tags": [
+        "domain:resilience",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/Netflix/chaosmonkey",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "eaa28fb761c0ebe8644d1333e5d164e9cc3071e9"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/opentelemetry-collector",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/opentelemetry-collector",
+      "summary": "Receives, processes and exports traces, metrics and logs over OTLP, so applications stay independent of the storage vendor.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/opentelemetry-collector",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "f02144fe4c48417712f37d5659caa0ba657c249e"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/opentelemetry-collector-contrib",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/opentelemetry-collector-contrib",
+      "summary": "Community collector components including tail sampling, redaction and many receivers. Build a distribution with only the parts you need.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/opentelemetry-collector-contrib",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "8ec1c799624452d96558aff006341fbfd021deb3"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/opentelemetry-demo",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/opentelemetry-demo",
+      "summary": "Multi-service demo shop with feature-flagged faults, useful for testing an observability stack.",
+      "tags": [
+        "domain:telemetry",
+        "domain:resilience",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/opentelemetry-demo",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "312df1f4dd3e8e32800bf1be195d85057e0daf20"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/opentelemetry-ebpf-profiler",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/opentelemetry-ebpf-profiler",
+      "summary": "Whole-system continuous profiler for Linux that needs no application changes. Its kernel programs may carry separate GPL terms, so check files before copying.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/opentelemetry-ebpf-profiler",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "c5b8efa830be903ae57830731d4718a11c0495ad"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/opentelemetry-js",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/opentelemetry-js",
+      "summary": "OpenTelemetry API and SDK for Node and browsers.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/opentelemetry-js",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "a1964c49a33c94bad4b89a8639a805c1a8849e7f"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/opentelemetry-specification",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/opentelemetry-specification",
+      "summary": "The cross-language specification for OpenTelemetry APIs, SDKs and OTLP behaviour.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/opentelemetry-specification",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "7ebe673dafaf0309679b7a5cbab8f27738efe59d"
+      }
+    },
+    {
+      "id": "observability-sre-os/open-telemetry/semantic-conventions",
+      "shelf": "observability-sre-os",
+      "title": "open-telemetry/semantic-conventions",
+      "summary": "Standard names and meanings for telemetry attributes. Pin the version your dashboards use.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/open-telemetry/semantic-conventions",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d48e1cefc817e186c912f3ef81f898259d273d22"
+      }
+    },
+    {
+      "id": "observability-sre-os/openslo/openslo",
+      "shelf": "observability-sre-os",
+      "title": "OpenSLO/OpenSLO",
+      "summary": "Vendor-neutral YAML specification for service-level objectives.",
+      "tags": [
+        "domain:slo",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/OpenSLO/OpenSLO",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "e0259752f252276485cfa2708dac2db00c2f3464"
+      }
+    },
+    {
+      "id": "observability-sre-os/parca-dev/parca",
+      "shelf": "observability-sre-os",
+      "title": "parca-dev/parca",
+      "summary": "Continuous profiling storage and query. eBPF programs in related repositories can have separate terms.",
+      "tags": [
+        "domain:telemetry",
+        "domain:host-pressure",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/parca-dev/parca",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "3d2016631609c6885ee238443c9a0db583d5e293"
+      }
+    },
+    {
+      "id": "observability-sre-os/perses/perses",
+      "shelf": "observability-sre-os",
+      "title": "perses/perses",
+      "summary": "Dashboard server and dashboards-as-code format, a permissive alternative to AGPL dashboards.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/perses/perses",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "49e655cf5066c4f40b46143473a480a8692c8a64"
+      }
+    },
+    {
+      "id": "observability-sre-os/prometheus-community/pyrra",
+      "shelf": "observability-sre-os",
+      "title": "prometheus-community/pyrra",
+      "summary": "SLO management and burn-rate rules for Prometheus with a web interface.",
+      "tags": [
+        "domain:slo",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prometheus-community/pyrra",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "f180ea1409927ab20da9c8259a51f145e25abab2"
+      }
+    },
+    {
+      "id": "observability-sre-os/prometheus-operator/prometheus-operator",
+      "shelf": "observability-sre-os",
+      "title": "prometheus-operator/prometheus-operator",
+      "summary": "Manages Prometheus and Alertmanager on Kubernetes from declarative resources.",
+      "tags": [
+        "domain:alerting",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prometheus-operator/prometheus-operator",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "aa02745ec36d9cfa6c36fc6571ce00bcf1d58bfc"
+      }
+    },
+    {
+      "id": "observability-sre-os/prometheus/alertmanager",
+      "shelf": "observability-sre-os",
+      "title": "prometheus/alertmanager",
+      "summary": "Groups, deduplicates, silences, inhibits and routes alerts to receivers.",
+      "tags": [
+        "domain:alerting",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prometheus/alertmanager",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "448acfea2e7a9ac15e4b2d678a7e5e6e552e1700"
+      }
+    },
+    {
+      "id": "observability-sre-os/prometheus/blackbox_exporter",
+      "shelf": "observability-sre-os",
+      "title": "prometheus/blackbox_exporter",
+      "summary": "Probes HTTP, TCP, DNS and ICMP from outside, with checks on body, headers and certificates.",
+      "tags": [
+        "domain:gray-failure",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prometheus/blackbox_exporter",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "dd512310153bc7165802a34fa521784d4979bc1b"
+      }
+    },
+    {
+      "id": "observability-sre-os/prometheus/node_exporter",
+      "shelf": "observability-sre-os",
+      "title": "prometheus/node_exporter",
+      "summary": "Linux host metrics including filesystem, inode, memory and PSI data.",
+      "tags": [
+        "domain:capacity",
+        "domain:host-pressure",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prometheus/node_exporter",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "c6e43ff0230c20abfd84f2b5d92adb8eea4b5c88"
+      }
+    },
+    {
+      "id": "observability-sre-os/prometheus/prometheus",
+      "shelf": "observability-sre-os",
+      "title": "prometheus/prometheus",
+      "summary": "Time-series database, PromQL, alert rule evaluation and rule unit tests through promtool.",
+      "tags": [
+        "domain:slo",
+        "domain:alerting",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/prometheus/prometheus",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "6aea7b8faf8afab2bc49c1466eb2978a8523ca48"
+      }
+    },
+    {
+      "id": "observability-sre-os/quickwit-oss/quickwit",
+      "shelf": "observability-sre-os",
+      "title": "quickwit-oss/quickwit",
+      "summary": "Search engine for logs and traces that stores its index on object storage.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/quickwit-oss/quickwit",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "fa65761370c61d5a5ebb51a6f6d0641ef03e644c"
+      }
+    },
+    {
+      "id": "observability-sre-os/restic/restic",
+      "shelf": "observability-sre-os",
+      "title": "restic/restic",
+      "summary": "Encrypted, deduplicated backups with repository integrity checks and restore verification.",
+      "tags": [
+        "domain:resilience",
+        "spdx:bsd-2-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/restic/restic",
+        "retrieved_at": "2026-12-29",
+        "licence": "BSD-2-Clause",
+        "commit": "eba42dac704a9731a134ac915a2b21b7bfb8faae"
+      }
+    },
+    {
+      "id": "observability-sre-os/robusta-dev/robusta",
+      "shelf": "observability-sre-os",
+      "title": "robusta-dev/robusta",
+      "summary": "Adds context to Kubernetes alerts and runs automated playbooks.",
+      "tags": [
+        "domain:alerting",
+        "domain:incident-learning",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/robusta-dev/robusta",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "20239216e5a498ae78e044f332d9288327362767"
+      }
+    },
+    {
+      "id": "observability-sre-os/shopify/toxiproxy",
+      "shelf": "observability-sre-os",
+      "title": "Shopify/toxiproxy",
+      "summary": "TCP proxy that injects latency, bandwidth limits and disconnects in tests.",
+      "tags": [
+        "domain:resilience",
+        "domain:overload",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Shopify/toxiproxy",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "b8b62b6238c22ec86e944a25bdeb4bda05534011"
+      }
+    },
+    {
+      "id": "observability-sre-os/slok/sloth",
+      "shelf": "observability-sre-os",
+      "title": "slok/sloth",
+      "summary": "Generates multiwindow burn-rate recording and alert rules from a short SLO file.",
+      "tags": [
+        "domain:slo",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/slok/sloth",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "dfab41f326c042e75f9cf7262ef66d19a755cb54"
+      }
+    },
+    {
+      "id": "observability-sre-os/statsd/statsd",
+      "shelf": "observability-sre-os",
+      "title": "statsd/statsd",
+      "summary": "Simple UDP metrics aggregation daemon. Mature and low activity.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/statsd/statsd",
+        "retrieved_at": "2026-12-29",
+        "licence": "MIT",
+        "commit": "f7157b880631152569b04d626f631b60eec366f8"
+      }
+    },
+    {
+      "id": "observability-sre-os/thanos-io/thanos",
+      "shelf": "observability-sre-os",
+      "title": "thanos-io/thanos",
+      "summary": "Long-term storage and global queries for Prometheus using object storage.",
+      "tags": [
+        "domain:telemetry",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/thanos-io/thanos",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "2c2b49a5196d3e24c321acca47dd8d0826b8920c"
+      }
+    },
+    {
+      "id": "observability-sre-os/twin/gatus",
+      "shelf": "observability-sre-os",
+      "title": "TwiN/gatus",
+      "summary": "Health checks with conditions on status, body, latency and certificates, configured as files.",
+      "tags": [
+        "domain:gray-failure",
+        "domain:alerting",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/TwiN/gatus",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "47924b4ffd222038def1117eef04cc27dca0f4cb"
+      }
+    },
+    {
+      "id": "observability-sre-os/victoriametrics/victorialogs",
+      "shelf": "observability-sre-os",
+      "title": "VictoriaMetrics/VictoriaLogs",
+      "summary": "Log database with full-text search from the VictoriaMetrics project. A permissive alternative to AGPL log stores.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/VictoriaMetrics/VictoriaLogs",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "d4efe0428f483fa2476a7b392ddb62cc46f627d6"
+      }
+    },
+    {
+      "id": "observability-sre-os/victoriametrics/victoriametrics",
+      "shelf": "observability-sre-os",
+      "title": "VictoriaMetrics/VictoriaMetrics",
+      "summary": "Prometheus-compatible time-series storage with a small single-binary option and cardinality limits. Enterprise features are separate.",
+      "tags": [
+        "domain:telemetry",
+        "domain:telemetry-hygiene",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/VictoriaMetrics/VictoriaMetrics",
+        "retrieved_at": "2026-12-29",
+        "licence": "Apache-2.0",
+        "commit": "dc941f10a3c03c11f20aad378fb9d73b340ee0a9"
+      }
+    }
+  ]
+}

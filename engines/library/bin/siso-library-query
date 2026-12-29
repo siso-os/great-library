@@ -381,7 +381,7 @@ function renderBomMarkdown(report) {
 function loadShardCatalog(root, prefilterTerms = []) {
   const rows = [];
   const canPrefilter = prefilterTerms.length > 0 && prefilterTerms.every((t) => /^[\x20-\x7e]+$/.test(t));
-  for (const shelf of ['frontier-patterns', 'architecture-patterns']) {
+  for (const shelf of ['frontier-patterns', 'architecture-patterns', 'security-os', 'observability-sre-os']) {
     const dir = join(root, 'catalogs', shelf);
     if (!existsSync(join(dir, 'manifest.json'))) continue;
     const manifestLicence = readJson(join(dir, 'manifest.json')).licence;

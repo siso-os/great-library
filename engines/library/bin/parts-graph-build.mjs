@@ -470,8 +470,11 @@ export function buildPartsGraph(root = DEFAULT_ROOT) {
           });
         }
       }
-      shelfCounts[shelfId] = count;
-      continue;
+      // architecture-patterns uses entries.json as the index of its shards. Other shard shelves list repositories there.
+      if (shelfId === 'architecture-patterns' || !existsSync(join(shelfDir, 'entries.json'))) {
+        shelfCounts[shelfId] = count;
+        continue;
+      }
     }
 
     // 2b. Curated entries.json shelves

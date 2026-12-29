@@ -1,0 +1,67 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "Any single account, host or network failure silences both the monitored system and its watcher.",
+  "id": "observability-sre-os.alerting.independent-deadman-with-delivery-receipts",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "An always-firing alert travels the full path to an outside watcher. The watcher alerts when it stops, which covers rule evaluation, routing and delivery together.",
+    "The watcher uses a different host, network, account and credential. Two channels through one provider count as one channel.",
+    "A send is recorded as accepted, delivered and acknowledged separately. Provider acceptance does not show that a person was reached.",
+    "Zero subscribers, a revoked push token or an empty on-call rota fails the health check before the next incident.",
+    "Every scheduled job sends start, success and failure. A deadline catches the job that never started, which its own error handling cannot report.",
+    "Page only for urgent, user-visible and actionable conditions. Group by cause, deduplicate and inhibit downstream alerts, but never inhibit the deadman.",
+    "Run the drill end to end on a schedule: stop the detector, measure time to a human receipt on each channel, then restore."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://prometheus.io/docs/practices/alerting/",
+      "note": "Alert on symptoms and monitor the monitoring."
+    },
+    {
+      "type": "url",
+      "ref": "https://prometheus.io/docs/alerting/latest/alertmanager/",
+      "note": "Grouping, inhibition and silences."
+    },
+    {
+      "type": "url",
+      "ref": "https://healthchecks.io/docs/",
+      "note": "Expected-ping monitoring for jobs."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/monitoring-distributed-systems/",
+      "note": "Paging philosophy and the four golden signals."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/healthchecks/healthchecks",
+      "note": "BSD-3-Clause deadman service."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/prometheus/alertmanager",
+      "note": "Apache-2.0 alert routing."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/binwiederhier/ntfy",
+      "note": "Apache-2.0 elected push delivery."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/alerting",
+  "success_criteria": "Stopping the detector, its host or one alert provider still yields a human receipt on an independent channel inside the declared bound, and zero subscribers is reported as unhealthy.",
+  "target_consumers": [
+    "bedrock-machine/ops",
+    "bedrock-machine/core/disk_os/pg_plan/out_of_band_alert.py"
+  ],
+  "tier": 0,
+  "title": "Independent deadman with a delivery receipt on two channels",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "A broken monitor and a healthy system look identical from the dashboard. An expected heartbeat makes silence loud.",
+  "wired_in": []
+}

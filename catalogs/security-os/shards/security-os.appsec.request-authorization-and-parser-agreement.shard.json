@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "A route added without an authorization row passes the build, or one planted cross-principal read, smuggled request or rebinding fetch succeeds.",
+  "id": "security-os.appsec.request-authorization-and-parser-agreement",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Object access: for every route that takes an identifier, a second principal of equal role requesting the first principal's object must get the same denial as for a missing object. Generate this matrix from the route table so a new route without a row fails the build (OWASP API1:2023, API5:2023).",
+    "Property access: responses are built from an allowlisted schema and writes reject unknown fields. Returning or binding the raw record is the API3:2023 failure.",
+    "Request framing: reject any request that carries both Content-Length and Transfer-Encoding, and close the connection. RFC 9112 permits rejection and names the pair as a smuggling signal. Two parsers in one path must never be allowed to disagree about where a request ends.",
+    "Server-side fetches: resolve the name once, check the resolved address against private, loopback, link-local and metadata ranges, connect to that same address, and repeat the check on each redirect. Checking the URL string alone loses to DNS rebinding.",
+    "Injection: queries take parameters and commands take argument arrays. A static rule rejects string-built SQL and shell strings at the sink, which is decidable without knowing whether the input was hostile.",
+    "State-changing requests need an unguessable token or a verified Origin plus SameSite cookies. A GET that changes state is a finding by itself."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://top10.owasp.org/2025/",
+      "note": "OWASP Top 10:2025. Broken access control is first."
+    },
+    {
+      "type": "url",
+      "ref": "https://api-security.owasp.org/editions/2023/en/0x11-t10/",
+      "note": "OWASP API Security Top 10 2023."
+    },
+    {
+      "type": "url",
+      "ref": "https://asvs.owasp.org/",
+      "note": "OWASP ASVS, the testable requirement list."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.rfc-editor.org/info/rfc9112/",
+      "note": "HTTP/1.1 message framing rules."
+    },
+    {
+      "type": "url",
+      "ref": "https://portswigger.net/research/http1-must-die",
+      "note": "Current desync research."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/corazawaf/coraza",
+      "note": "Apache-2.0 WAF engine for defence in depth."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/zaproxy/zaproxy",
+      "note": "Apache-2.0 dynamic scanner."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/schemathesis/schemathesis",
+      "note": "MIT property-based API testing from the OpenAPI schema."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "security/appsec",
+  "success_criteria": "Every identifier-taking route has a generated cross-principal row, and a planted route that skips its ownership check, a CL+TE request and a redirect to a private address are each rejected by a named rule.",
+  "target_consumers": [
+    "bedrock/packages/security-os",
+    "bedrock/packages/app-checks",
+    "bedrock/packages/boundary-contract"
+  ],
+  "tier": 0,
+  "title": "Object-level authorization matrix and one-parser request boundary",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Turns the two most damaging web bug families, broken object access and parser disagreement, into generated tests that run on every route with no model in the loop.",
+  "wired_in": []
+}

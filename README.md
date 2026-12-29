@@ -49,11 +49,11 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 
 | Dimension | On disk today |
 |---|---|
-| Verified active shards | **189** permissive shards (1 wired, 188 unwired, 0 licence-excluded, 0 cut) |
-| Distilled reasoning bullets | **1,109** bullets across active permissive shards |
-| Licence-checked reusable catalog modules | **733** entries across 7 curated source shelves (0 excluded) |
-| Background shard references | **0** permissive references; **922** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
-| Collections (shelves) | **18** shelves (15 held-here, 2 pointer, 1 template) |
+| Verified active shards | **212** permissive shards (1 wired, 211 unwired, 0 licence-excluded, 0 cut) |
+| Distilled reasoning bullets | **1,269** bullets across active permissive shards |
+| Licence-checked reusable catalog modules | **877** entries across 9 curated source shelves (0 excluded) |
+| Background shard references | **0** permissive references; **1,070** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
+| Collections (shelves) | **21** shelves (18 held-here, 2 pointer, 1 template) |
 | Offline engines | **10** engines: [arena](engines/arena/README.md), [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [clean-room-compiler](engines/clean-room-compiler/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
 | Strict permissive licence allowlist | **7** allowed SPDX (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD`, `CC0-1.0`); **1** reference-only (`MPL-2.0`) |
 
@@ -70,8 +70,11 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | [God Questions](catalogs/god-questions/README.md) | `held-here` | `MIT` | 809 questions (12 crown, 797 Tier 1 in 11 bundles; 5 Tier-2 pointers) |
 | [Ideas](catalogs/ideas/README.md) | `template` | `MIT` | 0 entries (schema template only) |
 | [Merge & VCS](catalogs/merge-vcs/README.md) | `held-here` | `MIT` | 4 licence-checked modules |
+| [Observability and SRE OS](catalogs/observability-sre-os/README.md) | `held-here` | `MIT` | 11 active shards, 75 reasoning bullets, 45 licence-checked modules |
+| [Master OS coverage map](catalogs/os-coverage-map/README.md) | `held-here` | `MIT` | 13 operating systems (107 subdomains) |
 | [People Graph](catalogs/people-graph/README.md) | `held-here` | `MIT` | 0 real people (schema & synthetic fixtures only: 9 DDL, 4 samples) |
 | [Rust DB, Security & Media](catalogs/rust-db-media/README.md) | `held-here` | `MIT` | 9 licence-checked modules |
+| [Global Security OS](catalogs/security-os/README.md) | `held-here` | `MIT` | 12 active shards, 85 reasoning bullets, 99 licence-checked modules |
 | [Sit-On-Top Internet Data Atlas](catalogs/sit-on-top-atlas/README.md) | `held-here` | `MIT` | 462 licence-checked modules |
 | [Software Hub](catalogs/software-hub/README.md) | `pointer` | `CC-BY-4.0` | 0 copied here (pointer only) |
 | [UI Hub](catalogs/ui-hub/README.md) | `held-here` | `MIT` | 133 curated looks |

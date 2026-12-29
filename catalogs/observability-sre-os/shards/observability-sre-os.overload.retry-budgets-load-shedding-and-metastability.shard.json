@@ -1,0 +1,68 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "The service stays degraded with the trigger gone, or retries multiply across layers.",
+  "id": "observability-sre-os.overload.retry-budgets-load-shedding-and-metastability",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "A metastable failure has a trigger and a sustaining effect. Retries, cold caches and queue backlogs can hold a system down after the trigger is removed.",
+    "Retry at one layer. Three layers with three attempts each can turn one request into 27 at the bottom.",
+    "Budget retries as a fraction of requests, use exponential backoff with jitter, and never retry a permanent error or a non-idempotent call without a key.",
+    "Propagate the caller's deadline. Work whose caller has gone is load with no value.",
+    "Every queue has a bound. Under overload reject early and cheaply, serve critical classes first and prefer fresh requests over ones that already timed out.",
+    "Health checks must not remove every overloaded instance at once, which would push all load onto the survivors.",
+    "Hedged requests reduce tail latency only with a cap and cancellation. Uncapped hedging adds load when the service is slowest."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf",
+      "note": "Metastable Failures in Distributed Systems."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.usenix.org/conference/osdi22/presentation/huang-lexiang",
+      "note": "Metastable Failures in the Wild."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/addressing-cascading-failures/",
+      "note": "Cascading failure and retry amplification."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/handling-overload/",
+      "note": "Client throttling and criticality."
+    },
+    {
+      "type": "url",
+      "ref": "https://research.google/pubs/the-tail-at-scale/",
+      "note": "Tail latency and hedged requests."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/envoyproxy/envoy",
+      "note": "Apache-2.0 proxy with retry budgets and overload control."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/Shopify/toxiproxy",
+      "note": "MIT network fault injection."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/overload",
+  "success_criteria": "After a planted overload trigger is removed, goodput returns to baseline inside the declared time without a restart, and total attempts stay inside the retry budget.",
+  "target_consumers": [
+    "bedrock/packages/formal",
+    "bedrock/packages/dst",
+    "agency-os/runtime-defaults"
+  ],
+  "tier": 1,
+  "title": "Retry budgets and load shedding that recover after the trigger is gone",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "Some outages keep themselves going after their cause is fixed. Testing recovery, and not only peak load, finds that loop before customers do.",
+  "wired_in": []
+}

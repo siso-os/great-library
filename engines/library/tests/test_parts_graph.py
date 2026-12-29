@@ -42,11 +42,10 @@ class PartsGraphGate(unittest.TestCase):
 
         # Verify Tier-0 wiring audit tracks every non-cut Tier-0 shard on disk.
         disk_tier0 = {}
-        for shelf in ("frontier-patterns", "architecture-patterns"):
-            for path in sorted((ROOT / "catalogs" / shelf / "shards").rglob("*.shard.json")):
-                row = json.loads(path.read_text(encoding="utf-8"))
-                if row.get("stage") != "cut" and row.get("tier") == 0:
-                    disk_tier0[row["id"]] = row
+        for path in sorted(ROOT.glob("catalogs/*/shards/**/*.shard.json")):
+            row = json.loads(path.read_text(encoding="utf-8"))
+            if row.get("stage") != "cut" and row.get("tier") == 0:
+                disk_tier0[row["id"]] = row
 
         audit = graph["tier0_wiring_audit"]
         self.assertEqual(audit["total_tier0_shards"], len(disk_tier0))

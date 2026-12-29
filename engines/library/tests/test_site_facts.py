@@ -155,7 +155,7 @@ class SiteFactsGate(unittest.TestCase):
         self.assertEqual(record["boot_bytes"], (self.root / "AGENTS.md").stat().st_size)
         self.assertLessEqual(record["boot_bytes"], 4096)
         self.assertEqual(record["counts"]["components"], 7)
-        self.assertEqual(record["counts"]["capabilities.shelf"], 18)
+        self.assertEqual(record["counts"]["capabilities.shelf"], 21)
         self.assertEqual(record["counts"]["catalogs.frontier_patterns.entries_held_here"], 174)
         self.assertEqual(record["counts"]["catalogs.architecture_patterns.entries_held_here"], 15)
         for group in ("components", "edges", "sources", "capabilities", "checks", "benchmarks"):

@@ -1,0 +1,57 @@
+{
+  "created_at": "2026-12-29T19:30:00Z",
+  "falsifier": "A revoked token leaves a job reporting success with zero work, or a check still passes with its target removed.",
+  "id": "observability-sre-os.gray-failure.negative-canaries-for-success-shaped-errors",
+  "kind": "contract",
+  "pillar": "bedrock",
+  "reasoning": [
+    "Gray failure is differential observability: the health check says fine while the application's users see failure. Probe from the user's side of the boundary.",
+    "Assert meaning, not status. HTTP 200 with a login page, an error object or an empty list is a failure if data was expected.",
+    "A credentialed job must distinguish an authentication failure from no work. 401 and 403 are terminal and alert, while an empty successful answer needs an expected minimum or a known sentinel record.",
+    "Pair each check with a negative canary, a request that must be refused or a sentinel that must be missing. If it passes, the check is not looking.",
+    "Report the denominator. Zero rows processed, zero tests run and zero hosts scanned are failures unless zero was declared.",
+    "Freshness is a signal. Alert on the age of the newest good result, since a cached success can hide a dead producer.",
+    "Error handling code needs its own tests. In a study of 198 failures in distributed data systems, most catastrophic ones came from mishandled errors the software had already signalled."
+  ],
+  "schema": "siso.shard/1",
+  "sources": [
+    {
+      "type": "url",
+      "ref": "https://www.microsoft.com/en-us/research/publication/gray-failure-achilles-heel-cloud-scale-systems/",
+      "note": "Gray failure and differential observability."
+    },
+    {
+      "type": "url",
+      "ref": "https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan",
+      "note": "Simple Testing Can Prevent Most Critical Failures."
+    },
+    {
+      "type": "url",
+      "ref": "https://sre.google/sre-book/practical-alerting/",
+      "note": "Black-box and white-box monitoring."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/prometheus/blackbox_exporter",
+      "note": "Apache-2.0 outside-in probes with body checks."
+    },
+    {
+      "type": "url",
+      "ref": "https://github.com/TwiN/gatus",
+      "note": "Apache-2.0 health checks with content conditions."
+    }
+  ],
+  "stage": "reasoned",
+  "sub_pillar": "sre/gray-failure",
+  "success_criteria": "An expired credential, a login page served with 200, an empty data source and a stale cache each turn the check red with a distinct reason, and the negative canary proves the probe can fail.",
+  "target_consumers": [
+    "bedrock/packages/truth",
+    "bedrock-machine/ops"
+  ],
+  "tier": 0,
+  "title": "Negative canaries for silent 401s and other success-shaped errors",
+  "ttl_days": 90,
+  "updated_at": "2026-12-29T19:30:00Z",
+  "why_10x": "The longest outages are often reported as green. A probe that asserts the right answer, and a second that must fail, checks the check.",
+  "wired_in": []
+}

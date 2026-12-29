@@ -173,7 +173,7 @@ test('live repository parts-graph.json passes --check and Tier-0 agency-os shard
   assert.equal(audit.core_agency_os_coverage_complete, true);
   assert.deepEqual(audit.core_agency_os_domains_missing, []);
   assert.ok(audit.total_tier0_shards >= 50);
-  assert.equal(audit.agency_os_tier0_shards.length, 6);
+  assert.equal(audit.agency_os_tier0_shards.length, 8);
   assert.equal(graph.licence_fence.gpl_agpl_entries, 0);
 });
 

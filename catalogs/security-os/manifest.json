@@ -1,0 +1,15 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "security-os",
+  "title": "Global Security OS",
+  "what": "Security across 12 domains: 12 testable contracts, 99 licence-checked repositories and 78 standards, papers, authors and organisations.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 99,
+  "unit": "repositories",
+  "sources": [
+    "great-library"
+  ],
+  "pii_audit": "pass"
+}
