@@ -4,9 +4,9 @@
   "maturity_rule": "1 mapped: subdomains named. 2 sourced: a library shelf supplies evidence. 3 partly in code: at least one subdomain has public runnable code. 4 code in every subdomain, which can still be partial. 5 drilled: every subdomain also has a dated drill receipt. Levels 1 to 4 are computed from evidence paths.",
   "evidence_rule": "A path shows that public code or reference material exists for part of a subdomain. It does not show full coverage, or that a client uses it. Private work is not counted.",
   "evidence_revisions": {
-    "siso-ecosystem": "6de6490795575ffaa813eb6fb44dee94a727877f",
-    "bedrock-machine": "1fa5ea37377f04d9037eade4dc3d9f6e2e64e634",
-    "agent-os": "fb0becaff770e052e93a08859c4384ee67d0c006"
+    "siso-ecosystem": "723aeaee6488d2261f78ff5b1e67bc439fb32622",
+    "bedrock-machine": "3bf476ecac31930d391f5e1818275a2b80981dd8",
+    "agent-os": "4f874a3b747981c735d15ca32a04cd736ffe2f4c"
   },
   "systems": [
     {
@@ -34,7 +34,8 @@
             "siso-ecosystem:packages/boundary-contract",
             "siso-ecosystem:packages/security-os",
             "siso-ecosystem:packages/security-os/unguarded-routes.ts",
-            "siso-ecosystem:packages/security-os/webhook-sig.ts"
+            "siso-ecosystem:packages/security-os/webhook-sig.ts",
+            "siso-ecosystem:packages/identity-os/principal-route-matrix.ts"
           ]
         },
         {
@@ -62,7 +63,8 @@
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/teeth/ci-supply-gate.ts",
             "siso-ecosystem:packages/teeth/supply-lock.ts",
-            "siso-ecosystem:packages/security-os/sbom-sca.ts"
+            "siso-ecosystem:packages/security-os/sbom-sca.ts",
+            "siso-ecosystem:packages/security-os/provenance-attest.ts"
           ]
         },
         {
@@ -73,7 +75,9 @@
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/llm-fence",
             "agent-os:fleet/tools/policy-cages",
-            "siso-ecosystem:packages/security-os/prompt-taint-fence.ts"
+            "siso-ecosystem:packages/security-os/prompt-taint-fence.ts",
+            "siso-ecosystem:packages/security-os/free-endpoint-data-wall.ts",
+            "agent-os:work/skill_guard/scanner.py"
           ]
         },
         {
@@ -82,7 +86,8 @@
           "owner": "security-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:crates/siso-sandbox"
+            "siso-ecosystem:crates/siso-sandbox",
+            "siso-ecosystem:packages/security-os/ssrf-egress-gate.ts"
           ]
         },
         {
@@ -103,7 +108,8 @@
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/approvals",
             "siso-ecosystem:packages/gates/gates/float-money.ts",
-            "siso-ecosystem:packages/security-os/webhook-sig.ts"
+            "siso-ecosystem:packages/security-os/webhook-sig.ts",
+            "siso-ecosystem:packages/finops-os/money-harsh-harness.ts"
           ]
         },
         {
@@ -112,7 +118,8 @@
           "owner": "security-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:packages/teeth"
+            "siso-ecosystem:packages/teeth",
+            "siso-ecosystem:packages/security-os/asvs-baseline-gate.ts"
           ]
         },
         {
@@ -141,7 +148,8 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/contract/policy-rls.ts",
-            "siso-ecosystem:packages/db/grants-matrix-check.ts"
+            "siso-ecosystem:packages/db/grants-matrix-check.ts",
+            "siso-ecosystem:packages/formal/authz-prover.ts"
           ]
         }
       ],
@@ -232,7 +240,8 @@
             "great-library:catalogs/observability-sre-os/shards",
             "bedrock-machine:core/disk_os/pg_plan/out_of_band_alert.py",
             "bedrock-machine:core/disk_os/sre_guards.py",
-            "bedrock-machine:bin/siso-alert-doctor"
+            "bedrock-machine:bin/siso-alert-doctor",
+            "bedrock-machine:core/disk_os/sre_live_collect.py"
           ]
         },
         {
@@ -242,7 +251,8 @@
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
             "bedrock-machine:core/disk_os/cgroup_walls.py",
-            "bedrock-machine:core/disk_os/sre_guards.py"
+            "bedrock-machine:core/disk_os/sre_guards.py",
+            "bedrock-machine:core/disk_os/sre_live_collect.py"
           ]
         },
         {
@@ -270,7 +280,8 @@
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
             "siso-ecosystem:packages/truth",
-            "bedrock-machine:core/disk_os/sre_guards.py"
+            "bedrock-machine:core/disk_os/sre_guards.py",
+            "bedrock-machine:core/disk_os/sre_live_collect.py"
           ]
         },
         {
@@ -380,7 +391,8 @@
           "name": "Data map and records of processing",
           "owner": "compliance-privacy-sovereignty-os",
           "evidence": [
-            "great-library:catalogs/compliance-privacy-os"
+            "great-library:catalogs/compliance-privacy-os",
+            "siso-ecosystem:packages/compliance-os/schema-pii-map.ts"
           ]
         },
         {
@@ -399,7 +411,8 @@
           "owner": "compliance-privacy-sovereignty-os",
           "evidence": [
             "great-library:catalogs/compliance-privacy-os",
-            "siso-ecosystem:packages/compliance-os/sovereignty-fence.ts"
+            "siso-ecosystem:packages/compliance-os/sovereignty-fence.ts",
+            "siso-ecosystem:packages/security-os/free-endpoint-data-wall.ts"
           ]
         },
         {
@@ -446,7 +459,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 8,
-        "with_runnable_evidence": 5
+        "with_runnable_evidence": 6
       },
       "blindspots": [
         "No executable data map compares declared personal data with a live schema.",
@@ -531,7 +544,8 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "siso-ecosystem:packages/contract/capability.ts",
-            "siso-ecosystem:packages/gates/gates/capability-not-role.ts"
+            "siso-ecosystem:packages/gates/gates/capability-not-role.ts",
+            "siso-ecosystem:packages/identity-os/principal-route-matrix.ts"
           ]
         },
         {
@@ -549,7 +563,8 @@
           "owner": "identity-auth-secrets-os",
           "evidence": [
             "bedrock-machine:bin/siso-vault-serve",
-            "siso-ecosystem:packages/security-os/secret-hygiene.ts"
+            "siso-ecosystem:packages/security-os/secret-hygiene.ts",
+            "bedrock-machine:core/disk_os/cow_invariants.py"
           ]
         },
         {
@@ -559,7 +574,9 @@
           "evidence": [
             "great-library:catalogs/security-os/shards",
             "great-library:catalogs/identity-auth-os",
-            "siso-ecosystem:packages/identity-os/key-rotation.ts"
+            "siso-ecosystem:packages/identity-os/key-rotation.ts",
+            "bedrock-machine:core/disk_os/expiry_inventory.py",
+            "bedrock-machine:bin/siso-expiry-check"
           ]
         },
         {
@@ -674,7 +691,8 @@
           "owner": "data-storage-resilience-os",
           "evidence": [
             "bedrock-machine:core/disk_os/archive.py",
-            "bedrock-machine:core/disk_os/dedupe.py"
+            "bedrock-machine:core/disk_os/dedupe.py",
+            "bedrock-machine:core/disk_os/cow_invariants.py"
           ]
         },
         {
@@ -804,7 +822,8 @@
           "owner": "testing-verification-chaos-os",
           "evidence": [
             "siso-ecosystem:packages/formal",
-            "siso-ecosystem:packages/formal-lean"
+            "siso-ecosystem:packages/formal-lean",
+            "siso-ecosystem:packages/formal/authz-prover.ts"
           ]
         },
         {
@@ -923,7 +942,8 @@
             "bedrock-machine:core/disk_os/capacity.py",
             "bedrock-machine:bin/siso-disk",
             "great-library:catalogs/observability-sre-os/shards",
-            "bedrock-machine:core/disk_os/sre_guards.py"
+            "bedrock-machine:core/disk_os/sre_guards.py",
+            "bedrock-machine:core/disk_os/cow_invariants.py"
           ]
         },
         {
@@ -938,7 +958,10 @@
           "id": "private-network",
           "name": "Private networking, DNS and certificates",
           "owner": "machine-compute-infra-os",
-          "evidence": []
+          "evidence": [
+            "bedrock-machine:core/disk_os/expiry_inventory.py",
+            "bedrock-machine:bin/siso-expiry-check"
+          ]
         },
         {
           "id": "job-placement",
@@ -965,7 +988,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 8,
-        "with_runnable_evidence": 5
+        "with_runnable_evidence": 6
       },
       "blindspots": [
         "Certificate and domain expiry has no shared deadline check.",
@@ -1050,7 +1073,8 @@
             "siso-ecosystem:bin/siso-provenance.ts",
             "siso-ecosystem:packages/kit/provenance-gate.ts",
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:packages/security-os/sbom-sca.ts"
+            "siso-ecosystem:packages/security-os/sbom-sca.ts",
+            "siso-ecosystem:packages/security-os/provenance-attest.ts"
           ]
         },
         {
@@ -1165,7 +1189,8 @@
             "siso-ecosystem:packages/formal/ledger-core",
             "great-library:catalogs/security-os/shards",
             "great-library:catalogs/finops-money-os",
-            "siso-ecosystem:packages/finops-os/fx-ledger-checks.ts"
+            "siso-ecosystem:packages/finops-os/fx-ledger-checks.ts",
+            "siso-ecosystem:packages/finops-os/money-harsh-harness.ts"
           ]
         },
         {
@@ -1302,13 +1327,17 @@
           "id": "deliverability",
           "name": "Email authentication and deliverability",
           "owner": "comms-inbox-client-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/comms-gate/mail-auth-check.ts"
+          ]
         },
         {
           "id": "notifications",
           "name": "Notification preference and delivery",
           "owner": "comms-inbox-client-os",
-          "evidence": []
+          "evidence": [
+            "siso-ecosystem:packages/comms-gate/receipt-reconciler.ts"
+          ]
         },
         {
           "id": "support",
@@ -1328,7 +1357,8 @@
           "owner": "comms-inbox-client-os",
           "evidence": [
             "siso-ecosystem:packages/llm-fence",
-            "siso-ecosystem:packages/approvals"
+            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/comms-gate/human-send-wall.ts"
           ]
         }
       ],
@@ -1336,7 +1366,7 @@
         "level": 3,
         "label": "partly in code",
         "subdomains": 7,
-        "with_runnable_evidence": 1
+        "with_runnable_evidence": 3
       },
       "blindspots": [
         "No public check covers SPF, DKIM, DMARC alignment and one-click unsubscribe together.",
@@ -1418,7 +1448,8 @@
           "owner": "knowledge-research-compiler-os",
           "evidence": [
             "great-library:engines/library/library.py",
-            "great-library:docs/receipts/library-bench.json"
+            "great-library:docs/receipts/library-bench.json",
+            "great-library:engines/library/hybrid_index.py"
           ]
         },
         {
@@ -1448,14 +1479,18 @@
           "evidence": [
             "siso-ecosystem:packages/scar-promote",
             "siso-ecosystem:packages/trace-compile",
-            "great-library:engines/clean-room-compiler"
+            "great-library:engines/clean-room-compiler",
+            "agent-os:work/rinse_queue/queue.py",
+            "agent-os:work/rinse_queue/failure_to_gate.py"
           ]
         },
         {
           "id": "source-freshness",
           "name": "Source change and freshness",
           "owner": "knowledge-research-compiler-os",
-          "evidence": []
+          "evidence": [
+            "great-library:engines/library/graft_drift.py"
+          ]
         },
         {
           "id": "coverage",
@@ -1463,15 +1498,16 @@
           "owner": "knowledge-research-compiler-os",
           "evidence": [
             "great-library:catalogs/os-coverage-map",
-            "great-library:engines/library/os_map_audit.py"
+            "great-library:engines/library/os_map_audit.py",
+            "great-library:engines/library/frontier_radar.py"
           ]
         }
       ],
       "current_maturity": {
-        "level": 3,
-        "label": "partly in code",
+        "level": 4,
+        "label": "code in every subdomain",
         "subdomains": 7,
-        "with_runnable_evidence": 6
+        "with_runnable_evidence": 7
       },
       "blindspots": [
         "Most shards have no recorded caller, so research runs ahead of use.",
@@ -1661,7 +1697,8 @@
           "name": "Skills and signed packs",
           "owner": "agent-eval-factory-os",
           "evidence": [
-            "agent-os:runtime/skills"
+            "agent-os:runtime/skills",
+            "agent-os:work/skill_guard/scanner.py"
           ]
         },
         {
@@ -1678,7 +1715,9 @@
           "name": "Evaluations and regression sets",
           "owner": "agent-eval-factory-os",
           "evidence": [
-            "agent-os:work/evals"
+            "agent-os:work/evals",
+            "agent-os:work/rinse_queue/queue.py",
+            "agent-os:work/rinse_queue/failure_to_gate.py"
           ]
         },
         {
