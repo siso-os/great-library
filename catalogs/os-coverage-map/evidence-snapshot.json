@@ -17,12 +17,16 @@
         "work/lander",
         "work/rinse_queue",
         "work/skill_guard",
+        "work/taint_guard",
         "work/task-os",
+        "work/task_grants",
         "work/token-meter"
       ],
       "paths": [
         "bin/check-repo.py",
         "bin/ci-proof-plan.py",
+        "bin/siso-fleet-watchdog",
+        "bin/siso-scar",
         "fleet/bin/siso-gateway-codemode.mjs",
         "fleet/bin/siso-route",
         "fleet/bin/siso-spawn",
@@ -35,9 +39,11 @@
         "fleet/tools/poteto/pass-k.mjs",
         "fleet/tools/weave-merge/json-merge.ts",
         "fleet/tools/workflow_chain/chain.py",
+        "fleet/watchdog.py",
         "runtime/hooks/hooks/checkpoint.mjs",
         "runtime/hooks/hooks/command-group.mjs",
         "runtime/hooks/hooks/lead-memory.mjs",
+        "runtime/hooks/hooks/scar-distill.mjs",
         "runtime/hooks/hooks/ui-kit.mjs",
         "runtime/outcomes/receipt.py",
         "work/evals/contract.json",
@@ -50,9 +56,10 @@
         "work/rinse_queue/failure_to_gate.py",
         "work/rinse_queue/queue.py",
         "work/skill_guard/scanner.py",
+        "work/task_grants/grants.py",
         "work/token-meter/src/ledger.mjs"
       ],
-      "revision": "4f874a3b747981c735d15ca32a04cd736ffe2f4c"
+      "revision": "4c6f450f0a91101e01a9cd283dcdee82862dab05"
     },
     "bedrock-machine": {
       "dirs": [
@@ -64,23 +71,32 @@
       ],
       "paths": [
         "bin/siso-alert-doctor",
+        "bin/siso-autonomic",
         "bin/siso-disk",
         "bin/siso-expiry-check",
         "bin/siso-machine-doctor",
+        "bin/siso-patch-edge",
         "bin/siso-vault-serve",
         "core/disk_os/archive.py",
+        "core/disk_os/autonomic.py",
         "core/disk_os/capacity.py",
         "core/disk_os/cgroup_swap_guard.py",
         "core/disk_os/cgroup_walls.py",
         "core/disk_os/cow_invariants.py",
         "core/disk_os/dedupe.py",
         "core/disk_os/expiry_inventory.py",
+        "core/disk_os/patch_and_edge.py",
         "core/disk_os/pg_plan/out_of_band_alert.py",
+        "core/disk_os/release_receiver/ed25519.py",
         "core/disk_os/restore_drill.py",
         "core/disk_os/sre_guards.py",
-        "core/disk_os/sre_live_collect.py"
+        "core/disk_os/sre_live_collect.py",
+        "core/disk_os/telemetry.py",
+        "core/disk_os/tmpwatch.py",
+        "ops/client_enroll.py",
+        "ops/client_health.py"
       ],
-      "revision": "3bf476ecac31930d391f5e1818275a2b80981dd8"
+      "revision": "960e7b87b87c0c5d5c189884d6091dc9628f706d"
     },
     "siso-ecosystem": {
       "dirs": [
@@ -134,6 +150,7 @@
         "packages/wiring-gate"
       ],
       "paths": [
+        "bin/audit/operations.ts",
         "bin/siso-provenance.ts",
         "corpus/CANON-PILLARS.json",
         "packages/ci/bisect.ts",
@@ -142,6 +159,9 @@
         "packages/comms-gate/human-send-wall.ts",
         "packages/comms-gate/mail-auth-check.ts",
         "packages/comms-gate/receipt-reconciler.ts",
+        "packages/comms-gate/support-meeting-gate.ts",
+        "packages/compliance-os/accessibility-gate.ts",
+        "packages/compliance-os/breach-notice-gate.ts",
         "packages/compliance-os/consent-audit.ts",
         "packages/compliance-os/erasure-proof.ts",
         "packages/compliance-os/schema-pii-map.ts",
@@ -151,8 +171,11 @@
         "packages/compound/stop-gate.ts",
         "packages/contract/capability.ts",
         "packages/contract/policy-rls.ts",
+        "packages/db/data-quality-contracts.ts",
         "packages/db/grants-matrix-check.ts",
         "packages/db/pg-pool-daemon.ts",
+        "packages/db/replication-failover.ts",
+        "packages/db/sync-offline-gate.ts",
         "packages/deploy/traced-cache.ts",
         "packages/dst/every-stop.ts",
         "packages/dst/explore.ts",
@@ -164,6 +187,8 @@
         "packages/finops-os/budget-circuit-breaker.ts",
         "packages/finops-os/fx-ledger-checks.ts",
         "packages/finops-os/money-harsh-harness.ts",
+        "packages/finops-os/revenue-close-gate.ts",
+        "packages/finops-os/tax-einvoice-gate.ts",
         "packages/fleet/bin/wiring-audit.ts",
         "packages/flywheel/bin/siso-curator-gate.ts",
         "packages/flywheel/bin/siso-next-work.ts",
@@ -180,13 +205,17 @@
         "packages/healer/index.ts",
         "packages/healer/mask.ts",
         "packages/host/cap-box.ts",
+        "packages/host/incident-packet.ts",
         "packages/host/shared-cas-layer.ts",
+        "packages/host/slo-engine.ts",
         "packages/identity-os/auth-modern-checks.ts",
         "packages/identity-os/key-rotation.ts",
         "packages/identity-os/offboard-contract.ts",
         "packages/identity-os/principal-route-matrix.ts",
+        "packages/kit/bin/siso-lifecycle-gate.ts",
         "packages/kit/crater-consumers.ts",
         "packages/kit/provenance-gate.ts",
+        "packages/kit/release-lifecycle.ts",
         "packages/llm-fence/index.ts",
         "packages/radar/license-deny.api.ts",
         "packages/radar/src/judge.ts",
@@ -214,16 +243,27 @@
         "packages/testloop/warpclock.ts",
         "packages/think/fixtures/seed-problem-taxonomy.json",
         "packages/think/prompt-infra.ts",
+        "packages/trace-compile/compiler.ts",
         "packages/trace-compile/def-use.ts",
         "packages/trace-compile/trace-lock.ts",
         "packages/truth/bin/siso-mutants-on-diff.ts",
         "packages/truth/bin/siso-pay-drill.ts",
         "packages/truth/bin/siso-sign-in-drill.ts",
+        "packages/truth/fault-injection.ts",
+        "packages/truth/product-integrity.ts",
         "packages/vaccines/bin/siso-scar-guards.ts",
         "packages/vault/promote.ts",
-        "packages/wiring-gate/unwired-ferraris.ts"
+        "packages/wiring-gate/unwired-ferraris.ts",
+        "packs/business-starter/packs/discovery-intake.ts",
+        "packs/business-starter/store/booking-adapter.ts",
+        "packs/business-starter/store/growth/product-analytics-adapter.ts",
+        "packs/business-starter/store/revenue/commerce-adapter.ts",
+        "packs/business-starter/store/revenue/crm-adapter.ts",
+        "packs/business-starter/store/revenue/invoicing-adapter.ts",
+        "packs/business-starter/store/support-inbox-adapter.ts",
+        "packs/business-starter/store/whatsapp-inbox-adapter.ts"
       ],
-      "revision": "723aeaee6488d2261f78ff5b1e67bc439fb32622"
+      "revision": "d507ac5b4d817d2fc17aec2919736127a3c1f913"
     }
   },
   "schema": "siso.os-map-snapshot/1"
