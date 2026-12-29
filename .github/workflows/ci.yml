@@ -118,6 +118,7 @@ jobs:
         run: |
           python3 -B engines/library/emit_site_facts.py --check
           python3 -B web/build.py --check
+          node engines/library/bin/siso-library-frontdoor.mjs --check
       - name: Cache pinned public inspection contract
         id: inspection-contract-cache
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

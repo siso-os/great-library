@@ -226,6 +226,7 @@
         "docs"
       ],
       "changed": [
+        "Original offline front-door live counter and relative dead-link gate (`engines/library/bin/siso-library-frontdoor.mjs`) plus planted-fault tests.",
         "Original offline query CLI ranks frontier and architecture shards and checks their citations against the repository licence allowlist. No upstream code imported.",
         "The 2026-12-29 sweep across 135 repositories added 44 public frontier shards and merged 19 frontier and 4 architecture inputs. The two DISTILL-LEDGER.jsonl files pin all 67 inputs by SHA-256. The collector retained 815 existing reasoning bullets and added 294. Only public summaries and references were collected.",
         "The 2026-12-29 public legacy harvest added 56 frontier shards and enriched 25 frontier shards and the architecture VOID contract. Each shelf's DISTILL-LEDGER.jsonl records the original SHA-256 hashes. The collector retained distinct reasoning and evidence, and the shelf indexes and backlog were regenerated.",
