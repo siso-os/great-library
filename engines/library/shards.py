@@ -88,14 +88,16 @@ def load(directory, now=None):
     if not seen:
         raise ValueError("no shards")
     graveyard = {}
-    for line in (directory / "graveyard.jsonl").read_text().splitlines():
-        item = json.loads(line, object_pairs_hook=unique)
-        if not isinstance(item, dict) or not isinstance(item.get("id"), str) or item["id"] in graveyard:
-            raise ValueError("missing or duplicate graveyard id")
-        fields = ("id", "cut_reason", "graveyard_ref", "title", "pillar", "sub_pillar", "kind")
-        if set(item) - set(fields) or any(schema.errors(v, CONTRACT["properties"][k]) for k, v in item.items()):
-            raise ValueError("invalid graveyard entry")
-        graveyard[item["id"]] = (item.get("cut_reason"), item.get("graveyard_ref"))
+    graveyard_path = directory / "graveyard.jsonl"
+    if graveyard_path.exists():
+        for line in graveyard_path.read_text().splitlines():
+            item = json.loads(line, object_pairs_hook=unique)
+            if not isinstance(item, dict) or not isinstance(item.get("id"), str) or item["id"] in graveyard:
+                raise ValueError("missing or duplicate graveyard id")
+            fields = ("id", "cut_reason", "graveyard_ref", "title", "pillar", "sub_pillar", "kind")
+            if set(item) - set(fields) or any(schema.errors(v, CONTRACT["properties"][k]) for k, v in item.items()):
+                raise ValueError("invalid graveyard entry")
+            graveyard[item["id"]] = (item.get("cut_reason"), item.get("graveyard_ref"))
     if graveyard != retired:
         raise ValueError("graveyard.jsonl must match cut ids, reasons and references")
     return active

@@ -121,6 +121,8 @@ def graveyard_updates(directory, original, records):
                 raise ValueError("conflicting graveyard entry")
             continue
         additions.append({k: row[k] for k in fields})
+    if not additions:
+        return {}
     return append_jsonl(path, additions)
 
 
