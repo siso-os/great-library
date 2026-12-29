@@ -60,7 +60,7 @@ Counted 2026-12-28 by `engines/library/holdings.py` in [Great Library](https://g
 | [Industries studied](https://library.sisolabs.space/industries/) | How a trade works and where software is missing | 29 industries. A full workflow exists for only some |
 | [AI models](https://models.sisolabs.space/) | Which model to buy and at what price | 1,446 models tested, 735 priced |
 | [Agent tools and lessons](https://agents.sisolabs.space/) | What works when agents do the work | 156 tools judged, 62 answers |
-| [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/2f6c72cc5805030b5deb688044a4294c827d2474/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
+| [Bedrock's scars](https://github.com/siso-os/siso-ecosystem/blob/ad465b4251ffade4479137c6e82e5ca28a39e340/SCARS.json) | Mistakes already made, each turned into a lesson | 45 scars, 27 enforced rules |
 | [Architecture patterns](https://github.com/siso-os/great-library/tree/main/catalogs/architecture-patterns) | Which contract to use and how to test it | 15 patterns |
 | [Frontier patterns](https://github.com/siso-os/great-library/tree/main/catalogs/frontier-patterns) | Which proposals to test across the four pillars | 174 shards |
 | [God Questions](https://github.com/siso-os/great-library/tree/main/catalogs/god-questions) | What is still unsolved in engineering | 809 questions |
@@ -157,7 +157,7 @@ python3 -m unittest discover -s engines/library/tests
 python3 -m unittest discover -s engines -p 'test_*.py'
 ```
 
-Every PR runs [Bedrock v3.42.1](https://github.com/siso-os/siso-ecosystem/tree/2f6c72cc5805030b5deb688044a4294c827d2474/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce the job with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here. Stage new shards first.
+Every PR runs [Bedrock v3.43.0](https://github.com/siso-os/siso-ecosystem/tree/ad465b4251ffade4479137c6e82e5ca28a39e340/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce the job with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here. Stage new shards first.
 
 Code and schemas are [MIT](LICENSE). Product names in the UI Hub looks belong to their owners, who have not endorsed this ([notice](catalogs/ui-hub/NOTICE)).
 **SISO®** and **SISO Labs®** are trademarks of SISO Labs.
