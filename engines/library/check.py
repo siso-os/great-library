@@ -20,7 +20,7 @@ import schema  # noqa: E402
 
 ROOT_FILES = {"README.md", "LICENSE", "AGENTS.md", "SOURCES.json", "layers.json", ".gitignore", "site-facts.json",
               "ECOSYSTEM.json", "bedrock-ci.json", "wiring-gate.config.json"}
-FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive"}
+FOLDERS = {"schemas", "catalogs", "engines", "web", "docs", "_archive", "arena"}
 SHELVES = {
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
     "architecture-patterns", "frontier-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas", "vertical-atlas",
@@ -90,7 +90,7 @@ def leaks(text, deny=()):
 
 def check_layout(root, files):
     tops = {p.split("/")[0] for p in files if "/" in p and not p.startswith(".github/")}
-    found = [f"{t}/ is not one of the six folders" for t in sorted(tops - FOLDERS)]
+    found = [f"{t}/ is not one of the seven folders" for t in sorted(tops - FOLDERS)]
     found += [f"{t}/ is missing" for t in sorted(FOLDERS - tops)]
     loose = {p for p in files if "/" not in p}
     found += [f"{p} does not belong at the top" for p in sorted(loose - ROOT_FILES)]
@@ -111,7 +111,7 @@ def check_layers(root, files):
         top = p.split("/")[0]
         if Path(p).suffix not in CODE or top == "docs":
             continue
-        if top in {"schemas", "_archive"} or (top == "catalogs" and not p.startswith(allowed)):
+        if top in {"schemas", "_archive", "arena"} or (top == "catalogs" and not p.startswith(allowed)):
             found.append(f"{p}: {top}/ holds no code")
             continue
         text = (root / p).read_text()

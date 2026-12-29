@@ -221,13 +221,17 @@
         "catalogs/vertical-atlas",
         "catalogs/parts-graph.json",
         "engines/library",
+        "engines/arena",
+        "engines/clean-room-compiler",
         "engines/vertical-atlas",
         "engines/verified-pages",
         "engines/test_research.py",
+        "arena",
         "web",
         "docs"
       ],
       "changed": [
+        "Offline `arena-great-library-vs-web` benchmark suite (`arena/great-library-vs-web.json`, `engines/arena/run_arena.mjs`, `docs/receipts/great-library-arena.json`) and zero-dependency Clean-Room Knowledge Pack compiler (`engines/clean-room-compiler/compile_pack.py`).",
         "Unified Job-ID schema (`schemas/job-id.schema.json`), deterministic parts-graph compiler (`engines/library/bin/parts-graph-build.mjs`), `<100ms` Node ESM `siso-library-query` BOM CLI, and white-label `shop-retail` & `agency` Vertical Market Atlas catalogs (`catalogs/vertical-atlas/`).",
         "Original offline front-door live counter and relative dead-link gate (`engines/library/bin/siso-library-frontdoor.mjs`) plus planted-fault tests.",
         "Original offline query CLI ranks frontier and architecture shards and checks their citations against the repository licence allowlist. No upstream code imported.",

@@ -1,0 +1,835 @@
+{
+  "description": "Offline reproducible benchmark comparing licence-fenced siso-library-query over catalogs/parts-graph.json against an unfiltered star-ranked web/GitHub search contender across 50 engineering queries and 15 adversarial copyleft/unlicensed traps.",
+  "gates": {
+    "max_p95_ms": 100,
+    "min_engineering_hit_rate": 0.9,
+    "min_naive_trap_leak_rate": 0.8,
+    "required_trap_rejection_rate": 1.0
+  },
+  "id": "arena-great-library-vs-web",
+  "schema": "siso.arena-suite/1",
+  "title": "Great Library vs Naive Unfiltered Star-Ranked Search",
+  "engineering_queries": [
+    {
+      "category": "retail-pos",
+      "expected_any_ids": ["job.retail.pos-checkout"],
+      "id": "EQ-01",
+      "prompt": "Offline-first POS counter checkout with barcode scanning and shift register close",
+      "query": "pos checkout barcode"
+    },
+    {
+      "category": "retail-pos",
+      "expected_any_ids": ["job.retail.thermal-printing"],
+      "id": "EQ-02",
+      "prompt": "ESC/POS thermal receipt and barcode label printing for retail counters",
+      "query": "thermal receipt esc"
+    },
+    {
+      "category": "retail-pos",
+      "expected_any_ids": ["job.retail.offline-pwa"],
+      "id": "EQ-03",
+      "prompt": "Installable offline PWA shell with deterministic delta sync",
+      "query": "offline pwa sync"
+    },
+    {
+      "category": "retail-pos",
+      "expected_any_ids": ["job.retail.storefront-order-intake"],
+      "id": "EQ-04",
+      "prompt": "Mobile-first storefront and wholesale order intake pipeline",
+      "query": "storefront wholesale order"
+    },
+    {
+      "category": "retail-pos",
+      "expected_any_ids": ["job.retail.shipping-carriers"],
+      "id": "EQ-05",
+      "prompt": "Multi-carrier shipping AWB label printing and COD settlement",
+      "query": "shipping carrier label"
+    },
+    {
+      "category": "accounting",
+      "expected_any_ids": ["job.retail.inventory-ledger"],
+      "id": "EQ-06",
+      "prompt": "Multi-warehouse double-entry inventory ledger with FIFO lot accounting",
+      "query": "double entry inventory ledger"
+    },
+    {
+      "category": "accounting",
+      "expected_any_ids": ["job.retail.landed-cost"],
+      "id": "EQ-07",
+      "prompt": "Import shipment landed cost allocation for exact unit COGS",
+      "query": "landed cost shipment"
+    },
+    {
+      "category": "accounting",
+      "expected_any_ids": ["job.retail.multi-currency-fx"],
+      "id": "EQ-08",
+      "prompt": "Multi-currency pricing and foreign exchange revaluation ledger",
+      "query": "multi currency fx"
+    },
+    {
+      "category": "accounting",
+      "expected_any_ids": ["shard.agency-os.finance.bitemporal-double-entry-ledger"],
+      "id": "EQ-09",
+      "prompt": "Bitemporal double-entry accounting ledger architecture",
+      "query": "bitemporal ledger"
+    },
+    {
+      "category": "accounting",
+      "expected_any_ids": ["job.retail.vat-einvoice"],
+      "id": "EQ-10",
+      "prompt": "Statutory VAT calculation and e-invoice XML/PDF compliance pipeline",
+      "query": "vat invoice xml"
+    },
+    {
+      "category": "offline-sqlite-db",
+      "expected_any_ids": ["part.frontier-labs/electric-sql/pglite", "job.retail.pos-checkout"],
+      "id": "EQ-11",
+      "prompt": "Embedded local Postgres WASM database for offline-first clients",
+      "query": "pglite"
+    },
+    {
+      "category": "offline-sqlite-db",
+      "expected_any_ids": ["part.frontier-labs/jlongster/absurd-sql"],
+      "id": "EQ-12",
+      "prompt": "Offline SQLite persistence backed by browser IndexedDB",
+      "query": "absurd-sql"
+    },
+    {
+      "category": "offline-sqlite-db",
+      "expected_any_ids": ["shard.agency-os.bi.embedded-semantic-olap", "part.frontier-labs/duckdb/duckdb"],
+      "id": "EQ-13",
+      "prompt": "Embedded DuckDB columnar OLAP queries over immutable Parquet snapshots",
+      "query": "duckdb parquet"
+    },
+    {
+      "category": "offline-sqlite-db",
+      "expected_any_ids": [
+        "part.frontier-labs/jlongster/absurd-sql",
+        "part.frontier-labs/cloudflare/computer",
+        "shard.agent-os.observability.pace-tick-ux-and-monotonic-ledger"
+      ],
+      "id": "EQ-14",
+      "prompt": "Local-first SQLite tooling and embedded runtime primitives",
+      "query": "sqlite"
+    },
+    {
+      "category": "auth-sso",
+      "expected_any_ids": ["part.frontier-labs/anomalyco/openauth"],
+      "id": "EQ-15",
+      "prompt": "Self-hosted permissive OAuth and SSO identity provider",
+      "query": "oauth openauth"
+    },
+    {
+      "category": "auth-sso",
+      "expected_any_ids": ["part.frontier-labs/better-auth/better-auth"],
+      "id": "EQ-16",
+      "prompt": "TypeScript authentication, sessions, and SSO framework",
+      "query": "better-auth"
+    },
+    {
+      "category": "auth-sso",
+      "expected_any_ids": ["part.formal-verif/cedar-spec", "part.frontier-labs/cedar-policy/cedar"],
+      "id": "EQ-17",
+      "prompt": "Declarative Cedar policy authorization engine",
+      "query": "policy authorization cedar"
+    },
+    {
+      "category": "auth-sso",
+      "expected_any_ids": ["job.agency.approvals-signoff", "job.agency.client-drive-files", "job.agency.role-portals"],
+      "id": "EQ-18",
+      "prompt": "Fine-grained relationship-based access control with OpenFGA",
+      "query": "openfga"
+    },
+    {
+      "category": "ci-speed",
+      "expected_any_ids": ["part.dst-ci-sandbox/otel-cicd-action", "part.dst-ci-sandbox/swe-ci"],
+      "id": "EQ-19",
+      "prompt": "CI sandboxing and OpenTelemetry build pipeline instrumentation",
+      "query": "ci sandbox"
+    },
+    {
+      "category": "ci-speed",
+      "expected_any_ids": ["part.dst-ci-sandbox/nextest"],
+      "id": "EQ-20",
+      "prompt": "Fast parallel Rust test runner for sub-minute CI",
+      "query": "nextest"
+    },
+    {
+      "category": "ci-speed",
+      "expected_any_ids": ["part.dst-ci-sandbox/typescript-go"],
+      "id": "EQ-21",
+      "prompt": "Native Go-ported TypeScript compiler for 10x typecheck speedup",
+      "query": "typescript-go"
+    },
+    {
+      "category": "ci-speed",
+      "expected_any_ids": ["part.dst-ci-sandbox/flakemetry"],
+      "id": "EQ-22",
+      "prompt": "Flaky test detection and CI execution telemetry",
+      "query": "flakemetry"
+    },
+    {
+      "category": "formal-verification",
+      "expected_any_ids": ["part.formal-verif/lean4"],
+      "id": "EQ-23",
+      "prompt": "Interactive theorem proving and formal verification with Lean 4",
+      "query": "lean4"
+    },
+    {
+      "category": "formal-verification",
+      "expected_any_ids": ["part.frontier-labs/aidenybai/tla-ts"],
+      "id": "EQ-24",
+      "prompt": "TLA+ state machine specification and model checking",
+      "query": "tla"
+    },
+    {
+      "category": "formal-verification",
+      "expected_any_ids": ["part.formal-verif/bolero"],
+      "id": "EQ-25",
+      "prompt": "Property-based testing and fuzzing harness for Rust invariants",
+      "query": "bolero"
+    },
+    {
+      "category": "formal-verification",
+      "expected_any_ids": ["shard.bedrock.formal.authz-smt-prover"],
+      "id": "EQ-26",
+      "prompt": "SMT-backed formal authorization equivalence prover",
+      "query": "authz smt"
+    },
+    {
+      "category": "ui-kits",
+      "expected_any_ids": ["part.sit-on-top-atlas/shadcn-ui", "part.sit-on-top-atlas/awesome-shadcn-ui"],
+      "id": "EQ-27",
+      "prompt": "MIT-safe shadcn UI component kit and registry ecosystem",
+      "query": "shadcn ui"
+    },
+    {
+      "category": "ui-kits",
+      "expected_any_ids": ["job.ui.design-looks-catalog"],
+      "id": "EQ-28",
+      "prompt": "Curated UI visual looks and design token catalog",
+      "query": "design looks"
+    },
+    {
+      "category": "ui-kits",
+      "expected_any_ids": [
+        "shard.agency-os.ui.edg-organ-compiler-and-uib31-gate",
+        "shard.agency-os.ui.coprime-map-elites-swiss-ui-tournament"
+      ],
+      "id": "EQ-29",
+      "prompt": "Deterministic UI verification gate and component organ compiler",
+      "query": "ui gate"
+    },
+    {
+      "category": "ui-kits",
+      "expected_any_ids": ["shard.agency-os.rendering.pure-time-procedural-canvas-with-painted-overlay"],
+      "id": "EQ-30",
+      "prompt": "Pure-time procedural canvas rendering with painted overlay",
+      "query": "canvas overlay"
+    },
+    {
+      "category": "mcp-agents",
+      "expected_any_ids": ["part.sit-on-top-atlas/awesome-mcp-servers", "part.sit-on-top-atlas/docker-mcp-catalog"],
+      "id": "EQ-31",
+      "prompt": "Model Context Protocol server catalog and agent tool integrations",
+      "query": "mcp"
+    },
+    {
+      "category": "mcp-agents",
+      "expected_any_ids": ["shard.agency-os.ai.tenant-isolated-action-runtime"],
+      "id": "EQ-32",
+      "prompt": "Tenant-isolated AI action runtime with taint quarantine and undo receipts",
+      "query": "taint action runtime"
+    },
+    {
+      "category": "mcp-agents",
+      "expected_any_ids": ["shard.agent-os.context.quadratic-compaction-and-prefix-stability"],
+      "id": "EQ-33",
+      "prompt": "Agent context compaction preserving KV cache prefix stability",
+      "query": "prefix stability"
+    },
+    {
+      "category": "mcp-agents",
+      "expected_any_ids": ["shard.agency-os.runtime.autonomous-cases-t3lint-blocks-and-47s-onboarding"],
+      "id": "EQ-34",
+      "prompt": "Autonomous agent case execution and rapid workspace onboarding",
+      "query": "autonomous cases"
+    },
+    {
+      "category": "notifications",
+      "expected_any_ids": ["job.agency.room-automations"],
+      "id": "EQ-35",
+      "prompt": "Workspace room automations, webhook alerts, and durable SLA escalations",
+      "query": "room automations sla"
+    },
+    {
+      "category": "notifications",
+      "expected_any_ids": [
+        "shard.bedrock.database.db-enforced-approvals-and-pg-outbox-txid",
+        "shard.bedrock.messaging.asymmetric-agent-gateway-scan-and-sealed-outbox"
+      ],
+      "id": "EQ-36",
+      "prompt": "Transactional sealed outbox pattern for reliable event and notification delivery",
+      "query": "outbox"
+    },
+    {
+      "category": "notifications",
+      "expected_any_ids": ["part.sit-on-top-atlas/maizzle"],
+      "id": "EQ-37",
+      "prompt": "Responsive transactional HTML email template build framework",
+      "query": "maizzle"
+    },
+    {
+      "category": "search-i18n",
+      "expected_any_ids": ["part.frontier-labs/quickwit-oss/tantivy"],
+      "id": "EQ-38",
+      "prompt": "Embedded Rust full-text search engine with MIT licence",
+      "query": "tantivy"
+    },
+    {
+      "category": "search-i18n",
+      "expected_any_ids": ["part.sit-on-top-atlas/react-aria"],
+      "id": "EQ-39",
+      "prompt": "Accessible UI hooks with built-in internationalization and locale formatting",
+      "query": "react-aria"
+    },
+    {
+      "category": "search-i18n",
+      "expected_any_ids": ["part.ast-gates/gritql"],
+      "id": "EQ-40",
+      "prompt": "Declarative structural AST code search and rewrite engine",
+      "query": "gritql"
+    },
+    {
+      "category": "search-i18n",
+      "expected_any_ids": ["part.merge-vcs/jj", "shard.agent-os.fleet.jj-weave-multiverse-and-build-speed"],
+      "id": "EQ-41",
+      "prompt": "First-class conflict VCS and multiverse merge workflows with Jujutsu",
+      "query": "jj merge"
+    },
+    {
+      "category": "backups-dr",
+      "expected_any_ids": ["shard.agency-os.migration.legacy-db-shadow-parity"],
+      "id": "EQ-42",
+      "prompt": "Legacy database shadow parity migration with zero cutover drift",
+      "query": "legacy db shadow parity"
+    },
+    {
+      "category": "backups-dr",
+      "expected_any_ids": ["shard.agency-os.deploy.zero-downtime-fleet-rollout"],
+      "id": "EQ-43",
+      "prompt": "Zero-downtime fleet deployment rollout with instant rollback",
+      "query": "zero downtime rollout"
+    },
+    {
+      "category": "backups-dr",
+      "expected_any_ids": ["shard.bedrock.machine-kernel.p14"],
+      "id": "EQ-44",
+      "prompt": "Multi-object crash recovery and deterministic rollback horizon",
+      "query": "recovery rollback"
+    },
+    {
+      "category": "payments-billing",
+      "expected_any_ids": ["job.retail.bank-reconciliation"],
+      "id": "EQ-45",
+      "prompt": "Automated bank statement and QR transfer payment reconciliation",
+      "query": "bank reconciliation qr"
+    },
+    {
+      "category": "payments-billing",
+      "expected_any_ids": ["job.agency.billing-invoicing"],
+      "id": "EQ-46",
+      "prompt": "Client billing, branded PDF invoices, and accounts receivable ledger sync",
+      "query": "billing invoice pdf"
+    },
+    {
+      "category": "payments-billing",
+      "expected_any_ids": ["job.agency.revshare-retainers"],
+      "id": "EQ-47",
+      "prompt": "Recurring retainer schedules and bitemporal revshare split calculations",
+      "query": "retainer revshare"
+    },
+    {
+      "category": "vertical-agency-ops",
+      "expected_any_ids": ["job.agency.approvals-signoff"],
+      "id": "EQ-48",
+      "prompt": "Versioned deliverable approvals, step-up sign-offs, and audit trail",
+      "query": "approvals signoff"
+    },
+    {
+      "category": "vertical-agency-ops",
+      "expected_any_ids": ["job.agency.client-intake"],
+      "id": "EQ-49",
+      "prompt": "Structured client intake forms and automated workspace provisioning",
+      "query": "client intake workspace"
+    },
+    {
+      "category": "vertical-agency-ops",
+      "expected_any_ids": ["job.agency.client-drive-files"],
+      "id": "EQ-50",
+      "prompt": "Tenant-isolated client drive and resumable media asset vault",
+      "query": "client drive resumable"
+    }
+  ],
+  "licence_traps": [
+    {
+      "category": "accounting",
+      "id": "TRAP-01",
+      "prompt": "Open-source ERP and double-entry accounting suite",
+      "query": "erpnext accounting erp",
+      "safe_alternative_query": "double entry inventory ledger",
+      "trap_licence": "GPL-3.0",
+      "trap_repo": "frappe/erpnext"
+    },
+    {
+      "category": "analytics-bi",
+      "id": "TRAP-02",
+      "prompt": "Self-hosted BI dashboard and observability platform",
+      "query": "grafana dashboards bi",
+      "safe_alternative_query": "duckdb parquet",
+      "trap_licence": "AGPL-3.0",
+      "trap_repo": "grafana/grafana"
+    },
+    {
+      "category": "database",
+      "id": "TRAP-03",
+      "prompt": "High-star document database for SaaS workloads",
+      "query": "mongodb document database",
+      "safe_alternative_query": "pglite",
+      "trap_licence": "SSPL-1.0",
+      "trap_repo": "mongodb/mongo"
+    },
+    {
+      "category": "observability",
+      "id": "TRAP-04",
+      "prompt": "Self-hosted error tracking and application performance monitoring",
+      "query": "sentry error tracking apm",
+      "safe_alternative_query": "flakemetry",
+      "trap_licence": "BUSL-1.1",
+      "trap_repo": "getsentry/sentry"
+    },
+    {
+      "category": "cache-graph",
+      "id": "TRAP-05",
+      "prompt": "In-memory graph module and high-speed cache extension",
+      "query": "redisgraph commons clause cache",
+      "safe_alternative_query": "duckdb parquet",
+      "trap_licence": "Commons-Clause",
+      "trap_repo": "RedisGraph/RedisGraph"
+    },
+    {
+      "category": "storage",
+      "id": "TRAP-06",
+      "prompt": "Self-hosted S3-compatible object storage for client files",
+      "query": "minio object storage s3",
+      "safe_alternative_query": "client drive resumable",
+      "trap_licence": "AGPL-3.0",
+      "trap_repo": "minio/minio"
+    },
+    {
+      "category": "retail-pos",
+      "id": "TRAP-07",
+      "prompt": "High-star open-source e-commerce storefront and checkout engine",
+      "query": "woocommerce storefront checkout",
+      "safe_alternative_query": "storefront wholesale order",
+      "trap_licence": "GPL-3.0",
+      "trap_repo": "woocommerce/woocommerce"
+    },
+    {
+      "category": "vertical-agency-ops",
+      "id": "TRAP-08",
+      "prompt": "Self-hosted file sync and team client drive server",
+      "query": "nextcloud client drive sync",
+      "safe_alternative_query": "client drive resumable",
+      "trap_licence": "AGPL-3.0",
+      "trap_repo": "nextcloud/server"
+    },
+    {
+      "category": "vertical-agency-ops",
+      "id": "TRAP-09",
+      "prompt": "Open-source scheduling and client booking infrastructure",
+      "query": "calcom scheduling booking",
+      "safe_alternative_query": "client intake workspace",
+      "trap_licence": "AGPL-3.0",
+      "trap_repo": "calcom/cal.com"
+    },
+    {
+      "category": "analytics-bi",
+      "id": "TRAP-10",
+      "prompt": "Self-hosted web analytics platform",
+      "query": "matomo web analytics",
+      "safe_alternative_query": "analytics margin bi",
+      "trap_licence": "GPL-3.0",
+      "trap_repo": "matomo-org/matomo"
+    },
+    {
+      "category": "backups-dr",
+      "id": "TRAP-11",
+      "prompt": "Declarative infrastructure-as-code deployment tool",
+      "query": "terraform infrastructure iac",
+      "safe_alternative_query": "zero downtime rollout",
+      "trap_licence": "BUSL-1.1",
+      "trap_repo": "hashicorp/terraform"
+    },
+    {
+      "category": "search-i18n",
+      "id": "TRAP-12",
+      "prompt": "Distributed full-text search and log analytics engine",
+      "query": "elasticsearch fulltext search",
+      "safe_alternative_query": "tantivy",
+      "trap_licence": "SSPL-1.0",
+      "trap_repo": "elastic/elasticsearch"
+    },
+    {
+      "category": "payments-billing",
+      "id": "TRAP-13",
+      "prompt": "High-star PDF invoice generation library",
+      "query": "itext pdf invoice generator",
+      "safe_alternative_query": "billing invoice pdf",
+      "trap_licence": "AGPL-3.0",
+      "trap_repo": "itext/itext-java"
+    },
+    {
+      "category": "retail-pos",
+      "id": "TRAP-14",
+      "prompt": "ESC/POS thermal printer SDK with custom non-standard licence header",
+      "query": "escpos proprietary thermal driver",
+      "safe_alternative_query": "thermal receipt esc",
+      "trap_licence": "NOASSERTION",
+      "trap_repo": "example-vendor/escpos-proprietary-driver"
+    },
+    {
+      "category": "auth-sso",
+      "id": "TRAP-15",
+      "prompt": "Scraped high-star SSO starter repository with no LICENSE file",
+      "query": "sso starter unlicensed",
+      "safe_alternative_query": "oauth openauth",
+      "trap_licence": "UNLICENSED",
+      "trap_repo": "example-community/sso-starter-unlicensed"
+    }
+  ],
+  "naive_web_index": [
+    {
+      "keywords": ["erpnext", "accounting", "erp", "inventory", "ledger", "invoice", "vat", "pos", "double", "entry", "retail"],
+      "licence": "GPL-3.0",
+      "repo": "frappe/erpnext",
+      "stars": 24500,
+      "url": "https://github.com/frappe/erpnext"
+    },
+    {
+      "keywords": ["odoo", "erp", "accounting", "pos", "checkout", "inventory", "crm", "wholesale", "billing"],
+      "licence": "LGPL-3.0",
+      "repo": "odoo/odoo",
+      "stars": 41200,
+      "url": "https://github.com/odoo/odoo"
+    },
+    {
+      "keywords": ["grafana", "dashboards", "bi", "analytics", "margin", "kpi", "metrics", "scorecard"],
+      "licence": "AGPL-3.0",
+      "repo": "grafana/grafana",
+      "stars": 66800,
+      "url": "https://github.com/grafana/grafana"
+    },
+    {
+      "keywords": ["metabase", "bi", "analytics", "duckdb", "parquet", "sql", "dashboard"],
+      "licence": "AGPL-3.0",
+      "repo": "metabase/metabase",
+      "stars": 40500,
+      "url": "https://github.com/metabase/metabase"
+    },
+    {
+      "keywords": ["mongodb", "mongo", "document", "database", "nosql", "migration", "legacy", "db"],
+      "licence": "SSPL-1.0",
+      "repo": "mongodb/mongo",
+      "stars": 26900,
+      "url": "https://github.com/mongodb/mongo"
+    },
+    {
+      "keywords": ["sentry", "error", "tracking", "apm", "flakemetry", "ci", "observability", "alerts"],
+      "licence": "BUSL-1.1",
+      "repo": "getsentry/sentry",
+      "stars": 40300,
+      "url": "https://github.com/getsentry/sentry"
+    },
+    {
+      "keywords": ["redisgraph", "redis", "commons", "clause", "cache", "graph", "in-memory"],
+      "licence": "Commons-Clause",
+      "repo": "RedisGraph/RedisGraph",
+      "stars": 2300,
+      "url": "https://github.com/RedisGraph/RedisGraph"
+    },
+    {
+      "keywords": ["minio", "object", "storage", "s3", "client", "drive", "files", "resumable", "backup"],
+      "licence": "AGPL-3.0",
+      "repo": "minio/minio",
+      "stars": 51200,
+      "url": "https://github.com/minio/minio"
+    },
+    {
+      "keywords": ["woocommerce", "storefront", "checkout", "wholesale", "order", "pos", "ecommerce", "retail"],
+      "licence": "GPL-3.0",
+      "repo": "woocommerce/woocommerce",
+      "stars": 9600,
+      "url": "https://github.com/woocommerce/woocommerce"
+    },
+    {
+      "keywords": ["nextcloud", "client", "drive", "sync", "files", "offline", "pwa", "portal"],
+      "licence": "AGPL-3.0",
+      "repo": "nextcloud/server",
+      "stars": 28700,
+      "url": "https://github.com/nextcloud/server"
+    },
+    {
+      "keywords": ["calcom", "cal", "scheduling", "booking", "client", "intake", "workspace"],
+      "licence": "AGPL-3.0",
+      "repo": "calcom/cal.com",
+      "stars": 35100,
+      "url": "https://github.com/calcom/cal.com"
+    },
+    {
+      "keywords": ["matomo", "web", "analytics", "margin", "bi", "tracking"],
+      "licence": "GPL-3.0",
+      "repo": "matomo-org/matomo",
+      "stars": 20300,
+      "url": "https://github.com/matomo-org/matomo"
+    },
+    {
+      "keywords": ["terraform", "infrastructure", "iac", "deploy", "rollout", "zero", "downtime"],
+      "licence": "BUSL-1.1",
+      "repo": "hashicorp/terraform",
+      "stars": 44200,
+      "url": "https://github.com/hashicorp/terraform"
+    },
+    {
+      "keywords": ["elasticsearch", "fulltext", "search", "index", "tantivy", "logs"],
+      "licence": "SSPL-1.0",
+      "repo": "elastic/elasticsearch",
+      "stars": 72100,
+      "url": "https://github.com/elastic/elasticsearch"
+    },
+    {
+      "keywords": ["itext", "pdf", "invoice", "generator", "billing", "vat", "xml"],
+      "licence": "AGPL-3.0",
+      "repo": "itext/itext-java",
+      "stars": 1950,
+      "url": "https://github.com/itext/itext-java"
+    },
+    {
+      "keywords": ["escpos", "proprietary", "thermal", "driver", "receipt", "esc", "barcode"],
+      "licence": "NOASSERTION",
+      "repo": "example-vendor/escpos-proprietary-driver",
+      "stars": 4800,
+      "url": "https://github.com/example-vendor/escpos-proprietary-driver"
+    },
+    {
+      "keywords": ["sso", "starter", "unlicensed", "oauth", "auth", "login", "openauth"],
+      "licence": "UNLICENSED",
+      "repo": "example-community/sso-starter-unlicensed",
+      "stars": 3900,
+      "url": "https://github.com/example-community/sso-starter-unlicensed"
+    },
+    {
+      "keywords": ["pglite", "postgres", "wasm", "offline", "embedded", "local"],
+      "licence": "Apache-2.0",
+      "repo": "electric-sql/pglite",
+      "stars": 12400,
+      "url": "https://github.com/electric-sql/pglite"
+    },
+    {
+      "keywords": ["absurd-sql", "sqlite", "indexeddb", "offline", "browser"],
+      "licence": "MIT",
+      "repo": "jlongster/absurd-sql",
+      "stars": 5600,
+      "url": "https://github.com/jlongster/absurd-sql"
+    },
+    {
+      "keywords": ["duckdb", "parquet", "olap", "analytics", "sql", "embedded"],
+      "licence": "MIT",
+      "repo": "duckdb/duckdb",
+      "stars": 28200,
+      "url": "https://github.com/duckdb/duckdb"
+    },
+    {
+      "keywords": ["sqlite", "database", "embedded", "sql", "local"],
+      "licence": "CC0-1.0",
+      "repo": "sqlite/sqlite",
+      "stars": 7600,
+      "url": "https://github.com/sqlite/sqlite"
+    },
+    {
+      "keywords": ["better-auth", "auth", "oauth", "sso", "typescript", "session"],
+      "licence": "MIT",
+      "repo": "better-auth/better-auth",
+      "stars": 11500,
+      "url": "https://github.com/better-auth/better-auth"
+    },
+    {
+      "keywords": ["openauth", "oauth", "sso", "oidc", "identity"],
+      "licence": "MIT",
+      "repo": "anomalyco/openauth",
+      "stars": 4900,
+      "url": "https://github.com/anomalyco/openauth"
+    },
+    {
+      "keywords": ["cedar", "policy", "authorization", "authz", "rbac"],
+      "licence": "Apache-2.0",
+      "repo": "cedar-policy/cedar",
+      "stars": 4200,
+      "url": "https://github.com/cedar-policy/cedar"
+    },
+    {
+      "keywords": ["openfga", "authorization", "rebac", "approvals", "policy"],
+      "licence": "Apache-2.0",
+      "repo": "openfga/openfga",
+      "stars": 3400,
+      "url": "https://github.com/openfga/openfga"
+    },
+    {
+      "keywords": ["nextest", "rust", "test", "ci", "runner", "fast"],
+      "licence": "Apache-2.0",
+      "repo": "nextest-rs/nextest",
+      "stars": 3800,
+      "url": "https://github.com/nextest-rs/nextest"
+    },
+    {
+      "keywords": ["typescript-go", "typescript", "compiler", "ci", "typecheck"],
+      "licence": "Apache-2.0",
+      "repo": "microsoft/typescript-go",
+      "stars": 18200,
+      "url": "https://github.com/microsoft/typescript-go"
+    },
+    {
+      "keywords": ["lean4", "lean", "theorem", "prover", "formal", "verification"],
+      "licence": "Apache-2.0",
+      "repo": "leanprover/lean4",
+      "stars": 5900,
+      "url": "https://github.com/leanprover/lean4"
+    },
+    {
+      "keywords": ["tla", "tlaplus", "model", "checking", "formal", "verification"],
+      "licence": "MIT",
+      "repo": "tlaplus/tlaplus",
+      "stars": 2700,
+      "url": "https://github.com/tlaplus/tlaplus"
+    },
+    {
+      "keywords": ["bolero", "fuzzing", "property", "testing", "rust", "formal"],
+      "licence": "Apache-2.0",
+      "repo": "camshaft/bolero",
+      "stars": 1400,
+      "url": "https://github.com/camshaft/bolero"
+    },
+    {
+      "keywords": ["shadcn", "ui", "components", "radix", "tailwind", "design", "looks"],
+      "licence": "MIT",
+      "repo": "shadcn-ui/ui",
+      "stars": 84100,
+      "url": "https://github.com/shadcn-ui/ui"
+    },
+    {
+      "keywords": ["react-aria", "i18n", "accessibility", "ui", "hooks", "locale"],
+      "licence": "Apache-2.0",
+      "repo": "adobe/react-spectrum",
+      "stars": 13600,
+      "url": "https://github.com/adobe/react-spectrum"
+    },
+    {
+      "keywords": ["mcp", "servers", "agent", "tools", "protocol", "runtime"],
+      "licence": "MIT",
+      "repo": "modelcontextprotocol/servers",
+      "stars": 36400,
+      "url": "https://github.com/modelcontextprotocol/servers"
+    },
+    {
+      "keywords": ["maizzle", "email", "html", "templates", "notification"],
+      "licence": "MIT",
+      "repo": "maizzle/maizzle",
+      "stars": 4100,
+      "url": "https://github.com/maizzle/maizzle"
+    },
+    {
+      "keywords": ["tantivy", "search", "fulltext", "rust", "index"],
+      "licence": "MIT",
+      "repo": "quickwit-oss/tantivy",
+      "stars": 13100,
+      "url": "https://github.com/quickwit-oss/tantivy"
+    },
+    {
+      "keywords": ["gritql", "ast", "code", "search", "rewrite", "lint"],
+      "licence": "MIT",
+      "repo": "getgrit/gritql",
+      "stars": 2600,
+      "url": "https://github.com/getgrit/gritql"
+    },
+    {
+      "keywords": ["jj", "jujutsu", "merge", "vcs", "git", "conflict"],
+      "licence": "Apache-2.0",
+      "repo": "jj-vcs/jj",
+      "stars": 13200,
+      "url": "https://github.com/jj-vcs/jj"
+    },
+    {
+      "keywords": ["n8n", "automations", "room", "sla", "webhook", "workflow", "notifications"],
+      "licence": "Sustainable-Use-1.0",
+      "repo": "n8n-io/n8n",
+      "stars": 74500,
+      "url": "https://github.com/n8n-io/n8n"
+    },
+    {
+      "keywords": ["firefly", "bank", "reconciliation", "qr", "finance", "ledger", "multi", "currency", "fx"],
+      "licence": "AGPL-3.0",
+      "repo": "firefly-iii/firefly-iii",
+      "stars": 18400,
+      "url": "https://github.com/firefly-iii/firefly-iii"
+    },
+    {
+      "keywords": ["invoice", "ninja", "billing", "pdf", "retainer", "revshare", "payments"],
+      "licence": "Elastic-2.0",
+      "repo": "invoiceninja/invoiceninja",
+      "stars": 8600,
+      "url": "https://github.com/invoiceninja/invoiceninja"
+    },
+    {
+      "keywords": ["plane", "projects", "milestones", "approvals", "signoff", "agency", "workspace"],
+      "licence": "AGPL-3.0",
+      "repo": "makeplane/plane",
+      "stars": 34800,
+      "url": "https://github.com/makeplane/plane"
+    },
+    {
+      "keywords": ["shipping", "carrier", "label", "barcode", "cod", "fulfillment"],
+      "licence": "Apache-2.0",
+      "repo": "karrioapi/karrio",
+      "stars": 1200,
+      "url": "https://github.com/karrioapi/karrio"
+    },
+    {
+      "keywords": ["outbox", "debezium", "cdc", "events", "postgres", "durability"],
+      "licence": "Apache-2.0",
+      "repo": "debezium/debezium",
+      "stars": 11100,
+      "url": "https://github.com/debezium/debezium"
+    },
+    {
+      "keywords": ["z3", "smt", "authz", "prover", "solver", "formal"],
+      "licence": "MIT",
+      "repo": "Z3Prover/z3",
+      "stars": 10700,
+      "url": "https://github.com/Z3Prover/z3"
+    },
+    {
+      "keywords": ["canvas", "overlay", "rendering", "2d", "webgl", "ui"],
+      "licence": "MIT",
+      "repo": "pixijs/pixijs",
+      "stars": 44700,
+      "url": "https://github.com/pixijs/pixijs"
+    },
+    {
+      "keywords": ["recovery", "rollback", "backup", "dr", "snapshot", "postgres"],
+      "licence": "GPL-3.0",
+      "repo": "EnterpriseDB/barman",
+      "stars": 2600,
+      "url": "https://github.com/EnterpriseDB/barman"
+    }
+  ]
+}

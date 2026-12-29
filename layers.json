@@ -9,7 +9,8 @@
   ],
   "outside_the_order": [
     "docs",
-    "_archive"
+    "_archive",
+    "arena"
   ],
   "ships_to_clients": false,
   "code_in_catalogs": [
