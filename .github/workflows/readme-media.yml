@@ -28,32 +28,55 @@ jobs:
         with:
           fetch-depth: 1
 
-      - name: Cache apt archives for FFmpeg fallback
+      - name: Cache static FFmpeg, VHS and JetBrains Mono archives
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: ${{ runner.temp }}/apt-cache
-          key: apt-ffmpeg-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('.github/workflows/readme-media.yml') }}
-          restore-keys: |
-            apt-ffmpeg-${{ runner.os }}-${{ runner.arch }}-
+          path: ${{ runner.temp }}/media-archives
+          key: media-${{ runner.os }}-${{ runner.arch }}-imageio-ffmpeg-0.6.0-vhs-2.0.1-font-2.304
 
-      - name: Ensure FFmpeg is available
+      - name: Verify and install render tools
         run: |
-          if ! command -v ffmpeg >/dev/null 2>&1; then
-            mkdir -p "$RUNNER_TEMP/apt-cache/partial"
-            sudo apt-get update -qq
-            sudo apt-get -o "dir::cache::archives=$RUNNER_TEMP/apt-cache" install -y -qq ffmpeg
-          fi
-          ffmpeg -version | head -n 2
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/media-archives" "$RUNNER_TEMP/media-bin" "$HOME/.local/share/fonts"
+          cd "$RUNNER_TEMP/media-archives"
+          fetch() {
+            if [[ ! -f "$1" ]]; then
+              curl --fail --silent --show-error --location --retry 3 "$2" -o "$1"
+            fi
+            echo "$3  $1" | sha256sum -c -
+          }
 
-      - name: Render dark hero via VHS v2
-        uses: charmbracelet/vhs-action@v3
-        with:
-          path: .github/tapes/hero-dark.tape
+          fetch ffmpeg.whl \
+            https://files.pythonhosted.org/packages/a0/2d/43c8522a2038e9d0e7dbdf3a61195ecc31ca576fb1527a528c877e87d973/imageio_ffmpeg-0.6.0-py3-none-manylinux2014_x86_64.whl \
+            c7e46fcec401dd990405049d2e2f475e2b397779df2519b544b8aab515195282
+          fetch vhs.tar.gz \
+            https://github.com/charmbracelet/vhs/releases/download/v2.0.1/vhs_2.0.1_Linux_x86_64.tar.gz \
+            3924d3e9fc9ae84704171475c4bc3d139a22b292025ed9d1c26dca1bd73ae9f2
+          fetch font.zip \
+            https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip \
+            6f6376c6ed2960ea8a963cd7387ec9d76e3f629125bc33d1fdcd7eb7012f7bbf
 
-      - name: Render light hero via VHS v2
-        uses: charmbracelet/vhs-action@v3
-        with:
-          path: .github/tapes/hero-light.tape
+          bin="$RUNNER_TEMP/media-bin"
+          unzip -p ffmpeg.whl 'imageio_ffmpeg/binaries/ffmpeg-*' > "$bin/ffmpeg"
+          chmod +x "$bin/ffmpeg"
+          tar -xzf vhs.tar.gz -C "$bin" --strip-components=1 vhs_2.0.1_Linux_x86_64/vhs
+          unzip -jo font.zip 'fonts/ttf/JetBrainsMono-*.ttf' -d "$HOME/.local/share/fonts"
+          fc-cache "$HOME/.local/share/fonts"
+          echo "$bin" >> "$GITHUB_PATH"
+
+      - name: Render dark and light heroes in parallel
+        env:
+          CI: ''
+          COLORTERM: truecolor
+        run: |
+          vhs .github/tapes/hero-dark.tape &
+          dark=$!
+          vhs .github/tapes/hero-light.tape &
+          light=$!
+          status=0
+          wait "$dark" || status=1
+          wait "$light" || status=1
+          exit "$status"
 
       - name: Encode Tier 1 animated WebP (<1.5 MB) and Tier 2 H.264 MP4
         run: |

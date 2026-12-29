@@ -108,8 +108,22 @@ jobs:
             git fetch --no-tags --depth=1 origin "$GL_BASE_SHA"
           fi
           python3 engines/library/check.py
-      - name: The checks catch planted faults
-        run: python3 -B engines/library/run_tests.py
+      - name: The checks catch planted faults and validate the atlas
+        env:
+          RUN_ATLAS: ${{ needs.plan.outputs.run_atlas_check }}
+        run: |
+          pids=()
+          python3 -B engines/library/run_tests.py &
+          pids+=("$!")
+          if [[ "$RUN_ATLAS" == true ]]; then
+            python3 -m unittest discover -s engines/atlas-check/tests &
+            pids+=("$!")
+          fi
+          status=0
+          for pid in "${pids[@]}"; do
+            wait "$pid" || status=1
+          done
+          exit "$status"
       - name: Offline market atlas and verified reports
         run: python3 -m unittest discover -s engines -p 'test_*.py'
       - name: Questions a newcomer would ask
@@ -141,9 +155,6 @@ jobs:
       - name: Declassified shelf
         if: needs.plan.outputs.run_declassified == 'true'
         run: python3 engines/declassified/verify_module.py
-      - name: Atlas check
-        if: needs.plan.outputs.run_atlas_check == 'true'
-        run: python3 -m unittest discover -s engines/atlas-check/tests
       - name: Books
         if: needs.plan.outputs.run_books == 'true'
         run: cd engines/books && python3 -m unittest discover -s tests
@@ -199,8 +210,23 @@ jobs:
       - name: Engine
         run: |
           cd engines/people-graph
-          for s in build_v3 loaders_youtube query_v3 sources_creators_media; do python3 -m unittest discover -s tests/$s -t . || exit 1; done
-          for s in identity_v3 integration_parallel sources_software_ai; do PYTHONPATH=. python3 -m unittest discover -s tests/$s || exit 1; done
+          declare -A suites
+          for suite in build_v3 loaders_youtube query_v3 sources_creators_media; do
+            python3 -m unittest discover -s "tests/$suite" -t . &
+            suites[$!]=$suite
+          done
+          for suite in identity_v3 integration_parallel sources_software_ai; do
+            PYTHONPATH=. python3 -m unittest discover -s "tests/$suite" &
+            suites[$!]=$suite
+          done
+          status=0
+          for pid in "${!suites[@]}"; do
+            if ! wait "$pid"; then
+              echo "::error::Failed suite: ${suites[$pid]}"
+              status=1
+            fi
+          done
+          exit "$status"
   ui-hub:
     needs: plan
     if: needs.plan.outputs.run_ui_hub == 'true'
