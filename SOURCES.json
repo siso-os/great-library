@@ -155,7 +155,7 @@
     {
       "id": "siso-ecosystem",
       "repository": "siso-os/siso-ecosystem",
-      "commit": "0994ba8267f9dfbfe2aa50d52ba77b9a51a16cda",
+      "commit": "99100e1fadf140083df41a7b2cd7a554570bf846",
       "origin_visibility": "public",
       "licence": "MIT",
       "mode": "pointer",

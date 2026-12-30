@@ -1,5 +1,5 @@
 {
-  "allowlist_sha256": "87d67054c06847b9fdb735b70d63606c48f26655ad3d8fbcbee5959afa7046bb",
+  "allowlist_sha256": "f5600a89ff1b53caddf277d3f324ee926303f24097013aef8c6b35a8b5b250a0",
   "command": "node engines/arena/run_arena.mjs --check",
   "counts": {
     "engineering_queries": 50,
@@ -671,10 +671,10 @@
     "engineering_total": 50,
     "gpl_agpl_unlicensed_leaks": 0,
     "latency_ms": {
-      "max": 25.006,
-      "mean": 12.668,
-      "p50": 11.487,
-      "p95": 20.176
+      "max": 5.826,
+      "mean": 2.874,
+      "p50": 2.578,
+      "p95": 4.771
     },
     "passed_gate": true,
     "trap_rejection_rate": 1,
