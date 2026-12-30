@@ -217,7 +217,7 @@ jobs:
         run: |
           cd engines/people-graph
           declare -A suites
-          for suite in build_v3 loaders_youtube query_v3 sources_creators_media; do
+          for suite in build_v3 claims loaders_youtube query_v3 sources_creators_media; do
             python3 -m unittest discover -s "tests/$suite" -t . &
             suites[$!]=$suite
           done
