@@ -110,6 +110,31 @@
       }
     },
     {
+      "id": "siso-people-graph-claims",
+      "repository": "sisodias/siso-people-graph-data",
+      "commit": "893d01d8cb415d91a43ebc63571ee128add49a94",
+      "origin_visibility": "private",
+      "licence": "MIT",
+      "mode": "copied",
+      "into": [
+        "engines/people-graph/claims"
+      ],
+      "changed": [
+        "extracted stdlib-only claim_fields, bulk_fts, god_rank, and rank modules under engines/people-graph/claims",
+        "replaced hardcoded workspace paths with environment variables and neutral XDG defaults",
+        "made bulk_fts alias maps caller-supplied instead of hardcoding real people",
+        "replaced real-person fixtures with 100% synthetic unit tests"
+      ],
+      "held_out": [
+        "library/, packs/, watchlist/ratings.json, transcripts, and private lessons/runtime glue"
+      ],
+      "pii_audit": {
+        "status": "pass-with-held-items",
+        "on": "2026-12-30",
+        "note": "MIT stdlib code and synthetic test fixtures only. No real person, private workspace path, host, or client data."
+      }
+    },
+    {
       "id": "software-killers",
       "repository": "sisodias/software-killers",
       "commit": "d0eb3dd5bd02cb107d2c25e5af0fb2a590a4694e",
