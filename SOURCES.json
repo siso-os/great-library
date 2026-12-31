@@ -180,7 +180,7 @@
     {
       "id": "siso-ecosystem",
       "repository": "siso-os/siso-ecosystem",
-      "commit": "99100e1fadf140083df41a7b2cd7a554570bf846",
+      "commit": "8bf10cf1af435f4c24961f51915974cfe87bbfc2",
       "origin_visibility": "public",
       "licence": "MIT",
       "mode": "pointer",
