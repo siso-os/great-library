@@ -1,0 +1,16 @@
+{
+  "schema": "great-library.shelf/1",
+  "id": "game-studio",
+  "title": "Game Studio & Open-Source Games",
+  "what": "Verified strict-permissive catalog of 185 open-source games, FPS/voxel/multiplayer engines, Roblox/Luau kits and toolchains, 2025-2026 vibe-era game repos, and CC0/MIT/Apache-2.0 game-asset and open-AI-model libraries, plus a pinned index pointer to the 511.99 GB SISO Asset Bank.",
+  "state": "held-here",
+  "licence": "MIT",
+  "ships_to_clients": false,
+  "entries": 185,
+  "unit": "entries",
+  "sources": [
+    "great-library",
+    "siso-asset-bank"
+  ],
+  "pii_audit": "pass"
+}

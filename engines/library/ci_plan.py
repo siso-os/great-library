@@ -82,6 +82,7 @@ SAFE_CORE_PREFIXES = (
     "catalogs/compliance-privacy-os/",
     "catalogs/identity-auth-os/",
     "catalogs/finops-money-os/",
+    "catalogs/game-studio/",
     "engines/vertical-atlas/",
     "arena/",
     "engines/arena/",

@@ -51,9 +51,9 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 |---|---|
 | Verified active shards | **212** permissive shards (1 wired, 211 unwired, 0 licence-excluded, 0 cut) |
 | Distilled reasoning bullets | **1,269** bullets across active permissive shards |
-| Licence-checked reusable catalog modules | **896** entries across 9 curated source shelves (0 excluded) |
+| Licence-checked reusable catalog modules | **1,081** entries across 10 curated source shelves (0 excluded) |
 | Background shard references | **0** permissive references; **1,070** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
-| Collections (shelves) | **24** shelves (21 held-here, 2 pointer, 1 template) |
+| Collections (shelves) | **25** shelves (22 held-here, 2 pointer, 1 template) |
 | Offline engines | **10** engines: [arena](engines/arena/README.md), [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [clean-room-compiler](engines/clean-room-compiler/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
 | Strict permissive licence allowlist | **7** allowed SPDX (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD`, `CC0-1.0`); **1** reference-only (`MPL-2.0`) |
 
@@ -69,6 +69,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | [Formal Verification](catalogs/formal-verif/README.md) | `held-here` | `MIT` | 10 licence-checked modules |
 | [Frontier Open-Source Labs](catalogs/frontier-labs/README.md) | `held-here` | `MIT` | 230 licence-checked modules |
 | [Frontier patterns](catalogs/frontier-patterns/README.md) | `held-here` | `MIT` | 174 active shards, 1,029 reasoning bullets |
+| [Game Studio & Open-Source Games](catalogs/game-studio/README.md) | `held-here` | `MIT` | 185 licence-checked modules |
 | [God Questions](catalogs/god-questions/README.md) | `held-here` | `MIT` | 809 questions (12 crown, 797 Tier 1 in 11 bundles; 5 Tier-2 pointers) |
 | [Ideas](catalogs/ideas/README.md) | `template` | `MIT` | 0 entries (schema template only) |
 | [Identity & Auth OS](catalogs/identity-auth-os/README.md) | `held-here` | `MIT` | 48 entries (26 licence-checked repos, 10 standards/papers, 6 thinkers, 6 blueprints) |

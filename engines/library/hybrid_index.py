@@ -63,6 +63,7 @@ SHELF_TO_OS_DOMAIN = {
     "ui-hub": "business-trade-product-os",
     "vertical-atlas": "business-trade-product-os",
     "software-hub": "business-trade-product-os",
+    "game-studio": "business-trade-product-os",
     "books": "knowledge-research-compiler-os",
     "declassified": "knowledge-research-compiler-os",
     "god-questions": "knowledge-research-compiler-os",
