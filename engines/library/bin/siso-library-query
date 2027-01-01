@@ -250,6 +250,7 @@ function scoreBomJob(job, terms) {
         .toLowerCase(),
     ],
   ];
+  const domainLower = String(job.domain ?? '').toLowerCase();
   let score = 0;
   for (const term of terms) {
     let best = 0;
@@ -261,6 +262,7 @@ function scoreBomJob(job, terms) {
     }
     if (best === 0) return null;
     score += best;
+    if (domainLower === term) score += 4;
   }
   return score;
 }

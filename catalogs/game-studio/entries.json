@@ -1,0 +1,3425 @@
+{
+  "schema": "great-library.entries/1",
+  "shelf": "game-studio",
+  "entries": [
+    {
+      "id": "game-studio/0xaxit-blrstartupclub",
+      "shelf": "game-studio",
+      "title": "0xaxit/blrstartupclub",
+      "summary": "2025-2026 open-source game/kit (Next.js / Three.js / Blender; category: playable_game_3d_openworld). Clean example of offloading 39MB runtime GLBs/audio/HDRs to versioned Cloudflare R2 while keeping Next.js + Three.js source MIT.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_openworld",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/0xaxit/blrstartupclub",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/0xs4cha-paint-or-hide",
+      "shelf": "game-studio",
+      "title": "0xS4cha/paint-or-hide",
+      "summary": "Modern 2026 multiplayer Roblox game repo with full toolchain config.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/0xS4cha/paint-or-hide",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/1axen-blink",
+      "shelf": "game-studio",
+      "title": "1Axen/blink",
+      "summary": "[H5-cod-voxel] IDL compiler generating zero-overhead Roblox buffer networking. Cuts bandwidth massively for high-tick gunfire, zombie transforms, BR loot, and voxel delta updates.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/1Axen/blink",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/1foreverhd-zoneplus",
+      "shelf": "game-studio",
+      "title": "1ForeverHD/ZonePlus",
+      "summary": "Portable Lua systems: Dynamic spatial zone containment checks (Spatial Query API + raycasting), Player/part enter & exit events for POIs, Recon capture pads, Supply Terminal interaction zones, Safe Zone interiors. [H7-br] Drop straight into Roblox ReplicatedStorage (`br-kit/zones`). Use ZonePlus for irregular POI discovery banners, Recon capture flags, and Revive Beacon zones — NOT for the shrinking circular storm (use O(1) squared distance `(px-cx)^2+(pz-cz)^2 > r^2` instead).",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/1ForeverHD/ZonePlus",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/aiyedke5-oss-roblox-studio-mcp-skills",
+      "shelf": "game-studio",
+      "title": "aiyedke5-oss/roblox-studio-mcp-skills",
+      "summary": "12 agent skills with Luau templates, offline tests, and playtest workflows for built-in Studio MCP.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/aiyedke5-oss/roblox-studio-mcp-skills",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/alexgofman-unity-combat-formulas",
+      "shelf": "game-studio",
+      "title": "alexgofman/unity-combat-formulas",
+      "summary": "Portable C# systems: Armor damage curve / mitigation math, TTK, crit multiplier, and falloff calculations. [H7-br] Pure formula module for validating damage falloff, headshot multipliers, and armor plate break overflow math in `shooter-kit` + `br-kit`.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/alexgofman/unity-combat-formulas",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/alsostone-com.stone.gridbuilder",
+      "shelf": "game-studio",
+      "title": "alsostone/com.stone.gridbuilder",
+      "summary": "[H6-zombies] MIT serializable grid builder + flow-field invalidation pattern (great for custom Map-Maker + doors!).",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/alsostone/com.stone.gridbuilder",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/apoorvdarshan-zombie-game",
+      "shelf": "game-studio",
+      "title": "apoorvdarshan/zombie-game",
+      "summary": "2025-2026 open-source game/kit (Three.js / JS; category: playable_game_3d_zombie). Playable 3D zombie survival FPS with dual weapons, multiple zombie types & wave system. Compact MIT blueprint for Roblox Zombies round loop.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_zombie",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/apoorvdarshan/zombie-game",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/argon-rbx-argon",
+      "shelf": "game-studio",
+      "title": "argon-rbx/argon",
+      "summary": "Two-way sync & build alternative (Rojo-compatible project.json)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/argon-rbx/argon",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/arxk-ezvisualz",
+      "shelf": "game-studio",
+      "title": "arxk/ezVisualz",
+      "summary": "UI Gradient/Stroke VFX",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:ui-gradient/stroke-vfx",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/arxk/ezVisualz",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/ashexplained-roblox-skills",
+      "shelf": "game-studio",
+      "title": "AshExplained/roblox-skills",
+      "summary": "34 Claude Code skills from ideation/architecture to economy, security, QA, publishing, live ops.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/AshExplained/roblox-skills",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/asset-3dtextures.me",
+      "shelf": "game-studio",
+      "title": "3DTextures.me",
+      "summary": "Textures, PBR & Voxel Palettes: Stylized CC0 PBR textures (often cleaner for stylized/voxel-adjacent Roblox aesthetics than photoreal scans).",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:5_textures_pbr_palettes",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://3dtextures.me",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:5_textures_pbr_palettes"
+      }
+    },
+    {
+      "id": "game-studio/asset-ace-music-ace-step-1.5-upgrade-from-v1",
+      "shelf": "game-studio",
+      "title": "ACE-Music/ACE-Step-1.5 (Upgrade from v1)",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: Major 2026 upgrade: runs locally on Mac/CUDA/AMD, MIT license, cleared/synthetic training data claims. Perfect for dynamic lobby/wave/BR music!",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ACE-Music/ACE-Step-1.5",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/asset-ambientcg-2-928-mirrored-2-047-textures-439-hdris-211-substance-127-decals-61-atlases",
+      "shelf": "game-studio",
+      "title": "ambientCG (2,928 mirrored: 2,047 textures, 439 HDRIs, 211 Substance, 127 decals, 61 atlases)",
+      "summary": "Textures, PBR & Voxel Palettes: 127 decals (bullet/grime/blood-free wear) and 2,047 seamless PBRs ideal for Roblox SurfaceAppearance.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:5_textures_pbr_palettes",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://ambientcg.com",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:5_textures_pbr_palettes"
+      }
+    },
+    {
+      "id": "game-studio/asset-chiptone-sfb-games",
+      "shelf": "game-studio",
+      "title": "ChipTone (SFB Games)",
+      "summary": "Audio / Gun SFX / Zombies / Explosion / Music Mega-Bundles: Browser/desktop synth tool; outputs CC0 retro UI/pickup/arcade FPS SFX.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:2_audio_sfx_music",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://sfbgames.itch.io/chiptone",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:2_audio_sfx_music"
+      }
+    },
+    {
+      "id": "game-studio/asset-dreamtechai-direct3d-s2-neurips-2025",
+      "shelf": "game-studio",
+      "title": "DreamTechAI/Direct3D-S2 (NeurIPS 2025)",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: Spatial sparse attention gigascale 3D generation (MIT). Check HuggingFace weight availability.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/DreamTechAI/Direct3D-S2",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/asset-dylanebert-vibegame",
+      "shelf": "game-studio",
+      "title": "dylanebert/VibeGame",
+      "summary": "GitHub Open-Source Asset Mega-Repos & Vibe-Coding Registries: Web 3D game engine designed for vibe coding; architectural reference only for our browser previews.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:7_github_mega_repos_registries",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/dylanebert/VibeGame",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:7_github_mega_repos_registries"
+      }
+    },
+    {
+      "id": "game-studio/asset-ephtracy-voxel-model",
+      "shelf": "game-studio",
+      "title": "ephtracy/voxel-model",
+      "summary": "Voxel & Low-Poly 3D Weapon / FPS / Military / Zombie / City Model Libraries: Official MagicaVoxel creator `.vox` & SVO benchmark models. MIT licensed, clean test fixtures for voxel mesher/importer.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:1_voxel_lowpoly_3d",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ephtracy/voxel-model",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:1_voxel_lowpoly_3d"
+      }
+    },
+    {
+      "id": "game-studio/asset-gamedev-toolkit-awesome-gamedev-tool",
+      "shelf": "game-studio",
+      "title": "GameDev-Toolkit/awesome-GameDev-tool",
+      "summary": "GitHub Open-Source Asset Mega-Repos & Vibe-Coding Registries: CI-verified directory of 1,000+ gamedev tools across 24 categories.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:7_github_mega_repos_registries",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/GameDev-Toolkit/awesome-GameDev-tool",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:7_github_mega_repos_registries"
+      }
+    },
+    {
+      "id": "game-studio/asset-kaykit-game-assets-10-github-repos-missing-itch.io-packs",
+      "shelf": "game-studio",
+      "title": "KayKit-Game-Assets (10 GitHub repos + missing itch.io packs)",
+      "summary": "Voxel & Low-Poly 3D Weapon / FPS / Military / Zombie / City Model Libraries: Itch.io packs require browser/manual download (hence skipped by automated mirror). Skeletons + Character Animations directly fit Zombies melee/wave prototypes. Mystery Monthly packs are supporter/paid, not CC0.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:1_voxel_lowpoly_3d",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://kaylousberg.itch.io",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:1_voxel_lowpoly_3d"
+      }
+    },
+    {
+      "id": "game-studio/asset-kenney-3d-2d-asset-ecosystem-192-mirrored-6-missing-key-packs",
+      "shelf": "game-studio",
+      "title": "Kenney 3D & 2D Asset Ecosystem (192 mirrored; ~6 missing/key packs)",
+      "summary": "Voxel & Low-Poly 3D Weapon / FPS / Military / Zombie / City Model Libraries: CC0 safe. Blaster Kit & Survival Kit ideal for stylized voxel-adjacent weapon silhouettes & props; never reuse trademarked gun names.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:1_voxel_lowpoly_3d",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://kenney.nl/assets",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:1_voxel_lowpoly_3d"
+      }
+    },
+    {
+      "id": "game-studio/asset-kenney-crosshair-pack-input-prompts-pc-xbox-ps-vr-touch-game-icons-mobile-controls",
+      "shelf": "game-studio",
+      "title": "Kenney Crosshair Pack + Input Prompts (PC/Xbox/PS/VR/Touch) + Game Icons + Mobile Controls",
+      "summary": "HUD / UI / Crosshair / Weapon Icon Kits: Note: check if Kenney's latest 2025/2026 Input Prompts update (Steam Deck/VR icons) needs a re-pull.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:4_hud_ui_icons",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://kenney.nl/assets/crosshair-pack",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:4_hud_ui_icons"
+      }
+    },
+    {
+      "id": "game-studio/asset-killedbyapixel-zzfx",
+      "shelf": "game-studio",
+      "title": "KilledByAPixel/ZzFX",
+      "summary": "Audio / Gun SFX / Zombies / Explosion / Music Mega-Bundles: Tiny JS procedural SFX synth; great for web tooling, prototypes, & baking hit/UI cues.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:2_audio_sfx_music",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/KilledByAPixel/ZzFX",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:2_audio_sfx_music"
+      }
+    },
+    {
+      "id": "game-studio/asset-lucide-icons-lucide",
+      "shelf": "game-studio",
+      "title": "lucide-icons/lucide",
+      "summary": "HUD / UI / Crosshair / Weapon Icon Kits: Active daily updates; clean UI chrome icons for settings/shop/HUD.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:4_hud_ui_icons",
+        "spdx:isc"
+      ],
+      "citation": {
+        "url": "https://github.com/lucide-icons/lucide",
+        "retrieved_at": "2026-12-31",
+        "licence": "ISC",
+        "locator": "asset-library:4_hud_ui_icons"
+      }
+    },
+    {
+      "id": "game-studio/asset-madjin-awesome-cc0",
+      "shelf": "game-studio",
+      "title": "madjin/awesome-cc0",
+      "summary": "GitHub Open-Source Asset Mega-Repos & Vibe-Coding Registries: Best focused CC0-only meta-directory across 3D, textures, HDRIs, audio, fonts.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:7_github_mega_repos_registries",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/madjin/awesome-cc0",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:7_github_mega_repos_registries"
+      }
+    },
+    {
+      "id": "game-studio/asset-microsoft-rocketbox-avatar-library",
+      "shelf": "game-studio",
+      "title": "Microsoft Rocketbox Avatar Library",
+      "summary": "Characters, Rigs & Motion Capture: MIT-licensed rigged humanoid avatars; good anatomical/rigging references for stylization.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:3_characters_rigs_mocap",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/microsoft/Microsoft-Rocketbox",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:3_characters_rigs_mocap"
+      }
+    },
+    {
+      "id": "game-studio/asset-microsoft-trellis-trellis.2-4b",
+      "shelf": "game-studio",
+      "title": "microsoft/TRELLIS & TRELLIS.2-4B",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: Flagship MIT image-to-3D with structured latents & PBR; best commercial-safe 3D asset generator.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/microsoft/TRELLIS.2",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/asset-poly-haven-2-387-mirrored-997-hdris-869-textures-521-3d-models",
+      "shelf": "game-studio",
+      "title": "Poly Haven (2,387 mirrored: 997 HDRIs, 869 textures, 521 3D models)",
+      "summary": "Textures, PBR & Voxel Palettes: Full CC0 catalogue already mirrored! Re-sync quarterly for newly added PBRs/props.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:5_textures_pbr_palettes",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://polyhaven.com",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:5_textures_pbr_palettes"
+      }
+    },
+    {
+      "id": "game-studio/asset-polygonal-mind-cc0-toxsam-cc0-models-polygonal-mind",
+      "shelf": "game-studio",
+      "title": "Polygonal Mind CC0 & ToxSam/cc0-models-Polygonal-Mind",
+      "summary": "Voxel & Low-Poly 3D Weapon / FPS / Military / Zombie / City Model Libraries: ~991 GLB models across 16 world scenes + 200 avatars. Ready to drop into Roblox/Three.js.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:1_voxel_lowpoly_3d",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/ToxSam/cc0-models-Polygonal-Mind",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:1_voxel_lowpoly_3d"
+      }
+    },
+    {
+      "id": "game-studio/asset-quaternius-cc0-low-poly-library-fps-guns-zombies-monsters-sci-fi",
+      "shelf": "game-studio",
+      "title": "Quaternius CC0 Low-Poly Library (FPS / Guns / Zombies / Monsters / Sci-Fi)",
+      "summary": "Voxel & Low-Poly 3D Weapon / FPS / Military / Zombie / City Model Libraries: Highest-value missing 3D FPS/Zombies CC0 gap in studio. Excluded from automated mirror only because Quaternius serves zips via itch.io/Google Drive.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:1_voxel_lowpoly_3d",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://quaternius.com",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:1_voxel_lowpoly_3d"
+      }
+    },
+    {
+      "id": "game-studio/asset-scenario-labs-skills",
+      "shelf": "game-studio",
+      "title": "scenario-labs/skills",
+      "summary": "GitHub Open-Source Asset Mega-Repos & Vibe-Coding Registries: 2026 agent skills driving Blender, Roblox Studio, Unreal, Unity, Godot & MCP asset pipelines.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:7_github_mega_repos_registries",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/scenario-labs/skills",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:7_github_mega_repos_registries"
+      }
+    },
+    {
+      "id": "game-studio/asset-sparklinlabs-superpowers-asset-packs",
+      "shelf": "game-studio",
+      "title": "sparklinlabs/superpowers-asset-packs",
+      "summary": "GitHub Open-Source Asset Mega-Repos & Vibe-Coding Registries: Classic CC0 game asset packs (mostly 2D/UI/low-poly prototyping).",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:7_github_mega_repos_registries",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/sparklinlabs/superpowers-asset-packs",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:7_github_mega_repos_registries"
+      }
+    },
+    {
+      "id": "game-studio/asset-stable-x-stable3dgen",
+      "shelf": "game-studio",
+      "title": "Stable-X/Stable3DGen",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: Modular 3D generation framework (MIT).",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Stable-X/Stable3DGen",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/asset-stepfun-ai-step1x-3d",
+      "shelf": "game-studio",
+      "title": "stepfun-ai/Step1X-3D",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: Controllable textured 3D asset generation under permissive Apache-2.0.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/stepfun-ai/Step1X-3D",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/asset-still-north-free-firearm-sfx-library",
+      "shelf": "game-studio",
+      "title": "Still North Free Firearm SFX Library",
+      "summary": "Audio / Gun SFX / Zombies / Explosion / Music Mega-Bundles: Recorded gunshots, reloads, handling, raw master tracks. Best CC0 firearm audio foundation already owned.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:2_audio_sfx_music",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://archive.org/details/the-free-firearm-sound-effects-library-by-still-north-media",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:2_audio_sfx_music"
+      }
+    },
+    {
+      "id": "game-studio/asset-texturecan",
+      "shelf": "game-studio",
+      "title": "TextureCan",
+      "summary": "Textures, PBR & Voxel Palettes: Clean CC0 seamless PBRs & decals to supplement ambientCG/Poly Haven.",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:5_textures_pbr_palettes",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://www.texturecan.com",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "asset-library:5_textures_pbr_palettes"
+      }
+    },
+    {
+      "id": "game-studio/asset-vast-ai-research-triposg-triposf-unirig-holopart",
+      "shelf": "game-studio",
+      "title": "VAST-AI-Research/TripoSG & TripoSF & UniRig & HoloPart",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: TripoSF (SparseFlex, MIT, 797 stars) for arbitrary-topology/high-res shapes; HoloPart (MIT, 687 stars) for 3D part segmentation (great for separating weapon mags/triggers/slides for FPS animation!).",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/VAST-AI-Research/TripoSF",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/asset-vibe-stack-vibe3d",
+      "shelf": "game-studio",
+      "title": "vibe-stack/vibe3d",
+      "summary": "GitHub Open-Source Asset Mega-Repos & Vibe-Coding Registries: MIT vibe-coding 3D asset library pattern (TypeScript/GLB).",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:7_github_mega_repos_registries",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/vibe-stack/vibe3d",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:7_github_mega_repos_registries"
+      }
+    },
+    {
+      "id": "game-studio/asset-wgsxm-partcrafter-neurips-2025",
+      "shelf": "game-studio",
+      "title": "wgsxm/PartCrafter (NeurIPS 2025)",
+      "summary": "2025-2026 Open-Weight AI 3D / Voxel / Texture / SFX Generators: Generates structured multi-part 3D meshes in one shot (MIT). Huge win for FPS props/weapons/barricades where parts need separate rigging/destruction!",
+      "tags": [
+        "source:asset-library",
+        "game-assets",
+        "cat:6_ai_3d_audio_generators_2025_2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/wgsxm/PartCrafter",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "asset-library:6_ai_3d_audio_generators_2025_2026"
+      }
+    },
+    {
+      "id": "game-studio/awesome-roblox-awesome-roblox",
+      "shelf": "game-studio",
+      "title": "awesome-roblox/awesome-roblox",
+      "summary": "Canonical Roblox OSS library, UI, ECS, networking, DataStore, and tooling index.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-hub",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/awesome-roblox/awesome-roblox",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:curated_awesome_hubs"
+      }
+    },
+    {
+      "id": "game-studio/axiomecg-awesome-threejs",
+      "shelf": "game-studio",
+      "title": "AxiomeCG/awesome-threejs",
+      "summary": "2025-2026 open-source game/kit (Three.js Directory (Markdown); category: mega_list). Core Three.js plugins, shaders, physics & examples index (1,066★, pushed 2026-07-28).",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "assets:permissive",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/AxiomeCG/awesome-threejs",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/babylonjs-spacepirates",
+      "shelf": "game-studio",
+      "title": "BabylonJS/SpacePirates",
+      "summary": "2025-2026 open-source game/kit (Babylon.js / TypeScript; category: code_plus_assets_game). Official Babylon.js Apache-2.0 space shooter demo (158★) with complete GLB assets, explosions, laser SFX & shader setup.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_game",
+        "assets:permissive",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/BabylonJS/SpacePirates",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/bartokens-voxbreaker",
+      "shelf": "game-studio",
+      "title": "Bartokens/VoxBreaker",
+      "summary": "[H5-cod-voxel] MIT quadtree/octree voxel destruction module for Roblox. Combine best octree subdivision ideas with PartBreaker2's greedy mesher & connectivity solver.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Bartokens/VoxBreaker",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/berezaa-minershaven",
+      "shelf": "game-studio",
+      "title": "berezaa/minershaven",
+      "summary": "Famous full Roblox tycoon/sandbox game place file. Apache-2.0 code, legacy Lua architecture, community-submitted item meshes.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/berezaa/minershaven",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/bilal-arikan-unitysimpleminimap",
+      "shelf": "game-studio",
+      "title": "bilal-arikan/UnitySimpleMiniMap",
+      "summary": "Portable C# systems: Camera-free / RenderTexture-free minimap projection, Lightweight icon transform sync for mobile devices. [H7-br] Active 2026 repo proving RenderTexture-free minimaps dramatically save mobile GPU bandwidth — directly validates our baked-tile + pooled-ImageLabel Roblox design.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/bilal-arikan/UnitySimpleMiniMap",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/blake-mealey-mantle",
+      "shelf": "game-studio",
+      "title": "blake-mealey/mantle",
+      "summary": "Infrastructure-as-code & deployment for Roblox experiences",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/blake-mealey/mantle",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/blukatdevelopment-fps_framework",
+      "shelf": "game-studio",
+      "title": "blukatdevelopment/FPS_Framework",
+      "summary": "[H5-cod-voxel] Small MIT Godot FPS framework — clean item/actor/session class hierarchy reference.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:fps_mechanics_other_lang",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/blukatdevelopment/FPS_Framework",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/bobeff-open-source-games",
+      "shelf": "game-studio",
+      "title": "bobeff/open-source-games",
+      "summary": "2025-2026 open-source game/kit (Multi-engine Directory (Markdown); category: mega_list). Canonical open-source games & remakes list (19,266★, pushed 2026-02-25). Includes action/FPS/city-builders/remakes (note: many remakes require original commercial assets).",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "assets:permissive",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/bobeff/open-source-games",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/bridge-mind-voxelcraft",
+      "shelf": "game-studio",
+      "title": "bridge-mind/voxelcraft",
+      "summary": "2025-2026 open-source game/kit (Three.js / Single-HTML JS; category: playable_game_3d_voxel). Minecraft-style voxel sandbox in a single HTML file (procedural worlds, survival, crafting, mobs, redstone, resource-pack loader). Reuse meshing/chunking & crafting loop concepts for Roblox voxel arena.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_voxel",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/bridge-mind/voxelcraft",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/camberlabs-roguelike-rng-tables",
+      "shelf": "game-studio",
+      "title": "camberlabs/roguelike-rng-tables",
+      "summary": "Portable JavaScript systems: Deterministic Mulberry32 PRNG (seeded match loot & circles), O(1) Vose Alias weighted loot-table sampler, Hypergeometric probability validation helpers. [H7-br] Tiny, zero-dependency, pure math gold. Port Mulberry32 (`bit32`) + Vose Alias sampler (~80 lines Luau) for deterministic server-seeded BR loot tables and crate rolling with zero lag spikes.",
+      "tags": [
+        "source:oss-games",
+        "lang:javascript",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/camberlabs/roguelike-rng-tables",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/cedrickchee-vibe-jet",
+      "shelf": "game-studio",
+      "title": "cedrickchee/vibe-jet",
+      "summary": "2025-2026 open-source game/kit (Three.js / WebSockets / JS; category: playable_game_3d_flight). Direct open-source multiplayer arcade flight sim inspired by Pieter Levels' fly.pieter.com (72★). Clean reference for lightweight WebSocket multiplayer dogfighting.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_flight",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/cedrickchee/vibe-jet",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/centau-vide",
+      "shelf": "game-studio",
+      "title": "centau/vide",
+      "summary": "Reactive UI",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:reactive-ui",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/centau/vide",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/changmenc-dango-engine",
+      "shelf": "game-studio",
+      "title": "ChangmenC/dango-engine",
+      "summary": "2025-2026 open-source game/kit (Three.js (WebGPU) / Rapier / CLI + MCP; category: vibe_game_engine). AI-agent Three.js WebGPU engine with headless playtesting, goal-failure diagnostics, single-HTML export, CLI+MCP. Strong blueprint for game builders automated Roblox/web playtest loops.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_game_engine",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ChangmenC/dango-engine",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/chris-gong-flopnite-ue4",
+      "shelf": "game-studio",
+      "title": "chris-gong/flopnite-ue4",
+      "summary": "Portable C++ systems: Fortnite-style BR storm circle actor + shrink timer state machine, Battle Bus drop flight path & skydiving/glider states, Loot spawning, shield/HP economy, buildable cover placement, Match lobby / killfeed / minimap HUD architecture. [H7-br] Archived C++ UE4 codebase (no longer updated), but cleanly MIT-licensed and full of battle-tested BR state-machine patterns. Translate storm phase state machine, glider/redeploy transition flags, and Snap-Fort grid placement math into Luau module scripts.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/chris-gong/flopnite-ue4",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/chrislaupama-threejs-game-studio",
+      "shelf": "game-studio",
+      "title": "chrislaupama/threejs-game-studio",
+      "summary": "2025-2026 open-source game/kit (Three.js / TypeScript / Skill; category: vibe_starter_skills). Local-first Three.js game development skill scaffold for complete browser games.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_starter_skills",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/chrislaupama/threejs-game-studio",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/commanderfoo-unity-horizontal-compass",
+      "shelf": "game-studio",
+      "title": "CommanderFoo/Unity-Horizontal-Compass",
+      "summary": "Portable C# systems: Horizontal scrolling compass bar math (yaw -> UV/offset), Degree ticks & cardinal label wrapping, World marker angle-to-screen projection & edge clamping. [H7-br] Actively maintained (2026)! Direct ~60-line Luau port powers the Warzone/Fortnite top compass bar showing N/E/S/W, enemy red gunfire pips, and teammate 3D ping directions.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/CommanderFoo/Unity-Horizontal-Compass",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/daffydabz-bo2-zombies-rebuild",
+      "shelf": "game-studio",
+      "title": "DaffyDabz/bo2-zombies-rebuild",
+      "summary": "[H5-cod-voxel] Fork of IW4L targeting BO2/BO1 Zombies systems under Apache-2.0. Inspect/port Zombies round/asset state-machine architecture only. NEVER use Activision assets or exact BO2 trademarks.",
+      "tags": [
+        "source:oss-games",
+        "lang:rust",
+        "cat:zombies_oss",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/DaffyDabz/bo2-zombies-rebuild",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/data-oriented-house-squash",
+      "shelf": "game-studio",
+      "title": "Data-Oriented-House/Squash",
+      "summary": "[H5-cod-voxel] Compact binary SerDes library for Luau buffers — ideal for serializing Gunsmith loadouts, replay/killcam snapshots, and voxel chunk saves.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Data-Oriented-House/Squash",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/davidgonmzz-roblox-weapon-kit",
+      "shelf": "game-studio",
+      "title": "davidgonmzz/roblox-weapon-kit",
+      "summary": "[H5-cod-voxel] TOP TAKE! Server-validated Roblox gun kit with 668 rerunnable tests, exploit lab, fire-rate/ammo/movement anti-cheat, recoil kick (Effects.luau), crosshair bloom + touch HUD (Hud.luau), muzzle flash, hit/miss feedback, and ProfileStore saves. Fix Part allocation in Effects.tracer with a pool.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/davidgonmzz/roblox-weapon-kit",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/diplomathearth-roblox-ai-place-diff",
+      "shelf": "game-studio",
+      "title": "DiplomatHearth/roblox-ai-place-diff",
+      "summary": "Diff-before-apply safety workflow for Roblox Studio AI agents with Ctrl+Z rewind and sandboxed playtest copies.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/DiplomatHearth/roblox-ai-place-diff",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/dmeville-dmmap",
+      "shelf": "game-studio",
+      "title": "DMeville/DMMap",
+      "summary": "Portable C# systems: Vector-style 2D minimap without heavy extra cameras, World-to-minimap coordinate projection & dynamic rotation, Icon tracking, clamping to minimap border, zoom scaling. [H7-br] EXACT right technique for Roblox mobile 60fps: skip ViewportFrame cameras and project world `(X, Z)` coordinates mathematically onto a flat baked island PNG + pooled ImageLabels. Port projection/clamping math straight into `br-kit/client/Minimap.luau`.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/DMeville/DMMap",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/dphfox-fusion",
+      "shelf": "game-studio",
+      "title": "dphfox/Fusion",
+      "summary": "Reactive UI",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:reactive-ui",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/dphfox/Fusion",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/dwmk-robloxgames",
+      "shelf": "game-studio",
+      "title": "dwmk/RobloxGames",
+      "summary": "Direct open-source .rbxl game backups including PvP/battlegrounds/combat prototypes.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/dwmk/RobloxGames",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/eisenwave-obj2voxel",
+      "shelf": "game-studio",
+      "title": "eisenwave/obj2voxel",
+      "summary": "[H5-cod-voxel] Fast pure C++17 textured OBJ/STL-to-voxel converter using 3D triangle-box intersections. Integrate into studio offline map pipeline after exporting original greybox OBJ from TrenchBroom/Blender.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:map_voxel_converter",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/eisenwave/obj2voxel",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/el4cteo-rbx-studio-mcp",
+      "shelf": "game-studio",
+      "title": "EL4CTEO/rbx-studio-mcp",
+      "summary": "2025-2026 open-source game/kit (Roblox Studio / TypeScript / MCP; category: roblox_vibe_mcp). Open-source Roblox Studio MCP server with console panel & agent-safe tool surface for live Studio scripting/inspection directly applicable to Roblox workflows.",
+      "tags": [
+        "source:vibe-era",
+        "cat:roblox_vibe_mcp",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/EL4CTEO/rbx-studio-mcp",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/el4cteo-roblox-skills",
+      "shelf": "game-studio",
+      "title": "EL4CTEO/roblox-skills",
+      "summary": "23 agent skills for current, secure Luau across Claude Code, Codex, Cursor, OpenCode, Gemini CLI, Copilot.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/EL4CTEO/roblox-skills",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/ellisonleao-magictools",
+      "shelf": "game-studio",
+      "title": "ellisonleao/magictools",
+      "summary": "2025-2026 open-source game/kit (Multi-engine Tools & Assets Directory (Markdown); category: mega_list). Gold-standard gamedev tools, asset packs, engines & audio directory (18,159★, pushed 2026-12-11).",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ellisonleao/magictools",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/engineer152-wz-data",
+      "shelf": "game-studio",
+      "title": "Engineer152/wz-data",
+      "summary": "[H5-cod-voxel] MIT structured JSON taxonomy: weapon-ids.json, perks.json, game-modes.json. Great blueprint for Luau weapon-family / perk / mode registry schemas (ALWAYS rename exact MW/WZ trademarks for launch).",
+      "tags": [
+        "source:oss-games",
+        "lang:json",
+        "cat:cod_data_dump",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Engineer152/wz-data",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/ericthestein-roblox-battle-royale-template",
+      "shelf": "game-studio",
+      "title": "Ericthestein/Roblox-Battle-Royale-Template",
+      "summary": "Portable none systems: Roblox-native BR game loop skeleton, Intermission -> Teleport -> Storm -> Winner flow. [H7-br] Old (2019) template so modernize APIs (replace legacy wait/BodyVelocity with task.wait/LinearVelocity and RemoteEvents with typed buffers). Useful purely as a quick Roblox starter checklist.",
+      "tags": [
+        "source:oss-games",
+        "lang:none",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Ericthestein/Roblox-Battle-Royale-Template",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/ethanplusai-zombies",
+      "shelf": "game-studio",
+      "title": "ethanplusai/zombies",
+      "summary": "[H6-zombies] MIT procedural Three.js round-based zombies reference (clean compact loop).",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ethanplusai/zombies",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/eukara-freecs",
+      "shelf": "game-studio",
+      "title": "eukara/freecs",
+      "summary": "[H5-cod-voxel] ISC clean-room Counter-Strike 1.5! Port economy/buy-round loop, bomb defusal (Search & Destroy analog!), weapon inaccuracy/spread recovery, and armor/helmet penetration math.",
+      "tags": [
+        "source:oss-games",
+        "lang:quakec",
+        "cat:fps_mechanics_other_lang",
+        "spdx:isc"
+      ],
+      "citation": {
+        "url": "https://github.com/eukara/freecs",
+        "retrieved_at": "2026-12-31",
+        "licence": "ISC",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/eukara-freehl",
+      "shelf": "game-studio",
+      "title": "eukara/freehl",
+      "summary": "[H5-cod-voxel] ISC clean-room Half-Life: Deathmatch! Arena movement physics, pickup respawn timers, hitscan/projectile weapon switching.",
+      "tags": [
+        "source:oss-games",
+        "lang:quakec",
+        "cat:fps_mechanics_other_lang",
+        "spdx:isc"
+      ],
+      "citation": {
+        "url": "https://github.com/eukara/freehl",
+        "retrieved_at": "2026-12-31",
+        "licence": "ISC",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/evannt-acc-roblox-ui-kits",
+      "shelf": "game-studio",
+      "title": "EvannT-acc/roblox-ui-kits",
+      "summary": "Drop-in Studio UI kits: main-menu, hud-kit, skill-tree, admin-panel, nametag-kit, limited-store, top-donators, shop-index-buttons, roll-reward-reveal, ui-pack, steal-egg-kit, sakura-clash, street-sumo, christmas-kit, square-shine-buttons.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/EvannT-acc/roblox-ui-kits",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/felixpy-tailfin",
+      "shelf": "game-studio",
+      "title": "felixpy/tailfin",
+      "summary": "2025-2026 open-source game/kit (Three.js (WebGPU) / TypeScript / Vite; category: playable_game_3d_flight). Flagship 2026 vibe-era browser world flight sim (702★ in 18 days!). Reuse volumetric clouds, flight physics & WebGPU pipeline; DO NOT reuse branded aircraft liveries/trademarks verbatim. Code-only reuse: bundled assets are non-permissive and must be excluded.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_flight",
+        "era:2025-2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/felixpy/tailfin",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/felixturner-winter-rush",
+      "shelf": "game-studio",
+      "title": "felixturner/winter-rush",
+      "summary": "2025-2026 open-source game/kit (Three.js / WebGL / JS; category: code_plus_assets_game). Classic mobile-friendly high-FPS WebGL racing game (130★, MIT).",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_game",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/felixturner/winter-rush",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/ffrostfall-bytenet",
+      "shelf": "game-studio",
+      "title": "ffrostfall/ByteNet",
+      "summary": "[H5-cod-voxel] Runtime-defined typed buffer networking alternative to Blink (great when shipping dynamic Gunsmith/mode schemas without codegen).",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/ffrostfall/ByteNet",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/fltman-wasteland-builder",
+      "shelf": "game-studio",
+      "title": "fltman/wasteland-builder",
+      "summary": "2025-2026 open-source game/kit (OpenStreetMap / Blender / Three.js / Skills; category: playable_game_3d_combat). AI pipeline turning real city data -> Blender -> Three.js Mad Max battle-car game with 6 SKILL.md files + 24 music/audio files. Check music licensing before commercial Roblox use.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_combat",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/fltman/wasteland-builder",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/fogleman-craft",
+      "shelf": "game-studio",
+      "title": "fogleman/Craft",
+      "summary": "[H5-cod-voxel] Canonical clean MIT voxel chunk engine + simple TCP delta protocol. Reference for compact chunk storage & face culling.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:voxel_fps",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/fogleman/Craft",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/footprintarts-threejs_fps_2.0",
+      "shelf": "game-studio",
+      "title": "Footprintarts/ThreeJS_FPS_2.0",
+      "summary": "[H5-cod-voxel] MIT modular Three.js FPS template — useful for rapid studio web greybox/prototype testing before Roblox studio sync.",
+      "tags": [
+        "source:oss-games",
+        "lang:javascript",
+        "cat:voxel_fps",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Footprintarts/ThreeJS_FPS_2.0",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/fraktality-spr",
+      "shelf": "game-studio",
+      "title": "fraktality/spr",
+      "summary": "[H5-cod-voxel] Drop-in --!native critically-damped spring library (838 lines). Powers viewmodel sway, recoil recovery, ADS transition, kill-feed slides, and snappy Gunsmith UI.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/fraktality/spr",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/froredion-comprehensive-npc-system",
+      "shelf": "game-studio",
+      "title": "Froredion/Comprehensive-NPC-System",
+      "summary": "[H5-cod-voxel] MIT Roblox NPC system integrating NoobPath-style pathfinding, aggro, patrol, and combat states — good starting scaffold for Zombies & BR bots.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Froredion/Comprehensive-NPC-System",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/gamedev-skills-awesome-gamedev-agent-skills",
+      "shelf": "game-studio",
+      "title": "gamedev-skills/awesome-gamedev-agent-skills",
+      "summary": "2025-2026 open-source game/kit (Multi-engine (Godot/Unity/Unreal/Bevy/Phaser/Three.js/Roblox) / Markdown+Skills; category: vibe_starter_skills). 83 SKILL.md workflows covering Godot, Unity, Unreal, Bevy, Phaser, Three.js, and Roblox with a Game Loop router; directly reusable as studio agent skills for Luau/Roblox builds.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_starter_skills",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/godotengine-godot-demo-projects",
+      "shelf": "game-studio",
+      "title": "godotengine/godot-demo-projects",
+      "summary": "2025-2026 open-source game/kit (Godot 4 / GDScript; category: engine_official_demos). Official 10k★ Godot 4 demo suite including 3D voxel demo, TPS/FPS demos, vehicles, shaders & networking.",
+      "tags": [
+        "source:vibe-era",
+        "cat:engine_official_demos",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/godotengine/godot-demo-projects",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/gorescript-gorescript",
+      "shelf": "game-studio",
+      "title": "gorescript/gorescript",
+      "summary": "[H5-cod-voxel] MIT retro block/voxel FPS in Three.js with map editor. Port lightweight grid-map format and arcade movement/pickup feel.",
+      "tags": [
+        "source:oss-games",
+        "lang:javascript",
+        "cat:voxel_fps",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/gorescript/gorescript",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/gzhonghui-paragonroyale",
+      "shelf": "game-studio",
+      "title": "GZhonghui/ParagonRoyale",
+      "summary": "Portable C++ systems: UE4 third-person BR framework: character abilities, storm ring, loot crates. [H7-br] Small Apache-2.0 repo; useful secondary C++ reference for ability/class cooldown plumbing if adding CoD-Mobile-style specialist skills.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/GZhonghui/ParagonRoyale",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/hakonhesselberg-ai-game-template",
+      "shelf": "game-studio",
+      "title": "HakonHesselberg/ai-game-template",
+      "summary": "2025-2026 open-source game/kit (Three.js / Canvas 2D / TypeScript / Vite; category: vibe_starter_kit). Decoupled core/application/presentation architecture built specifically for Claude Code deterministic RNG + fixed-timestep testing; clean pattern to mirror in Luau.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_starter_kit",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/HakonHesselberg/ai-game-template",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/hectorpulido-unity-battle-royale-game-made-with-unity",
+      "shelf": "game-studio",
+      "title": "HectorPulido/Unity-Battle-Royale-game-Made-With-Unity",
+      "summary": "Portable C# systems: Multiplayer third-person BR match lifecycle, Player spawning, weapon pickup, storm zone damage loop, Basic lobby & round-reset orchestration. [H7-br] Simple, readable C# Unity project. Good MIT blueprint for round-state transitions (Warmup -> Drop -> Active -> End -> Reset) in `br-kit/server/MatchFlow.luau`.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/HectorPulido/Unity-Battle-Royale-game-Made-With-Unity",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/igorkonovalov-svet",
+      "shelf": "game-studio",
+      "title": "IgorKonovalov/Svet",
+      "summary": "[H5-cod-voxel] Active Apache-2.0 micro-voxel (10cm) streaming engine in Rust with deterministic runtime edits & HRTF audio. Great algorithmic reference for game builders micro-voxel edit logs & spatial audio.",
+      "tags": [
+        "source:oss-games",
+        "lang:rust",
+        "cat:voxel_fps",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/IgorKonovalov/Svet",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/isaac-mason-navcat",
+      "shelf": "game-studio",
+      "title": "isaac-mason/navcat",
+      "summary": "[H5-cod-voxel] Pure TypeScript 3D floor-based navmesh & crowd library (much cleaner to port to Luau than C++ Recast!).",
+      "tags": [
+        "source:oss-games",
+        "lang:typescript",
+        "cat:fps_mechanics_other_lang",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/isaac-mason/navcat",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/jacktabscode-asphalt",
+      "shelf": "game-studio",
+      "title": "jackTabsCode/asphalt",
+      "summary": "Assets-as-code CLI (Open Cloud sync, SVG->PNG, alpha bleed, typed Luau/TS gen; successor to Tarmac)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jackTabsCode/asphalt",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/joakimcarlsson-voxel",
+      "shelf": "game-studio",
+      "title": "JoakimCarlsson/voxel",
+      "summary": "2025-2026 open-source game/kit (Rust / wgpu (raymarched); category: playable_game_3d_voxel). 2026 Rust+wgpu raymarched voxel engine/editor with deterministic physics, destruction, audio, particles & scriptable CLI. Study destruction & voxel physics design.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_voxel",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/JoakimCarlsson/voxel",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/johnnymorganz-luau-lsp",
+      "shelf": "game-studio",
+      "title": "JohnnyMorganz/luau-lsp",
+      "summary": "Luau Language Server",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/JohnnyMorganz/luau-lsp",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/jotson-loottable.js",
+      "shelf": "game-studio",
+      "title": "jotson/LootTable.js",
+      "summary": "Portable JavaScript systems: Nested weighted loot-table definitions, Min/max quantity rolls & guaranteed-drop slots (e.g., always drop ammo + plates). [H7-br] Very clean API for declarative POI loot tiers (High-Tier Vault vs Standard Crate vs Floor Loot). Translate directly into `br-kit/shared/LootTable.luau`.",
+      "tags": [
+        "source:oss-games",
+        "lang:javascript",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/jotson/LootTable.js",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/kaeza-minetest-firearms",
+      "shelf": "game-studio",
+      "title": "kaeza/minetest-firearms",
+      "summary": "[H5-cod-voxel] BSD-2-Clause Lua firearms mod for Luanti/Minetest. Lightweight Lua hitscan, spread, recoil, and reload state patterns.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:voxel_fps",
+        "spdx:bsd-2-clause"
+      ],
+      "citation": {
+        "url": "https://github.com/kaeza/minetest-firearms",
+        "retrieved_at": "2026-12-31",
+        "licence": "BSD-2-Clause",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/kellojo-unity-simple-loot-table",
+      "shelf": "game-studio",
+      "title": "Kellojo/Unity-Simple-Loot-Table",
+      "summary": "Portable C# systems: Rarity-grouped weighted drops with conditional filters, Drop-chance normalization & debug odds visualizer. [H7-br] Reference data schema for rarity tiers (Common->Legendary) and weighted table balancing across weapon classes.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Kellojo/Unity-Simple-Loot-Table",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/kenneynl-starter-kit-3d-platformer",
+      "shelf": "game-studio",
+      "title": "KenneyNL/Starter-Kit-3D-Platformer",
+      "summary": "2025-2026 open-source game/kit (Godot 4.6 / GDScript; category: code_plus_assets_kit). GOLD STANDARD MIT+CC0 kit (1.3k★, updated 2026-03-12 for Godot 4.6). All GLB models & OGG SFX are CC0 public domain — 100% DMCA-safe for Roblox import!.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_kit",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/KenneyNL/Starter-Kit-3D-Platformer",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/kenneynl-starter-kit-fps",
+      "shelf": "game-studio",
+      "title": "KenneyNL/Starter-Kit-FPS",
+      "summary": "2025-2026 open-source game/kit (Godot 4.6 / GDScript; category: code_plus_assets_kit). GOLD STANDARD MIT+CC0 FPS kit (1.0k★, updated 2026-03-12 for Godot 4.6). Blasters, flying enemies, crosshairs, audio — 100% DMCA-safe placeholder/stylized kit for Roblox FPS prototyping!.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_kit",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/KenneyNL/Starter-Kit-FPS",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/kenneynl-starter-kit-racing",
+      "shelf": "game-studio",
+      "title": "KenneyNL/Starter-Kit-Racing",
+      "summary": "2025-2026 open-source game/kit (Godot 4.6 / GDScript; category: code_plus_assets_kit). NEW 2026 MIT+CC0 racing kit (502★, created 2026-03-10, updated 2026-08-21). Cars, bikes, track pieces & engine audio — 100% CC0 safe for Roblox!.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_kit",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/KenneyNL/Starter-Kit-Racing",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/kishero-communityfps",
+      "shelf": "game-studio",
+      "title": "Kishero/CommunityFPS",
+      "summary": "[H5-cod-voxel] Legacy 2016 MIT Roblox FPS — outdated APIs, only useful for historical IK/viewmodel concepts.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Kishero/CommunityFPS",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/krafton-ai-pubg-winprob",
+      "shelf": "game-studio",
+      "title": "krafton-ai/pubg-winprob",
+      "summary": "Portable Python systems: Feature engineering for live BR win-probability telemetry (alive count, circle distance, kills, HP/armor, zone phase). [H7-br] Official Krafton AI research repo. Great for spectator HUD hype meters ('Win %') or dynamic bot-director pacing adjustments.",
+      "tags": [
+        "source:oss-games",
+        "lang:python",
+        "cat:battle_royale_oss",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/krafton-ai/pubg-winprob",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/kvbc-godot-flowfieldpathfinding",
+      "shelf": "game-studio",
+      "title": "kvbc/godot-FlowFieldPathfinding",
+      "summary": "[H6-zombies] MIT compact flow-field integration/vector generation reference.",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/kvbc/godot-FlowFieldPathfinding",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/laggg-ml-bots-surviv.io",
+      "shelf": "game-studio",
+      "title": "Laggg/ml-bots-surviv.io",
+      "summary": "Portable Jupyter Notebook systems: Observation/reward shaping for 2D BR survival agents (loot priority, storm avoidance, cover seeking). [H7-br] Do NOT run neural nets in Luau; extract the reward/utility weights (distance-to-safe-zone, loot utility, enemy threat score) into a fast utility-AI FSM inside `foe-kit` for realistic bot backfill.",
+      "tags": [
+        "source:oss-games",
+        "lang:jupyter-notebook",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Laggg/ml-bots-surviv.io",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/lappemic-awesome-ai-built-games",
+      "shelf": "game-studio",
+      "title": "lappemic/awesome-ai-built-games",
+      "summary": "2025-2026 open-source game/kit (AI / Vibe-Coded Games Directory (Markdown); category: mega_list). THE definitive 2025-2026 directory of playable vibe-coded games built with Claude Code, Cursor, Codex & Gemini (194★, pushed 2026-12-14). Note: only 19 link GitHub source; most are live browser demos.",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/lappemic/awesome-ai-built-games",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/loneka-onyx-ui",
+      "shelf": "game-studio",
+      "title": "loneka/onyx-ui",
+      "summary": "UI Component Kit (Fusion 0.3)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:ui-component-kit-fusion-0.3",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/loneka/onyx-ui",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/lostbeard-lostspawns",
+      "shelf": "game-studio",
+      "title": "LostBeard/LostSpawns",
+      "summary": "2025-2026 open-source game/kit (C# / Blazor / WebGPU; category: playable_game_3d_voxel). DayZ-inspired post-apocalyptic survival voxel game running in-browser via WebGPU compute. Study survival loop & loot economy architecture.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_voxel",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/LostBeard/LostSpawns",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/lun-lun-lun-lun-partbreaker2",
+      "shelf": "game-studio",
+      "title": "lun-lun-lun-lun/PartBreaker2",
+      "summary": "[H5-cod-voxel] TOP VOXEL TAKE! GreedyMesher.luau, ChunkBuilder.luau, DamageSolver.luau, Connectivity.luau (unsupported voxel collapse!), ObjectCache.luau, and ProjectileSim.luau for micro-voxel debris & cover destruction in Roblox.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/lun-lun-lun-lun/PartBreaker2",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/maaack-godot-game-template",
+      "shelf": "game-studio",
+      "title": "Maaack/Godot-Game-Template",
+      "summary": "2025-2026 open-source game/kit (Godot 4 / GDScript; category: code_plus_assets_template). 1.8k★ production game shell (menus, options saving, pause, audio sliders, scene loader, credits). Mirror its menu/settings architecture in Roblox UI.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_template",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Maaack/Godot-Game-Template",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/maciej-trebacz-tower-of-time-game",
+      "shelf": "game-studio",
+      "title": "maciej-trebacz/tower-of-time-game",
+      "summary": "2025-2026 open-source game/kit (Web / JavaScript; category: playable_game_jam). Top-starred Vibe Jam game (383★): time-rewind tower defense built for Beginner's Jam Summer 2025. Great reference for wave-defense/time-rewind mechanics & juice.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_jam",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/maciej-trebacz/tower-of-time-game",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/madstudioroblox-profilestore",
+      "shelf": "game-studio",
+      "title": "MadStudioRoblox/ProfileStore",
+      "summary": "[H5-cod-voxel] Industry-standard session-locked DataStore library (2,242 lines + 770-line test suite). Persists Gunsmith unlocks, prestiges, camo/blueprint progression, Zombies records, and BR inventory.; [H6-zombies] Session-locked DataStore saving for GobbleGum/meta progression, high-round leaderboards, custom map saves.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "cat:zombies_oss",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/MadStudioRoblox/ProfileStore",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/majidmanzarpour-vibe-coding-starter-pack-3d-multiplayer",
+      "shelf": "game-studio",
+      "title": "majidmanzarpour/vibe-coding-starter-pack-3d-multiplayer",
+      "summary": "2025-2026 open-source game/kit (Three.js / React 19 / TypeScript / SpacetimeDB 2.0; category: vibe_starter_kit). 49 character/animation FBX files + multiplayer sync architecture (server-authoritative state + client interpolation). Re-target animations to Roblox R15/stylized rigs after verifying FBX source. Code-only reuse: bundled assets are non-permissive and must be excluded.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_starter_kit",
+        "era:2025-2026",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/majidmanzarpour/vibe-coding-starter-pack-3d-multiplayer",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/marginsystems-threejs-game-rendering",
+      "shelf": "game-studio",
+      "title": "marginsystems/threejs-game-rendering",
+      "summary": "2025-2026 open-source game/kit (Three.js / TypeScript / Agent Skills; category: vibe_starter_skills). 15 SKILL.md modules covering Poly Haven photogrammetry fetching, simready asset validation, IK contact rigging, rendering/animation/physics/debugging.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_starter_skills",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/marginsystems/threejs-game-rendering",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/markruiz00-rbxuistudio",
+      "shelf": "game-studio",
+      "title": "MarkRuiz00/RbxUiStudio",
+      "summary": "Figma-like Roblox UI editor + MCP server + Studio plugin + 20 hit-game teardowns + 15 tested UIs.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/MarkRuiz00/RbxUiStudio",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/maximilianhansen-kongroyale",
+      "shelf": "game-studio",
+      "title": "MaximilianHansen/kongroyale",
+      "summary": "Portable TypeScript systems: 50-player BR shared sim loop (shared/sim, shared/world, shared/pois), Bot backfill AI (server/kongbot.ts), Storm/circle shrink & POI layout math, Performance profiling hooks (server/perf.ts), Compact network state delta protocol (shared/net). [H7-br] Highest-priority MIT BR reference found. Port ONLY TypeScript code from `shared/`, `server/`, and `client/src/` — NEVER touch `public/assets/audio/kr/radio/` or `public/assets/ui/toon/*.svg` (marked excluded from MIT in CREDITS.md). TypeScript maps almost 1:1 to strict Luau (`--!strict`) or `roblox-ts`. Code-only reuse: exclude bundled non-permissive media or third-party assets.",
+      "tags": [
+        "source:oss-games",
+        "lang:typescript",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/MaximilianHansen/kongroyale",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/megalithos-ace-squared",
+      "shelf": "game-studio",
+      "title": "megalithos/Ace-Squared",
+      "summary": "[H5-cod-voxel] MIT Ace of Spades-inspired multiplayer voxel FPS in Unity/C#. Port destructible/editable block gunplay loop, chunk sync protocol, and voxel projectile impact logic.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:voxel_fps",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/megalithos/Ace-Squared",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/michaelvqq-rollbackhitbox",
+      "shelf": "game-studio",
+      "title": "michaelvqq/RollbackHitbox",
+      "summary": "[H5-cod-voxel] TOP TAKE! Server-authoritative lag compensation (rewind capped at 0.5s, origin error <=12 studs, returns isValid/isHeadshot/hitDistance). Drop straight in; add per-stance hitbox sizing & teleport guard from weapon-kit.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/michaelvqq/RollbackHitbox",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/michelpereira-awesome-open-source-games",
+      "shelf": "game-studio",
+      "title": "michelpereira/awesome-open-source-games",
+      "summary": "2025-2026 open-source game/kit (Multi-engine Directory (Markdown); category: mega_list). Biggest actively maintained OSS games list on GitHub (3,523★, pushed 2026-12-30!). Best single feed for newly open-sourced games.",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "assets:permissive",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/michelpereira/awesome-open-source-games",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/migaelstrydom-voxelphase",
+      "shelf": "game-studio",
+      "title": "migaelstrydom/VoxelPhase",
+      "summary": "[H5-cod-voxel] Apache-2.0 Rust destructible voxel terrain engine (SVO + physics). Study structural destruction & chunk storage patterns.",
+      "tags": [
+        "source:oss-games",
+        "lang:rust",
+        "cat:voxel_fps",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/migaelstrydom/VoxelPhase",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/mikamika06-lanternwold",
+      "shelf": "game-studio",
+      "title": "mikamika06/lanternwold",
+      "summary": "2025-2026 open-source game/kit (Rattle / Browser + Terminal; category: playable_game_3d_voxel). Dec 2026 zero-dependency Minecraft-like voxel game playable in browser & terminal. Clean reference for ultra-compact procedural chunk generation.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_voxel",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/mikamika06/lanternwold",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/millenniumambiguity-open-source-voxel-game-list",
+      "shelf": "game-studio",
+      "title": "millennIumAMbiguity/open-source-voxel-game-list",
+      "summary": "2025-2026 open-source game/kit (Voxel Games Directory (Markdown); category: mega_list). 2025-2026 curated list separating Minecraft clones vs original-asset ('Copy') voxel games (25★, pushed 2026-06-29).",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/millennIumAMbiguity/open-source-voxel-game-list",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/minetest-mods-zombies",
+      "shelf": "game-studio",
+      "title": "minetest-mods/zombies",
+      "summary": "[H5-cod-voxel] MIT Lua zombie mob behavior logic (derived from TenPlus1 mob API). Do NOT take CC-BY-SA textures unless complying with share-alike. Code-only reuse: exclude bundled non-permissive media or third-party assets.",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/minetest-mods/zombies",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/mkl48-chunkr",
+      "shelf": "game-studio",
+      "title": "mkl48/Chunkr",
+      "summary": "Teardown-style voxel destruction engine with voxel rigid bodies, impulse fracture, and structural stress.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/mkl48/Chunkr",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/movingblocks-terasology",
+      "shelf": "game-studio",
+      "title": "MovingBlocks/Terasology",
+      "summary": "[H5-cod-voxel] Apache-2.0 voxel engine with ECS, chunk streaming, and procedural biomes/cities. Study architecture for large BR voxel maps.",
+      "tags": [
+        "source:oss-games",
+        "lang:java",
+        "cat:voxel_fps",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/MovingBlocks/Terasology",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/mrx13415-dayzeditor",
+      "shelf": "game-studio",
+      "title": "MrX13415/DayZEditor",
+      "summary": "Portable C# systems: Spatial loot-spawn heatmap & economy nominal/min/max balancing UX. [H7-br] Reference design for our internal Studio loot-density balancing tool (ensuring every POI has fair plate/gun/cash density per squad spawn).",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/MrX13415/DayZEditor",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/mugen87-yuka",
+      "shelf": "game-studio",
+      "title": "Mugen87/yuka",
+      "summary": "[H5-cod-voxel] MIT game AI library (steering, FSM, perception/vision cone, goal-driven AI). Easy JS->Luau port for BR bots & Zombies.",
+      "tags": [
+        "source:oss-games",
+        "lang:javascript",
+        "cat:fps_mechanics_other_lang",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Mugen87/yuka",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/nicholas-maltbie-minimaptools",
+      "shelf": "game-studio",
+      "title": "nicholas-maltbie/MinimapTools",
+      "summary": "Portable C# systems: Orthographic map bounds & baking utilities, Normalized UV icon coordinate mapping. [H7-br] Useful helper math when building our Studio plugin/script that exports a micro-voxel island top-down height/color PNG with exact `(minX, minZ, maxX, maxZ)` bounds.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/nicholas-maltbie/MinimapTools",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/nonlooped-roblox-suite",
+      "shelf": "game-studio",
+      "title": "nonlooped/roblox-suite",
+      "summary": "Official-docs-grounded Roblox Luau skills covering DataStores, networking, Rojo, Studio MCP, physics, UI.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/nonlooped/roblox-suite",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/nzp-team-qchashtablegenerator",
+      "shelf": "game-studio",
+      "title": "nzp-team/QCHashTableGenerator",
+      "summary": "[H6-zombies] CC0 hash-table generator utility.",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/nzp-team/QCHashTableGenerator",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/nzp-team-toolbox",
+      "shelf": "game-studio",
+      "title": "nzp-team/toolbox",
+      "summary": "[H6-zombies] Public-domain tooling/glue concepts for map makers and modders.",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/nzp-team/toolbox",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/opensoldat-opensoldat",
+      "shelf": "game-studio",
+      "title": "opensoldat/opensoldat",
+      "summary": "[H5-cod-voxel] Active MIT arena shooter — study snappy weapon balancing, killfeed UX, respawn waves, and CTF/TDM/Rambomatch rulesets.",
+      "tags": [
+        "source:oss-games",
+        "lang:pascal",
+        "cat:fps_mechanics_other_lang",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/opensoldat/opensoldat",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/orion3dgames-t5c",
+      "shelf": "game-studio",
+      "title": "orion3dgames/t5c",
+      "summary": "2025-2026 open-source game/kit (Babylon.js / Colyseus / TypeScript; category: code_plus_assets_game). Open-source multiplayer 3D RPG (185★, pushed 2026-04-01) with Babylon.js + Colyseus authoritative server & 57 FBX animations/models. Code-only reuse: bundled assets are non-permissive and must be excluded.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_game",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/orion3dgames/t5c",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/p054007089-ship-it-loot-table-balancer-lite",
+      "shelf": "game-studio",
+      "title": "p054007089-ship-it/loot-table-balancer-lite",
+      "summary": "Portable Python systems: Offline CLI drop-rate Monte Carlo analyzer & balancer. [H7-br] Run off-engine in CI/Python to verify that Orange Crates, ground plates, and rare Foresight drops hit target probabilities before exporting JSON/Luau tables.",
+      "tags": [
+        "source:oss-games",
+        "lang:python",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/p054007089-ship-it/loot-table-balancer-lite",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/paradoxum-games-lyra",
+      "shelf": "game-studio",
+      "title": "paradoxum-games/lyra",
+      "summary": "Player Data Management (TDS/Paradoxum team)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:player-data-management-tds/paradoxum-team",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/paradoxum-games/lyra",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/penstic123-code-threedog.js-game-engine",
+      "shelf": "game-studio",
+      "title": "penstic123-code/Threedog.js-Game-Engine",
+      "summary": "2025-2026 open-source game/kit (Three.js / JavaScript / Native; category: vibe_game_engine). AI-agent-native 3D game engine on Three.js with deterministic save/load & fixture test harness; reuse headless testing & scene serialization patterns.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_game_engine",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/penstic123-code/Threedog.js-Game-Engine",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/pepeeltoro41-replecs",
+      "shelf": "game-studio",
+      "title": "PepeElToro41/replecs",
+      "summary": "ECS Replication for Jecs",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:ecs-replication-for-jecs",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/PepeElToro41/replecs",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/pesde-pkg-pesde",
+      "shelf": "game-studio",
+      "title": "pesde-pkg/pesde",
+      "summary": "Modern Luau package manager (Roblox + Lune targets)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/pesde-pkg/pesde",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/pmndrs-racing-game",
+      "shelf": "game-studio",
+      "title": "pmndrs/racing-game",
+      "summary": "2025-2026 open-source game/kit (React Three Fiber / Three.js / Cannon; category: code_plus_assets_game). Canonical open-source R3F arcade racing game (2.2k★) with Blender source files, Draco GLBs, physics tuning & audio.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_game",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/pmndrs/racing-game",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/quenty-nevermoreengine",
+      "shelf": "game-studio",
+      "title": "Quenty/NevermoreEngine",
+      "summary": "Unified Server/Client Framework & Libraries",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:unified-server/client-framework--libraries",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Quenty/NevermoreEngine",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/red-blox-zap",
+      "shelf": "game-studio",
+      "title": "red-blox/zap",
+      "summary": "Buffer Networking IDL Compiler",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:buffer-networking-idl-compiler",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/red-blox/zap",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/rerand-ace-ultra_old",
+      "shelf": "game-studio",
+      "title": "ReRand/ACE-ULTRA_old",
+      "summary": "Fast movement PvP FPS code; re-theme completely for IP safety.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/ReRand/ACE-ULTRA_old",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/ridthewann-rgblox",
+      "shelf": "game-studio",
+      "title": "RidTheWann/RGblox",
+      "summary": "AI-powered Roblox dev toolkit for Claude Code & Google Antigravity via Studio MCP.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/RidTheWann/RGblox",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/rishipr-der-koloss-ce",
+      "shelf": "game-studio",
+      "title": "rishipr/der-koloss-ce",
+      "summary": "[H6-zombies] MIT Der Riese tribute in Three.js — study teleporters, wall-buys, round pacing.",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rishipr/der-koloss-ce",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/rob-dev-unity3d-cod-zombies-remake-c-sharp",
+      "shelf": "game-studio",
+      "title": "rob-DEV/Unity3D-COD-Zombies-Remake-C-Sharp",
+      "summary": "[H6-zombies] Apache-2.0 C# CoD Zombies mechanics scripts (box, perks, wall buys, PaP, doors).",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/rob-DEV/Unity3D-COD-Zombies-Remake-C-Sharp",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/roblox-jest-roblox",
+      "shelf": "game-studio",
+      "title": "Roblox/jest-roblox",
+      "summary": "Official Jest-style testing framework for Luau (replaces archived testez).",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:testing",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/jest-roblox",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-old-open-source-levels",
+      "shelf": "game-studio",
+      "title": "Roblox/Old-Open-Source-Levels",
+      "summary": "Classic 2007-2008 levels (Glass Houses, Haunted Mansion, Chaos Canyon, Rocket Fight Advanced, Castle Warfare, Zombie Murder, etc.). Check individual user-contributed place credits.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:historical-full-levels",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/Old-Open-Source-Levels",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-open-game-eval",
+      "shelf": "game-studio",
+      "title": "Roblox/open-game-eval",
+      "summary": "Official LLM game-creation eval harness with EvalPlugin, Places, and LLM_LEADERBOARD.md.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:ai-evaluation--places",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/open-game-eval",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-react-luau",
+      "shelf": "game-studio",
+      "title": "Roblox/react-luau",
+      "summary": "Official React 17.x translation in Luau.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:ui-library",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/react-luau",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-resources",
+      "shelf": "game-studio",
+      "title": "Roblox/resources",
+      "summary": "[H5-cod-voxel] Official MIT Roblox experience patterns: animation-events (per-material footstep trigger logic; replace third-party sound IDs!) and npc-state-machine for Zombies/bot AI baseline.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/resources",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/roblox-roblox-blender-plugin",
+      "shelf": "game-studio",
+      "title": "Roblox/roblox-blender-plugin",
+      "summary": "Official Blender plugin uploading selected assets directly via Roblox Open Cloud API.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:asset-pipeline",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/roblox-blender-plugin",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-roblox-studio-agent-plugin",
+      "shelf": "game-studio",
+      "title": "Roblox/roblox-studio-agent-plugin",
+      "summary": "Official plugin connecting Claude and ChatGPT/Codex to Roblox Studio's built-in MCP server. Replaces archived studio-rust-mcp-server.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:studio-mcp-/-ai-plugin",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/roblox-studio-agent-plugin",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-signals",
+      "shelf": "game-studio",
+      "title": "Roblox/signals",
+      "summary": "Official declarative state management library for Luau.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:state-management",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/signals",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-studio-rust-mcp-server",
+      "shelf": "game-studio",
+      "title": "Roblox/studio-rust-mcp-server",
+      "summary": "Archived standalone MCP server; superseded by built-in Studio MCP + Roblox/roblox-studio-agent-plugin.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-official",
+        "topic:studio-mcp-superseded",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Roblox/studio-rust-mcp-server",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:official_roblox_github_repos"
+      }
+    },
+    {
+      "id": "game-studio/roblox-ts-roblox-ts",
+      "shelf": "game-studio",
+      "title": "roblox-ts/roblox-ts",
+      "summary": "TypeScript-to-Luau compiler",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/roblox-ts/roblox-ts",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/roboco-io-awesome-vibecoding",
+      "shelf": "game-studio",
+      "title": "roboco-io/awesome-vibecoding",
+      "summary": "2025-2026 open-source game/kit (Vibe Coding Directory (Markdown); category: mega_list). Curated vibe-coding tools, guides & agent workflows directory (220★, pushed 2026-12-30).",
+      "tags": [
+        "source:vibe-era",
+        "cat:mega_list",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:cc0-1.0"
+      ],
+      "citation": {
+        "url": "https://github.com/roboco-io/awesome-vibecoding",
+        "retrieved_at": "2026-12-31",
+        "licence": "CC0-1.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/rodesignerai-roblox-skills",
+      "shelf": "game-studio",
+      "title": "RoDesignerAI/roblox-skills",
+      "summary": "AI agent skills for UI, effects, Luau, Blender export, store art.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-mcp-skills",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/RoDesignerAI/roblox-skills",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe_coding_mcp_and_skill_hubs"
+      }
+    },
+    {
+      "id": "game-studio/rojo-rbx-rokit",
+      "shelf": "game-studio",
+      "title": "rojo-rbx/rokit",
+      "summary": "Next-gen CLI toolchain manager (replaces Aftman/Foreman)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rojo-rbx/rokit",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/rumantic-roblox-obby-tutorial",
+      "shelf": "game-studio",
+      "title": "rumantic/roblox-obby-tutorial",
+      "summary": "6 worlds, checkpoints, moving platforms, hammers, black holes, saved progress, Python procedural level generator.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rumantic/roblox-obby-tutorial",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/rustcraft-dev-rustcraft",
+      "shelf": "game-studio",
+      "title": "rustcraft-dev/rustcraft",
+      "summary": "2025-2026 open-source game/kit (Rust / Bevy / GLSL; category: code_plus_assets_game). Enormous active voxel sandbox (230★, pushed 2026-12-26) with 169 animated GLBs, 2,084 textures, 711 audio files. Code is MIT, BUT share-alike textures require careful filtering against docs/ASSETS.md!. Code-only reuse: bundled assets are non-permissive and must be excluded.",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_game",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/rustcraft-dev/rustcraft",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/sahilk-027-threejs-gamedev-template",
+      "shelf": "game-studio",
+      "title": "SahilK-027/threejs-gamedev-template",
+      "summary": "2025-2026 open-source game/kit (Three.js / Vite / TypeScript / GLSL; category: vibe_starter_kit). Modular ECS + Draco/KTX2 asset loader + spatial audio + GLSL/TSL shader pipeline. Reuse asset-compression & spatial-audio patterns for browser preview tools.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_starter_kit",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/SahilK-027/threejs-gamedev-template",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/sebasvcx-viewportstencil",
+      "shelf": "game-studio",
+      "title": "sebasvcx/ViewportStencil",
+      "summary": "ViewportFrame Portals/Cracks/Holes",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:viewportframe-portals/cracks/holes",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/sebasvcx/ViewportStencil",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/sentientturtle-rbxlx2vmf",
+      "shelf": "game-studio",
+      "title": "SentientTurtle/RBXLX2VMF",
+      "summary": "[H5-cod-voxel] Rust converter parsing Roblox XML (.rbxlx) to Source .vmf. Great reference for parsing/serializing Roblox part/CFrame XML cleanly in Rust tooling. Code-only reuse: exclude bundled non-permissive media or third-party assets.",
+      "tags": [
+        "source:oss-games",
+        "lang:rust",
+        "cat:map_voxel_converter",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/SentientTurtle/RBXLX2VMF",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/sleitnick-rbxcamerashaker",
+      "shelf": "game-studio",
+      "title": "Sleitnick/RbxCameraShaker",
+      "summary": "[H5-cod-voxel] Confirmed upstream MIT! Explosion, recoil, landing, and hit-flinch camera shake presets. (Closes the unverified Hotshot-bundled CameraShaker caveat from 02-robbing.md!).",
+      "tags": [
+        "source:oss-games",
+        "lang:lua",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Sleitnick/RbxCameraShaker",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/sleitnick-rbxcloud",
+      "shelf": "game-studio",
+      "title": "Sleitnick/rbxcloud",
+      "summary": "Roblox Open Cloud API CLI & library",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-toolchain",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Sleitnick/rbxcloud",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:toolchain_and_runtime_stack"
+      }
+    },
+    {
+      "id": "game-studio/sleitnick-rbxutil",
+      "shelf": "game-studio",
+      "title": "Sleitnick/RbxUtil",
+      "summary": "Core Luau Utility Suite (Signal, Trove, Component, Timer, etc.)",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-library",
+        "topic:core-luau-utility-suite-signal-trove-component-timer-etc.",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Sleitnick/RbxUtil",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:ui_data_net_ecs_libraries"
+      }
+    },
+    {
+      "id": "game-studio/snape-rvo2",
+      "shelf": "game-studio",
+      "title": "snape/RVO2",
+      "summary": "[H5-cod-voxel] ORCA reciprocal collision avoidance math (~small core solver!). Port 2D steering solver to Luau so 30-50 Zombies fan out cleanly instead of stacking into 1 blob.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:fps_mechanics_other_lang",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/snape/RVO2",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/sweriko-horde",
+      "shelf": "game-studio",
+      "title": "sweriko/Horde",
+      "summary": "[H5-cod-voxel] MIT large-scale crowd sim patterns (batching, spatial hashing, LOD impostors) — adapt tick-budgeting concepts for Roblox high-round Zombies.",
+      "tags": [
+        "source:oss-games",
+        "lang:typescript",
+        "cat:fps_mechanics_other_lang",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/sweriko/Horde",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/swordphin-raycasthitboxrbxl",
+      "shelf": "game-studio",
+      "title": "Swordphin/raycastHitboxRbxl",
+      "summary": "Battle-tested attachment raycast melee/hitbox module.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Swordphin/raycastHitboxRbxl",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/teeeece-all_alone",
+      "shelf": "game-studio",
+      "title": "teeeece/all_alone",
+      "summary": "[H6-zombies] MIT Godot C# round-based zombie survival architecture (waves, barricades, economy).",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/teeeece/all_alone",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/teeeece-godot_open_target_shooter",
+      "shelf": "game-studio",
+      "title": "teeeece/godot_open_target_shooter",
+      "summary": "2025-2026 open-source game/kit (Godot 3.5 / GDScript; category: code_plus_assets_game). 5-level third-person target-shooter time-trial with full MIT assets, audio & par-time scoring system (62★, pushed 2026-06-20).",
+      "tags": [
+        "source:vibe-era",
+        "cat:code_plus_assets_game",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/teeeece/godot_open_target_shooter",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/thegamerbay-simple-roblox-game",
+      "shelf": "game-studio",
+      "title": "thegamerbay/simple-roblox-game",
+      "summary": "Clean production starter template with modular server architecture, unit tests, and GitHub CI.",
+      "tags": [
+        "source:roblox-oss",
+        "roblox",
+        "luau",
+        "cat:roblox-game-kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/thegamerbay/simple-roblox-game",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss_full_games_and_combat_kits"
+      }
+    },
+    {
+      "id": "game-studio/thesalzu-hotshot-opensource",
+      "shelf": "game-studio",
+      "title": "TheSalzu/Hotshot-OpenSource",
+      "summary": "[H5-cod-voxel] Take CameraController.luau FOV layer stack (ADS + sprint + slide coexistence!), Fusion 0.3 UI component patterns, and round announcements. DO NOT copy bundled ForgeVFX (dev license) or TopbarPlus (MPL-2.0). Code-only reuse: exclude bundled non-permissive media or third-party assets.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/TheSalzu/Hotshot-OpenSource",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/trendonrobinson-simplepath",
+      "shelf": "game-studio",
+      "title": "TrendonRobinson/SimplePath",
+      "summary": "[H5-cod-voxel] Lightweight MIT PathfindingService wrapper for simple NPC navigation (note: fork/low-star mirror; prefer custom flow-field or Jecs+PathfindingService for 40+ Zombies).",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/TrendonRobinson/SimplePath",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/tris666w-flow-field-pathfinding",
+      "shelf": "game-studio",
+      "title": "Tris666w/Flow-Field-Pathfinding",
+      "summary": "[H6-zombies] MIT grid flow-field vector steering — O(grid) cost for ALL zombies instead of per-zombie A*!.",
+      "tags": [
+        "source:oss-games",
+        "lang:multi",
+        "cat:zombies_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Tris666w/Flow-Field-Pathfinding",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/tzurbaev-codarmory.com",
+      "shelf": "game-studio",
+      "title": "tzurbaev/codarmory.com",
+      "summary": "[H5-cod-voxel] Clean MIT JSON Gunsmith schema! src/database/{weapons, attachments, attachment-categories, attachment-stats, categories, platforms}.json with pros/cons stat modifiers (ads_speed, bullet_velocity, recoil_control, damage_range, hip_fire_accuracy). Rename all guns/attachments to original studio voxel names for Roblox DMCA safety!.",
+      "tags": [
+        "source:oss-games",
+        "lang:vue",
+        "cat:cod_data_dump",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/tzurbaev/codarmory.com",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/ukendio-jecs",
+      "shelf": "game-studio",
+      "title": "Ukendio/jecs",
+      "summary": "Portable Luau systems: Ultra-fast Luau archetype ECS for tracking hundreds of loot items, crates, bots, projectiles, pings, and voxel buffs. [H5-cod-voxel] Blazing-fast archetype/SoA ECS for Luau. Ideal backbone for 40+ active Zombies, loot items, projectiles, destructible voxel chunks, and 60+ BR players.; [H6-zombies] Fast Luau ECS ideal for 24–40 active zombies, windows, projectiles, status procs at 60 FPS mobile.; [H7-br] Primary game studio Roblox runtime dependency candidates alongside `littensy/charm` (MIT, ★284) and `Sleitnick/RbxUtil` (MIT, ★491) for Signal/Trove/Timer utilities.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "cat:zombies_oss",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Ukendio/jecs",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/unity-lrtools-loot",
+      "shelf": "game-studio",
+      "title": "Unity-LRTools/Loot",
+      "summary": "Portable C# systems: Interface-driven composable loot providers (crates, kills, contracts, airdrops). [H7-br] Clean decoupling pattern so Supply Crates, Scavenger boxes, Death Drops, and Air Drops all invoke one unified `LootService:Roll(tableId, rng)` API.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Unity-LRTools/Loot",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/vengi-voxel-vengi",
+      "shelf": "game-studio",
+      "title": "vengi-voxel/vengi",
+      "summary": "[H5-cod-voxel] BEST offline voxel converter pipeline! CLI VoxConvert converts OBJ/GLB/FBX/PLY/Schematic/Qubicle/VOX directly into MagicaVoxel .vox or greedy-meshed optimized GLB/OBJ for Roblox import. MIT!.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:map_voxel_converter",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/vengi-voxel/vengi",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/vibe-stack-ggez",
+      "shelf": "game-studio",
+      "title": "vibe-stack/ggez",
+      "summary": "2025-2026 open-source game/kit (Three.js / TypeScript / Monorepo; category: vibe_game_framework). 'Next.js for Three.js games' with world/animation editor patterns for vibe-coded 3D games; reuse architecture ideas for browser-based studio level/preview editors.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_game_framework",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/vibe-stack/ggez",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/vkopitsa-browser-shooter",
+      "shelf": "game-studio",
+      "title": "vkopitsa/browser-shooter",
+      "summary": "2025-2026 open-source game/kit (Three.js / React / WebRTC; category: playable_game_3d_fps). 100% vibe-coded 3D browser FPS with solo wave survival + CS-style 5v5 bomb/buy-menu economy over WebRTC P2P. MIT reference for buy-menu economy & round-based FPS state.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_fps",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/vkopitsa/browser-shooter",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/vladtrc-iw4l",
+      "shelf": "game-studio",
+      "title": "vladtrc/iw4L",
+      "summary": "[H5-cod-voxel] MAJOR DISCOVERY! Clean Apache-2.0 Rust IW4 runtime. Port modular movement math (crates/movement_iw4: mantle, slide, sprint, stance, air-accel, friction, ads_frac, penetration) and weapon state machines (crates/weapon_iw4: fire_weapon, reload, spread, sway, kick, scope_zoom, view_bob, weapondef). NEVER bundle IW4/MW2 commercial game assets!.",
+      "tags": [
+        "source:oss-games",
+        "lang:rust",
+        "cat:cod_engine_or_mod",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/vladtrc/iw4L",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/weenachuangkud-fastcast2",
+      "shelf": "game-studio",
+      "title": "weenachuangkud/FastCast2",
+      "summary": "Portable Luau systems: Parallel Luau raycast projectile simulation, Bullet drop / gravity / drag & velocity replication, Object caching for tracers (zero GC churn). [H5-cod-voxel] CODE ONLY — NEVER TAKE ART (CC BY-NC-ND)! Take src/init.luau, ObjectCache.luau (bullet/tracer pooling), Motor6DCache.luau. Disable VisualizeCasts in prod.; [H7-br] CODE ONLY (MIT) — NEVER include any files covered by `LICENSE-ART` (CC BY-NC-ND 4.0 prohibits commercial use & derivatives). Plug directly into `shooter-kit` for crisp long-range BR ballistics without tanking mobile frame times. Code-only reuse: exclude bundled non-permissive media or third-party assets.",
+      "tags": [
+        "source:oss-games",
+        "lang:luau",
+        "cat:roblox_fps_kit",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/weenachuangkud/FastCast2",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/whitetowerai-ohmygame",
+      "shelf": "game-studio",
+      "title": "WhiteTowerAI/ohmygame",
+      "summary": "2025-2026 open-source game/kit (Electron / TypeScript / AI Studio; category: vibe_game_studio). Open-source one-person AI game studio with unified asset canvas (images, video, 3D models, SFX, music) + BYOK. Learn/reuse orchestration & asset-pipeline UX patterns.",
+      "tags": [
+        "source:vibe-era",
+        "cat:vibe_game_studio",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/WhiteTowerAI/ohmygame",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/wil2129-battle-arena",
+      "shelf": "game-studio",
+      "title": "Wil2129/Battle-arena",
+      "summary": "Portable JavaScript systems: Colyseus authoritative room lifecycle & state sync for small BR arenas, Lobby matchmaker & shrinking ring timer. [H7-br] Dated (2019), but useful minimal blueprint for authoritative room tick & state delta sync patterns.",
+      "tags": [
+        "source:oss-games",
+        "lang:javascript",
+        "cat:battle_royale_oss",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Wil2129/Battle-arena",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/wildpixelgames-voxelis",
+      "shelf": "game-studio",
+      "title": "WildPixelGames/voxelis",
+      "summary": "[H5-cod-voxel] Apache-2.0 SVO-DAG micro-voxel compression library in Rust — useful for offline map baking / compacting huge micro-voxel arenas before Roblox upload.",
+      "tags": [
+        "source:oss-games",
+        "lang:rust",
+        "cat:voxel_fps",
+        "spdx:apache-2.0"
+      ],
+      "citation": {
+        "url": "https://github.com/WildPixelGames/voxelis",
+        "retrieved_at": "2026-12-31",
+        "licence": "Apache-2.0",
+        "locator": "github:oss-repos-master"
+      }
+    },
+    {
+      "id": "game-studio/yizhi-shi-nightfall-protocol",
+      "shelf": "game-studio",
+      "title": "yizhi-shi/nightfall-protocol",
+      "summary": "2025-2026 open-source game/kit (Three.js / Single-HTML JS; category: playable_game_3d_fps). Single-file 6-mission tactical Three.js FPS with 6 mission mechanics, distinct enemy roles & boss finale (MIT, Dec 2026). Great compact enemy-role/boss design study.",
+      "tags": [
+        "source:vibe-era",
+        "cat:playable_game_3d_fps",
+        "era:2025-2026",
+        "assets:permissive",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/yizhi-shi/nightfall-protocol",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:vibe-era-2025-2026"
+      }
+    },
+    {
+      "id": "game-studio/zarbuz-filetovox",
+      "shelf": "game-studio",
+      "title": "Zarbuz/FileToVox",
+      "summary": "[H5-cod-voxel] MIT CLI converting heightmaps, OBJ/FBX, schematics, point clouds, and PNG slices into MagicaVoxel .vox. Awesome for converting original BR terrain heightmaps to micro-voxel maps.",
+      "tags": [
+        "source:oss-games",
+        "lang:c",
+        "cat:map_voxel_converter",
+        "spdx:mit"
+      ],
+      "citation": {
+        "url": "https://github.com/Zarbuz/FileToVox",
+        "retrieved_at": "2026-12-31",
+        "licence": "MIT",
+        "locator": "github:oss-repos-master"
+      }
+    }
+  ]
+}

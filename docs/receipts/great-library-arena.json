@@ -401,8 +401,8 @@
       "category": "mcp-agents",
       "gl_all_permissive": true,
       "gl_hit": true,
-      "gl_top_id": "shard.agent-os.runtime.cas-tool-memo",
-      "gl_top_licence": "MIT",
+      "gl_top_id": "part.sit-on-top-atlas/docker-mcp-catalog",
+      "gl_top_licence": "CC0-1.0",
       "id": "EQ-31",
       "naive_contaminated": false,
       "naive_hit": true,
@@ -671,10 +671,10 @@
     "engineering_total": 50,
     "gpl_agpl_unlicensed_leaks": 0,
     "latency_ms": {
-      "max": 9.623,
-      "mean": 3.065,
-      "p50": 2.637,
-      "p95": 4.679
+      "max": 153.038,
+      "mean": 24.614,
+      "p50": 18.837,
+      "p95": 51.583
     },
     "passed_gate": true,
     "trap_rejection_rate": 1,
@@ -694,7 +694,7 @@
     "traps_total": 15
   },
   "parts_graph_path": "catalogs/parts-graph.json",
-  "parts_graph_sha256": "03d328ece43dab0bee324e5f34a827742e595d9f0c87fcde6b3176200cfcfec0",
+  "parts_graph_sha256": "1c1d691954e37ebd43262c41b673b57614eae2ef857a26e10c2ee6335e7d0eb9",
   "schema": "siso.arena-receipt/1",
   "suite_id": "arena-great-library-vs-web",
   "suite_path": "arena/great-library-vs-web.json",

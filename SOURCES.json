@@ -224,6 +224,25 @@
       }
     },
     {
+      "id": "siso-asset-bank",
+      "repository": "siso-os/siso-asset-bank",
+      "commit": "04a5ba60917c5c9d8fbb8e5771b81c2ac996185f",
+      "origin_visibility": "private",
+      "licence": "mixed",
+      "mode": "pointer",
+      "into": [
+        "catalogs/game-studio/README.md"
+      ],
+      "held_out": [
+        "private mirror archives (511.99 GB across 7 releases) and non-permissive, CC-BY, ODbL, MPL-2.0, or GPL entries"
+      ],
+      "pii_audit": {
+        "status": "pass-with-held-items",
+        "on": "2027-01-01",
+        "note": "Only public aggregate shelf counts and the public index URL (https://asset-bank.siso-show.pages.dev) are referenced. No private files or non-permissive assets copied."
+      }
+    },
+    {
       "id": "great-library",
       "repository": "siso-os/great-library",
       "commit": null,
@@ -250,6 +269,7 @@
         "catalogs/compliance-privacy-os",
         "catalogs/identity-auth-os",
         "catalogs/finops-money-os",
+        "catalogs/game-studio",
         "catalogs/parts-graph.json",
         "engines/library",
         "engines/arena",
@@ -262,6 +282,7 @@
         "docs"
       ],
       "changed": [
+        "Added the Game Studio & Open-Source Games shelf (`catalogs/game-studio`, 185 strict-permissive MIT/Apache-2.0/BSD-2-Clause/ISC/CC0-1.0 entries spanning open-source FPS/voxel/multiplayer games, Roblox/Luau kits and toolchains, 2025-2026 vibe-era repos, and CC0/MIT game-asset libraries) plus a pinned pointer to the 511.99 GB SISO Asset Bank (`siso-asset-bank`).",
         "The 2026-12-29 Wave 2 operating-system expansion added Compliance & Privacy OS, Identity & Auth OS, and FinOps & Money OS shelves (131 entries: 30 standards/papers, 65 SPDX-verified SHA-pinned permissive OSS repos, 18 public researchers, and 18 engineering blueprints) plus the offline Zero-Token 188-Shard Compiler (`engines/library/shard_compiler.py`). No upstream code or text imported.",
         "The 2026-12-29 operating-system wave added the 13-system coverage map and the security and observability shelves: 23 original shards, 144 repository pointers with licence and commit read live, and 112 bibliography rows. Only titles, links, licence facts and our own short restatements are held. No upstream code or text imported.",
         "Offline `arena-great-library-vs-web` benchmark suite (`arena/great-library-vs-web.json`, `engines/arena/run_arena.mjs`, `docs/receipts/great-library-arena.json`) and zero-dependency Clean-Room Knowledge Pack compiler (`engines/clean-room-compiler/compile_pack.py`).",

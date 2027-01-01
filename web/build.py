@@ -12,7 +12,7 @@ ORDER = [
     "god-questions", "ui-hub", "software-hub", "books", "declassified", "people-graph", "world-graph", "ideas",
     "architecture-patterns", "frontier-patterns", "merge-vcs", "formal-verif", "ast-gates", "dst-ci-sandbox", "rust-db-media", "frontier-labs", "sit-on-top-atlas", "vertical-atlas",
     "os-coverage-map", "security-os", "observability-sre-os",
-    "compliance-privacy-os", "identity-auth-os", "finops-money-os",
+    "compliance-privacy-os", "identity-auth-os", "finops-money-os", "game-studio",
 ]
 CSS = """
 :root{color-scheme:light dark;--ink:#1c1a17;--soft:#5d574e;--page:#faf8f4;--line:#ddd7cc;--link:#9a3d07}
