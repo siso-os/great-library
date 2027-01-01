@@ -1,7 +1,7 @@
 {
   "shards": "catalogs/architecture-patterns/shards",
   "pins": {
-    "latest": "8bf10cf1af435f4c24961f51915974cfe87bbfc2",
+    "latest": "88dec769527872012534fdbd5123271a4fc401fb",
     "max_drift": 0,
     "consumers": [
       {
