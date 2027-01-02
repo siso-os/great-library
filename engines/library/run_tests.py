@@ -168,6 +168,36 @@ def _run_chunk(task: tuple[str, str, str, str, int, int, int]) -> dict[str, obje
     }
 
 
+def parse_shard(spec: str | None) -> tuple[int, int] | None:
+    if spec is None:
+        return None
+    parts = spec.split("/")
+    if len(parts) != 2 or not parts[0].isdigit() or not parts[1].isdigit():
+        raise ValueError(f"Invalid --shard {spec!r}; expected INDEX/TOTAL (e.g. 1/2)")
+    idx, total = int(parts[0]), int(parts[1])
+    if total < 1 or idx < 1 or idx > total:
+        raise ValueError(f"Invalid --shard {spec!r}; require 1 <= INDEX <= TOTAL")
+    return idx, total
+
+
+def select_shard_chunks(
+    chunks: list[tuple[str, str, int, int, int]],
+    shard: tuple[int, int] | None,
+) -> list[tuple[str, str, int, int, int]]:
+    if shard is None:
+        return chunks
+    idx, total = shard
+    # LPT snake distribution across shards balances heavy + tail chunks deterministically
+    # while guaranteeing every chunk belongs to exactly one shard.
+    selected: list[tuple[str, str, int, int, int]] = []
+    for pos, chunk in enumerate(chunks):
+        cycle = pos // total
+        slot = pos % total if cycle % 2 == 0 else (total - 1 - (pos % total))
+        if slot == idx - 1:
+            selected.append(chunk)
+    return selected
+
+
 def run_suite(
     start_dir: Path = DEFAULT_START_DIR,
     pattern: str = DEFAULT_PATTERN,
@@ -175,6 +205,7 @@ def run_suite(
     workers: int | None = None,
     verbose: bool = False,
     stream: io.TextIOBase | None = None,
+    shard: tuple[int, int] | None = None,
 ) -> int:
     out = stream if stream is not None else sys.stderr
     start = start_dir.resolve()
@@ -219,7 +250,15 @@ def run_suite(
 
     cpu = os.cpu_count() or 4
     worker_count = max(1, workers if workers is not None else min(cpu, 8))
-    chunks = plan_chunks(modules, worker_count)
+    all_chunks = plan_chunks(modules, worker_count)
+    if sum(e - s for _, _, s, e, _ in all_chunks) != canonical_total:
+        print("ERROR: chunk plan does not cover canonical discovery count", file=out)
+        return 1
+    chunks = select_shard_chunks(all_chunks, shard)
+    expected_total = sum(e - s for _, _, s, e, _ in chunks)
+    if expected_total == 0:
+        print(f"ERROR: empty shard {shard}", file=out)
+        return 1
     effective_workers = min(worker_count, len(chunks))
 
     tasks = [
@@ -304,10 +343,10 @@ def run_suite(
     print(f"Ran {total_run} tests in {elapsed:.3f}s ({effective_workers} workers)", file=out)
     print(file=out)
 
-    count_mismatch = total_run != canonical_total
+    count_mismatch = total_run != expected_total
     if count_mismatch:
         print(
-            f"FAILED (count mismatch: ran {total_run}, expected {canonical_total})",
+            f"FAILED (count mismatch: ran {total_run}, expected {expected_total})",
             file=out,
         )
         return 1
@@ -344,13 +383,20 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("-t", "--top-level-dir", type=Path, default=None, help="Top-level directory of project.")
     parser.add_argument("-j", "--workers", type=int, default=None, help="Number of worker processes.")
     parser.add_argument("-v", "--verbose", action="store_true", help="Print per-chunk timing lines.")
+    parser.add_argument("--shard", default=None, help="Deterministic shard INDEX/TOTAL (e.g. 1/2).")
     args = parser.parse_args(argv)
+    try:
+        shard = parse_shard(args.shard)
+    except ValueError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
     return run_suite(
         start_dir=args.start_dir,
         pattern=args.pattern,
         top_level_dir=args.top_level_dir,
         workers=args.workers,
         verbose=args.verbose,
+        shard=shard,
     )
 
 
