@@ -25,7 +25,7 @@ These are questions and proposed tests. Numbers in them are targets or claims to
 2. Record real demand when an agent or workflow consults or blocks on a question:
    - `python3 engines/god-questions/gq.py record-ask <id> --waiting-delta 1 --set-status testing`
 3. Pick one only when you have a lever to pull, a baseline and a test that could prove you wrong.
-4. It then becomes a Tier 2 experiment in Bedrock, under the [five rules](https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/DOCTRINE.md).
+4. It then becomes a Tier 2 experiment in Bedrock, under the [five rules](https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/DOCTRINE.md).
 5. When the number moves, record evidence (`python3 engines/god-questions/gq.py resolve <id> --status answered --summary ... --evidence ...`), and ask the question again from the new height.
 
 See the [God Questions engine README](../../engines/god-questions/README.md) and [canonical schema](../../schemas/god-question-index.schema.json) for validation (`validate --check-sources`) and provenance-preserving external store unification (`merge-import`).
