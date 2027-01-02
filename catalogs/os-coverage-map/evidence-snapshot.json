@@ -270,7 +270,7 @@
         "packs/business-starter/store/support-inbox-adapter.ts",
         "packs/business-starter/store/whatsapp-inbox-adapter.ts"
       ],
-      "revision": "653959280f5f5dfb337e0093ae900f96ca97155a"
+      "revision": "0bcca0969bffd57a3f0872d10e2066514d7a5c7a"
     }
   },
   "schema": "siso.os-map-snapshot/1"
