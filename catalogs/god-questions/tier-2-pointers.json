@@ -3,35 +3,35 @@
  "tier": 2,
  "rule": "Bedrock owns the live registry. This file points at it and never copies it.",
  "repository": "siso-os/siso-ecosystem",
- "commit": "653959280f5f5dfb337e0093ae900f96ca97155a",
- "doctrine": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/DOCTRINE.md",
- "moonshot_pack": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
- "corpus": "https://github.com/siso-os/siso-ecosystem/tree/653959280f5f5dfb337e0093ae900f96ca97155a/corpus",
+ "commit": "4af24e676ca9cfcbafe6773b78100c775d5a8f4c",
+ "doctrine": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/DOCTRINE.md",
+ "moonshot_pack": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/moonshot-pack/moonshot-questions.jsonl",
+ "corpus": "https://github.com/siso-os/siso-ecosystem/tree/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/corpus",
  "experiments": [
   {
    "id": "GQ-001",
    "title": "The Agent Workspace",
-   "url": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/registry/GQ-001.json"
+   "url": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/registry/GQ-001.json"
   },
   {
    "id": "GQ-004",
    "title": "Best Software Primitive",
-   "url": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/registry/GQ-004.json"
+   "url": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/registry/GQ-004.json"
   },
   {
    "id": "GQ-006",
    "title": "The Information Organ",
-   "url": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/registry/GQ-006.json"
+   "url": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/registry/GQ-006.json"
   },
   {
    "id": "GQ-012",
    "title": "Context that Preserves Intent",
-   "url": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/registry/GQ-012.json"
+   "url": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/registry/GQ-012.json"
   },
   {
    "id": "GQ-023",
    "title": "Cost per accepted change (North Star)",
-   "url": "https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/GOD-QUESTIONS/registry/GQ-023.json"
+   "url": "https://github.com/siso-os/siso-ecosystem/blob/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/GOD-QUESTIONS/registry/GQ-023.json"
   }
  ]
 }
