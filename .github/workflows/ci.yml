@@ -108,12 +108,12 @@ jobs:
             git fetch --no-tags --depth=1 origin "$GL_BASE_SHA"
           fi
           python3 engines/library/check.py
-      - name: The checks catch planted faults and validate the atlas
+      - name: The checks catch planted faults (shard 1/2) and validate the atlas
         env:
           RUN_ATLAS: ${{ needs.plan.outputs.run_atlas_check }}
         run: |
           pids=()
-          python3 -B engines/library/run_tests.py &
+          python3 -B engines/library/run_tests.py --shard 1/2 &
           pids+=("$!")
           if [[ "$RUN_ATLAS" == true ]]; then
             python3 -m unittest discover -s engines/atlas-check/tests &
@@ -164,6 +164,18 @@ jobs:
       - name: Books
         if: needs.plan.outputs.run_books == 'true'
         run: cd engines/books && python3 -m unittest discover -s tests
+  library-tests-shard-2:
+    needs: plan
+    if: needs.plan.outputs.run_library == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: The checks catch planted faults (shard 2/2)
+        run: python3 -B engines/library/run_tests.py --shard 2/2
   secrets:
     needs: plan
     if: needs.plan.outputs.run_library == 'true'
