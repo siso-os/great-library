@@ -4,7 +4,7 @@
   "maturity_rule": "1 mapped: subdomains named. 2 sourced: a library shelf supplies evidence. 3 partly in code: at least one subdomain has public runnable code. 4 code in every subdomain, which can still be partial. 5 drilled: every subdomain also has a dated drill receipt. Levels 1 to 4 are computed from evidence paths.",
   "evidence_rule": "A path shows that public code or reference material exists for part of a subdomain. It does not show full coverage, or that a client uses it. Private work is not counted.",
   "evidence_revisions": {
-    "siso-ecosystem": "d507ac5b4d817d2fc17aec2919736127a3c1f913",
+    "siso-ecosystem": "653959280f5f5dfb337e0093ae900f96ca97155a",
     "bedrock-machine": "960e7b87b87c0c5d5c189884d6091dc9628f706d",
     "agent-os": "4c6f450f0a91101e01a9cd283dcdee82862dab05"
   },
@@ -30,8 +30,8 @@
           "owner": "security-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:packages/app-checks",
-            "siso-ecosystem:packages/boundary-contract",
+            "siso-ecosystem:packages/gates/app-checks",
+            "siso-ecosystem:packages/screen-check/boundary-contract",
             "siso-ecosystem:packages/security-os",
             "siso-ecosystem:packages/security-os/unguarded-routes.ts",
             "siso-ecosystem:packages/security-os/webhook-sig.ts",
@@ -108,7 +108,7 @@
           "owner": "finops-billing-money-os",
           "evidence": [
             "great-library:catalogs/security-os/shards",
-            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/app/approvals",
             "siso-ecosystem:packages/gates/gates/float-money.ts",
             "siso-ecosystem:packages/security-os/webhook-sig.ts",
             "siso-ecosystem:packages/finops-os/money-harsh-harness.ts"
@@ -237,7 +237,7 @@
             "bedrock-machine:core/disk_os/sre_live_collect.py",
             "bedrock-machine:ops/client_health.py",
             "siso-ecosystem:packages/host/incident-packet.ts",
-            "siso-ecosystem:packages/trace-compile/compiler.ts"
+            "siso-ecosystem:packages/kit/trace-compile/compiler.ts"
           ]
         },
         {
@@ -330,7 +330,7 @@
           "evidence": [
             "great-library:catalogs/observability-sre-os/shards",
             "siso-ecosystem:packages/scar-promote",
-            "siso-ecosystem:packages/flywheel/bug-to-scar.ts",
+            "siso-ecosystem:packages/scar-promote/flywheel/bug-to-scar.ts",
             "agent-os:bin/siso-scar",
             "agent-os:runtime/hooks/hooks/scar-distill.mjs"
           ]
@@ -738,7 +738,7 @@
           "name": "Import, export and shadow migration",
           "owner": "data-storage-resilience-os",
           "evidence": [
-            "siso-ecosystem:packages/shadow"
+            "siso-ecosystem:packages/deploy/shadow"
           ]
         }
       ],
@@ -848,7 +848,7 @@
           "owner": "testing-verification-chaos-os",
           "evidence": [
             "siso-ecosystem:packages/formal",
-            "siso-ecosystem:packages/formal-lean",
+            "siso-ecosystem:packages/formal/formal-lean",
             "siso-ecosystem:packages/formal/authz-prover.ts"
           ]
         },
@@ -857,8 +857,8 @@
           "name": "Differential and shadow testing",
           "owner": "testing-verification-chaos-os",
           "evidence": [
-            "siso-ecosystem:packages/shadow",
-            "siso-ecosystem:packages/equiv"
+            "siso-ecosystem:packages/deploy/shadow",
+            "siso-ecosystem:packages/deploy/shadow/equiv"
           ]
         },
         {
@@ -1253,7 +1253,7 @@
           "name": "Maker-checker approvals",
           "owner": "finops-billing-money-os",
           "evidence": [
-            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/app/approvals",
             "great-library:catalogs/security-os/shards"
           ]
         },
@@ -1280,7 +1280,7 @@
           "owner": "finops-billing-money-os",
           "evidence": [
             "agent-os:work/token-meter",
-            "siso-ecosystem:packages/flywheel/cost-ledger.ts",
+            "siso-ecosystem:packages/scar-promote/flywheel/cost-ledger.ts",
             "great-library:catalogs/finops-money-os",
             "siso-ecosystem:packages/finops-os/budget-circuit-breaker.ts"
           ]
@@ -1415,7 +1415,7 @@
           "owner": "comms-inbox-client-os",
           "evidence": [
             "siso-ecosystem:packages/llm-fence",
-            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/app/approvals",
             "siso-ecosystem:packages/comms-gate/human-send-wall.ts"
           ]
         }
@@ -1536,7 +1536,7 @@
           "owner": "knowledge-research-compiler-os",
           "evidence": [
             "siso-ecosystem:packages/scar-promote",
-            "siso-ecosystem:packages/trace-compile",
+            "siso-ecosystem:packages/kit/trace-compile",
             "great-library:engines/clean-room-compiler",
             "agent-os:work/rinse_queue/queue.py",
             "agent-os:work/rinse_queue/failure_to_gate.py"
@@ -1832,7 +1832,7 @@
           "name": "Human approval and accountability",
           "owner": "agent-eval-factory-os",
           "evidence": [
-            "siso-ecosystem:packages/approvals",
+            "siso-ecosystem:packages/app/approvals",
             "siso-ecosystem:packages/llm-fence",
             "agent-os:work/review_gate/gate.py"
           ]

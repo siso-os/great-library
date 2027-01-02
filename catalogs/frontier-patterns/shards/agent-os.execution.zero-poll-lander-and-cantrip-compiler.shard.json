@@ -8,7 +8,7 @@
     "Transcript forensics across 700 runs (219,630 model calls) proved 51.8% of weighted agent spend went to verify/land/wait and 18.4% (~76 calls/PR) was pure GitHub CI/PR polling. Replacing agent polling loops with a deterministic zero-LLM lander (work/lander: ship -> exit, metrics.jsonl hard cap failure_packet_lines <= 40) targets <=3 polling calls/land and median 8 min submit-to-main.",
     "Two-Rail Execution Law (lounge COMBO-05): cheap execution rails run $0 compiled T0-cantrips + <=40-line pointers only (prose spells caused regressions/timeouts on cheap models); frontier prose meta-spells load exclusively on frontier models for irreversible architectural forks.",
     "LCS trace-to-cantrip compiler (237 LOC, 0 deps) aligns >=3 passing TraceStep runs by command shape (bin#arity:flags), unifies matching value tuples into {{pN}}, emits standalone Node 22+ ESM using execFileSync only (zero sh -c), enforces a fail-closed security membrane rejecting shell metacharacters, .. traversal, and secret paths (.env, *.pem, .git/config), and auto-generates a planted-defect negative control before registration.",
-    "Wire existing dormant siso-ecosystem:packages/trace-compile (1,367 LOC, 2 test suites, currently 0 refs in agent-os): def-use.ts mines def/use DAGs + Effect levels (none|reversible|irreversible), compiler.ts verifies BranchCoverage against an independent workflow contract, and trace-lock.ts (siso.trace-lock/1) enforces fail-closed secret scans, path-glob containment, and SHA-256 input-tree digests.",
+    "Wire existing dormant siso-ecosystem:packages/kit/trace-compile (1,367 LOC, 2 test suites, currently 0 refs in agent-os): def-use.ts mines def/use DAGs + Effect levels (none|reversible|irreversible), compiler.ts verifies BranchCoverage against an independent workflow contract, and trace-lock.ts (siso.trace-lock/1) enforces fail-closed secret scans, path-glob containment, and SHA-256 input-tree digests.",
     "Standardize all compiled cantrips on V8-style Cast ABI (siso.cast-abi/1: --schema, --json, --dry-run, --self-test, exit 75 structured deopt bailout packet to T1/T2 when input falls outside the compiled fast path) — cutting spell line count -65.2% (877 -> 305) and catalog bloat -94.2% (327 -> 19).",
     "Measured push-button timings: siso-cast menu 103 tokens / 11.2 ms; repo-xray 6.6 ms / $0; MCP JSON-RPC T0 exec 124 ms (exit-75 deopt fallback); siso-ci-preflight 4.63 ms; siso-scar-to-rule self-test 5/5 in 48 ms (85.0% diff-mutant kill); siso-bin-sync 21/21 shims in 7.7 ms; siso-host-sync 666 ms; 439/439 tests pass.",
     "Security boundary: resolveSafeEntrypoint blocks path traversal, absolute paths, shell metacharacters, and symlink escapes; forge registry state lives outside git checkouts.",
@@ -28,12 +28,12 @@
     },
     {
       "note": "Dormant siso.trace-lock/1 deterministic zero-token spell compiler",
-      "ref": "siso-ecosystem:packages/trace-compile/trace-lock.ts",
+      "ref": "siso-ecosystem:packages/kit/trace-compile/trace-lock.ts",
       "type": "file"
     },
     {
       "note": "Def/use DAG and effect classification",
-      "ref": "siso-ecosystem:packages/trace-compile/def-use.ts",
+      "ref": "siso-ecosystem:packages/kit/trace-compile/def-use.ts",
       "type": "file"
     },
     {

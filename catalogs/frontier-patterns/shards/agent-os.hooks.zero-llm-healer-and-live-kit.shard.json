@@ -5,7 +5,7 @@
   "kind": "pattern",
   "pillar": "agent-os",
   "reasoning": [
-    "packages/healer (392 LOC, 131L tests — currently 0 refs in agent-os) implements 4 conservative Class-A fixers (dead-import, ts-extension, import-type, fetch-signal) behind codeMask() (blanks comments, strings, templates, regexes at exact byte offsets so prose/strings can never be corrupted), a hard PROTECTED fence (**/money*, **/ledger*, **/auth*, **/capability*, **/secret*, **/migrations/**, CODEOWNERS, rules.json), pre/post parse proof via node:module stripTypeScriptTypes + vm.Script (byte-for-byte rollback on any regression), and atomic sibling-temp rename.",
+    "packages/lint/healer (392 LOC, 131L tests — currently 0 refs in agent-os) implements 4 conservative Class-A fixers (dead-import, ts-extension, import-type, fetch-signal) behind codeMask() (blanks comments, strings, templates, regexes at exact byte offsets so prose/strings can never be corrupted), a hard PROTECTED fence (**/money*, **/ledger*, **/auth*, **/capability*, **/secret*, **/migrations/**, CODEOWNERS, rules.json), pre/post parse proof via node:module stripTypeScriptTypes + vm.Script (byte-for-byte rollback on any regression), and atomic sibling-temp rename.",
     "Live hook kit upgrades on agent-os origin/main (PR #13): command-group.mjs safely injects process-group/resource wrappers into CLAUDE_ENV_FILE on Linux only (validating ownership, session-env containment, no .. traversal, and guarding against macOS POSIX-mode sh where BASH_VERSION remains set); ui-kit.mjs auto-layers brand CSS tokens beneath bare html_render/html_preview via CSS @layer without overriding custom rules or ever denying tool calls.",
     "Empirical Free-Hook Law (from HOOKS-INDEX.md): unwiring noisy hooks (fleet.mjs: 1,187 errors/7d; park-guard: cut unarmed promises 19.5%->9.1% but forced 6 extra continuations/100 turns) proved a strict rule — keep a hook ONLY when it is free (no injected prompt text, no forced extra turn) AND either enforces a hard boundary or saves measurable tokens.",
     "hooks.manifest.json schema_version 2 (19 hooks across baseline/fleet profiles, Node >=20): Claude (.claude/settings.json), Codex (.codex/hooks.json, --no-spill), Antigravity (.gemini/config/hooks.json, --agy / --agy-drain on PreInvocation).",
@@ -16,17 +16,17 @@
   "sources": [
     {
       "note": "Proof-gated PostToolUse auto-healer with PROTECTED fence",
-      "ref": "siso-ecosystem:packages/healer/index.ts",
+      "ref": "siso-ecosystem:packages/lint/healer/index.ts",
       "type": "file"
     },
     {
       "note": "4 deterministic Class-A fixers",
-      "ref": "siso-ecosystem:packages/healer/fixers.ts",
+      "ref": "siso-ecosystem:packages/lint/healer/fixers.ts",
       "type": "file"
     },
     {
       "note": "Exact-offset codeMask preventing string/comment corruption",
-      "ref": "siso-ecosystem:packages/healer/mask.ts",
+      "ref": "siso-ecosystem:packages/lint/healer/mask.ts",
       "type": "file"
     },
     {

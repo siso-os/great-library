@@ -35,7 +35,7 @@
     "agent-os/work/token-meter",
     "agent-os/work/lander",
     "agent-os/runtime/outcomes",
-    "bedrock/packages/flywheel/cost-ledger.ts"
+    "bedrock/packages/scar-promote/flywheel/cost-ledger.ts"
   ],
   "tier": 0,
   "title": "Live Token & Cost Unit-Economics Telemetry per Accepted Change (GQ-023)",

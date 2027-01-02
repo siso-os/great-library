@@ -456,7 +456,7 @@
           "reasoning": [
             "Existing bos/workspace/src/sheets-in handles static XLSX/CSV/shopfile imports, with zero CDC streaming, incremental cursor sync, dual-write routing, or continuous row-hash parity diffing.",
             "Real-world ERP migrations fail on hidden drift between initial export and cutover weekend, not initial schema mapping.",
-            "Combining Debezium CDC for relational databases, declarative typed extraction pipelines (dlt model) for SaaS APIs, and Bedrock's order-invariant Merkle row-digest verifier (packages/equiv/merkle-ddmin.ts) proves 99.99%+ parity continuously before flipping traffic.",
+            "Combining Debezium CDC for relational databases, declarative typed extraction pipelines (dlt model) for SaaS APIs, and Bedrock's order-invariant Merkle row-digest verifier (packages/deploy/shadow/equiv/merkle-ddmin.ts) proves 99.99%+ parity continuously before flipping traffic.",
             "Maintaining shadow reverse-sync during initial cutover keeps fallback reversible until the business signs off."
           ],
           "schema": "siso.shard/1",
@@ -478,7 +478,7 @@
           "target_consumers": [
             "agency-os/packages/siso-blocks/bos/workspace/src/sheets-in",
             "agency-os/packages/read-back-outbox",
-            "bedrock/packages/equiv"
+            "bedrock/packages/deploy/shadow/equiv"
           ],
           "tier": 1,
           "title": "Zero-Touch Legacy DB to Agency OS Migrator & Dual-Write Shadow-Parity Engine",
@@ -1228,9 +1228,9 @@
           "kind": "contract",
           "pillar": "agent-os",
           "reasoning": [
-            "3-Stage Information Refinery (siso-ecosystem:packages/compound, 2,329 LOC — currently unwired from Stop hooks): schema.ts enforces strict siso.compound-packet/1 (rejects prose-only returns, unproven laws, secrets/paths), distill.ts cross-maps findings into REINVENTS_TOMBSTONE|SUPERSEDES|DUPLICATE|REINVENTION|RELATED|NOVEL verdicts, promote.ts appends SHA-256-stamped atoms, and stop-gate.ts (exit 2) blocks agent stop until raw dossiers are distilled.",
-            "FABLE-2 Zero-LLM Flywheel (siso-ecosystem:packages/flywheel, 1,923 LOC, 10 test suites): siso-next-work.ts routes purely from verified receipts (missing/stale receipt -> R0 refresh item, never an empty queue); siso-shipped-hash.ts strips TS types/comments to separate zero-runtime Z diffs from DELTA diffs; siso-curator-gate.ts evaluates ACCEPT(b->h) exclusively from the BASE tree (never HEAD, ignoring proposer claims); siso-vault.ts writes fail-closed secret-scanned cold attempts & tombstones.",
-            "Unforgeable Keep-or-Revert & Deflation Ratchet (siso-ecosystem:packages/evolve, 1,220 LOC): admits candidates ONLY when zero forbidden paths touched, hypothesis not in tombstones.ts, oracle passes 2x consecutively with 0 skips and >=requiredMutantKills, median of 3 bench runs beats currentBest by >=5% WITHOUT beating physicalFloor (lying-benchmark trap!), and deflate.ts strictly shrinks LOC or boosts speed >=5% at non-regressing quality.",
+            "3-Stage Information Refinery (siso-ecosystem:packages/scar-promote/compound, 2,329 LOC — currently unwired from Stop hooks): schema.ts enforces strict siso.compound-packet/1 (rejects prose-only returns, unproven laws, secrets/paths), distill.ts cross-maps findings into REINVENTS_TOMBSTONE|SUPERSEDES|DUPLICATE|REINVENTION|RELATED|NOVEL verdicts, promote.ts appends SHA-256-stamped atoms, and stop-gate.ts (exit 2) blocks agent stop until raw dossiers are distilled.",
+            "FABLE-2 Zero-LLM Flywheel (siso-ecosystem:packages/scar-promote/flywheel, 1,923 LOC, 10 test suites): siso-next-work.ts routes purely from verified receipts (missing/stale receipt -> R0 refresh item, never an empty queue); siso-shipped-hash.ts strips TS types/comments to separate zero-runtime Z diffs from DELTA diffs; siso-curator-gate.ts evaluates ACCEPT(b->h) exclusively from the BASE tree (never HEAD, ignoring proposer claims); siso-vault.ts writes fail-closed secret-scanned cold attempts & tombstones.",
+            "Unforgeable Keep-or-Revert & Deflation Ratchet (siso-ecosystem:packages/radar/evolve, 1,220 LOC): admits candidates ONLY when zero forbidden paths touched, hypothesis not in tombstones.ts, oracle passes 2x consecutively with 0 skips and >=requiredMutantKills, median of 3 bench runs beats currentBest by >=5% WITHOUT beating physicalFloor (lying-benchmark trap!), and deflate.ts strictly shrinks LOC or boosts speed >=5% at non-regressing quality.",
             "Attributed Outcome Receipts (agent-os:runtime/outcomes/receipt.py on origin/main #20 + P15 signal_class router): classifies failures into quality | environmental | contract_defect | binding_defect | correlated; ONLY quality moves rank_delta, shared cause_id incidents across multiple owners count once with 0 rank penalty, and silence never triggers retirement.",
             "Open-loop write-only factory anti-pattern (`ATOM-BX-001`): generating dossiers, ledgers, or standalone packages without a closed production actuator yields ~0x or negative ROI — measured across 2,411 LOC of a reasoning package where all 6 core orchestration exports had 0 non-test production callers (`49` dossiers / `1,522,936 B` / `~380,734 tok` yielded only `5` corpus commits; `44` beads had `43` open / `1` closed).",
             "Collapse overlapping idea backlogs into 1 canonical index + 1 issue ledger (`ATOM-BX-003`/`TOMB-BX-003`): 6 parallel JSON backlogs drifted by `-65 KB (~16.3k tok)` causing 7x idea rediscovery.",
@@ -1247,32 +1247,32 @@
           "sources": [
             {
               "note": "Fail-closed Stop hook enforcing packet distillation",
-              "ref": "siso-ecosystem:packages/compound/stop-gate.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/compound/stop-gate.ts",
               "type": "file"
             },
             {
               "note": "Deterministic novelty & tombstone cross-mapper",
-              "ref": "siso-ecosystem:packages/compound/distill.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/compound/distill.ts",
               "type": "file"
             },
             {
               "note": "BASE-tree-only zero-LLM curator gate",
-              "ref": "siso-ecosystem:packages/flywheel/bin/siso-curator-gate.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/flywheel/bin/siso-curator-gate.ts",
               "type": "file"
             },
             {
               "note": "Receipt-driven zero-LLM token router",
-              "ref": "siso-ecosystem:packages/flywheel/bin/siso-next-work.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/flywheel/bin/siso-next-work.ts",
               "type": "file"
             },
             {
               "note": "Physical-floor keep/revert/cheat/tombstone ratchet",
-              "ref": "siso-ecosystem:packages/evolve/ratchet.ts",
+              "ref": "siso-ecosystem:packages/radar/evolve/ratchet.ts",
               "type": "file"
             },
             {
               "note": "k-monotone complexity deflation gate",
-              "ref": "siso-ecosystem:packages/evolve/deflate.ts",
+              "ref": "siso-ecosystem:packages/radar/evolve/deflate.ts",
               "type": "file"
             },
             {
@@ -2462,7 +2462,7 @@
           "pillar": "agent-os",
           "reasoning": [
             "Cross-Family PoLL Jury (arXiv:2404.18796) + SPRT sequential stopping: continuously sample blinded production trajectory pairs (randomized order, stripped vendor signatures, neutral arm IDs), combine deterministic gates (hidden tests, mutation kills, 7-day survival) with >=3 smaller disjoint-family judges using order-swap consistency checks, and stop early via SPRT (alpha=0.05, beta=0.10).",
-            "Statistical Judge Calibration & Skill Ablation (siso-ecosystem:packages/god-questions, 764 LOC — currently 0 integration in agent-os/work/evals): judge-calibrate.ts requires n>=73 human-labeled pairs, kappa>=0.90, MCC>=0.90, lower95>=0.80 bound to (judgeModel, promptHash) — explicitly blocking the trap where 0.97 self-consistency masks 0.04 human agreement; skill-ablate.ts deletes skill prose unless it beats minimal by >=10% lift across >=3 cases x 3 replicates with 0 regressions.",
+            "Statistical Judge Calibration & Skill Ablation (siso-ecosystem:packages/knowledge/god-questions, 764 LOC — currently 0 integration in agent-os/work/evals): judge-calibrate.ts requires n>=73 human-labeled pairs, kappa>=0.90, MCC>=0.90, lower95>=0.80 bound to (judgeModel, promptHash) — explicitly blocking the trap where 0.97 self-consistency masks 0.04 human agreement; skill-ablate.ts deletes skill prose unless it beats minimal by >=10% lift across >=3 cases x 3 replicates with 0 regressions.",
             "40-Job Frozen Beat-Stock Contract (agent-os:work/evals/contract.json, offline.shard.json): keeps 'beats stock' explicitly UNPROVEN until matched 40x2 clean-checkout runs achieve >=20% lower total cost per passed job with >= stock pass count (all attempt costs included; cheaper 39/40 arm loses to 40/40); delete non-helping harness parts that fail.",
             "Platt-Ashby-Madison Adversarial Crucible (COMBO-07): circuit-break passive file reading after 3 read-only turns to force >=3 competing hypotheses + cheapest falsifying probe (MGQ-071); separate Builder != Verifier != Policy Gate (PGQ-224/225); require paired Goodhart counter-metrics on every KPI (PGQ-114); invert 3 premises on strategy memos to flag easy-to-vary fluff (MGQ-093).",
             "Detect-Never-Train CoT Firewall (MGQ-080) & Bitter-Lesson-Proof Calibration (MGQ-208): audit raw reasoning traces asynchronously with a disjoint model family and NEVER feed audit verdicts back into the builder's retry/RL loop (preserves ~95% covert-hack recall instead of collapsing to 0%); mix 50% stratified i.i.d. draws with 50% boundary forks so human taste sets transfer to successor model generations (Lowell, Lipton & Wallace 2019).",
@@ -2483,12 +2483,12 @@
             },
             {
               "note": "n>=73 kappa>=0.90 lower95>=0.80 judge calibration gate",
-              "ref": "siso-ecosystem:packages/god-questions/src/judge-calibrate.ts",
+              "ref": "siso-ecosystem:packages/knowledge/god-questions/src/judge-calibrate.ts",
               "type": "file"
             },
             {
               "note": "3-arm skill prose ablation gate",
-              "ref": "siso-ecosystem:packages/god-questions/src/skill-ablate.ts",
+              "ref": "siso-ecosystem:packages/knowledge/god-questions/src/skill-ablate.ts",
               "type": "file"
             },
             {
@@ -2805,7 +2805,7 @@
             "Transcript forensics across 700 runs (219,630 model calls) proved 51.8% of weighted agent spend went to verify/land/wait and 18.4% (~76 calls/PR) was pure GitHub CI/PR polling. Replacing agent polling loops with a deterministic zero-LLM lander (work/lander: ship -> exit, metrics.jsonl hard cap failure_packet_lines <= 40) targets <=3 polling calls/land and median 8 min submit-to-main.",
             "Two-Rail Execution Law (lounge COMBO-05): cheap execution rails run $0 compiled T0-cantrips + <=40-line pointers only (prose spells caused regressions/timeouts on cheap models); frontier prose meta-spells load exclusively on frontier models for irreversible architectural forks.",
             "LCS trace-to-cantrip compiler (237 LOC, 0 deps) aligns >=3 passing TraceStep runs by command shape (bin#arity:flags), unifies matching value tuples into {{pN}}, emits standalone Node 22+ ESM using execFileSync only (zero sh -c), enforces a fail-closed security membrane rejecting shell metacharacters, .. traversal, and secret paths (.env, *.pem, .git/config), and auto-generates a planted-defect negative control before registration.",
-            "Wire existing dormant siso-ecosystem:packages/trace-compile (1,367 LOC, 2 test suites, currently 0 refs in agent-os): def-use.ts mines def/use DAGs + Effect levels (none|reversible|irreversible), compiler.ts verifies BranchCoverage against an independent workflow contract, and trace-lock.ts (siso.trace-lock/1) enforces fail-closed secret scans, path-glob containment, and SHA-256 input-tree digests.",
+            "Wire existing dormant siso-ecosystem:packages/kit/trace-compile (1,367 LOC, 2 test suites, currently 0 refs in agent-os): def-use.ts mines def/use DAGs + Effect levels (none|reversible|irreversible), compiler.ts verifies BranchCoverage against an independent workflow contract, and trace-lock.ts (siso.trace-lock/1) enforces fail-closed secret scans, path-glob containment, and SHA-256 input-tree digests.",
             "Standardize all compiled cantrips on V8-style Cast ABI (siso.cast-abi/1: --schema, --json, --dry-run, --self-test, exit 75 structured deopt bailout packet to T1/T2 when input falls outside the compiled fast path) — cutting spell line count -65.2% (877 -> 305) and catalog bloat -94.2% (327 -> 19).",
             "Measured push-button timings: siso-cast menu 103 tokens / 11.2 ms; repo-xray 6.6 ms / $0; MCP JSON-RPC T0 exec 124 ms (exit-75 deopt fallback); siso-ci-preflight 4.63 ms; siso-scar-to-rule self-test 5/5 in 48 ms (85.0% diff-mutant kill); siso-bin-sync 21/21 shims in 7.7 ms; siso-host-sync 666 ms; 439/439 tests pass.",
             "Security boundary: resolveSafeEntrypoint blocks path traversal, absolute paths, shell metacharacters, and symlink escapes; forge registry state lives outside git checkouts.",
@@ -2825,12 +2825,12 @@
             },
             {
               "note": "Dormant siso.trace-lock/1 deterministic zero-token spell compiler",
-              "ref": "siso-ecosystem:packages/trace-compile/trace-lock.ts",
+              "ref": "siso-ecosystem:packages/kit/trace-compile/trace-lock.ts",
               "type": "file"
             },
             {
               "note": "Def/use DAG and effect classification",
-              "ref": "siso-ecosystem:packages/trace-compile/def-use.ts",
+              "ref": "siso-ecosystem:packages/kit/trace-compile/def-use.ts",
               "type": "file"
             },
             {
@@ -3137,7 +3137,7 @@
             "Policy Cages (agent-os:fleet/tools/policy-cages, PR #11 — 4 zero-dep fail-closed guards, exit 2 refuse / exit 1 malformed): toolCallGuard (rejects %2e/%2f/%5c encoded traversal BEFORE URL normalization, .git, ~, cyclic args, secret keys/values), spendCapGuard (safe integer micro-units + overflow guard), jsonDepthGuard/parseBoundedJson (pre-scan byte/depth/key limits + fatal UTF-8 + non-recursive duplicate-key rejection), and pure caller-clock rateWindowGuard.",
             "5-Layer Supply-Chain Firewall (COMBO-04 + MGQ-111/180 + open-source-intake): (L1) commit-SHA SPDX + nested NOTICE copyleft scanner blocking GPL/AGPL/LGPL/BSL/FSL/unlicensed leaks; (L2) calibrated Anti-ToxicSkills preserving 4/4 TPs while cutting 66.7% FPs; (L3) hook taint isolation; (L4) dual-surface SHA-256 lockfile covering BOTH code deps AND exact MCP tools/list schemas (<5 ms check halts 1-comma MCP rug-pulls); (L5) CVE-style skill/MCP tombstone feed + Ed25519 signing (closing current 0/8 signed skill gap).",
             "Offline Repo Wall Checker (agent-os:bin/check-repo.py): stdlib Python single-pass check enforcing max 6 top-level folders, strict DAG import layering (runtime->fleet->work->bin, _archive forbidden), single-copy locks (leases.py, hooks.manifest.json), 40-char SHA SOURCES.json provenance, and split-string secret/host/path leak scanning (JOINED_TOO).",
-            "File-Level Dead-Island Gate (siso-ecosystem:packages/fleet/bin/wiring-audit.ts) & Immortal Vault Spec Gate (packages/vault): traces imports file-by-file to flag unwired subgraphs even inside partially imported packages, caps unenforceable ideas/guardless stubs at <=10%, and runs 5 promotion gates (MIT license, private, network, fixture, proof) before public release.",
+            "File-Level Dead-Island Gate (siso-ecosystem:packages/fleet/bin/wiring-audit.ts) & Immortal Vault Spec Gate (packages/scar-promote/vault): traces imports file-by-file to flag unwired subgraphs even inside partially imported packages, caps unenforceable ideas/guardless stubs at <=10%, and runs 5 promotion gates (MIT license, private, network, fixture, proof) before public release.",
             "MIT reference `wiring-audit.ts` emits 5 exact deterministic codes (sorted `(file, line, detail)`, exit 1 on findings): `WIRING_ORPHAN_PACKAGE` (neither exported nor imported by external prod code, optional `wiring-allowlist.json` with inclusive UTC `reviewBy: YYYY-MM-DD`), `WIRING_DEAD_CLI_COMMAND` (checks `AGENTS.md`/status/`README`/skills against dispatcher `case` + `TOOLS` set + `package.json#scripts`), `WIRING_MISSING_DOC_PATH`, `WIRING_UNWIRED_GATE` (confirms verify runner invokes `bench --check`, `crater`, `wiring-audit`), and `WIRING_PERF_ANTI_PATTERN` (`spawn`/`spawnSync` lacking `timeout`/`signal`/`--timeout`, recursive `cpSync` inside loops or tests).",
             "Append-only `IDEAS.jsonl` finite-state machine (`idea-ledger.ts`, MIT, `O_CREAT|O_EXCL` `0o600` lockfile + atomic rename): enforces linear transitions `IDEA -> SCOPED -> IMPLEMENTED -> WIRED_AND_VERIFIED -> SHIPPED` (or `TOMBSTONED` with reason). `WIRED_AND_VERIFIED` hard-requires a 40-hex commit verified by `git cat-file -t == 'commit'`, `wiringAuditOk === true`, nonempty `oracleCmd`, and finite numeric `benchDelta`. `stale` flags `IMPLEMENTED` or >24h unstarted items.",
             "Static dead-code blind spot: designating all package barrels and root bins as `knip.json` entrypoints makes `knip` pass cleanly even when operator routes never invoke a symbol — AST/graph wiring audits remain mandatory alongside `knip`.",
@@ -3169,7 +3169,7 @@
             },
             {
               "note": "5-gate public promotion & <=10% unenforced ratio cap",
-              "ref": "siso-ecosystem:packages/vault/promote.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/vault/promote.ts",
               "type": "file"
             }
           ],
@@ -3288,7 +3288,7 @@
           "kind": "pattern",
           "pillar": "agent-os",
           "reasoning": [
-            "packages/healer (392 LOC, 131L tests — currently 0 refs in agent-os) implements 4 conservative Class-A fixers (dead-import, ts-extension, import-type, fetch-signal) behind codeMask() (blanks comments, strings, templates, regexes at exact byte offsets so prose/strings can never be corrupted), a hard PROTECTED fence (**/money*, **/ledger*, **/auth*, **/capability*, **/secret*, **/migrations/**, CODEOWNERS, rules.json), pre/post parse proof via node:module stripTypeScriptTypes + vm.Script (byte-for-byte rollback on any regression), and atomic sibling-temp rename.",
+            "packages/lint/healer (392 LOC, 131L tests — currently 0 refs in agent-os) implements 4 conservative Class-A fixers (dead-import, ts-extension, import-type, fetch-signal) behind codeMask() (blanks comments, strings, templates, regexes at exact byte offsets so prose/strings can never be corrupted), a hard PROTECTED fence (**/money*, **/ledger*, **/auth*, **/capability*, **/secret*, **/migrations/**, CODEOWNERS, rules.json), pre/post parse proof via node:module stripTypeScriptTypes + vm.Script (byte-for-byte rollback on any regression), and atomic sibling-temp rename.",
             "Live hook kit upgrades on agent-os origin/main (PR #13): command-group.mjs safely injects process-group/resource wrappers into CLAUDE_ENV_FILE on Linux only (validating ownership, session-env containment, no .. traversal, and guarding against macOS POSIX-mode sh where BASH_VERSION remains set); ui-kit.mjs auto-layers brand CSS tokens beneath bare html_render/html_preview via CSS @layer without overriding custom rules or ever denying tool calls.",
             "Empirical Free-Hook Law (from HOOKS-INDEX.md): unwiring noisy hooks (fleet.mjs: 1,187 errors/7d; park-guard: cut unarmed promises 19.5%->9.1% but forced 6 extra continuations/100 turns) proved a strict rule — keep a hook ONLY when it is free (no injected prompt text, no forced extra turn) AND either enforces a hard boundary or saves measurable tokens.",
             "hooks.manifest.json schema_version 2 (19 hooks across baseline/fleet profiles, Node >=20): Claude (.claude/settings.json), Codex (.codex/hooks.json, --no-spill), Antigravity (.gemini/config/hooks.json, --agy / --agy-drain on PreInvocation).",
@@ -3299,17 +3299,17 @@
           "sources": [
             {
               "note": "Proof-gated PostToolUse auto-healer with PROTECTED fence",
-              "ref": "siso-ecosystem:packages/healer/index.ts",
+              "ref": "siso-ecosystem:packages/lint/healer/index.ts",
               "type": "file"
             },
             {
               "note": "4 deterministic Class-A fixers",
-              "ref": "siso-ecosystem:packages/healer/fixers.ts",
+              "ref": "siso-ecosystem:packages/lint/healer/fixers.ts",
               "type": "file"
             },
             {
               "note": "Exact-offset codeMask preventing string/comment corruption",
-              "ref": "siso-ecosystem:packages/healer/mask.ts",
+              "ref": "siso-ecosystem:packages/lint/healer/mask.ts",
               "type": "file"
             },
             {
@@ -5834,7 +5834,7 @@
             "agent-os/work/token-meter",
             "agent-os/work/lander",
             "agent-os/runtime/outcomes",
-            "bedrock/packages/flywheel/cost-ledger.ts"
+            "bedrock/packages/scar-promote/flywheel/cost-ledger.ts"
           ],
           "tier": 0,
           "title": "Live Token & Cost Unit-Economics Telemetry per Accepted Change (GQ-023)",
@@ -6315,7 +6315,7 @@
           "reasoning": [
             "bin/siso-check.ts currently runs siso-bench.ts with --multiplier 4 in CI because shared cloud VM jitter makes wall-clock regressions unmeasurable below 50-300%, while packages/ci/bisect.ts bisects only boolean pass/fail.",
             "Simulated instruction counts (Callgrind) or pinned hardware PMU counters achieve <0.1% run-to-run variance on shared runners, eliminating wasted 3-run median retry loops.",
-            "Directly unlocks packages/evolve Impossible Goals (ig-01, ig-03, ig-04): evolution ratchets can reliably accept genuine 1.5x speedups instead of losing them inside CI timing noise.",
+            "Directly unlocks packages/radar/evolve Impossible Goals (ig-01, ig-03, ig-04): evolution ratchets can reliably accept genuine 1.5x speedups instead of losing them inside CI timing noise.",
             "Feeding numeric instruction/allocation thresholds directly into packages/ci/bisect.ts turns every regression alert into an automatic culprit SHA plus flamegraph diff."
           ],
           "schema": "siso.shard/1",
@@ -6342,7 +6342,7 @@
           "target_consumers": [
             "bedrock/packages/bench",
             "bedrock/packages/ci/bisect.ts",
-            "bedrock/packages/evolve"
+            "bedrock/packages/radar/evolve"
           ],
           "tier": 1,
           "title": "Noise-Free CPU Instruction & Allocation Performance Bisect",
@@ -7032,7 +7032,7 @@
           "kind": "pattern",
           "pillar": "bedrock",
           "reasoning": [
-            "Today packages/flywheel/bug-to-scar.ts requires a hand-authored bug row and packages/dst explores hand-written simulations.",
+            "Today packages/scar-promote/flywheel/bug-to-scar.ts requires a hand-authored bug row and packages/dst explores hand-written simulations.",
             "packages/dst/minimize.ts already implements algebraic trace minimization and packages/dst/explore.ts emits replayable seeds.json receipts; the missing bridge is ingesting real JSONL/OTel/WAL traces into typed PlanCommand sequences.",
             "Adding PCT (Probabilistic Concurrency Testing) and POS (Partial Order Sampling) schedulers finds deep depth-3+ interleaving bugs orders of magnitude faster than uniform random swarm exploration.",
             "Every synthesized schedule exports directly as a SCARS.json entry with zero manual repro writing, compressing bug-to-permanent-regression-guard from hours to under 30 seconds.",
@@ -7066,9 +7066,9 @@
           "success_criteria": "Given 10 historical concurrency, retry, or crash incidents, auto-synthesizer reproduces >=8/10 as deterministic minimized packages/dst seeds with zero manual schedule authoring, and PCT/POS beats uniform swarm.ts by >=5x on planted depth-3+ interleaving bugs at equal step budgets.",
           "target_consumers": [
             "bedrock/packages/dst",
-            "bedrock/packages/flywheel/bug-to-scar.ts",
+            "bedrock/packages/scar-promote/flywheel/bug-to-scar.ts",
             "bedrock/packages/scar-promote",
-            "bedrock/packages/equiv/merkle-ddmin.ts"
+            "bedrock/packages/deploy/shadow/equiv/merkle-ddmin.ts"
           ],
           "tier": 0,
           "title": "Production-Trace & Crash-to-DST Auto-Synthesizer with PCT/POS Concurrency Exploration",
@@ -7305,7 +7305,7 @@
             "bedrock/packages/contract/policy-rls.ts",
             "bedrock/packages/db/grants-matrix-check.ts",
             "bedrock/packages/formal",
-            "bedrock/packages/app-checks",
+            "bedrock/packages/gates/app-checks",
             "agency-os",
             "bedrock"
           ],
@@ -7336,7 +7336,7 @@
           "reasoning": [
             "Bedrock ships dual implementations across TS and Rust/WASM (siso-fast-gates, siso-sqlcheck, siso-leak-scan, blood-tools, brc/OXC vs tsc), yet currently relies on hand-written example tests and 3 abstract Lean files rather than verifying actual Rust MIR or proving cross-language equivalence.",
             "Kani proves panic-freedom, bounds-safety, and integer-overflow freedom directly on production Rust MIR; Verus scales to unbounded functional proofs for wire-protocol parsers (siso-pg-proxy, siso-sqlcheck); Miri catches UB/FD aliasing inside syscall wrappers (siso-sandbox).",
-            "Feeding grammar and stateful property-based generators (Hypothesis-style shrinking + coverage feedback) into packages/equiv/merkle-ddmin.ts turns every TS-vs-Rust/WASM pair into a continuous differential fuzzer over UTF-8/UTF-16 surrogates, integer wraps, null/NaN, symlink races, and regex edges.",
+            "Feeding grammar and stateful property-based generators (Hypothesis-style shrinking + coverage feedback) into packages/deploy/shadow/equiv/merkle-ddmin.ts turns every TS-vs-Rust/WASM pair into a continuous differential fuzzer over UTF-8/UTF-16 surrogates, integer wraps, null/NaN, symlink races, and regex edges.",
             "For pure bit-vector, parser, and policy cores compiled to WASM, Alive2/Z3-style SMT translation validation exhaustively proves equivalence instead of sampling.",
             "A single shared equivalence + MIR verification receipt gates promotion in rust-crates-release.yml and blood-tools.yml, killing silent green/red drift between local TS and CI native engines."
           ],
@@ -7383,10 +7383,9 @@
           "success_criteria": "Kani/Miri harnesses prove panic-freedom and memory-safety on core parser/framing entrypoints of siso-pg-proxy, siso-sqlcheck, and siso-fast-cas; differential+SMT verifier detects 100% of 5 seeded boundary divergences (UTF-16 surrogates, signed/unsigned wrap, empty input, trailing newline, overflow) and shrinks each counterexample automatically.",
           "target_consumers": [
             "bedrock/crates",
-            "bedrock/packages/equiv",
-            "bedrock/packages/blood-tools",
+            "bedrock/packages/deploy/shadow/equiv",
             "bedrock/packages/formal",
-            "bedrock/packages/formal-lean",
+            "bedrock/packages/formal/formal-lean",
             "bedrock/packages/compiler"
           ],
           "tier": 0,
@@ -7500,10 +7499,10 @@
           "kind": "contract",
           "pillar": "bedrock",
           "reasoning": [
-            "packages/formal and packages/formal-lean prove abstract specs and small extracted cores, while packages/formal/tla-runner.ts never ingests real runtime traces from integration, shadow, or production runs.",
+            "packages/formal and packages/formal/formal-lean prove abstract specs and small extracted cores, while packages/formal/tla-runner.ts never ingests real runtime traces from integration, shadow, or production runs.",
             "Offline trace refinement (PObserve / TLA+ trace validation style) reads existing structured wide-event and OTel JSONL streams after test or shadow runs with zero runtime agent overhead.",
-            "When a trace violates the proved state machine, the checker emits the exact transition index, violated invariant name, and divergent state diff, feeding directly into packages/equiv/merkle-ddmin.ts shrinking.",
-            "Reuses Bedrock's existing packages/formal/tla-runner.ts and packages/trace-compile to bridge abstract models and evolving implementations continuously.",
+            "When a trace violates the proved state machine, the checker emits the exact transition index, violated invariant name, and divergent state diff, feeding directly into packages/deploy/shadow/equiv/merkle-ddmin.ts shrinking.",
+            "Reuses Bedrock's existing packages/formal/tla-runner.ts and packages/kit/trace-compile to bridge abstract models and evolving implementations continuously.",
             "Monotone trust classes on every rendered claim: PROVEN (closed over all states in scope), CHECKED (bounded, seeds/depth stated), ASSUMED (unchecked). An LLM renderer may rephrase but NEVER hide a failing node, alter a status, or upgrade a trust class.",
             "Exit contract: 0 = all laws hold, 1 = finding, 2 = invalid input or unsound report (e.g., hidden `sorry` or custom axiom).",
             "Counterexample-blame rule: replay every TLA+ counterexample step-by-step against real code; if the bug does not occur in code, treat the formal model as wrong until proved otherwise."
@@ -7547,9 +7546,9 @@
           "success_criteria": "Validates >=10,000 structured runtime events/sec against >=3 Bedrock formal cores (ledger-core, agent-lease-core, release-crash-core) and rejects 100% of planted illegal state transitions, double-spends, and stale-lease commits.",
           "target_consumers": [
             "bedrock/packages/formal",
-            "bedrock/packages/trace-compile",
+            "bedrock/packages/kit/trace-compile",
             "bedrock/packages/dst",
-            "bedrock/packages/shadow",
+            "bedrock/packages/deploy/shadow",
             "bedrock"
           ],
           "tier": 1,
@@ -7858,9 +7857,9 @@
           "pillar": "bedrock",
           "reasoning": [
             "Inverse Constraint Pyramid (CP04 + Lauren Tan/poteto 17-video principle): human review and prose reminders are the worst enforcement layer; push every recurring correction down to impossible types -> DB grants -> AST lint -> <50 ms healer -> fast test -> delete prose.",
-            "Closed-loop Mistake-to-AST-Lint Compiler: on CI fail, review rejection, or fix commit, extract minimal AST diff (bad_tree, fixed_tree) via ast-grep + dormant siso-ecosystem:packages/compound/scar-to-rule.api.ts (445 LOC, siso.cast-abi/1 META-05), verify rule fires on bad_tree, stays silent on fixed_tree, has <1% FP across repo history, and passes planted-fault verification before opening a rule PR (zero AGENTS.md prose added).",
+            "Closed-loop Mistake-to-AST-Lint Compiler: on CI fail, review rejection, or fix commit, extract minimal AST diff (bad_tree, fixed_tree) via ast-grep + dormant siso-ecosystem:packages/scar-promote/compound/scar-to-rule.api.ts (445 LOC, siso.cast-abi/1 META-05), verify rule fires on bad_tree, stays silent on fixed_tree, has <1% FP across repo history, and passes planted-fault verification before opening a rule PR (zero AGENTS.md prose added).",
             "Cross-Repo Scar Promoter (dormant siso-ecosystem:packages/scar-promote, 488 LOC — 0 CLI/CI wiring today): 21 built-in universal failure classes (refusal-disarmed-by-loopback, stale-socket-teardown, unbounded-fetch-no-timeout, window-message-no-origin, empty-catch, async-foreach-dropped, interval-overlaps-itself, etc.), non-silent verdicts (promote|guarded|local|minor|unrated|malformed), second-wall OSS fence.ts blocking private-term/host/email/path/secret leaks, and abstract-class scaffolding (never copies client scar IDs).",
-            "Historical Vaccine Replanter (dormant siso-ecosystem:packages/vaccines, 3,068 LOC, 11 test suites): periodically replants real past scars into disposable trees (replantScars: goneSince, unfit, unplantedNews) to prove guard tests STILL go red — plus auto-retires stale/superseded lint rules.",
+            "Historical Vaccine Replanter (dormant siso-ecosystem:packages/scar-promote/vaccines, 3,068 LOC, 11 test suites): periodically replants real past scars into disposable trees (replantScars: goneSince, unfit, unplantedNews) to prove guard tests STILL go red — plus auto-retires stale/superseded lint rules.",
             "Inline mutation-repro `SCARS.json` (`siso-os/bedrock`): all `38/38` scars carry a literal `plant: {file, search, replace}` tuple so the vaccine runner plants the exact bug and asserts failure. Operational scar additions from `siso-token-factory`: `S-003` bans unscoped `pkill -f`/`killall` (killed own teardown shell with exit 144) in favor of PID-file + `/proc/<pid>/cmdline` verification; `S-012` bans account-wide billing deltas for per-session cost attribution under concurrent jobs (use `elapsed_s * gpu_rate`)."
           ],
           "schema": "siso.shard/1",
@@ -7877,7 +7876,7 @@
             },
             {
               "note": "META-05 scar-to-ast-grep-rule compiler",
-              "ref": "siso-ecosystem:packages/compound/scar-to-rule.api.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/compound/scar-to-rule.api.ts",
               "type": "file"
             },
             {
@@ -7887,7 +7886,7 @@
             },
             {
               "note": "Live historical scar replanting verifier",
-              "ref": "siso-ecosystem:packages/vaccines/bin/siso-scar-guards.ts",
+              "ref": "siso-ecosystem:packages/scar-promote/vaccines/bin/siso-scar-guards.ts",
               "type": "file"
             },
             {
@@ -8838,7 +8837,7 @@
           "target_consumers": [
             "bedrock/packages/scan",
             "bedrock/crates/siso-seam-xray",
-            "bedrock/packages/boundary-contract",
+            "bedrock/packages/screen-check/boundary-contract",
             "bedrock/packages/llm-fence"
           ],
           "tier": 1,
@@ -9209,7 +9208,7 @@
           "pillar": "bedrock",
           "reasoning": [
             "packages/ci/proof-store.ts signs receipts with a local HMAC key and packages/teeth/supply-lock.ts checks lockfiles, but Bedrock lacks double-build bitwise reproducibility verification and public-verifiable provenance bundles.",
-            "packages/archive/ustar.ts already builds deterministic .tar.gz archives; extending reproducibility checks via diffoscope to compiled Rust/WASM/Blood binaries catches embedded build paths, timestamps, and nondeterministic codegen.",
+            "packages/deploy/archive/ustar.ts already builds deterministic .tar.gz archives; extending reproducibility checks via diffoscope to compiled Rust/WASM/Blood binaries catches embedded build paths, timestamps, and nondeterministic codegen.",
             "Double-building on independent Linux x64/arm64 environments and comparing SHA-256 digests detects compromised runners or nondeterministic build inputs immediately.",
             "Emitting standard in-toto DSSE SLSA v1.0 provenance lets external MIT adopters verify Bedrock releases with stock slsa-verifier and cosign instead of custom scripts."
           ],
@@ -9240,7 +9239,7 @@
           "sub_pillar": "supplychain/slsa-reproducibility",
           "success_criteria": "Two independent clean builds of all 8 crates/* release binaries emit byte-identical SHA-256 digests with 0-byte diffoscope output, signed as SLSA v1.0 / in-toto DSSE bundles that validate via stock cosign/slsa-verifier and reject 1-bit tampered artifacts.",
           "target_consumers": [
-            "bedrock/packages/archive",
+            "bedrock/packages/deploy/archive",
             "bedrock/packages/teeth/supply-lock.ts",
             "bedrock/packages/ci/proof-passport.ts",
             "bedrock/crates"
@@ -9666,7 +9665,7 @@
           "reasoning": [
             "10 domain-neutral runtime behavior checks (@siso/ecosystem/app-checks, PR #681), each returning held | broken | cannot-judge (killing empty greens!) and proved on right/planted/unjudgeable triads: strangersCannotLockTheOwnerOut, signedOutStaysOut, anotherAccountIsRefused, oneKeyOneWrite, unknownOutcomeIsNotResent, longWorkIsNotStartedTwice, frontKeepsItsOwnSecrets, deadServiceDoesNotHoldTheCaller, emptyBackupIsRefused, publishedPhotoHasNoPlace (multi-picture JPEG tail EXIF strip). Fix both sign-in blind spots before public launch: probe GET /orders?email=victim@... AND detect plaintext-password sign-in flows.",
             "Zero-noise open-door challenge & trust math: require runnable minimal app + exploit script (auto-close failures/duplicates at zero maintainer burn, learned from curl bounty closure & Ghostty vouching); separate policy choices from bugs (e.g., splitCents largest-remainder policy vs conservation) and emit dual-history impossibility witnesses for ambiguous specs; keep per-check false-alarm rate <0.01% (1,000 checks at 0.01% still have 9.52% joint alarm chance).",
-            "Wire dormant bedrock engines: packages/shadow (794 LOC, 3 tests — learns baseline noise from A vs B while refusing to mask sacred money/auth/status leaves + alpha-equivalence ID bijection + oasdiff/Schemathesis API parity), packages/code-grader (4,893 LOC, 10 tests — deterministic 100-signal zero-AI/zero-network grader emitting --agent NDJSON top-5 punch lists), and siso HEAD platform gems (siso-kernel SHA-256 --require-expect tamper guard, siso-isolate, client-wall-core 576-digit proved RLS table, siso-qa-walker).",
+            "Wire dormant bedrock engines: packages/deploy/shadow (794 LOC, 3 tests — learns baseline noise from A vs B while refusing to mask sacred money/auth/status leaves + alpha-equivalence ID bijection + oasdiff/Schemathesis API parity), packages/code-grader (4,893 LOC, 10 tests — deterministic 100-signal zero-AI/zero-network grader emitting --agent NDJSON top-5 punch lists), and siso HEAD platform gems (siso-kernel SHA-256 --require-expect tamper guard, siso-isolate, client-wall-core 576-digit proved RLS table, siso-qa-walker).",
             "Cryptographic Merkle Reality Ledger (MGQ-231): every deploy, migration, invoice, backup restore, and scan emits an offline-verifiable (<50 ms) SHA-256 Merkle-chained receipt with explicit expiry and tombstone revocation (closing SLSA's revocation gap).",
             "Verified OSS chaos/load/replay companion licenses: Shopify/toxiproxy (MIT, HTTP API), grafana/k6 (AGPL, HTTP + real-browser load), keploy/keploy (Apache-2.0, eBPF API+Postgres record/replay). Dead ends: diffy (CC BY-NC-ND), GoReplay (last release 2021, Pro commercial).",
             "Three subtle operational-check invariants: (1) two-step quarantine-before-delete (modeled on git's 2-week unreachable-object prune grace window); (2) capped sweeps require a wrap-around bookmark (otherwise taking the first N items leaves stalled tail forever); (3) silent background jobs require an alarm-on-silence (GitLab 2017 backup-failure outage precedent).",
@@ -9691,7 +9690,7 @@
             },
             {
               "note": "3-way shadow wire diff preserving sacred money/auth/status leaves",
-              "ref": "siso-ecosystem:packages/shadow/index.ts",
+              "ref": "siso-ecosystem:packages/deploy/shadow/index.ts",
               "type": "file"
             },
             {
@@ -11168,7 +11167,7 @@
           "pillar": "great-library",
           "reasoning": [
             "Today research enters Great Library manually, ttl_days expirations go unnoticed, and World Graph's query-miss logs (wg misses) and MCP usage counters are disconnected from Great Library's GQ-010 admission_gate.py.",
-            "World Graph already ships papers, pulse, openalex-search, crossref-work, and github-releases engines, and Bedrock already ships packages/compound/distill.ts (Jaccard/TF dedupe + REINVENTS_TOMBSTONE detection); wiring them into one deterministic queue avoids duplicating fetchers.",
+            "World Graph already ships papers, pulse, openalex-search, crossref-work, and github-releases engines, and Bedrock already ships packages/scar-promote/compound/distill.ts (Jaccard/TF dedupe + REINVENTS_TOMBSTONE detection); wiring them into one deterministic queue avoids duplicating fetchers.",
             "Ranking daily upstream discoveries against anonymized top-20 zero-hit query clusters and open God Question cliffs ensures collection effort compounds decision impact per byte instead of raw row count.",
             "Routing every draft through admission_gate.py (primary source + success_criteria + falsifier + qualified consumer) filters >=90% RSS noise, while flagging expired ttl_days shards and quarantining zero-pull bloat preserves high search precision.",
             "Gap-targeted OSS admission law (`ATOM-BX-008`/`TOMB-BX-008`): passive shelf hoarding (`23,778` repos, `104,144` UI items with `1.6%` curated, `25` unused blocks, only `6/70` contract cards at `trust_rung >= 2`) produces zero equity. Require every miner run to declare `(benchmarkGapId, targetDeleteFiles[])`, pass license + runtime smoke checks, and prove **`>=10x` benchmark gain OR `>=300 LOC` of custom code deleted** with 0 new kernel runtime dependencies.",
@@ -11228,7 +11227,7 @@
             "great-library/catalogs/architecture-patterns/shards",
             "world-graph/packages/papers",
             "world-graph/packages/cli",
-            "bedrock/packages/compound/distill.ts",
+            "bedrock/packages/scar-promote/compound/distill.ts",
             "great-library",
             "radar"
           ],

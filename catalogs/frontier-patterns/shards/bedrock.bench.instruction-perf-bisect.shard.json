@@ -7,7 +7,7 @@
   "reasoning": [
     "bin/siso-check.ts currently runs siso-bench.ts with --multiplier 4 in CI because shared cloud VM jitter makes wall-clock regressions unmeasurable below 50-300%, while packages/ci/bisect.ts bisects only boolean pass/fail.",
     "Simulated instruction counts (Callgrind) or pinned hardware PMU counters achieve <0.1% run-to-run variance on shared runners, eliminating wasted 3-run median retry loops.",
-    "Directly unlocks packages/evolve Impossible Goals (ig-01, ig-03, ig-04): evolution ratchets can reliably accept genuine 1.5x speedups instead of losing them inside CI timing noise.",
+    "Directly unlocks packages/radar/evolve Impossible Goals (ig-01, ig-03, ig-04): evolution ratchets can reliably accept genuine 1.5x speedups instead of losing them inside CI timing noise.",
     "Feeding numeric instruction/allocation thresholds directly into packages/ci/bisect.ts turns every regression alert into an automatic culprit SHA plus flamegraph diff."
   ],
   "schema": "siso.shard/1",
@@ -34,7 +34,7 @@
   "target_consumers": [
     "bedrock/packages/bench",
     "bedrock/packages/ci/bisect.ts",
-    "bedrock/packages/evolve"
+    "bedrock/packages/radar/evolve"
   ],
   "tier": 1,
   "title": "Noise-Free CPU Instruction & Allocation Performance Bisect",
