@@ -54,7 +54,7 @@ Computed live from this repository on disk by [`engines/library/bin/siso-library
 | Licence-checked reusable catalog modules | **1,081** entries across 10 curated source shelves (0 excluded) |
 | Background shard references | **0** permissive references; **1,070** non-permissive or unlicensed background references counted separately and omitted by `siso-library-query` |
 | Collections (shelves) | **25** shelves (22 held-here, 2 pointer, 1 template) |
-| Offline engines | **10** engines: [arena](engines/arena/README.md), [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [clean-room-compiler](engines/clean-room-compiler/README.md), [declassified](engines/declassified), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
+| Offline engines | **11** engines: [arena](engines/arena/README.md), [atlas-check](engines/atlas-check/README.md), [books](engines/books/README.md), [clean-room-compiler](engines/clean-room-compiler/README.md), [declassified](engines/declassified), [god-questions](engines/god-questions/README.md), [library](engines/library/README.md), [people-graph](engines/people-graph/README.md), [ui-hub](engines/ui-hub/README.md), [verified-pages](engines/verified-pages/README.md), [vertical-atlas](engines/vertical-atlas/README.md) |
 | Strict permissive licence allowlist | **7** allowed SPDX (`MIT`, `Apache-2.0`, `BSD-2-Clause`, `BSD-3-Clause`, `ISC`, `0BSD`, `CC0-1.0`); **1** reference-only (`MPL-2.0`) |
 
 | Collection | State | Licence | Held on disk |
@@ -121,6 +121,12 @@ engines/library/bin/siso-shard-collect query --shards catalogs/frontier-patterns
 # Refresh or verify the live README counts and relative dead-link gate
 node engines/library/bin/siso-library-frontdoor.mjs --write
 node engines/library/bin/siso-library-frontdoor.mjs --check
+
+# Query, rank, track usage telemetry, validate, or merge-import canonical God Questions
+python3 engines/god-questions/gq.py next --pillar bedrock --json
+python3 engines/god-questions/gq.py query --domain architecture --q "monorepo" --limit 5
+python3 engines/god-questions/gq.py record-ask GQ-B07-001 --waiting-delta 1 --set-status testing
+python3 engines/god-questions/gq.py validate --check-sources
 ```
 
 Additional offline tools in this repository:
@@ -168,11 +174,12 @@ Every check below runs offline against the repository on disk:
 | Discovery benchmark ([spec](schemas/discovery-benchmark.json), [receipt](docs/receipts/library-bench.json)) | Newcomer questions resolve offline within the token budget | `python3 engines/library/library.py bench` |
 | Arena benchmark ([suite](arena/great-library-vs-web.json), [receipt](docs/receipts/great-library-arena.json)) | 50 engineering queries + 15 copyleft/unlicensed traps at 100% trap rejection and `<100ms` p95 offline latency | `node engines/arena/run_arena.mjs --check` |
 | Clean-Room Knowledge Pack compiler ([docs](engines/clean-room-compiler/README.md)) | Licence-audited, source-cited `siso.knowledge-pack/1` bundles with fail-closed privacy & citation gates | `python3 engines/clean-room-compiler/compile_pack.py --check` |
+| Canonical God Questions index ([docs](engines/god-questions/README.md)) | Strict schema, duplicate-ID, falsifiable-test, privacy, and zero-dropped-record validation across all 814 unified records | `python3 engines/god-questions/gq.py validate --check-sources` |
 | Site facts & inspection seals | `AGENTS.md`, `ECOSYSTEM.json`, `site-facts.json`, and benchmark receipt agree with each other on every PR, and match tracked inputs byte for byte on `release/*` | `python3 engines/library/emit_site_facts.py --check-tree` (strict: `--check`) |
 | Static catalogue page | [`web/index.html`](web/index.html) matches shelf manifests | `python3 web/build.py --check` |
 | UI Hub compiler & planted-bug gates | MIT-only promotion compiler and workspace licence split tests pass | `cd engines/ui-hub && npm ci && npm run verify` |
 
-Every PR also runs [Bedrock v3.48.1](https://github.com/siso-os/siso-ecosystem/tree/88dec769527872012534fdbd5123271a4fc401fb/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce that job locally with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here.
+Every PR also runs [Bedrock v3.49.0](https://github.com/siso-os/siso-ecosystem/tree/9ab40642233cf9f50af2cbe80c0b112e4ed94e8c/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce that job locally with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here.
 
 Code and schemas are [MIT](LICENSE). Product names in the UI Hub looks belong to their owners, who have not endorsed this ([notice](catalogs/ui-hub/NOTICE)).
 **SISO®** and **SISO Labs®** are trademarks of SISO Labs.

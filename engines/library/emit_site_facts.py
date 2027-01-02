@@ -91,6 +91,7 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
         for p in tier1_files
     )
     tier2_data = _load_json(root / "catalogs/god-questions/tier-2-pointers.json")
+    canonical_gq_data = _load_json(root / "catalogs/god-questions/canonical-index.json")
 
     # UI Hub: directly count curated looks held in this repo
     looks = _load_json(root / "catalogs/ui-hub/looks.json")["looks"]
@@ -143,11 +144,13 @@ def compute_facts(root=ROOT, *, files=None, manifests=None):
             "god_questions": {
                 "state": manifests["god-questions"]["state"],
                 "licence": manifests["god-questions"]["licence"],
+                "engine": manifests["god-questions"].get("engine"),
                 "crown_tier_0": len(crown_questions),
                 "tier_1_bundles": len(tier1_files),
                 "tier_1_questions": tier1_count,
                 "total_held_here": len(crown_questions) + tier1_count,
                 "tier_2_experiment_pointers": len(tier2_data["experiments"]),
+                "canonical_index_records": len(canonical_gq_data["records"]),
             },
             "ui_hub": {
                 "state": manifests["ui-hub"]["state"],
@@ -345,7 +348,8 @@ def render(root=ROOT):
     files = library.tracked(root)
     for path in (RECEIPT_REL, "layers.json", "SOURCES.json", "LICENSE", "schemas/discovery-benchmark.json",
                  "schemas/licence-allowlist.json", "catalogs/god-questions/tier-0-crown-12.json",
-                 "catalogs/god-questions/tier-2-pointers.json", "catalogs/declassified/collections.json",
+                 "catalogs/god-questions/tier-2-pointers.json", "catalogs/god-questions/canonical-index.json",
+                 "catalogs/declassified/collections.json",
                  "catalogs/declassified/source-index.json", "catalogs/ui-hub/looks.json"):
         if path not in files:
             raise ValueError(f"missing tracked input {path}")
