@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/siso-os/great-library/schemas/god-question-falsifiers.schema.json",
+  "title": "God Questions Executable Falsifier Probes",
+  "description": "Schema-validated registry of deterministic, offline, exit-0/1/2 executable Tier-2 falsifier probes wired to canonical God Questions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "probes"
+  ],
+  "properties": {
+    "schema": {
+      "const": "great-library.god-questions-falsifiers/1"
+    },
+    "probes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "question_id",
+          "probe_id",
+          "focus_area",
+          "tier_target",
+          "evidence_mode",
+          "determinism",
+          "command",
+          "metric",
+          "spec",
+          "thresholds",
+          "exit_codes"
+        ],
+        "properties": {
+          "question_id": {
+            "type": "string",
+            "pattern": "^(?:CROWN-B\\d{2}|GQ-B\\d{2}-\\d{3}|GQ-\\d{3,5}|MGQ-\\d{3,5}|GQ-[A-Z0-9][A-Z0-9-]{2,40})$"
+          },
+          "probe_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "focus_area": {
+            "enum": [
+              "bedrock-checks",
+              "agency-os-reliability",
+              "compute-token-scaling"
+            ]
+          },
+          "tier_target": {
+            "type": "integer",
+            "enum": [
+              2
+            ]
+          },
+          "evidence_mode": {
+            "enum": [
+              "live-repo",
+              "deterministic-replay",
+              "hybrid"
+            ]
+          },
+          "determinism": {
+            "const": "offline-stdlib-only"
+          },
+          "command": {
+            "type": "string",
+            "minLength": 10
+          },
+          "metric": {
+            "type": "string",
+            "minLength": 3
+          },
+          "spec": {
+            "type": "string",
+            "minLength": 30
+          },
+          "thresholds": {
+            "type": "object"
+          },
+          "exit_codes": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "0",
+              "1",
+              "2"
+            ],
+            "properties": {
+              "0": {
+                "type": "string",
+                "minLength": 10
+              },
+              "1": {
+                "type": "string",
+                "minLength": 10
+              },
+              "2": {
+                "type": "string",
+                "minLength": 10
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

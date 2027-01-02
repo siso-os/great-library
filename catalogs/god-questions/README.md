@@ -10,6 +10,7 @@ A God Question is never finished, only answered better. Each better answer moves
 | Tier 0 | 12 crown questions, one for each field. Permanent | [tier-0-crown-12.json](tier-0-crown-12.json) |
 | Tier 1 | 797 frontier questions in 11 bundles. A map to search, never something to load whole | [tier-1/](tier-1) |
 | Tier 2 | Live experiments with a baseline and a test that can fail. Bedrock owns them | [tier-2-pointers.json](tier-2-pointers.json) |
+| Executable falsifiers | 10 schema-validated offline `exit 0/1/2` Tier-2 probes across Bedrock checks, Agency OS reliability, and compute/token scaling | [executable-falsifiers.json](executable-falsifiers.json) |
 
 Every Tier 1 question gives the number that would move (`infinite_metric`), what perfect looks like (`game_dev_ideal`), what stops us today
 (`current_cliff`), how much compute it needs (`compute_regime`) and the cheapest first test (`first_falsifier`).
@@ -28,7 +29,7 @@ These are questions and proposed tests. Numbers in them are targets or claims to
 4. It then becomes a Tier 2 experiment in Bedrock, under the [five rules](https://github.com/siso-os/siso-ecosystem/blob/0bcca0969bffd57a3f0872d10e2066514d7a5c7a/GOD-QUESTIONS/DOCTRINE.md).
 5. When the number moves, record evidence (`python3 engines/god-questions/gq.py resolve <id> --status answered --summary ... --evidence ...`), and ask the question again from the new height.
 
-See the [God Questions engine README](../../engines/god-questions/README.md) and [canonical schema](../../schemas/god-question-index.schema.json) for validation (`validate --check-sources`) and provenance-preserving external store unification (`merge-import`).
+See the [God Questions engine README](../../engines/god-questions/README.md), [canonical schema](../../schemas/god-question-index.schema.json), and [executable falsifiers schema](../../schemas/god-question-falsifiers.schema.json) for validation (`validate --check-sources`), deterministic Tier-2 probes (`probe --all`), and provenance-preserving external store unification (`merge-import`).
 
 ## What was held out
 

@@ -115,6 +115,61 @@
             "type": "string",
             "minLength": 1
           },
+          "executable_falsifier": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "probe_id",
+              "focus_area",
+              "command",
+              "catalog_ref",
+              "exit_codes"
+            ],
+            "properties": {
+              "probe_id": {
+                "type": "string",
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "focus_area": {
+                "enum": [
+                  "bedrock-checks",
+                  "agency-os-reliability",
+                  "compute-token-scaling"
+                ]
+              },
+              "command": {
+                "type": "string",
+                "minLength": 10
+              },
+              "catalog_ref": {
+                "type": "string",
+                "minLength": 10
+              },
+              "exit_codes": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "0",
+                  "1",
+                  "2"
+                ],
+                "properties": {
+                  "0": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "1": {
+                    "type": "string",
+                    "minLength": 10
+                  },
+                  "2": {
+                    "type": "string",
+                    "minLength": 10
+                  }
+                }
+              }
+            }
+          },
           "provenance": {
             "type": "array",
             "minItems": 1,
