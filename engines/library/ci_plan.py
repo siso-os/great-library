@@ -84,6 +84,7 @@ SAFE_CORE_PREFIXES = (
     "catalogs/finops-money-os/",
     "catalogs/game-studio/",
     "engines/vertical-atlas/",
+    "engines/god-questions/",
     "arena/",
     "engines/arena/",
     "engines/clean-room-compiler/",

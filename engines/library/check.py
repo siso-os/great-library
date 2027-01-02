@@ -233,6 +233,26 @@ def check_entries(root, files):
     entries = json.loads((root / "catalogs/god-questions/manifest.json").read_text())["entries"]
     if len(crown) != 12 or len(seen) + 12 != entries:
         found.append(f"god-questions manifest says {entries}; the shelf holds {len(crown)} + {len(seen)}")
+    canonical_gq_path = root / "catalogs/god-questions/canonical-index.json"
+    if canonical_gq_path.is_file():
+        gq_schema = schema.load("god-question-index.schema.json")
+        gq_doc = json.loads(canonical_gq_path.read_text())
+        found += [f"catalogs/god-questions/canonical-index.json: {e}" for e in schema.errors(gq_doc, gq_schema)]
+        gq_seen = set()
+        for idx, rec in enumerate(gq_doc.get("records", [])):
+            rid = rec.get("id")
+            if rid in gq_seen:
+                found.append(f"catalogs/god-questions/canonical-index.json[{idx}] duplicate id {rid!r}")
+            gq_seen.add(rid)
+            if not isinstance(rec.get("falsifiable_test"), str) or len(rec["falsifiable_test"].strip()) < 10:
+                found.append(f"catalogs/god-questions/canonical-index.json[{idx}] missing falsifiable_test")
+        tier2 = json.loads((root / "catalogs/god-questions/tier-2-pointers.json").read_text()).get("experiments", [])
+        expected_gq_ids = {q["id"] for q in crown} | set(seen) | {e["id"] for e in tier2}
+        missing_gq = sorted(expected_gq_ids - gq_seen)
+        if missing_gq:
+            found.append(
+                f"catalogs/god-questions/canonical-index.json is missing {len(missing_gq)} shelf record(s): {missing_gq[0]}"
+            )
     for path, name in (("catalogs/ideas/template.json", "idea"), ("catalogs/world-graph/example.json", "world-graph-manifest"),
                        ("schemas/discovery-benchmark.json", "benchmark")):
         found += [f"{path}: {e}" for e in schema.errors(json.loads((root / path).read_text()), schema.load(name + ".schema.json"))]

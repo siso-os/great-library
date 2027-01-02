@@ -1,7 +1,7 @@
 {
   "shards": "catalogs/architecture-patterns/shards",
   "pins": {
-    "latest": "88dec769527872012534fdbd5123271a4fc401fb",
+    "latest": "9ab40642233cf9f50af2cbe80c0b112e4ed94e8c",
     "max_drift": 0,
     "consumers": [
       {
@@ -27,6 +27,10 @@
       {
         "path": "catalogs/god-questions/tier-2-pointers.json",
         "regex": "siso-os/siso-ecosystem/(?:blob|tree)/([^/\\s]+)/"
+      },
+      {
+        "path": "catalogs/god-questions/canonical-index.json",
+        "regex": "siso-os/siso-ecosystem/(?:blob|tree)/([^/\\s\"']+)/"
       },
       {
         "path": "catalogs/god-questions/README.md",

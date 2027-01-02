@@ -7,6 +7,7 @@
     python3 engines/library/library.py radar [--from-os-map | --telemetry <path|->] [--top N] [--json | --markdown] [...]
     python3 engines/library/library.py audit-map [--snapshot <path> | --repos-root <dir>] [--json | --markdown] [...]
     python3 engines/library/library.py drift [--snapshot <path>] [--as-of YYYY-MM-DD] [--shelf <id>] [--json | --markdown] [...]
+    python3 engines/library/library.py gq <query|next|record-ask|resolve|validate|merge-import|rebuild> [...]
     python3 engines/library/library.py bench [--json | --write-receipt <path>]
 """
 import argparse
@@ -478,6 +479,15 @@ def _cmd_drift(argv):
     return int(graft_drift.main(list(argv)))
 
 
+def _cmd_gq(argv):
+    gq_dir = str(ROOT / "engines" / "god-questions")
+    if gq_dir not in sys.path:
+        sys.path.insert(0, gq_dir)
+    import gq
+
+    return int(gq.main(list(argv)))
+
+
 def main(argv):
     if argv[:1] == ["shelves"]:
         files = tracked(ROOT) if (ROOT / ".git").exists() else None
@@ -547,6 +557,8 @@ def main(argv):
         return _cmd_audit_map(argv[1:])
     if argv[:1] == ["drift"]:
         return _cmd_drift(argv[1:])
+    if argv[:1] in (["gq"], ["god-questions"]):
+        return _cmd_gq(argv[1:])
     if argv[:1] == ["bench"]:
         if argv == ["bench"]:
             spec, rows = bench()

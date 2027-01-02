@@ -180,7 +180,7 @@
     {
       "id": "siso-ecosystem",
       "repository": "siso-os/siso-ecosystem",
-      "commit": "88dec769527872012534fdbd5123271a4fc401fb",
+      "commit": "9ab40642233cf9f50af2cbe80c0b112e4ed94e8c",
       "origin_visibility": "public",
       "licence": "MIT",
       "mode": "pointer",
@@ -270,10 +270,12 @@
         "catalogs/identity-auth-os",
         "catalogs/finops-money-os",
         "catalogs/game-studio",
+        "catalogs/god-questions/canonical-index.json",
         "catalogs/parts-graph.json",
         "engines/library",
         "engines/arena",
         "engines/clean-room-compiler",
+        "engines/god-questions",
         "engines/vertical-atlas",
         "engines/verified-pages",
         "engines/test_research.py",
@@ -282,6 +284,7 @@
         "docs"
       ],
       "changed": [
+        "Unified canonical God Questions index (`catalogs/god-questions/canonical-index.json`), strict schema (`schemas/god-question-index.schema.json`), and zero-dependency query/telemetry/merge engine (`engines/god-questions/gq.py`) covering Tier 0, Tier 1, and Tier 2 records with provenance and planted-fault tests.",
         "Added the Game Studio & Open-Source Games shelf (`catalogs/game-studio`, 185 strict-permissive MIT/Apache-2.0/BSD-2-Clause/ISC/CC0-1.0 entries spanning open-source FPS/voxel/multiplayer games, Roblox/Luau kits and toolchains, 2025-2026 vibe-era repos, and CC0/MIT game-asset libraries) plus a pinned pointer to the 511.99 GB SISO Asset Bank (`siso-asset-bank`).",
         "The 2026-12-29 Wave 2 operating-system expansion added Compliance & Privacy OS, Identity & Auth OS, and FinOps & Money OS shelves (131 entries: 30 standards/papers, 65 SPDX-verified SHA-pinned permissive OSS repos, 18 public researchers, and 18 engineering blueprints) plus the offline Zero-Token 188-Shard Compiler (`engines/library/shard_compiler.py`). No upstream code or text imported.",
         "The 2026-12-29 operating-system wave added the 13-system coverage map and the security and observability shelves: 23 original shards, 144 repository pointers with licence and commit read live, and 112 bibliography rows. Only titles, links, licence facts and our own short restatements are held. No upstream code or text imported.",
