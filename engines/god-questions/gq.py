@@ -11,6 +11,8 @@ Zero external dependencies, zero network calls (Python 3.11+ stdlib only).
     python3 engines/god-questions/gq.py merge-import <input_path> [--source-id <id>] [--source-path <relpath>] [--repository <repo>] [--commit <sha>] [--default-pillar <p>] [--default-tier <0|1|2>] [--dry-run] [--json]
     python3 engines/god-questions/gq.py calibrate <pairs_file> [--min-samples N] [--min-kappa X] [--min-mcc X] [--min-lb X] [--json]
     python3 engines/god-questions/gq.py ablate <runs_file> [--min-cases N] [--min-replicates N] [--min-lift X] [--json]
+    python3 engines/god-questions/gq.py probes [--focus-area <area>] [--json]
+    python3 engines/god-questions/gq.py probe [<id-or-probe-id> | --all] [--focus-area <area>] [--input <path>] [--json]
     python3 engines/god-questions/gq.py rebuild [--preserve-telemetry] [--json]
 """
 from __future__ import annotations
@@ -38,6 +40,10 @@ SCHEMA_ID = "great-library.god-questions-index/1"
 SCHEMA_FILE = "god-question-index.schema.json"
 DEFAULT_INDEX_REL = "catalogs/god-questions/canonical-index.json"
 DEFAULT_INDEX = ROOT / DEFAULT_INDEX_REL
+FALSIFIERS_SCHEMA_FILE = "god-question-falsifiers.schema.json"
+DEFAULT_FALSIFIERS_REL = "catalogs/god-questions/executable-falsifiers.json"
+DEFAULT_FALSIFIERS = ROOT / DEFAULT_FALSIFIERS_REL
+VALID_FOCUS_AREAS = ("bedrock-checks", "agency-os-reliability", "compute-token-scaling")
 
 VALID_PILLARS = (
     "architecture",
@@ -300,6 +306,109 @@ def _check_falsifiable_test(value: Any, record_id: str) -> list[str]:
     return []
 
 
+def _check_executable_falsifier(value: Any, record_id: str) -> list[str]:
+    if not isinstance(value, dict):
+        return [f"{record_id}: executable_falsifier must be an object"]
+    errs: list[str] = []
+    cmd = str(value.get("command", "")).strip()
+    if len(cmd) < 10 or PLACEHOLDER_FALSIFIER_RE.match(cmd):
+        errs.append(f"{record_id}: executable_falsifier.command must be a real runnable command")
+    exit_codes = value.get("exit_codes")
+    if isinstance(exit_codes, dict):
+        for code in ("0", "1", "2"):
+            desc = str(exit_codes.get(code, "")).strip()
+            if len(desc) < 10 or PLACEHOLDER_FALSIFIER_RE.match(desc):
+                errs.append(f"{record_id}: executable_falsifier.exit_codes[{code!r}] must be non-placeholder")
+    return errs
+
+
+def validate_falsifiers_catalog(
+    falsifiers_doc: Any,
+    *,
+    records_by_id: dict[str, dict[str, Any]] | None = None,
+    root: Path = ROOT,
+    registered_probes: set[str] | None = None,
+) -> list[str]:
+    """Strict, fail-closed validator for catalogs/god-questions/executable-falsifiers.json."""
+    errors: list[str] = []
+    schema_path = root / "schemas" / FALSIFIERS_SCHEMA_FILE
+    if not schema_path.is_file():
+        return [f"missing falsifiers schema: {schema_path}"]
+    f_schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    errors.extend(repo_schema.errors(falsifiers_doc, f_schema))
+    if not isinstance(falsifiers_doc, dict) or not isinstance(falsifiers_doc.get("probes"), list):
+        return errors or ["executable-falsifiers document must be an object with a probes array"]
+
+    if registered_probes is None:
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import falsifiers as fmod
+
+        registered_probes = set(fmod.PROBE_REGISTRY)
+
+    seen_qids: set[str] = set()
+    seen_pids: set[str] = set()
+    catalog_by_qid: dict[str, dict[str, Any]] = {}
+
+    for idx, probe in enumerate(falsifiers_doc["probes"]):
+        if not isinstance(probe, dict):
+            errors.append(f"executable-falsifiers.probes[{idx}]: must be an object")
+            continue
+        qid = str(probe.get("question_id", ""))
+        pid = str(probe.get("probe_id", ""))
+        if qid in seen_qids:
+            errors.append(f"executable-falsifiers.probes[{idx}]: duplicate question_id {qid!r}")
+        seen_qids.add(qid)
+        if pid in seen_pids:
+            errors.append(f"executable-falsifiers.probes[{idx}]: duplicate probe_id {pid!r}")
+        seen_pids.add(pid)
+        catalog_by_qid[qid] = probe
+
+        if pid and pid not in registered_probes:
+            errors.append(f"executable-falsifiers ({qid}): probe_id {pid!r} is not implemented in PROBE_REGISTRY")
+
+        errors.extend(_check_executable_falsifier(probe, f"executable-falsifiers/{qid}"))
+        spec_text = str(probe.get("spec", "")).strip()
+        if PLACEHOLDER_FALSIFIER_RE.match(spec_text) or len(set(re.findall(r"[a-zA-Z]{2,}", spec_text))) < 5:
+            errors.append(f"executable-falsifiers ({qid}): spec must describe a concrete executable verification")
+
+        serialized = json.dumps(probe, sort_keys=True, ensure_ascii=False)
+        for _line, what in repo_check.leaks(serialized):
+            errors.append(f"executable-falsifiers ({qid}): privacy fence violation ({what})")
+
+        if records_by_id is not None:
+            rec = records_by_id.get(qid)
+            if rec is None:
+                errors.append(f"executable-falsifiers ({qid}): question_id not found in canonical index")
+            else:
+                ef = rec.get("executable_falsifier")
+                if not isinstance(ef, dict):
+                    errors.append(f"canonical index ({qid}): missing executable_falsifier binding for probe {pid!r}")
+                else:
+                    if ef.get("probe_id") != pid:
+                        errors.append(f"canonical index ({qid}): executable_falsifier.probe_id {ef.get('probe_id')!r} != {pid!r}")
+                    if ef.get("focus_area") != probe.get("focus_area"):
+                        errors.append(f"canonical index ({qid}): executable_falsifier.focus_area mismatch")
+                    if ef.get("command") != probe.get("command"):
+                        errors.append(f"canonical index ({qid}): executable_falsifier.command mismatch")
+                    expected_ref = f"{DEFAULT_FALSIFIERS_REL}#{qid}"
+                    if ef.get("catalog_ref") != expected_ref:
+                        errors.append(
+                            f"canonical index ({qid}): executable_falsifier.catalog_ref {ef.get('catalog_ref')!r} != {expected_ref!r}"
+                        )
+                    if ef.get("exit_codes") != probe.get("exit_codes"):
+                        errors.append(f"canonical index ({qid}): executable_falsifier.exit_codes mismatch")
+
+    if records_by_id is not None:
+        for qid, rec in sorted(records_by_id.items()):
+            if isinstance(rec.get("executable_falsifier"), dict) and qid not in catalog_by_qid:
+                errors.append(
+                    f"canonical index ({qid}): carries executable_falsifier but is absent from {DEFAULT_FALSIFIERS_REL}"
+                )
+
+    return errors
+
+
 def _collect_expected_source_ids(root: Path) -> set[str]:
     gq_dir = root / "catalogs" / "god-questions"
     expected: set[str] = set()
@@ -362,6 +471,8 @@ def validate_document(
 
         # 3. Non-trivial falsifiable_test check
         errors.extend(_check_falsifiable_test(rec.get("falsifiable_test"), rid))
+        if rec.get("executable_falsifier") is not None:
+            errors.extend(_check_executable_falsifier(rec.get("executable_falsifier"), rid))
 
         # 4. Status / resolution consistency
         status = rec.get("status")
@@ -402,6 +513,15 @@ def validate_document(
             preview = ", ".join(missing[:10])
             suffix = f" (+{len(missing) - 10} more)" if len(missing) > 10 else ""
             errors.append(f"canonical index is missing {len(missing)} shelf record(s): {preview}{suffix}")
+        falsifiers_path = root / DEFAULT_FALSIFIERS_REL
+        if falsifiers_path.is_file():
+            try:
+                f_doc = json.loads(falsifiers_path.read_text(encoding="utf-8"))
+            except (OSError, ValueError) as exc:
+                errors.append(f"cannot read {DEFAULT_FALSIFIERS_REL}: {exc}")
+            else:
+                records_by_id = {str(r["id"]): r for r in records if isinstance(r, dict) and "id" in r}
+                errors.extend(validate_falsifiers_catalog(f_doc, records_by_id=records_by_id, root=root))
 
     return errors
 
@@ -600,6 +720,10 @@ def _carry_over_telemetry(target: dict[str, Any], prior: dict[str, Any] | None) 
         target["status"] = prior["status"]
     if prior.get("resolution") is not None and target["status"] in ("answered", "retired"):
         target["resolution"] = prior["resolution"]
+    if isinstance(prior.get("executable_falsifier"), dict):
+        target["executable_falsifier"] = prior["executable_falsifier"]
+    if isinstance(prior.get("tags"), list):
+        target["tags"] = _sorted_unique_tags([*target["tags"], *prior["tags"]])
     if isinstance(prior.get("provenance"), list):
         target["provenance"] = _dedupe_provenance([*target["provenance"], *prior["provenance"]])
 
@@ -1156,6 +1280,21 @@ def main(argv: list[str] | None = None) -> int:
     p_abl.add_argument("--min-lift", type=float, default=0.1)
     p_abl.add_argument("--json", action="store_true")
 
+    # probes (list schema-validated Tier-2 executable falsifiers)
+    p_probes = sub.add_parser("probes", help="List schema-validated executable Tier-2 falsifier probes.")
+    p_probes.add_argument("--focus-area", choices=VALID_FOCUS_AREAS, default=None)
+    p_probes.add_argument("--catalog", type=Path, default=DEFAULT_FALSIFIERS)
+    p_probes.add_argument("--json", action="store_true")
+
+    # probe (execute one or all deterministic exit-0/1/2 falsifier probes)
+    p_probe = sub.add_parser("probe", help="Run a deterministic exit-0/1/2 executable falsifier probe (or --all).")
+    p_probe.add_argument("target", nargs="?", default=None, help="Question ID (e.g. GQ-B07-013) or probe_id.")
+    p_probe.add_argument("--all", action="store_true", help="Run all registered executable falsifier probes.")
+    p_probe.add_argument("--focus-area", choices=VALID_FOCUS_AREAS, default=None)
+    p_probe.add_argument("--input", type=Path, default=None, help="Optional JSON/JSONL fixture or telemetry input.")
+    p_probe.add_argument("--catalog", type=Path, default=DEFAULT_FALSIFIERS)
+    p_probe.add_argument("--json", action="store_true")
+
     # rebuild
     p_reb = sub.add_parser("rebuild", help="Rebuild canonical-index.json from shelf sources.")
     p_reb.add_argument("--preserve-telemetry", action="store_true")
@@ -1229,6 +1368,68 @@ def main(argv: list[str] | None = None) -> int:
         if report["decision"] == "invalid":
             return 2
         return 0 if report["accepted"] else 1
+
+    if args.cmd == "probes":
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import falsifiers
+
+        try:
+            doc_f = falsifiers.load_falsifiers_catalog(args.catalog)
+        except (OSError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        rows = [
+            p
+            for p in doc_f.get("probes", [])
+            if args.focus_area is None or p.get("focus_area") == args.focus_area
+        ]
+        if args.json:
+            print(json.dumps({"schema": "great-library.god-questions-probes/1", "count": len(rows), "probes": rows}, indent=2))
+        else:
+            for p in rows:
+                print(f"[{p['question_id']}] {p['probe_id']} ({p['focus_area']} | {p['evidence_mode']})")
+                print(f"  cmd: {p['command']}")
+        return 0 if rows else 1
+
+    if args.cmd == "probe":
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import falsifiers
+
+        if args.all:
+            suite = falsifiers.run_all_probes(root=ROOT, focus_area=args.focus_area, catalog_path=args.catalog)
+            if args.json:
+                print(json.dumps(suite, indent=2))
+            else:
+                print(
+                    f"{suite['verdict'].upper()} executable falsifier suite "
+                    f"({suite['held']}/{suite['total']} held, {suite['falsified']} falsified, {suite['blocked']} blocked)"
+                )
+                for res in suite["results"]:
+                    print(
+                        f"  [{res['exit_code']}:{res['verdict']:9s}] {res['question_id']:10s} "
+                        f"{res['probe_id']} ({res['duration_ms']}ms)"
+                    )
+                    for reason in res["reasons"]:
+                        print(f"      - {reason}")
+            return int(suite["exit_code"])
+
+        if not args.target:
+            print("error: provide a question_id/probe_id or pass --all", file=sys.stderr)
+            return 2
+
+        report = falsifiers.run_probe(args.target, root=ROOT, input_path=args.input, catalog_path=args.catalog)
+        if args.json:
+            print(json.dumps(report, indent=2))
+        else:
+            print(
+                f"{report['verdict'].upper()} [{report['question_id']}] {report['probe_id']} "
+                f"(exit={report['exit_code']}, {report['duration_ms']}ms)"
+            )
+            for reason in report["reasons"]:
+                print(f"  - {reason}")
+        return int(report["exit_code"])
 
     if args.cmd == "rebuild":
         existing = load_index(args.index) if (args.preserve_telemetry and args.index.is_file()) else None

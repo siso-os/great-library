@@ -271,6 +271,7 @@
         "catalogs/finops-money-os",
         "catalogs/game-studio",
         "catalogs/god-questions/canonical-index.json",
+        "catalogs/god-questions/executable-falsifiers.json",
         "catalogs/parts-graph.json",
         "engines/library",
         "engines/arena",
@@ -284,6 +285,7 @@
         "docs"
       ],
       "changed": [
+        "Wave 1A executable God Questions falsifiers: upgraded 10 unverified high-impact God Questions across Bedrock checks (GQ-B07-013, GQ-DQ-B, GQ-DQ-C, GQ-B07-006), Agency OS reliability (MGQ-231, GQ-B01-044, GQ-B01-038), and compute/token scaling (GQ-B05-020, GQ-B05-022, GQ-B04-043) with schema-validated executable Tier-2 probes (`catalogs/god-questions/executable-falsifiers.json`, `schemas/god-question-falsifiers.schema.json`, `engines/god-questions/falsifiers.py`, and `gq.py probe`/`probes`).",
         "Wave 3B Bedrock knowledge consolidation (ADR-0031): absorbed Bedrock Moonshot (12 MGQ-*) and Stratum-06 (19 unique GQ-*/GQ-DQ-*) records plus registry provenance into `catalogs/god-questions/canonical-index.json` (845 total), ported FABLE-2 judge calibration & 3-arm prose ablation gates (`engines/god-questions/eval_gates.py`), ported software-domain NLP/IDF-coverage/token-budgeted brief primitives (`engines/library/query_primitives.py`), wired cross-index `search`/`brief` discovery in `engines/library/library.py`, and documented the Wave 3C deletion map in `docs/MIGRATION-FROM-BEDROCK.md`.",
         "Unified canonical God Questions index (`catalogs/god-questions/canonical-index.json`), strict schema (`schemas/god-question-index.schema.json`), and zero-dependency query/telemetry/merge engine (`engines/god-questions/gq.py`) covering Tier 0, Tier 1, and Tier 2 records with provenance and planted-fault tests.",
         "Added the Game Studio & Open-Source Games shelf (`catalogs/game-studio`, 185 strict-permissive MIT/Apache-2.0/BSD-2-Clause/ISC/CC0-1.0 entries spanning open-source FPS/voxel/multiplayer games, Roblox/Luau kits and toolchains, 2025-2026 vibe-era repos, and CC0/MIT game-asset libraries) plus a pinned pointer to the 511.99 GB SISO Asset Bank (`siso-asset-bank`).",

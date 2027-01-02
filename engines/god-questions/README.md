@@ -43,6 +43,11 @@ python3 engines/god-questions/gq.py merge-import path/to/questions.jsonl \
 # 7. Run FABLE-2 LLM-judge calibration and 3-arm skill/prose ablation gates (ported from Bedrock)
 python3 engines/god-questions/gq.py calibrate path/to/pairs.json --json
 python3 engines/god-questions/gq.py ablate path/to/runs.json --json
+
+# 8. List and execute deterministic exit-0/1/2 Tier-2 falsifier probes
+python3 engines/god-questions/gq.py probes --json
+python3 engines/god-questions/gq.py probe GQ-B07-013 --json
+python3 engines/god-questions/gq.py probe --all --json
 ```
 
 ## Leverage ranking (`next`)

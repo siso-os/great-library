@@ -649,5 +649,211 @@ class DirectoryMergeAndEvalGatesTest(unittest.TestCase):
         self.assertIn("no-falsifier", warn_kinds)
 
 
+class ExecutableFalsifiersTest(unittest.TestCase):
+    EXPECTED_IDS = (
+        "GQ-B07-013",
+        "GQ-DQ-B",
+        "GQ-DQ-C",
+        "GQ-B07-006",
+        "MGQ-231",
+        "GQ-B01-044",
+        "GQ-B01-038",
+        "GQ-B05-020",
+        "GQ-B05-022",
+        "GQ-B04-043",
+    )
+
+    def test_probes_catalog_and_suite_all_hold_deterministically(self) -> None:
+        code_list, out_list, err_list = _run_cli("probes", "--json")
+        self.assertEqual(code_list, 0, err_list)
+        listed = json.loads(out_list)
+        self.assertEqual(listed["count"], 10)
+        self.assertEqual(tuple(p["question_id"] for p in listed["probes"]), self.EXPECTED_IDS)
+
+        code_all, out_all, err_all = _run_cli("probe", "--all", "--json")
+        self.assertEqual(code_all, 0, err_all)
+        suite = json.loads(out_all)
+        self.assertEqual(suite["schema"], "great-library.god-questions-probe-suite/1")
+        self.assertEqual(suite["total"], 10)
+        self.assertEqual(suite["held"], 10)
+        self.assertEqual(suite["falsified"], 0)
+        self.assertEqual(suite["blocked"], 0)
+
+        # Verify each upgraded record in canonical-index.json carries matching executable_falsifier binding
+        doc = gq.load_index(gq.DEFAULT_INDEX)
+        by_id = {r["id"]: r for r in doc["records"]}
+        for qid in self.EXPECTED_IDS:
+            rec = by_id[qid]
+            self.assertEqual(rec["status"], "testing")
+            self.assertIn("executable-falsifier", rec["tags"])
+            self.assertIsInstance(rec.get("executable_falsifier"), dict)
+            self.assertEqual(rec["executable_falsifier"]["catalog_ref"], f"catalogs/god-questions/executable-falsifiers.json#{qid}")
+
+    def test_each_probe_exits_0_1_and_2_deterministically_on_control_fault_and_invalid_inputs(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+
+            def _write(name: str, payload: object) -> Path:
+                p = tdir / name
+                p.write_text(json.dumps(payload), encoding="utf-8")
+                return p
+
+            # 1. GQ-B07-013 canary-rejection-gate
+            f1 = _write("f1.json", {"validator_mode": "degraded-noop"})
+            b1 = _write("b1.json", {"validator_mode": "bogus"})
+
+            # 2. GQ-DQ-B git-byte-boundary
+            art_file = tdir / "artifact.bin"
+            art_file.write_bytes(b"deterministic-payload")
+            f2 = _write(
+                "f2.json",
+                {
+                    "blobs": [{"path": "huge.bin", "size_bytes": 70 * 1024 * 1024}],
+                    "artifacts": [{"id": "a1", "path": str(art_file), "sha256": "0" * 64}],
+                },
+            )
+            b2 = _write("b2.json", {"blobs": [], "artifacts": [{"id": "missing", "path": str(tdir / "nope.bin"), "sha256": "0" * 64}]})
+
+            # 3. GQ-DQ-C claim-rederivation
+            src_json = _write("src.json", {"items": [1, 2, 3]})
+            f3 = _write("f3.json", {"claims": [{"name": "inflated", "reported": 99, "source_path": str(src_json), "kind": "json_len", "key": "items"}]})
+            b3 = _write("b3.json", {"claims": [{"name": "missing", "reported": 1, "source_path": str(tdir / "missing.json"), "kind": "json_len"}]})
+
+            # 4. GQ-B07-006 fail-fast-gate-scheduler (adversarial trace where only slow first gate fails)
+            f4 = _write(
+                "f4.json",
+                {
+                    "commits": [
+                        {
+                            "commit_id": f"adv-{i}",
+                            "gates": [
+                                {"name": "slow", "latency_ms": 1000.0, "failed": True},
+                                {"name": "fast", "latency_ms": 10.0, "failed": False},
+                            ],
+                        }
+                        for i in range(12)
+                    ]
+                },
+            )
+            b4 = _write("b4.json", {"commits": []})
+
+            # 5. MGQ-231 cryptographic-reality-ledger (tampered chain -> exit 1; missing key rotation -> exit 2)
+            import falsifiers as fmod
+
+            tampered_ledger = fmod._build_default_reality_ledger(20)
+            tampered_ledger["events"][5]["payload"]["revision"] = 777777
+            f5 = _write("f5.json", tampered_ledger)
+            b5 = _write("b5.json", {"events": [], "keys": {}})
+
+            # 6. GQ-B01-044 ledger-webhook-arbitration (planted silent overwrite on contradiction -> exit 1; too few -> exit 2)
+            bad_pairs = fmod._default_arbitration_pairs()[:20]
+            contra_id = next(p["id"] for p in bad_pairs if p["is_true_contradiction"])
+            f6 = _write("f6.json", {"pairs": bad_pairs, "decision_override": {contra_id: "auto-advance-webhook"}})
+            b6 = _write("b6.json", {"pairs": bad_pairs[:3]})
+
+            # 7. GQ-B01-038 tenant-quota-backpressure (disabled admission -> exit 1; bad weights -> exit 2)
+            bad_wl = fmod._default_tenant_quota_workload()
+            bad_wl["admission_mode"] = "disabled"
+            f7 = _write("f7.json", bad_wl)
+            b7 = _write("b7.json", {"weights": {"isolate_ms": -1}, "tenants": {}, "events": []})
+
+            # 8. GQ-B05-020 turn0-zero-sum-budget (uncompensated token growth -> exit 1; malformed -> exit 2)
+            f8 = _write(
+                "f8.json",
+                {
+                    "cap_tokens": 1024,
+                    "baseline_surfaces": {"agents_md": 500, "skills": 200},
+                    "proposed_surfaces": {"agents_md": 500, "skills": 260},
+                },
+            )
+            b8 = _write("b8.json", {"cap_tokens": 1024})
+
+            # 9. GQ-B05-022 output-compression-fidelity (naive truncator drops exit code & signals -> exit 1; empty -> exit 2)
+            f9 = _write("f9.json", {"compressor_mode": "naive-truncate", "fixtures": fmod._default_failure_fixtures()[:12]})
+            b9 = _write("b9.json", {"fixtures": []})
+
+            # 10. GQ-B04-043 retry-spiral-early-abort (undetectable spirals -> exit 1; too few -> exit 2)
+            evasive_trajs = []
+            for i in range(6):
+                evasive_trajs.append(
+                    {
+                        "id": f"sp-{i}",
+                        "is_spiral": True,
+                        "turns": [
+                            {"turn": 1, "error_trace": f"unique_alpha_{i}", "tests_passed": 1, "diff_hash": f"d1-{i}", "tokens": 2000},
+                            {"turn": 2, "error_trace": f"distinct_beta_{i}", "tests_passed": 2, "diff_hash": f"d2-{i}", "tokens": 3000},
+                            {"turn": 3, "error_trace": f"unrelated_gamma_{i}", "tests_passed": 3, "diff_hash": f"d3-{i}", "tokens": 4000},
+                        ],
+                    }
+                )
+                evasive_trajs.append(
+                    {
+                        "id": f"cv-{i}",
+                        "is_spiral": False,
+                        "turns": [
+                            {"turn": 1, "error_trace": f"err_one_{i}", "tests_passed": 1, "diff_hash": f"c1-{i}", "tokens": 2000},
+                            {"turn": 2, "error_trace": f"err_two_{i}", "tests_passed": 4, "diff_hash": f"c2-{i}", "tokens": 2500},
+                        ],
+                    }
+                )
+            f10 = _write("f10.json", {"trajectories": evasive_trajs})
+            b10 = _write("b10.json", {"trajectories": evasive_trajs[:2]})
+
+            cases = [
+                ("GQ-B07-013", f1, b1),
+                ("GQ-DQ-B", f2, b2),
+                ("GQ-DQ-C", f3, b3),
+                ("GQ-B07-006", f4, b4),
+                ("MGQ-231", f5, b5),
+                ("GQ-B01-044", f6, b6),
+                ("GQ-B01-038", f7, b7),
+                ("GQ-B05-020", f8, b8),
+                ("GQ-B05-022", f9, b9),
+                ("GQ-B04-043", f10, b10),
+            ]
+            for qid, fault_path, blocked_path in cases:
+                with self.subTest(question_id=qid):
+                    c0, o0, _ = _run_cli("probe", qid, "--json")
+                    self.assertEqual(c0, 0, o0)
+                    self.assertEqual(json.loads(o0)["verdict"], "held")
+
+                    c1, o1, _ = _run_cli("probe", qid, "--input", str(fault_path), "--json")
+                    self.assertEqual(c1, 1, o1)
+                    self.assertEqual(json.loads(o1)["verdict"], "falsified")
+
+                    c2, o2, _ = _run_cli("probe", qid, "--input", str(blocked_path), "--json")
+                    self.assertEqual(c2, 2, o2)
+                    self.assertEqual(json.loads(o2)["verdict"], "blocked")
+
+    def test_validate_falsifiers_catalog_catches_planted_dangling_probe_and_mismatch(self) -> None:
+        doc = gq.load_index(gq.DEFAULT_INDEX)
+        by_id = {r["id"]: r for r in doc["records"]}
+        f_doc = json.loads((ROOT / gq.DEFAULT_FALSIFIERS_REL).read_text(encoding="utf-8"))
+        self.assertEqual(gq.validate_falsifiers_catalog(f_doc, records_by_id=by_id, root=ROOT), [])
+
+        # Planted unregistered probe_id
+        bad_reg = copy.deepcopy(f_doc)
+        bad_reg["probes"][0]["probe_id"] = "nonexistent-probe"
+        errs_reg = gq.validate_falsifiers_catalog(bad_reg, records_by_id=by_id, root=ROOT)
+        self.assertTrue(any("not implemented" in e for e in errs_reg), errs_reg)
+
+        # Planted binding mismatch in canonical index
+        bad_by_id = copy.deepcopy(by_id)
+        del bad_by_id["GQ-B07-013"]["executable_falsifier"]
+        errs_bind = gq.validate_falsifiers_catalog(f_doc, records_by_id=bad_by_id, root=ROOT)
+        self.assertTrue(any("missing executable_falsifier binding" in e for e in errs_bind), errs_bind)
+
+        # Planted privacy leak in executable-falsifiers spec
+        bad_priv = copy.deepcopy(f_doc)
+        bad_priv["probes"][0]["spec"] = "Check " + "/ho" + "me/alice/private-repo/logs deterministically across fixtures."
+        errs_priv = gq.validate_falsifiers_catalog(bad_priv, records_by_id=by_id, root=ROOT)
+        self.assertTrue(any("privacy" in e.lower() for e in errs_priv), errs_priv)
+
+    def test_unknown_probe_target_exits_2(self) -> None:
+        code, out, _ = _run_cli("probe", "GQ-DOES-NOT-EXIST", "--json")
+        self.assertEqual(code, 2)
+        self.assertEqual(json.loads(out)["verdict"], "blocked")
+
+
 if __name__ == "__main__":
     unittest.main()

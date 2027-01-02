@@ -1,0 +1,217 @@
+{
+  "schema": "great-library.god-questions-falsifiers/1",
+  "probes": [
+    {
+      "question_id": "GQ-B07-013",
+      "probe_id": "canary-rejection-gate",
+      "focus_area": "bedrock-checks",
+      "tier_target": 2,
+      "evidence_mode": "live-repo",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B07-013 --json",
+      "metric": "canary_rejection_rate_and_median_overhead_ms",
+      "spec": "Inject 5 planted invariant violations (duplicate ID, placeholder falsifier, privacy fence leak, unknown schema field, dropped shelf record) plus 1 clean control into the live gq.validate_document gate and measure rejection rate and median per-canary latency.",
+      "thresholds": {
+        "min_canary_rejection_rate": 1.0,
+        "clean_control_must_pass": true,
+        "max_median_overhead_ms": 50.0
+      },
+      "exit_codes": {
+        "0": "100% of planted canaries rejected, clean control passes, and median per-canary overhead <= 50ms.",
+        "1": "Any planted canary escapes as false green, clean control fails, or median latency exceeds 50ms.",
+        "2": "Missing or invalid canary input fixture or required schema file."
+      }
+    },
+    {
+      "question_id": "GQ-DQ-B",
+      "probe_id": "git-byte-boundary",
+      "focus_area": "bedrock-checks",
+      "tier_target": 2,
+      "evidence_mode": "live-repo",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-DQ-B --json",
+      "metric": "max_tracked_git_blob_bytes_and_sha256_verification_rate",
+      "spec": "Inspect all git-tracked blobs via git ls-tree -r -l HEAD to assert zero tracked payloads exceed the 64 MiB ceiling and verify SHA-256 digests of pinned repository artifacts (ECOSYSTEM.json benchmark receipt or caller-supplied manifest).",
+      "thresholds": {
+        "max_blob_bytes": 67108864,
+        "min_sha256_match_rate": 1.0
+      },
+      "exit_codes": {
+        "0": "Zero tracked git blobs exceed 64 MiB and 100% of verified SHA-256 digests match.",
+        "1": "Any tracked git blob exceeds 64 MiB or any artifact fails SHA-256 verification.",
+        "2": "Target git tree unavailable, manifest malformed, or referenced artifact file missing."
+      }
+    },
+    {
+      "question_id": "GQ-DQ-C",
+      "probe_id": "claim-rederivation",
+      "focus_area": "bedrock-checks",
+      "tier_target": 2,
+      "evidence_mode": "live-repo",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-DQ-C --json",
+      "metric": "claim_source_rederivation_exact_match_rate",
+      "spec": "Re-derive reported counts directly from named source files (tier-0-crown-12.json, tier-1/*.jsonl, tier-2-pointers.json, manifest.json, canonical-index.json, executable-falsifiers.json, or caller-supplied claims) and assert zero ungrounded count drift.",
+      "thresholds": {
+        "min_exact_match_rate": 1.0,
+        "max_mismatched_claims": 0
+      },
+      "exit_codes": {
+        "0": "100% of checked claims and counts re-derive identically from their named source files.",
+        "1": "One or more reported counts or claims disagree with re-derived source values.",
+        "2": "Named source file missing, unreadable, or claim specification malformed."
+      }
+    },
+    {
+      "question_id": "GQ-B07-006",
+      "probe_id": "fail-fast-gate-scheduler",
+      "focus_area": "bedrock-checks",
+      "tier_target": 2,
+      "evidence_mode": "deterministic-replay",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B07-006 --json",
+      "metric": "p90_time_to_first_red_reduction_pct",
+      "spec": "Replay failing commits through an online Smith-rule bandit scheduler maximizing failure-probability-per-millisecond against fixed gate ordering and measure p50/p90 time-to-first-red reduction with zero missed failures.",
+      "thresholds": {
+        "min_commits": 10,
+        "min_red_recall": 1.0,
+        "min_p90_reduction_pct": 20.0
+      },
+      "exit_codes": {
+        "0": "100% red recall and online p_fail/latency_ms scheduler reduces p90 time-to-first-red by >= 20% over fixed order.",
+        "1": "Any failing commit missed or p90 time-to-first-red reduction falls below 20%.",
+        "2": "Input commit trace malformed or contains fewer than 10 failing commits."
+      }
+    },
+    {
+      "question_id": "MGQ-231",
+      "probe_id": "cryptographic-reality-ledger",
+      "focus_area": "agency-os-reliability",
+      "tier_target": 2,
+      "evidence_mode": "deterministic-replay",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe MGQ-231 --json",
+      "metric": "offline_merkle_verify_ms_and_tamper_detection_rate",
+      "spec": "Verify a 500-event operational state-transition ledger (deploy, db_migration, invoice, backup_restore, security_scan) with SHA-256 hash chaining, binary Merkle root, key rotation policy, and offline revocation/expiry checks against 10 planted historical tampers.",
+      "thresholds": {
+        "min_events": 10,
+        "min_tamper_detection_rate": 1.0,
+        "max_verify_ms": 50.0,
+        "require_key_rotation_policy": true
+      },
+      "exit_codes": {
+        "0": "Key rotation defined, intact chain verifies offline, 100% of planted tampers/revocations/expiries rejected, and verification runs in < 50ms.",
+        "1": "Intact chain fails, any tamper/revocation/expiry escapes detection, or offline verification reaches >= 50ms.",
+        "2": "Key rotation policy undefined or ledger input schema missing/malformed."
+      }
+    },
+    {
+      "question_id": "GQ-B01-044",
+      "probe_id": "ledger-webhook-arbitration",
+      "focus_area": "agency-os-reliability",
+      "tier_target": 2,
+      "evidence_mode": "deterministic-replay",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B01-044 --json",
+      "metric": "contradiction_quarantine_precision_and_exact_arbitration_accuracy",
+      "spec": "Replay 100 out-of-order, duplicate, stale-cache, and contradictory (internal_ledger, payment_webhook, local_cache) event pairs through a deterministic causal-version and idempotency-key reconciler asserting zero silent corruption and >= 95% exact resolution.",
+      "thresholds": {
+        "min_pairs": 10,
+        "max_silent_corruptions": 0,
+        "min_exact_accuracy": 0.95
+      },
+      "exit_codes": {
+        "0": "Zero silent corruptions (100% quarantine on true contradictions) and exact arbitration accuracy >= 95%.",
+        "1": "Any contradictory monetary/state pair silently overwritten or exact arbitration accuracy < 95%.",
+        "2": "Input arbitration fixture malformed or contains fewer than 10 event pairs."
+      }
+    },
+    {
+      "question_id": "GQ-B01-038",
+      "probe_id": "tenant-quota-backpressure",
+      "focus_area": "agency-os-reliability",
+      "tier_target": 2,
+      "evidence_mode": "deterministic-replay",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B01-038 --json",
+      "metric": "quota_enforcement_lag_ms_and_steady_tenant_isolation",
+      "spec": "Execute a multi-tenant workload combining isolate_ms, db_iops, storage_blocks, and llm_tokens under unified weighted token-bucket admission, asserting noisy-neighbor cutoff within <= 250ms of breach and 0% false rejections for within-budget tenants.",
+      "thresholds": {
+        "max_enforcement_lag_ms": 250.0,
+        "max_steady_tenant_false_rejections": 0,
+        "max_post_breach_leaks": 0
+      },
+      "exit_codes": {
+        "0": "Noisy-neighbor breach triggers hard cutoff within <= 250ms with zero post-breach leak and 0% false rejections on steady tenants.",
+        "1": "Enforcement lag exceeds 250ms, noisy neighbor leaks past budget, or any well-behaved tenant request is falsely rejected.",
+        "2": "Missing/non-positive resource weights or empty/malformed tenant workload trace."
+      }
+    },
+    {
+      "question_id": "GQ-B05-020",
+      "probe_id": "turn0-zero-sum-budget",
+      "focus_area": "compute-token-scaling",
+      "tier_target": 2,
+      "evidence_mode": "hybrid",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B05-020 --json",
+      "metric": "turn0_boot_tokens_and_zero_sum_delta_enforcement",
+      "spec": "Measure live repository Turn-0 boot prose (AGENTS.md <= 4096 bytes / <= 1024 estimated tokens) and verify the zero-sum PR cap accepts eviction-balanced updates while rejecting any uncompensated net Turn-0 token increase.",
+      "thresholds": {
+        "max_boot_bytes": 4096,
+        "max_boot_tokens": 1024,
+        "max_net_token_delta": 0
+      },
+      "exit_codes": {
+        "0": "Live Turn-0 boot surface is within cap and zero-sum PR budget gate accepts balanced eviction while rejecting uncompensated net growth.",
+        "1": "Turn-0 boot surface exceeds cap or proposed PR increases net Turn-0 tokens without an equal eviction offset.",
+        "2": "Target boot file missing or Turn-0 PR surface manifest malformed."
+      }
+    },
+    {
+      "question_id": "GQ-B05-022",
+      "probe_id": "output-compression-fidelity",
+      "focus_area": "compute-token-scaling",
+      "tier_target": 2,
+      "evidence_mode": "deterministic-replay",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B05-022 --json",
+      "metric": "failure_signal_recall_and_stdout_byte_reduction_pct",
+      "spec": "Run a deterministic ANSI-stripper and passing-noise compactor across 50 planted failure fixtures (exit-1 assertion diffs, TypeScript generics, Rust borrow errors, panics, timeouts) asserting 100% root-cause and exit-code preservation at >= 90% byte reduction.",
+      "thresholds": {
+        "min_fixtures": 10,
+        "min_failure_signal_recall": 1.0,
+        "min_exit_code_fidelity": 1.0,
+        "min_byte_reduction_pct": 90.0
+      },
+      "exit_codes": {
+        "0": "100% failure-signal recall, 100% non-zero exit-code preservation, and >= 90% mean stdout byte reduction.",
+        "1": "Any root-cause stack frame, assertion diff, or non-zero exit code dropped, or mean byte reduction < 90%.",
+        "2": "Fixture set empty, below minimum size, or malformed."
+      }
+    },
+    {
+      "question_id": "GQ-B04-043",
+      "probe_id": "retry-spiral-early-abort",
+      "focus_area": "compute-token-scaling",
+      "tier_target": 2,
+      "evidence_mode": "deterministic-replay",
+      "determinism": "offline-stdlib-only",
+      "command": "python3 engines/god-questions/gq.py probe GQ-B04-043 --json",
+      "metric": "pre_turn4_spiral_interception_rate_and_net_token_savings",
+      "spec": "Evaluate Turn 1-3 error-entropy (Jaccard trace similarity, non-improving test pass counts, diff-hash oscillation) across 60 multi-turn trajectories (30 quadratic retry spirals, 30 converging runs) to abort doomed loops before Turn 4 with net positive token savings.",
+      "thresholds": {
+        "min_spiral_cases": 5,
+        "min_converging_cases": 5,
+        "min_spiral_recall": 0.85,
+        "max_false_abort_rate": 0.1,
+        "min_net_token_savings": 1
+      },
+      "exit_codes": {
+        "0": "Pre-Turn-4 spiral interception >= 85%, false-abort rate on converging runs <= 10%, and net token savings > 0.",
+        "1": "Spiral interception < 85%, false-abort rate > 10%, or net token savings <= 0.",
+        "2": "Trajectory corpus malformed or lacks minimum spiral/converging sample counts."
+      }
+    }
+  ]
+}
