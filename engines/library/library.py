@@ -2,12 +2,14 @@
 
     python3 engines/library/library.py shelves
     python3 engines/library/library.py find [--shelf <id>] [--tag <tag>] [--limit N] [--json] <query>
+    python3 engines/library/library.py search [--domain <d>] [--pillar <p>] [--shelf <id>] [--tag <tag>] [--limit N] [--gq-limit M] [--include-testing] [--record-ask] [--waiting] [--json] <query>
+    python3 engines/library/library.py brief [--domain <d>] [--pillar <p>] [--shelf <id>] [--tag <tag>] [--budget T] [--gq-limit M] [--include-testing] [--record-ask] [--waiting] [--json] <query>
     python3 engines/library/library.py hybrid-search [--shelf <id>] [--os <domain>] [--spdx <id>] [--kind <k>] [--limit N] [--db <path>] [--rebuild] [--include-non-permissive] [--json] <query>
     python3 engines/library/library.py pull <entry-id-or-owner/repo> [--json]
     python3 engines/library/library.py radar [--from-os-map | --telemetry <path|->] [--top N] [--json | --markdown] [...]
     python3 engines/library/library.py audit-map [--snapshot <path> | --repos-root <dir>] [--json | --markdown] [...]
     python3 engines/library/library.py drift [--snapshot <path>] [--as-of YYYY-MM-DD] [--shelf <id>] [--json | --markdown] [...]
-    python3 engines/library/library.py gq <query|next|record-ask|resolve|validate|merge-import|rebuild> [...]
+    python3 engines/library/library.py gq <query|next|record-ask|resolve|validate|merge-import|calibrate|ablate|rebuild> [...]
     python3 engines/library/library.py bench [--json | --write-receipt <path>]
 """
 import argparse
@@ -386,6 +388,275 @@ def _ensure_engine_path():
         sys.path.insert(0, here)
 
 
+def _load_gq_module():
+    gq_dir = str(ROOT / "engines" / "god-questions")
+    if gq_dir not in sys.path:
+        sys.path.insert(0, gq_dir)
+    import gq
+
+    return gq
+
+
+def cross_search(
+    query,
+    *,
+    limit=5,
+    gq_limit=3,
+    shelf=None,
+    tag=None,
+    domain=None,
+    pillar=None,
+    include_testing=False,
+    record_ask=False,
+    waiting=False,
+    root=ROOT,
+    gq_index_path=None,
+):
+    """Cross-index discovery across OSS catalogs, People Graph, World Graph, and open God Questions.
+
+    Uses software-domain stemming/synonyms + IDF coverage from query_primitives.py,
+    cross-feeds matched shelf/pillar hints into God Questions ranking, and fails closed
+    if the canonical God Questions index is missing or corrupt.
+    """
+    _ensure_engine_path()
+    import query_primitives as qp
+
+    gq = _load_gq_module()
+    gq_path = Path(gq_index_path) if gq_index_path is not None else (Path(root) / gq.DEFAULT_INDEX_REL)
+    if not gq_path.is_file():
+        raise FileNotFoundError(f"canonical God Questions index missing: {gq_path}")
+    gq_doc = gq.load_index(gq_path)
+    if not isinstance(gq_doc, dict) or gq_doc.get("schema") != gq.SCHEMA_ID or not isinstance(gq_doc.get("records"), list):
+        raise ValueError(f"corrupt canonical God Questions index: {gq_path}")
+
+    query_text = str(query or "").strip()
+    q_terms = list(dict.fromkeys(qp.canonical_words(query_text)))
+    exact_ask = query_text.lower()
+
+    by_entry_id = {e["id"]: e for e in all_entries(root)}
+    want_tag = tag.lower() if tag else None
+
+    catalog_rows = []
+    for where, title, text in records(root):
+        idx_group = qp.classify_index_group(where)
+        if idx_group == "god_questions":
+            continue
+        rec_shelf = qp.shelf_of_where(where)
+        if shelf and rec_shelf != shelf:
+            continue
+        _, _, item_id = where.partition("#")
+        entry = by_entry_id.get(item_id)
+        if want_tag:
+            if not entry or want_tag not in [t.lower() for t in entry.get("tags", [])]:
+                continue
+        toks = qp.canonical_words(text) + 3 * qp.canonical_words(title) + 2 * qp.canonical_words(where.replace("/", " ").replace("-", " "))
+        counts = collections.Counter(toks)
+        catalog_rows.append((where, title, rec_shelf, idx_group, entry, counts, sum(counts.values())))
+
+    total_docs = len(catalog_rows)
+    mean_len = (sum(r[6] for r in catalog_rows) / total_docs) if total_docs else 1.0
+    df = collections.Counter(w for r in catalog_rows for w in r[5].keys())
+
+    scored = []
+    for row_idx, (where, title, rec_shelf, idx_group, entry, counts, doc_len) in enumerate(catalog_rows):
+        if not q_terms:
+            continue
+        bm25 = 0.0
+        for w in q_terms:
+            f = counts.get(w, 0)
+            if f:
+                idf = math.log(1.0 + total_docs / (df[w] + 0.5))
+                bm25 += idf * (f * 2.2) / (f + 1.2 * (0.25 + 0.75 * doc_len / max(1.0, mean_len)))
+        if bm25 <= 0.0:
+            continue
+        cov = qp.idf_coverage(q_terms, set(counts.keys()), df, total_docs)
+        boost = 2.0 if title.lower() == exact_ask else 1.0
+        page_boost = 1.0 if "#" in where else 1.35
+        final_score = round(bm25 * page_boost * boost * (0.5 + 0.5 * math.sqrt(cov)), 4)
+        scored.append(
+            (
+                (-final_score, row_idx),
+                {
+                    "where": where,
+                    "title": title,
+                    "shelf": rec_shelf,
+                    "index_group": idx_group,
+                    "score": final_score,
+                    "coverage": round(cov, 4),
+                    "entry": entry,
+                },
+            )
+        )
+
+    scored.sort(key=lambda pair: pair[0])
+    all_ranked = [item for _, item in scored]
+    catalog_hits = all_ranked[: max(1, limit)]
+
+    by_index = {"oss_catalogs": [], "people_graph": [], "world_graph": []}
+    for item in all_ranked:
+        grp = item["index_group"]
+        if grp in by_index and len(by_index[grp]) < max(1, limit):
+            by_index[grp].append(item)
+
+    top_coverage = max((h["coverage"] for h in catalog_hits[:3]), default=0.0)
+    known = top_coverage >= qp.KNOWN_COVERAGE_THRESHOLD
+
+    shelf_hints = {h["shelf"] for h in catalog_hits[:5] if h["shelf"]}
+    if shelf:
+        shelf_hints.add(shelf)
+    pillar_hints = {qp.SHELF_TO_PILLAR_HINT[s] for s in shelf_hints if s in qp.SHELF_TO_PILLAR_HINT}
+
+    god_questions = qp.rank_cross_index_questions(
+        query_text,
+        gq_doc,
+        domain=domain,
+        pillar=pillar,
+        pillar_hints=pillar_hints,
+        shelf_hints=shelf_hints,
+        limit=gq_limit,
+        include_testing=include_testing,
+        compute_leverage_fn=gq.compute_leverage,
+    )
+
+    telemetry_recorded = None
+    if record_ask and god_questions:
+        top_gq = god_questions[0]
+        updated_rec = gq.record_ask(gq_doc, top_gq["id"], count=1, waiting_delta=1 if waiting else 0)
+        gq.save_index_atomic(gq_doc, gq_path, root=root)
+        top_gq["times_asked"] = updated_rec["times_asked"]
+        top_gq["problems_waiting"] = updated_rec["problems_waiting"]
+        telemetry_recorded = {
+            "id": updated_rec["id"],
+            "times_asked": updated_rec["times_asked"],
+            "problems_waiting": updated_rec["problems_waiting"],
+            "index_path": str(gq_path),
+        }
+
+    return {
+        "schema": "great-library.cross-search/1",
+        "query": query_text,
+        "canonical_terms": q_terms,
+        "known": known,
+        "top_coverage": round(top_coverage, 4),
+        "catalog_hits": catalog_hits,
+        "by_index": by_index,
+        "god_questions": god_questions,
+        "telemetry_recorded": telemetry_recorded,
+    }
+
+
+def _format_cross_search_human(result):
+    lines = []
+    status = "KNOWN" if result["known"] else "GAP"
+    lines.append(f"{status} (coverage={result['top_coverage']:.0%}) — query: {result['query']}")
+    sections = (
+        ("OSS & Catalogs", result["by_index"]["oss_catalogs"]),
+        ("People Graph", result["by_index"]["people_graph"]),
+        ("World Graph", result["by_index"]["world_graph"]),
+    )
+    for heading, hits in sections:
+        if not hits:
+            continue
+        lines.append(f"\n[{heading}]")
+        for h in hits:
+            lines.append(f"  {h['where']} (cov={h['coverage']:.2f}, score={h['score']:.2f})")
+            lines.append(f"    {h['title']}")
+    gqs = result["god_questions"]
+    if gqs:
+        lines.append("\n[Open God Questions]")
+        for q in gqs:
+            via = f" via={q['via']}:{q['matched_id']}" if q.get("via") == "successor" else ""
+            lines.append(
+                f"  [{q['id']}] (T{q['tier']} | {q['pillar']} | {q['domain']} | {q['status']} | "
+                f"cov={q['coverage']:.2f} lev={q['leverage_score']}{via})"
+            )
+            lines.append(f"    Q: {q['question']}")
+            lines.append(f"    Falsifier: {q['falsifiable_test']}")
+    else:
+        lines.append("\n[Open God Questions]\n  (none matched coverage threshold)")
+    if result["telemetry_recorded"]:
+        t = result["telemetry_recorded"]
+        lines.append(
+            f"\n[Telemetry] recorded ask on {t['id']} "
+            f"(times_asked={t['times_asked']}, problems_waiting={t['problems_waiting']})"
+        )
+    return "\n".join(lines) + "\n"
+
+
+def _cmd_cross_search(argv, *, brief_mode=False):
+    _ensure_engine_path()
+    import query_primitives as qp
+
+    prog = "library.py brief" if brief_mode else "library.py search"
+    parser = argparse.ArgumentParser(
+        prog=prog,
+        description="Cross-index discovery across OSS catalogs, People Graph, World Graph, and open God Questions.",
+    )
+    parser.add_argument("query", nargs="*", help="Topic or domain query")
+    parser.add_argument("--domain", default=None, help="Filter God Questions by domain")
+    parser.add_argument("--pillar", default=None, help="Filter God Questions by pillar")
+    parser.add_argument("--shelf", default=None, help="Filter catalog hits by shelf")
+    parser.add_argument("--tag", default=None, help="Filter catalog hits by tag")
+    parser.add_argument("--limit", type=int, default=5, help="Max catalog hits per index (default: 5)")
+    parser.add_argument("--gq-limit", type=int, default=3, help="Max open God Questions (default: 3)")
+    parser.add_argument("--include-testing", action="store_true", help="Include status=testing God Questions")
+    parser.add_argument("--record-ask", action="store_true", help="Atomically increment times_asked on top surfaced God Question")
+    parser.add_argument("--waiting", action="store_true", help="With --record-ask, also increment problems_waiting by 1")
+    parser.add_argument("--gq-index", type=Path, default=None, help="Override canonical God Questions index path")
+    if brief_mode:
+        parser.add_argument("--budget", type=int, default=400, help="Maximum estimated tokens for brief output (default: 400)")
+    parser.add_argument("--json", action="store_true", help="Emit structured JSON output")
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        return int(exc.code) if isinstance(exc.code, int) else 2
+
+    query_text = " ".join(args.query).strip()
+    if not query_text and not (args.domain or args.pillar):
+        print("error: provide a query or --domain/--pillar", file=sys.stderr)
+        return 2
+
+    try:
+        result = cross_search(
+            query_text,
+            limit=args.limit,
+            gq_limit=args.gq_limit,
+            shelf=args.shelf,
+            tag=args.tag,
+            domain=args.domain,
+            pillar=args.pillar,
+            include_testing=args.include_testing,
+            record_ask=args.record_ask,
+            waiting=args.waiting,
+            gq_index_path=args.gq_index,
+        )
+    except (OSError, ValueError, KeyError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+
+    has_hits = bool(result["catalog_hits"] or result["god_questions"])
+    if brief_mode:
+        brief_text = qp.format_brief_budgeted(result, budget=args.budget)
+        if args.json:
+            payload = {
+                **result,
+                "schema": "great-library.cross-brief/1",
+                "budget_tokens": args.budget,
+                "estimated_tokens": qp.estimate_tokens(brief_text),
+                "brief": brief_text,
+            }
+            print(json.dumps(payload, indent=2, ensure_ascii=False))
+        else:
+            sys.stdout.write(brief_text)
+        return 0 if has_hits else 1
+
+    if args.json:
+        print(json.dumps(result, indent=2, ensure_ascii=False))
+    else:
+        sys.stdout.write(_format_cross_search_human(result))
+    return 0 if has_hits else 1
+
+
 def _cmd_hybrid_search(argv):
     _ensure_engine_path()
     import hybrid_index
@@ -549,6 +820,10 @@ def main(argv):
         hits = find(" ".join(terms))
         print(show(hits) or "nothing found")
         return 0 if hits else 1
+    if argv[:1] == ["search"]:
+        return _cmd_cross_search(argv[1:], brief_mode=False)
+    if argv[:1] == ["brief"]:
+        return _cmd_cross_search(argv[1:], brief_mode=True)
     if argv[:1] == ["hybrid-search"]:
         return _cmd_hybrid_search(argv[1:])
     if argv[:1] == ["radar"]:

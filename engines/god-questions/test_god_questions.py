@@ -18,6 +18,7 @@ LIB_DIR = ROOT / "engines" / "library"
 if str(LIB_DIR) not in sys.path:
     sys.path.insert(0, str(LIB_DIR))
 
+import eval_gates  # noqa: E402
 import gq  # noqa: E402
 import library  # noqa: E402
 
@@ -73,8 +74,23 @@ class LiveCanonicalIndexTest(unittest.TestCase):
         ok, errs, count = gq.validate_index_file(gq.DEFAULT_INDEX, root=ROOT, check_sources=True)
         self.assertTrue(ok, f"Live canonical index failed validation: {errs}")
         self.assertEqual(errs, [])
-        # 12 Tier-0 + 797 Tier-1 + 5 Tier-2 = 814 canonical records
-        self.assertEqual(count, 814)
+        # 12 Tier-0 + 797 Tier-1 + 5 Tier-2 + 12 Bedrock Moonshot MGQ + 19 Bedrock Stratum-06 GQ/DQ = 845
+        self.assertEqual(count, 845)
+
+    def test_live_index_contains_merged_bedrock_moonshot_and_stratum06_records(self) -> None:
+        doc = gq.load_index(gq.DEFAULT_INDEX)
+        by_id = {r["id"]: r for r in doc["records"]}
+        for expected_id in ("MGQ-001", "MGQ-093", "MGQ-260", "GQ-002", "GQ-011", "GQ-022", "GQ-DQ-A", "GQ-DQ-B", "GQ-DQ-C"):
+            self.assertIn(expected_id, by_id, f"Missing merged Bedrock record {expected_id}")
+            provs = by_id[expected_id]["provenance"]
+            self.assertTrue(
+                any(p.get("repository") == "siso-os/siso-ecosystem" for p in provs),
+                f"{expected_id} missing pinned siso-ecosystem provenance",
+            )
+        # Tier-2 records preserve both shelf and Bedrock registry provenance
+        gq001_sources = {p["source_id"] for p in by_id["GQ-001"]["provenance"]}
+        self.assertIn("siso-ecosystem", gq001_sources)
+        self.assertIn("bedrock-gq-registry", gq001_sources)
 
     def test_live_query_and_next_cli_via_library_subcommand(self) -> None:
         buf = io.StringIO()
@@ -96,7 +112,7 @@ class LiveCanonicalIndexTest(unittest.TestCase):
         self.assertEqual(code, 0)
         payload = json.loads(buf.getvalue())
         self.assertTrue(payload["ok"])
-        self.assertEqual(payload["records"], 814)
+        self.assertEqual(payload["records"], 845)
 
 
 class QueryNextTelemetryResolveTest(unittest.TestCase):
@@ -465,7 +481,8 @@ class PlantedFaultValidationTest(unittest.TestCase):
 
     def test_planted_dropped_shelf_record_caught_by_check_sources(self) -> None:
         doc = gq.load_index(gq.DEFAULT_INDEX)
-        doc["records"] = doc["records"][:-1]
+        # Drop an actual shelf record (Tier-0/1/2), not a trailing merged MGQ-* record.
+        doc["records"] = [r for r in doc["records"] if r["id"] != "CROWN-B01"]
         errs = gq.validate_document(doc, root=ROOT, check_sources=True)
         self.assertTrue(any("missing 1 shelf record" in e for e in errs), errs)
 
@@ -481,6 +498,155 @@ class PlantedFaultValidationTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 gq.save_index_atomic(bad, path, root=ROOT)
             self.assertEqual(path.read_text(encoding="utf-8"), before)
+
+
+class DirectoryMergeAndEvalGatesTest(unittest.TestCase):
+    def test_merge_import_directory_and_dq_normalization(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tdir = Path(tmp)
+            idx_path = tdir / "canonical-index.json"
+            reg_dir = tdir / "registry"
+            reg_dir.mkdir()
+            base_doc = {"schema": gq.SCHEMA_ID, "records": [_sample_record("GQ-001")]}
+            gq.save_index_atomic(base_doc, idx_path, root=ROOT)
+
+            (reg_dir / "GQ-099.json").write_text(
+                json.dumps(
+                    {
+                        "id": "GQ-099",
+                        "question": "Can directory-based registry imports preserve exact per-file provenance?",
+                        "state": "live",
+                        "falsifiers": ["Import a 2-file directory twice; falsified if counts drift or provenance drops."],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            (reg_dir / "DQ-X.json").write_text(
+                json.dumps(
+                    {
+                        "id": "DQ-X",
+                        "question": "Does derived-question ID normalization preserve imported_from_id cleanly?",
+                        "state": "derived",
+                        "falsifier": "Inspect merged record provenance; falsified if imported_from_id != DQ-X.",
+                    }
+                ),
+                encoding="utf-8",
+            )
+
+            code, out, err = _run_cli(
+                "merge-import",
+                str(reg_dir),
+                "--source-id",
+                "reg-dir-test",
+                "--source-path",
+                "GOD-QUESTIONS/registry",
+                "--index",
+                str(idx_path),
+                "--json",
+            )
+            self.assertEqual(code, 0, err)
+            report = json.loads(out)
+            self.assertEqual(report["added"], 2)
+            self.assertEqual(report["total_records"], 3)
+
+            merged = {r["id"]: r for r in gq.load_index(idx_path)["records"]}
+            self.assertIn("GQ-099", merged)
+            self.assertEqual(merged["GQ-099"]["status"], "testing")
+            self.assertEqual(merged["GQ-099"]["provenance"][0]["path"], "GOD-QUESTIONS/registry/GQ-099.json")
+            self.assertIn("GQ-DQ-X", merged)
+            self.assertEqual(merged["GQ-DQ-X"]["provenance"][0]["imported_from_id"], "DQ-X")
+
+            # Re-importing the exact directory is 100% idempotent
+            code2, out2, _ = _run_cli(
+                "merge-import",
+                str(reg_dir),
+                "--source-id",
+                "reg-dir-test",
+                "--source-path",
+                "GOD-QUESTIONS/registry",
+                "--index",
+                str(idx_path),
+                "--json",
+            )
+            self.assertEqual(code2, 0)
+            self.assertEqual(json.loads(out2)["unchanged_idempotent"], 2)
+
+    def test_calibrate_gate_accepts_strong_judge_and_rejects_natwest_trap(self) -> None:
+        good_pairs = [
+            {"id": f"p{i}", "humanPass": i % 2 == 0, "judgePass": i % 2 == 0, "judgeRun2Pass": i % 2 == 0}
+            for i in range(80)
+        ]
+        good_file = {"judgeModel": "model-alpha", "promptHash": "sha256:abc123", "pairs": good_pairs}
+        res_ok = eval_gates.calibrate_judge(good_file)
+        self.assertTrue(res_ok["accepted"], res_ok["reasons"])
+        self.assertEqual(res_ok["metrics"]["kappa"], 1.0)
+        self.assertEqual(res_ok["metrics"]["mcc"], 1.0)
+
+        # Planted NatWest trap: 100% self-consistency, near-zero human agreement
+        trap_pairs = [
+            {"id": f"t{i}", "humanPass": i < 40, "judgePass": (i % 2 == 0), "judgeRun2Pass": (i % 2 == 0)}
+            for i in range(80)
+        ]
+        trap_file = {"judgeModel": "model-trap", "promptHash": "sha256:deadbeef", "pairs": trap_pairs}
+        res_bad = eval_gates.calibrate_judge(trap_file)
+        self.assertFalse(res_bad["accepted"])
+        self.assertTrue(any("self-consistency" in r.lower() for r in res_bad["reasons"]), res_bad["reasons"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            p_good = Path(tmp) / "good.json"
+            p_bad = Path(tmp) / "bad.json"
+            p_good.write_text(json.dumps(good_file), encoding="utf-8")
+            p_bad.write_text(json.dumps(trap_file), encoding="utf-8")
+            c_ok, out_ok, _ = _run_cli("calibrate", str(p_good), "--json")
+            self.assertEqual(c_ok, 0)
+            self.assertTrue(json.loads(out_ok)["accepted"])
+            c_bad, out_bad, _ = _run_cli("calibrate", str(p_bad), "--json")
+            self.assertEqual(c_bad, 1)
+            self.assertFalse(json.loads(out_bad)["accepted"])
+
+    def test_ablate_gate_selects_cheaper_qualifying_arm_and_rejects_regression(self) -> None:
+        runs = []
+        for case_id in ("c1", "c2", "c3"):
+            for rep in (1, 2, 3):
+                runs.append({"caseId": case_id, "arm": "minimal", "replicate": rep, "passed": case_id == "c1", "tokens": 100})
+                runs.append({"caseId": case_id, "arm": "domain", "replicate": rep, "passed": True, "tokens": 300})
+                runs.append({"caseId": case_id, "arm": "full", "replicate": rep, "passed": True, "tokens": 900})
+        res = eval_gates.ablate_skill_prose(runs)
+        self.assertTrue(res["accepted"])
+        self.assertEqual(res["decision"], "keep-domain")
+
+        # Planted regression: domain fails a case minimal always passes -> falls back to full (or delete-to-minimal)
+        regressed = copy.deepcopy(runs)
+        for r in regressed:
+            if r["caseId"] == "c1" and r["arm"] in ("domain", "full") and r["replicate"] == 1:
+                r["passed"] = False
+        res_reg = eval_gates.ablate_skill_prose(regressed)
+        self.assertFalse(res_reg["accepted"])
+        self.assertEqual(res_reg["decision"], "delete-to-minimal")
+        self.assertEqual(res_reg["regressions"]["domain"], ["c1"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            rf = Path(tmp) / "runs.json"
+            rf.write_text(json.dumps({"results": runs}), encoding="utf-8")
+            code, out, _ = _run_cli("ablate", str(rf), "--json")
+            self.assertEqual(code, 0)
+            self.assertEqual(json.loads(out)["decision"], "keep-domain")
+
+    def test_detect_registry_conflicts_catches_duplicates_and_stale_reviews(self) -> None:
+        report = eval_gates.detect_registry_conflicts(
+            [
+                {"id": "GQ-001", "file": "GQ-001.json", "falsifiable_test": "Concrete test criterion", "review_due_at": "2026-01-01"},
+                {"id": "GQ-001", "file": "WRONG.json", "falsifiable_test": ""},
+            ],
+            today="2027-01-02",
+        )
+        self.assertFalse(report["ok"])
+        kinds = {c["kind"] for c in report["conflicts"]}
+        self.assertIn("duplicate-id", kinds)
+        self.assertIn("filename-id-mismatch", kinds)
+        warn_kinds = {w["kind"] for w in report["warnings"]}
+        self.assertIn("stale-review", warn_kinds)
+        self.assertIn("no-falsifier", warn_kinds)
 
 
 if __name__ == "__main__":

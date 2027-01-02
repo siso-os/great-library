@@ -36,9 +36,13 @@ python3 engines/god-questions/gq.py resolve GQ-B07-001 \
 # 5. Strictly validate the canonical index (and verify zero dropped shelf records)
 python3 engines/god-questions/gq.py validate --check-sources --json
 
-# 6. Merge and deduplicate an external JSON or JSONL God Questions store with provenance
+# 6. Merge and deduplicate an external JSON, JSONL, or registry directory with provenance
 python3 engines/god-questions/gq.py merge-import path/to/questions.jsonl \
   --source-id external-bank --default-pillar agent-os --dry-run --json
+
+# 7. Run FABLE-2 LLM-judge calibration and 3-arm skill/prose ablation gates (ported from Bedrock)
+python3 engines/god-questions/gq.py calibrate path/to/pairs.json --json
+python3 engines/god-questions/gq.py ablate path/to/runs.json --json
 ```
 
 ## Leverage ranking (`next`)
