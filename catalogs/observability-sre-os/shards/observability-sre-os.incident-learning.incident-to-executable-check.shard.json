@@ -41,7 +41,7 @@
   "target_consumers": [
     "agent-os/work/evals",
     "bedrock/packages/scar-promote",
-    "bedrock/packages/flywheel"
+    "bedrock/packages/scar-promote/flywheel"
   ],
   "tier": 1,
   "title": "Incidents that end in an executable check",

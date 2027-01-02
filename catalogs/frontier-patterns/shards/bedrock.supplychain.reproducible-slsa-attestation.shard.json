@@ -6,7 +6,7 @@
   "pillar": "bedrock",
   "reasoning": [
     "packages/ci/proof-store.ts signs receipts with a local HMAC key and packages/teeth/supply-lock.ts checks lockfiles, but Bedrock lacks double-build bitwise reproducibility verification and public-verifiable provenance bundles.",
-    "packages/archive/ustar.ts already builds deterministic .tar.gz archives; extending reproducibility checks via diffoscope to compiled Rust/WASM/Blood binaries catches embedded build paths, timestamps, and nondeterministic codegen.",
+    "packages/deploy/archive/ustar.ts already builds deterministic .tar.gz archives; extending reproducibility checks via diffoscope to compiled Rust/WASM/Blood binaries catches embedded build paths, timestamps, and nondeterministic codegen.",
     "Double-building on independent Linux x64/arm64 environments and comparing SHA-256 digests detects compromised runners or nondeterministic build inputs immediately.",
     "Emitting standard in-toto DSSE SLSA v1.0 provenance lets external MIT adopters verify Bedrock releases with stock slsa-verifier and cosign instead of custom scripts."
   ],
@@ -37,7 +37,7 @@
   "sub_pillar": "supplychain/slsa-reproducibility",
   "success_criteria": "Two independent clean builds of all 8 crates/* release binaries emit byte-identical SHA-256 digests with 0-byte diffoscope output, signed as SLSA v1.0 / in-toto DSSE bundles that validate via stock cosign/slsa-verifier and reject 1-bit tampered artifacts.",
   "target_consumers": [
-    "bedrock/packages/archive",
+    "bedrock/packages/deploy/archive",
     "bedrock/packages/teeth/supply-lock.ts",
     "bedrock/packages/ci/proof-passport.ts",
     "bedrock/crates"

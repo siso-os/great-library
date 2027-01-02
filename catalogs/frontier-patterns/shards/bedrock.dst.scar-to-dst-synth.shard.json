@@ -5,7 +5,7 @@
   "kind": "pattern",
   "pillar": "bedrock",
   "reasoning": [
-    "Today packages/flywheel/bug-to-scar.ts requires a hand-authored bug row and packages/dst explores hand-written simulations.",
+    "Today packages/scar-promote/flywheel/bug-to-scar.ts requires a hand-authored bug row and packages/dst explores hand-written simulations.",
     "packages/dst/minimize.ts already implements algebraic trace minimization and packages/dst/explore.ts emits replayable seeds.json receipts; the missing bridge is ingesting real JSONL/OTel/WAL traces into typed PlanCommand sequences.",
     "Adding PCT (Probabilistic Concurrency Testing) and POS (Partial Order Sampling) schedulers finds deep depth-3+ interleaving bugs orders of magnitude faster than uniform random swarm exploration.",
     "Every synthesized schedule exports directly as a SCARS.json entry with zero manual repro writing, compressing bug-to-permanent-regression-guard from hours to under 30 seconds.",
@@ -39,9 +39,9 @@
   "success_criteria": "Given 10 historical concurrency, retry, or crash incidents, auto-synthesizer reproduces >=8/10 as deterministic minimized packages/dst seeds with zero manual schedule authoring, and PCT/POS beats uniform swarm.ts by >=5x on planted depth-3+ interleaving bugs at equal step budgets.",
   "target_consumers": [
     "bedrock/packages/dst",
-    "bedrock/packages/flywheel/bug-to-scar.ts",
+    "bedrock/packages/scar-promote/flywheel/bug-to-scar.ts",
     "bedrock/packages/scar-promote",
-    "bedrock/packages/equiv/merkle-ddmin.ts"
+    "bedrock/packages/deploy/shadow/equiv/merkle-ddmin.ts"
   ],
   "tier": 0,
   "title": "Production-Trace & Crash-to-DST Auto-Synthesizer with PCT/POS Concurrency Exploration",

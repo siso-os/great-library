@@ -39,7 +39,7 @@
   "target_consumers": [
     "bedrock/packages/scan",
     "bedrock/crates/siso-seam-xray",
-    "bedrock/packages/boundary-contract",
+    "bedrock/packages/screen-check/boundary-contract",
     "bedrock/packages/llm-fence"
   ],
   "tier": 1,

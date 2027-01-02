@@ -60,8 +60,8 @@
   "success_criteria": "Every identifier-taking route has a generated cross-principal row, and a planted route that skips its ownership check, a CL+TE request and a redirect to a private address are each rejected by a named rule.",
   "target_consumers": [
     "bedrock/packages/security-os",
-    "bedrock/packages/app-checks",
-    "bedrock/packages/boundary-contract"
+    "bedrock/packages/gates/app-checks",
+    "bedrock/packages/screen-check/boundary-contract"
   ],
   "tier": 0,
   "title": "Object-level authorization matrix and one-parser request boundary",

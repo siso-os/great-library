@@ -7,7 +7,7 @@
   "reasoning": [
     "10 domain-neutral runtime behavior checks (@siso/ecosystem/app-checks, PR #681), each returning held | broken | cannot-judge (killing empty greens!) and proved on right/planted/unjudgeable triads: strangersCannotLockTheOwnerOut, signedOutStaysOut, anotherAccountIsRefused, oneKeyOneWrite, unknownOutcomeIsNotResent, longWorkIsNotStartedTwice, frontKeepsItsOwnSecrets, deadServiceDoesNotHoldTheCaller, emptyBackupIsRefused, publishedPhotoHasNoPlace (multi-picture JPEG tail EXIF strip). Fix both sign-in blind spots before public launch: probe GET /orders?email=victim@... AND detect plaintext-password sign-in flows.",
     "Zero-noise open-door challenge & trust math: require runnable minimal app + exploit script (auto-close failures/duplicates at zero maintainer burn, learned from curl bounty closure & Ghostty vouching); separate policy choices from bugs (e.g., splitCents largest-remainder policy vs conservation) and emit dual-history impossibility witnesses for ambiguous specs; keep per-check false-alarm rate <0.01% (1,000 checks at 0.01% still have 9.52% joint alarm chance).",
-    "Wire dormant bedrock engines: packages/shadow (794 LOC, 3 tests — learns baseline noise from A vs B while refusing to mask sacred money/auth/status leaves + alpha-equivalence ID bijection + oasdiff/Schemathesis API parity), packages/code-grader (4,893 LOC, 10 tests — deterministic 100-signal zero-AI/zero-network grader emitting --agent NDJSON top-5 punch lists), and siso HEAD platform gems (siso-kernel SHA-256 --require-expect tamper guard, siso-isolate, client-wall-core 576-digit proved RLS table, siso-qa-walker).",
+    "Wire dormant bedrock engines: packages/deploy/shadow (794 LOC, 3 tests — learns baseline noise from A vs B while refusing to mask sacred money/auth/status leaves + alpha-equivalence ID bijection + oasdiff/Schemathesis API parity), packages/code-grader (4,893 LOC, 10 tests — deterministic 100-signal zero-AI/zero-network grader emitting --agent NDJSON top-5 punch lists), and siso HEAD platform gems (siso-kernel SHA-256 --require-expect tamper guard, siso-isolate, client-wall-core 576-digit proved RLS table, siso-qa-walker).",
     "Cryptographic Merkle Reality Ledger (MGQ-231): every deploy, migration, invoice, backup restore, and scan emits an offline-verifiable (<50 ms) SHA-256 Merkle-chained receipt with explicit expiry and tombstone revocation (closing SLSA's revocation gap).",
     "Verified OSS chaos/load/replay companion licenses: Shopify/toxiproxy (MIT, HTTP API), grafana/k6 (AGPL, HTTP + real-browser load), keploy/keploy (Apache-2.0, eBPF API+Postgres record/replay). Dead ends: diffy (CC BY-NC-ND), GoReplay (last release 2021, Pro commercial).",
     "Three subtle operational-check invariants: (1) two-step quarantine-before-delete (modeled on git's 2-week unreachable-object prune grace window); (2) capped sweeps require a wrap-around bookmark (otherwise taking the first N items leaves stalled tail forever); (3) silent background jobs require an alarm-on-silence (GitLab 2017 backup-failure outage precedent).",
@@ -32,7 +32,7 @@
     },
     {
       "note": "3-way shadow wire diff preserving sacred money/auth/status leaves",
-      "ref": "siso-ecosystem:packages/shadow/index.ts",
+      "ref": "siso-ecosystem:packages/deploy/shadow/index.ts",
       "type": "file"
     },
     {

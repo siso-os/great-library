@@ -6,7 +6,7 @@
   "pillar": "great-library",
   "reasoning": [
     "Today research enters Great Library manually, ttl_days expirations go unnoticed, and World Graph's query-miss logs (wg misses) and MCP usage counters are disconnected from Great Library's GQ-010 admission_gate.py.",
-    "World Graph already ships papers, pulse, openalex-search, crossref-work, and github-releases engines, and Bedrock already ships packages/compound/distill.ts (Jaccard/TF dedupe + REINVENTS_TOMBSTONE detection); wiring them into one deterministic queue avoids duplicating fetchers.",
+    "World Graph already ships papers, pulse, openalex-search, crossref-work, and github-releases engines, and Bedrock already ships packages/scar-promote/compound/distill.ts (Jaccard/TF dedupe + REINVENTS_TOMBSTONE detection); wiring them into one deterministic queue avoids duplicating fetchers.",
     "Ranking daily upstream discoveries against anonymized top-20 zero-hit query clusters and open God Question cliffs ensures collection effort compounds decision impact per byte instead of raw row count.",
     "Routing every draft through admission_gate.py (primary source + success_criteria + falsifier + qualified consumer) filters >=90% RSS noise, while flagging expired ttl_days shards and quarantining zero-pull bloat preserves high search precision.",
     "Gap-targeted OSS admission law (`ATOM-BX-008`/`TOMB-BX-008`): passive shelf hoarding (`23,778` repos, `104,144` UI items with `1.6%` curated, `25` unused blocks, only `6/70` contract cards at `trust_rung >= 2`) produces zero equity. Require every miner run to declare `(benchmarkGapId, targetDeleteFiles[])`, pass license + runtime smoke checks, and prove **`>=10x` benchmark gain OR `>=300 LOC` of custom code deleted** with 0 new kernel runtime dependencies.",
@@ -66,7 +66,7 @@
     "great-library/catalogs/architecture-patterns/shards",
     "world-graph/packages/papers",
     "world-graph/packages/cli",
-    "bedrock/packages/compound/distill.ts",
+    "bedrock/packages/scar-promote/compound/distill.ts",
     "great-library",
     "radar"
   ],

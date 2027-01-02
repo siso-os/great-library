@@ -56,7 +56,7 @@
   "success_criteria": "Self-approval, an edited amount after approval, an UPDATE on the ledger, a replayed webhook and two concurrent refunds are each refused by the database, with the application checks disabled.",
   "target_consumers": [
     "agency-os/money-defaults",
-    "bedrock/packages/approvals",
+    "bedrock/packages/app/approvals",
     "bedrock/packages/db"
   ],
   "tier": 0,

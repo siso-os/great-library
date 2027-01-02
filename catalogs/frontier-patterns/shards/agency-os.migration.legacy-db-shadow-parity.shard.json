@@ -7,7 +7,7 @@
   "reasoning": [
     "Existing bos/workspace/src/sheets-in handles static XLSX/CSV/shopfile imports, with zero CDC streaming, incremental cursor sync, dual-write routing, or continuous row-hash parity diffing.",
     "Real-world ERP migrations fail on hidden drift between initial export and cutover weekend, not initial schema mapping.",
-    "Combining Debezium CDC for relational databases, declarative typed extraction pipelines (dlt model) for SaaS APIs, and Bedrock's order-invariant Merkle row-digest verifier (packages/equiv/merkle-ddmin.ts) proves 99.99%+ parity continuously before flipping traffic.",
+    "Combining Debezium CDC for relational databases, declarative typed extraction pipelines (dlt model) for SaaS APIs, and Bedrock's order-invariant Merkle row-digest verifier (packages/deploy/shadow/equiv/merkle-ddmin.ts) proves 99.99%+ parity continuously before flipping traffic.",
     "Maintaining shadow reverse-sync during initial cutover keeps fallback reversible until the business signs off."
   ],
   "schema": "siso.shard/1",
@@ -29,7 +29,7 @@
   "target_consumers": [
     "agency-os/packages/siso-blocks/bos/workspace/src/sheets-in",
     "agency-os/packages/read-back-outbox",
-    "bedrock/packages/equiv"
+    "bedrock/packages/deploy/shadow/equiv"
   ],
   "tier": 1,
   "title": "Zero-Touch Legacy DB to Agency OS Migrator & Dual-Write Shadow-Parity Engine",

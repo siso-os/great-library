@@ -6,9 +6,9 @@
   "pillar": "bedrock",
   "reasoning": [
     "Inverse Constraint Pyramid (CP04 + Lauren Tan/poteto 17-video principle): human review and prose reminders are the worst enforcement layer; push every recurring correction down to impossible types -> DB grants -> AST lint -> <50 ms healer -> fast test -> delete prose.",
-    "Closed-loop Mistake-to-AST-Lint Compiler: on CI fail, review rejection, or fix commit, extract minimal AST diff (bad_tree, fixed_tree) via ast-grep + dormant siso-ecosystem:packages/compound/scar-to-rule.api.ts (445 LOC, siso.cast-abi/1 META-05), verify rule fires on bad_tree, stays silent on fixed_tree, has <1% FP across repo history, and passes planted-fault verification before opening a rule PR (zero AGENTS.md prose added).",
+    "Closed-loop Mistake-to-AST-Lint Compiler: on CI fail, review rejection, or fix commit, extract minimal AST diff (bad_tree, fixed_tree) via ast-grep + dormant siso-ecosystem:packages/scar-promote/compound/scar-to-rule.api.ts (445 LOC, siso.cast-abi/1 META-05), verify rule fires on bad_tree, stays silent on fixed_tree, has <1% FP across repo history, and passes planted-fault verification before opening a rule PR (zero AGENTS.md prose added).",
     "Cross-Repo Scar Promoter (dormant siso-ecosystem:packages/scar-promote, 488 LOC — 0 CLI/CI wiring today): 21 built-in universal failure classes (refusal-disarmed-by-loopback, stale-socket-teardown, unbounded-fetch-no-timeout, window-message-no-origin, empty-catch, async-foreach-dropped, interval-overlaps-itself, etc.), non-silent verdicts (promote|guarded|local|minor|unrated|malformed), second-wall OSS fence.ts blocking private-term/host/email/path/secret leaks, and abstract-class scaffolding (never copies client scar IDs).",
-    "Historical Vaccine Replanter (dormant siso-ecosystem:packages/vaccines, 3,068 LOC, 11 test suites): periodically replants real past scars into disposable trees (replantScars: goneSince, unfit, unplantedNews) to prove guard tests STILL go red — plus auto-retires stale/superseded lint rules.",
+    "Historical Vaccine Replanter (dormant siso-ecosystem:packages/scar-promote/vaccines, 3,068 LOC, 11 test suites): periodically replants real past scars into disposable trees (replantScars: goneSince, unfit, unplantedNews) to prove guard tests STILL go red — plus auto-retires stale/superseded lint rules.",
     "Inline mutation-repro `SCARS.json` (`siso-os/bedrock`): all `38/38` scars carry a literal `plant: {file, search, replace}` tuple so the vaccine runner plants the exact bug and asserts failure. Operational scar additions from `siso-token-factory`: `S-003` bans unscoped `pkill -f`/`killall` (killed own teardown shell with exit 144) in favor of PID-file + `/proc/<pid>/cmdline` verification; `S-012` bans account-wide billing deltas for per-session cost attribution under concurrent jobs (use `elapsed_s * gpu_rate`)."
   ],
   "schema": "siso.shard/1",
@@ -25,7 +25,7 @@
     },
     {
       "note": "META-05 scar-to-ast-grep-rule compiler",
-      "ref": "siso-ecosystem:packages/compound/scar-to-rule.api.ts",
+      "ref": "siso-ecosystem:packages/scar-promote/compound/scar-to-rule.api.ts",
       "type": "file"
     },
     {
@@ -35,7 +35,7 @@
     },
     {
       "note": "Live historical scar replanting verifier",
-      "ref": "siso-ecosystem:packages/vaccines/bin/siso-scar-guards.ts",
+      "ref": "siso-ecosystem:packages/scar-promote/vaccines/bin/siso-scar-guards.ts",
       "type": "file"
     },
     {

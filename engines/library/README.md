@@ -16,7 +16,7 @@ For each ID the catalog comes first, followed by inputs ordered by update time, 
 
 To distinguish batches with the same filenames, pass one distinct, relative `--intake-ref` per input directory in argument order. For example, `--from scratch/a scratch/b --intake-ref intake/a --intake-ref intake/b` prefixes each ledger path with the matching reference. The backlog ranks unwired records by ascending tier, preserving catalog order within each tier.
 
-The optional ledger records one entry per new raw file hash with its intake-relative path, UTC collection time and shard ID. [Bedrock's distiller](https://github.com/siso-os/siso-ecosystem/blob/0994ba8267f9dfbfe2aa50d52ba77b9a51a16cda/packages/compound/distill.ts) reads these hashes and owns cross-mapping and promotion decisions. Here, `distill` groups records by pillar, sub-pillar, tier and stage. The backlog includes every record with no callers. `query` accepts multiple directories, exact field filters and case-insensitive search terms that must all match.
+The optional ledger records one entry per new raw file hash with its intake-relative path, UTC collection time and shard ID. [Bedrock's distiller](https://github.com/siso-os/siso-ecosystem/blob/653959280f5f5dfb337e0093ae900f96ca97155a/packages/scar-promote/compound/distill.ts) reads these hashes and owns cross-mapping and promotion decisions. Here, `distill` groups records by pillar, sub-pillar, tier and stage. The backlog includes every record with no callers. `query` accepts multiple directories, exact field filters and case-insensitive search terms that must all match.
 
 ## Demand-Driven Frontier Radar
 

@@ -5,9 +5,9 @@
   "kind": "contract",
   "pillar": "agent-os",
   "reasoning": [
-    "3-Stage Information Refinery (siso-ecosystem:packages/compound, 2,329 LOC — currently unwired from Stop hooks): schema.ts enforces strict siso.compound-packet/1 (rejects prose-only returns, unproven laws, secrets/paths), distill.ts cross-maps findings into REINVENTS_TOMBSTONE|SUPERSEDES|DUPLICATE|REINVENTION|RELATED|NOVEL verdicts, promote.ts appends SHA-256-stamped atoms, and stop-gate.ts (exit 2) blocks agent stop until raw dossiers are distilled.",
-    "FABLE-2 Zero-LLM Flywheel (siso-ecosystem:packages/flywheel, 1,923 LOC, 10 test suites): siso-next-work.ts routes purely from verified receipts (missing/stale receipt -> R0 refresh item, never an empty queue); siso-shipped-hash.ts strips TS types/comments to separate zero-runtime Z diffs from DELTA diffs; siso-curator-gate.ts evaluates ACCEPT(b->h) exclusively from the BASE tree (never HEAD, ignoring proposer claims); siso-vault.ts writes fail-closed secret-scanned cold attempts & tombstones.",
-    "Unforgeable Keep-or-Revert & Deflation Ratchet (siso-ecosystem:packages/evolve, 1,220 LOC): admits candidates ONLY when zero forbidden paths touched, hypothesis not in tombstones.ts, oracle passes 2x consecutively with 0 skips and >=requiredMutantKills, median of 3 bench runs beats currentBest by >=5% WITHOUT beating physicalFloor (lying-benchmark trap!), and deflate.ts strictly shrinks LOC or boosts speed >=5% at non-regressing quality.",
+    "3-Stage Information Refinery (siso-ecosystem:packages/scar-promote/compound, 2,329 LOC — currently unwired from Stop hooks): schema.ts enforces strict siso.compound-packet/1 (rejects prose-only returns, unproven laws, secrets/paths), distill.ts cross-maps findings into REINVENTS_TOMBSTONE|SUPERSEDES|DUPLICATE|REINVENTION|RELATED|NOVEL verdicts, promote.ts appends SHA-256-stamped atoms, and stop-gate.ts (exit 2) blocks agent stop until raw dossiers are distilled.",
+    "FABLE-2 Zero-LLM Flywheel (siso-ecosystem:packages/scar-promote/flywheel, 1,923 LOC, 10 test suites): siso-next-work.ts routes purely from verified receipts (missing/stale receipt -> R0 refresh item, never an empty queue); siso-shipped-hash.ts strips TS types/comments to separate zero-runtime Z diffs from DELTA diffs; siso-curator-gate.ts evaluates ACCEPT(b->h) exclusively from the BASE tree (never HEAD, ignoring proposer claims); siso-vault.ts writes fail-closed secret-scanned cold attempts & tombstones.",
+    "Unforgeable Keep-or-Revert & Deflation Ratchet (siso-ecosystem:packages/radar/evolve, 1,220 LOC): admits candidates ONLY when zero forbidden paths touched, hypothesis not in tombstones.ts, oracle passes 2x consecutively with 0 skips and >=requiredMutantKills, median of 3 bench runs beats currentBest by >=5% WITHOUT beating physicalFloor (lying-benchmark trap!), and deflate.ts strictly shrinks LOC or boosts speed >=5% at non-regressing quality.",
     "Attributed Outcome Receipts (agent-os:runtime/outcomes/receipt.py on origin/main #20 + P15 signal_class router): classifies failures into quality | environmental | contract_defect | binding_defect | correlated; ONLY quality moves rank_delta, shared cause_id incidents across multiple owners count once with 0 rank penalty, and silence never triggers retirement.",
     "Open-loop write-only factory anti-pattern (`ATOM-BX-001`): generating dossiers, ledgers, or standalone packages without a closed production actuator yields ~0x or negative ROI — measured across 2,411 LOC of a reasoning package where all 6 core orchestration exports had 0 non-test production callers (`49` dossiers / `1,522,936 B` / `~380,734 tok` yielded only `5` corpus commits; `44` beads had `43` open / `1` closed).",
     "Collapse overlapping idea backlogs into 1 canonical index + 1 issue ledger (`ATOM-BX-003`/`TOMB-BX-003`): 6 parallel JSON backlogs drifted by `-65 KB (~16.3k tok)` causing 7x idea rediscovery.",
@@ -24,32 +24,32 @@
   "sources": [
     {
       "note": "Fail-closed Stop hook enforcing packet distillation",
-      "ref": "siso-ecosystem:packages/compound/stop-gate.ts",
+      "ref": "siso-ecosystem:packages/scar-promote/compound/stop-gate.ts",
       "type": "file"
     },
     {
       "note": "Deterministic novelty & tombstone cross-mapper",
-      "ref": "siso-ecosystem:packages/compound/distill.ts",
+      "ref": "siso-ecosystem:packages/scar-promote/compound/distill.ts",
       "type": "file"
     },
     {
       "note": "BASE-tree-only zero-LLM curator gate",
-      "ref": "siso-ecosystem:packages/flywheel/bin/siso-curator-gate.ts",
+      "ref": "siso-ecosystem:packages/scar-promote/flywheel/bin/siso-curator-gate.ts",
       "type": "file"
     },
     {
       "note": "Receipt-driven zero-LLM token router",
-      "ref": "siso-ecosystem:packages/flywheel/bin/siso-next-work.ts",
+      "ref": "siso-ecosystem:packages/scar-promote/flywheel/bin/siso-next-work.ts",
       "type": "file"
     },
     {
       "note": "Physical-floor keep/revert/cheat/tombstone ratchet",
-      "ref": "siso-ecosystem:packages/evolve/ratchet.ts",
+      "ref": "siso-ecosystem:packages/radar/evolve/ratchet.ts",
       "type": "file"
     },
     {
       "note": "k-monotone complexity deflation gate",
-      "ref": "siso-ecosystem:packages/evolve/deflate.ts",
+      "ref": "siso-ecosystem:packages/radar/evolve/deflate.ts",
       "type": "file"
     },
     {

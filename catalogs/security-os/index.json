@@ -60,7 +60,7 @@
           "success_criteria": "Self-approval, an edited amount after approval, an UPDATE on the ledger, a replayed webhook and two concurrent refunds are each refused by the database, with the application checks disabled.",
           "target_consumers": [
             "agency-os/money-defaults",
-            "bedrock/packages/approvals",
+            "bedrock/packages/app/approvals",
             "bedrock/packages/db"
           ],
           "tier": 0,
@@ -302,8 +302,8 @@
           "success_criteria": "Every identifier-taking route has a generated cross-principal row, and a planted route that skips its ownership check, a CL+TE request and a redirect to a private address are each rejected by a named rule.",
           "target_consumers": [
             "bedrock/packages/security-os",
-            "bedrock/packages/app-checks",
-            "bedrock/packages/boundary-contract"
+            "bedrock/packages/gates/app-checks",
+            "bedrock/packages/screen-check/boundary-contract"
           ],
           "tier": 0,
           "title": "Object-level authorization matrix and one-parser request boundary",
@@ -549,7 +549,7 @@
           "success_criteria": "All cryptographic imports resolve to an approved list, Wycheproof and RFC vectors pass, a ciphertext moved to another tenant or record fails to open, and a key rotation drill re-reads old data with no plaintext rewrite.",
           "target_consumers": [
             "bedrock/packages/security-os",
-            "bedrock/packages/vault"
+            "bedrock/packages/scar-promote/vault"
           ],
           "tier": 1,
           "title": "Misuse-resistant cryptography with an enforced key lifecycle",

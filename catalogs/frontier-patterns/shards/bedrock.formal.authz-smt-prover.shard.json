@@ -47,7 +47,7 @@
     "bedrock/packages/contract/policy-rls.ts",
     "bedrock/packages/db/grants-matrix-check.ts",
     "bedrock/packages/formal",
-    "bedrock/packages/app-checks",
+    "bedrock/packages/gates/app-checks",
     "agency-os",
     "bedrock"
   ],
