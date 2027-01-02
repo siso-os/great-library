@@ -6,7 +6,7 @@ A God Question is never finished, only answered better. Each better answer moves
 
 | Tier | What it is | Where |
 |---|---|---|
-| Canonical index | 814 unified, schema-validated records across Tiers 0–2 with telemetry (`times_asked`, `problems_waiting`) and provenance | [canonical-index.json](canonical-index.json) |
+| Canonical index | 845 unified, schema-validated records across Tiers 0–2 plus absorbed Bedrock Moonshot (`MGQ-*`) and Stratum-06 (`GQ-*`/`GQ-DQ-*`) questions with telemetry (`times_asked`, `problems_waiting`) and pinned provenance | [canonical-index.json](canonical-index.json) |
 | Tier 0 | 12 crown questions, one for each field. Permanent | [tier-0-crown-12.json](tier-0-crown-12.json) |
 | Tier 1 | 797 frontier questions in 11 bundles. A map to search, never something to load whole | [tier-1/](tier-1) |
 | Tier 2 | Live experiments with a baseline and a test that can fail. Bedrock owns them | [tier-2-pointers.json](tier-2-pointers.json) |

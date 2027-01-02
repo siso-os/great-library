@@ -8,7 +8,9 @@ Zero external dependencies, zero network calls (Python 3.11+ stdlib only).
     python3 engines/god-questions/gq.py record-ask <id> [--count N] [--waiting-delta D] [--set-status open|testing] [--json]
     python3 engines/god-questions/gq.py resolve <id> --status answered|retired --summary <text> --evidence <ref> [--resolved-at YYYY-MM-DD] [--superseded-by <id>] [--keep-waiting] [--json]
     python3 engines/god-questions/gq.py validate [--index <path>] [--check-sources] [--json]
-    python3 engines/god-questions/gq.py merge-import <input_path> [--source-id <id>] [--repository <repo>] [--commit <sha>] [--default-pillar <p>] [--default-tier <0|1|2>] [--dry-run] [--json]
+    python3 engines/god-questions/gq.py merge-import <input_path> [--source-id <id>] [--source-path <relpath>] [--repository <repo>] [--commit <sha>] [--default-pillar <p>] [--default-tier <0|1|2>] [--dry-run] [--json]
+    python3 engines/god-questions/gq.py calibrate <pairs_file> [--min-samples N] [--min-kappa X] [--min-mcc X] [--min-lb X] [--json]
+    python3 engines/god-questions/gq.py ablate <runs_file> [--min-cases N] [--min-replicates N] [--min-lift X] [--json]
     python3 engines/god-questions/gq.py rebuild [--preserve-telemetry] [--json]
 """
 from __future__ import annotations
@@ -137,9 +139,15 @@ STATUS_ALIASES = {
     "unanswered": "open",
     "scoped": "open",
     "proposed": "open",
+    "umbrella": "open",
+    "seed": "open",
+    "candidate": "open",
+    "candidate, unranked": "open",
+    "derived": "open",
     "testing": "testing",
     "measuring": "testing",
     "active": "testing",
+    "live": "testing",
     "in_progress": "testing",
     "in-progress": "testing",
     "answered": "answered",
@@ -800,7 +808,16 @@ def resolve_question(
     raise KeyError(f"God Question not found: {question_id}")
 
 
-def _load_import_rows(input_path: Path) -> list[dict[str, Any]]:
+def _load_import_rows(input_path: Path) -> list[tuple[dict[str, Any], str | None]]:
+    """Return list of (row_dict, relative_subpath_or_None) from a JSON/JSONL file or registry directory."""
+    if input_path.is_dir():
+        rows: list[tuple[dict[str, Any], str | None]] = []
+        for child in sorted(input_path.iterdir()):
+            if child.is_file() and child.suffix.lower() in (".json", ".jsonl"):
+                for row, _ in _load_import_rows(child):
+                    rows.append((row, child.name))
+        return rows
+
     raw = input_path.read_text(encoding="utf-8").strip()
     if not raw:
         return []
@@ -814,14 +831,21 @@ def _load_import_rows(input_path: Path) -> list[dict[str, Any]]:
         parsed = json.loads(raw)
 
     if isinstance(parsed, list):
-        return [r for r in parsed if isinstance(r, dict)]
+        return [(r, None) for r in parsed if isinstance(r, dict)]
     if isinstance(parsed, dict):
         for key in ("records", "questions", "experiments", "items"):
             if isinstance(parsed.get(key), list):
-                return [r for r in parsed[key] if isinstance(r, dict)]
+                return [(r, None) for r in parsed[key] if isinstance(r, dict)]
         if "id" in parsed and "question" in parsed:
-            return [parsed]
+            return [(parsed, None)]
     raise ValueError(f"Unsupported import format in {input_path}: expected JSON array, object with records/questions, or JSONL")
+
+
+def _canonicalize_import_id(raw_id: str) -> str:
+    """Normalize external prefixes like DQ-A into canonical schema-valid GQ-DQ-A while keeping imported_from_id."""
+    if re.fullmatch(r"DQ-[A-Z0-9][A-Z0-9-]{0,36}", raw_id):
+        return f"GQ-{raw_id}"
+    return raw_id
 
 
 def _normalize_import_row(
@@ -838,6 +862,7 @@ def _normalize_import_row(
     raw_id = str(row.get("id", "")).strip()
     if not raw_id:
         raise ValueError(f"import row {row_index}: missing id")
+    canon_id = _canonicalize_import_id(raw_id)
 
     question = str(row.get("question", "")).strip()
     if not question:
@@ -878,7 +903,7 @@ def _normalize_import_row(
     raw_tags: list[str] = []
     if isinstance(row.get("tags"), list):
         raw_tags.extend(str(t) for t in row["tags"])
-    for extra_k in ("sub_domain", "linked_spell_school", "compute_regime"):
+    for extra_k in ("sub_domain", "linked_spell_school", "compute_regime", "frontier"):
         if row.get(extra_k):
             raw_tags.append(str(row[extra_k]))
     raw_tags.extend([f"tier-{tier_val}", domain, pillar])
@@ -904,7 +929,7 @@ def _normalize_import_row(
     prov_list.append(new_prov)
 
     rec: dict[str, Any] = {
-        "id": raw_id,
+        "id": canon_id,
         "tier": tier_val,
         "bundle": bundle,
         "domain": domain,
@@ -934,19 +959,23 @@ def merge_import(
     input_path: Path | str,
     *,
     source_id: str | None = None,
+    source_path: str | None = None,
     repository: str | None = None,
     commit: str | None = None,
     default_pillar: str = "platform",
     default_tier: int = 1,
     root: Path = ROOT,
 ) -> tuple[dict[str, Any], dict[str, Any]]:
-    """Unify & deduplicate an external store into the canonical index without deleting any unique record."""
+    """Unify & deduplicate an external store (file or registry directory) into the canonical index without deleting any unique record."""
     in_path = Path(input_path)
-    src_id = source_id or slugify(in_path.stem)
-    try:
-        src_path = in_path.resolve().relative_to(root.resolve()).as_posix()
-    except ValueError:
-        src_path = in_path.name
+    src_id = source_id or slugify(in_path.stem or in_path.name)
+    if source_path:
+        base_src_path = source_path.strip().rstrip("/")
+    else:
+        try:
+            base_src_path = in_path.resolve().relative_to(root.resolve()).as_posix()
+        except ValueError:
+            base_src_path = in_path.name
 
     raw_rows = _load_import_rows(in_path)
     # Work on a deep copy so a validation failure never mutates caller's doc
@@ -960,11 +989,12 @@ def merge_import(
     merged_duplicates = 0
     unchanged_idempotent = 0
 
-    for idx, raw_row in enumerate(raw_rows):
+    for idx, (raw_row, child_name) in enumerate(raw_rows):
+        row_src_path = f"{base_src_path}/{child_name}" if child_name else base_src_path
         incoming = _normalize_import_row(
             raw_row,
             source_id=src_id,
-            source_path=src_path,
+            source_path=row_src_path,
             row_index=idx,
             repository=repository,
             commit=commit,
@@ -1100,6 +1130,7 @@ def main(argv: list[str] | None = None) -> int:
     p_imp = sub.add_parser("merge-import", help="Unify and deduplicate an external God Questions store into the canonical index.")
     p_imp.add_argument("input_path", type=Path)
     p_imp.add_argument("--source-id", default=None)
+    p_imp.add_argument("--source-path", default=None, help="Repository-relative provenance path override for external checkouts.")
     p_imp.add_argument("--repository", default=None)
     p_imp.add_argument("--commit", default=None)
     p_imp.add_argument("--default-pillar", choices=VALID_PILLARS, default="platform")
@@ -1107,6 +1138,23 @@ def main(argv: list[str] | None = None) -> int:
     p_imp.add_argument("--dry-run", action="store_true")
     p_imp.add_argument("--index", type=Path, default=DEFAULT_INDEX)
     p_imp.add_argument("--json", action="store_true")
+
+    # calibrate (ported from Bedrock packages/god-questions)
+    p_cal = sub.add_parser("calibrate", help="Run FABLE-2 LLM-judge calibration gate (kappa, 95%% LB, MCC, n>=73).")
+    p_cal.add_argument("pairs_file", type=Path)
+    p_cal.add_argument("--min-samples", type=int, default=73)
+    p_cal.add_argument("--min-kappa", type=float, default=0.9)
+    p_cal.add_argument("--min-mcc", type=float, default=0.9)
+    p_cal.add_argument("--min-lb", type=float, default=0.8)
+    p_cal.add_argument("--json", action="store_true")
+
+    # ablate (ported from Bedrock packages/god-questions)
+    p_abl = sub.add_parser("ablate", help="Run 3-arm (full/domain/minimal) skill/prose ablation gate.")
+    p_abl.add_argument("runs_file", type=Path)
+    p_abl.add_argument("--min-cases", type=int, default=3)
+    p_abl.add_argument("--min-replicates", type=int, default=3)
+    p_abl.add_argument("--min-lift", type=float, default=0.1)
+    p_abl.add_argument("--json", action="store_true")
 
     # rebuild
     p_reb = sub.add_parser("rebuild", help="Rebuild canonical-index.json from shelf sources.")
@@ -1128,6 +1176,59 @@ def main(argv: list[str] | None = None) -> int:
             for err in errs[:40]:
                 print(f"  - {err}")
         return 0 if ok else 1
+
+    if args.cmd == "calibrate":
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import eval_gates
+
+        try:
+            parsed = eval_gates.parse_calibration_pairs(args.pairs_file.read_text(encoding="utf-8"))
+            report = eval_gates.calibrate_judge(
+                parsed,
+                min_samples=args.min_samples,
+                min_kappa=args.min_kappa,
+                min_mcc=args.min_mcc,
+                min_kappa_lower_bound=args.min_lb,
+            )
+        except (OSError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(report, indent=2))
+        else:
+            m = report["metrics"]
+            status = "PASS" if report["accepted"] else "FAIL"
+            print(f"{status} judge calibration (n={m['n']}, kappa={m['kappa']}, lb={m['kappaLowerBound']}, mcc={m['mcc']})")
+            for reason in report["reasons"]:
+                print(f"  - {reason}")
+        return 0 if report["accepted"] else 1
+
+    if args.cmd == "ablate":
+        if str(HERE) not in sys.path:
+            sys.path.insert(0, str(HERE))
+        import eval_gates
+
+        try:
+            runs = eval_gates.parse_ablation_runs(args.runs_file.read_text(encoding="utf-8"))
+            report = eval_gates.ablate_skill_prose(
+                runs,
+                min_cases=args.min_cases,
+                min_replicates=args.min_replicates,
+                min_lift=args.min_lift,
+            )
+        except (OSError, ValueError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        if args.json:
+            print(json.dumps(report, indent=2))
+        else:
+            print(f"{report['decision']} ({report['cases']} cases, lift={report['lift']})")
+            for reason in report["reasons"]:
+                print(f"  - {reason}")
+        if report["decision"] == "invalid":
+            return 2
+        return 0 if report["accepted"] else 1
 
     if args.cmd == "rebuild":
         existing = load_index(args.index) if (args.preserve_telemetry and args.index.is_file()) else None
@@ -1227,6 +1328,7 @@ def main(argv: list[str] | None = None) -> int:
                 doc,
                 args.input_path,
                 source_id=args.source_id,
+                source_path=args.source_path,
                 repository=args.repository,
                 commit=args.commit,
                 default_pillar=args.default_pillar,
