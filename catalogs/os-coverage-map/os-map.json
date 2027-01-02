@@ -4,7 +4,7 @@
   "maturity_rule": "1 mapped: subdomains named. 2 sourced: a library shelf supplies evidence. 3 partly in code: at least one subdomain has public runnable code. 4 code in every subdomain, which can still be partial. 5 drilled: every subdomain also has a dated drill receipt. Levels 1 to 4 are computed from evidence paths.",
   "evidence_rule": "A path shows that public code or reference material exists for part of a subdomain. It does not show full coverage, or that a client uses it. Private work is not counted.",
   "evidence_revisions": {
-    "siso-ecosystem": "653959280f5f5dfb337e0093ae900f96ca97155a",
+    "siso-ecosystem": "0bcca0969bffd57a3f0872d10e2066514d7a5c7a",
     "bedrock-machine": "960e7b87b87c0c5d5c189884d6091dc9628f706d",
     "agent-os": "4c6f450f0a91101e01a9cd283dcdee82862dab05"
   },

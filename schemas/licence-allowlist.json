@@ -3,7 +3,7 @@
   "rule": "Only strict permissive SPDX licences in allowed may live as ship-ready or client-promotable files in this repository. Weak-copyleft licences in reference_only_spdx (such as MPL-2.0) and copyleft or source-available licences are hard-rejected for client promotion and remain pointer-only here.",
   "synced_from": {
     "repository": "siso-os/siso-ecosystem",
-    "commit": "4af24e676ca9cfcbafe6773b78100c775d5a8f4c",
+    "commit": "0bcca0969bffd57a3f0872d10e2066514d7a5c7a",
     "path": "corpus/ui/planet-libraries.json",
     "field": "licenceFence.allowedSpdx",
     "note": "Tightened to strict permissive SPDX only for MIT-safe client promotion (removed MPL-2.0 from allowed; added 0BSD)."

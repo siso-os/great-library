@@ -180,7 +180,7 @@ Every check below runs offline against the repository on disk:
 | Static catalogue page | [`web/index.html`](web/index.html) matches shelf manifests | `python3 web/build.py --check` |
 | UI Hub compiler & planted-bug gates | MIT-only promotion compiler and workspace licence split tests pass | `cd engines/ui-hub && npm ci && npm run verify` |
 
-Every PR also runs [Bedrock v3.51.4](https://github.com/siso-os/siso-ecosystem/tree/4af24e676ca9cfcbafe6773b78100c775d5a8f4c/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce that job locally with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here.
+Every PR also runs [Bedrock v3.51.5](https://github.com/siso-os/siso-ecosystem/tree/0bcca0969bffd57a3f0872d10e2066514d7a5c7a/packages/wiring-gate) on every tracked `*.shard.json` and checks the [release pins](wiring-gate.config.json). To reproduce that job locally with Node 22.18 or later, check out that revision beside this repository as `../bedrock` and run `node ../bedrock/bin/siso-ci.ts run --clock pr` here.
 
 Code and schemas are [MIT](LICENSE). Product names in the UI Hub looks belong to their owners, who have not endorsed this ([notice](catalogs/ui-hub/NOTICE)).
 **SISO®** and **SISO Labs®** are trademarks of SISO Labs.
